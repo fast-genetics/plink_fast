@@ -1,0 +1,9 @@
+run	runs	cpu_s	cpu_s_per_run	max_wall_s	peak_mb
+plink	508	1724.2	3.394	4.57	440
+plain	508	1127.3	2.219	3.06	517
+threads1	508	392.0	0.772	1.06	413
+threads4	508	625.9	1.232	0.65	414
+many_chosen	1	1.5	1.512	0.47	417
+many_all_threads1	1	2.0	2.039	2.07	520
+many_all_threads4	1	2.4	2.447	0.96	524
+# traits compared: 508; PLINK stops on 0; index variants (PLINK): 717; differences: 0

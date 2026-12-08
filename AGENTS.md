@@ -3,8 +3,9 @@
 plink_fast is to do the LD work on a reference panel that PLINK 1.9 and plink2 do (clumping,
 LD matrices, later pruning) for many runs at once, with PLINK's numbers.
 
-**State: 0.2.1.** The program runs clumping and the LD matrix of PLINK 1.9. There is no
-benchmark document yet. The proposal, its
+**State: 0.2.1.** The program runs clumping and the LD matrix of PLINK 1.9. What was compared with PLINK is in
+`docs/VALIDATION.md`, what was timed in `docs/BENCHMARKS.md` (both from
+`validation/public/campaign.py`, on public data; results in `docs/results/`). The proposal, its
 scope and the measurements of step 1 are in
 [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67). Read it
 before doing anything here.
