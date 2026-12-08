@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="760" height="230" fill="#ffffff"/>
+<text x="16" y="28" font-size="15" font-weight="600" fill="#1f2328">CPU seconds per trait, clumping on a panel of 8.55 million variants</text>
+<text x="16" y="48" font-size="12" fill="#59636e">1000 Genomes European panel; 508 traits measured; one thread; lower is better</text>
+<line x1="300" y1="62" x2="300" y2="208" stroke="#d1d9e0"/>
+<text x="290" y="93" font-size="12.5" text-anchor="end" fill="#1f2328">PLINK 1.9, one run per trait</text>
+<rect x="300" y="74" width="270.0" height="28" rx="3" fill="#9aa4af"/>
+<text x="578.0" y="93" font-size="12.5" font-weight="600" fill="#1f2328">3.39 s</text>
+<text x="290" y="139" font-size="12.5" text-anchor="end" fill="#1f2328">plink_fast, PLINK's command line, per trait</text>
+<rect x="300" y="120" width="61.3" height="28" rx="3" fill="#2a78d6"/>
+<text x="369.3" y="139" font-size="12.5" font-weight="600" fill="#1f2328">0.77 s</text>
+<text x="290" y="185" font-size="12.5" text-anchor="end" fill="#1f2328">plink_fast clump, all 4,564 traits in one run</text>
+<rect x="300" y="166" width="2.0" height="28" rx="3" fill="#2a78d6"/>
+<text x="310.0" y="185" font-size="12.5" font-weight="600" fill="#1f2328">0.0004 s per trait (2.0 s in all)</text>
+</svg>

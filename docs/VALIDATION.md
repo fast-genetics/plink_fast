@@ -7,12 +7,12 @@ a tolerance.
 ## The bundled answer key
 
 `tests/key`, made by PLINK 1.9 v1.90b7.2 itself (`validation/key/make_key.sh`) on a synthetic
-panel of 900 variants and 120 people: 41 runs, 31 of `--clump` and 10 of
+panel of 900 variants and 120 people: 43 runs, 33 of `--clump` and 10 of
 `--extract ... --r square --keep-allele-order`, with ordinary inputs and with the ones PLINK
-has rules of its own for (ties, duplicates, variants not in the panel, lines that are short,
+has rules of its own for (ties, duplicates, p-values of 0 and below the smallest double, variants not in the panel, lines that are short,
 blank or tab-separated, missing columns, a missing file, options out of range, an empty
 list). 13 of them are runs PLINK stops on. `cargo test --release` runs every one on the plain
-path, on one thread and on four (123 runs), and `plink_fast clump` against the single runs.
+path, on one thread and on four (129 runs), and `plink_fast clump` against the single runs.
 CI runs it on Linux x86-64 on every pull request and on Linux arm64, macOS on Apple silicon
 and Windows x86-64 before a release. The crates `fast_plink` and `fast_plink2` have keys of
 their own (see the README).
@@ -42,6 +42,11 @@ PLINK formed 717 clumps in the 508 traits and stopped on none. Every run is in
 `docs/results/public_runs.tsv`.
 
 ## What is not validated
+
+* **A held-out review.** The port-tool skill asks for a set of calls made and run by another
+  agent that has not seen the key. It has not been made.
+* **PLINK against itself.** PLINK was not run twice, or with other thread counts, to show
+  that its own output is stable; one thread was used throughout.
 
 * **The LD matrix on public data.** `--r square` is covered by the bundled key (10 runs) and
   by mr_fast's key, not by this campaign. One comparison made by hand before 0.2.0 (matrices

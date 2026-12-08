@@ -40,3 +40,5 @@ ld_one	--extract inputs/x_one.txt --r square --keep-allele-order
 ld_two	--extract inputs/x_two.txt --r square --keep-allele-order
 ld_empty	--extract inputs/x_empty.txt --r square --keep-allele-order
 ld_missing_file	--extract inputs/absent.txt --r square --keep-allele-order
+clump_zero_p	--clump inputs/zero_p.txt --clump-p1 1 --clump-r2 0.99 --clump-kb 1
+clump_zero_p_wide	--clump inputs/zero_p.txt --clump-p1 1 --clump-r2 0.001 --clump-kb 10000

@@ -28,6 +28,10 @@ write("not_in_panel.txt", table(sub[:30] + [("absent%d" % k, "1e-9") for k in ra
 write("none_in_panel.txt", table([("absent%d" % k, "1e-9") for k in range(5)]))
 write("none_significant.txt", table([(i, "0.5") for i, _ in sub[:30]]))
 write("odd_p.txt", table([(sub[0][0], "NA"), (sub[1][0], "nan"), (sub[2][0], "1e-400"), (sub[3][0], "2"), (sub[4][0], "-0.1"), (sub[5][0], "abc"), (sub[6][0], "1E-5"), (sub[7][0], "0.00001"), (sub[8][0], "inf"), (sub[9][0], "1")]))
+# p-values stored as 0 and below the smallest double, each variant far from the others and in
+# another order than the panel's: PLINK reads 0, 0.0, 1e-400 and 2e-324 as 0 and keeps them
+write("zero_p.txt", table([(ids[649], "1e-300"), (ids[249], "1e-320"), (ids[849], "2e-324"), (ids[149], "1e-400"),
+                           (ids[749], "1e-5"), (ids[49], "0"), (ids[549], "4.9e-324"), (ids[349], "0.0")]))
 write("more_columns.txt", ["CHR SNP BP A1 P OR"] + ["1 %s 100 A %s 1.1" % r for r in sub[:50]])
 write("tabs.txt", ["SNP\tP"] + ["%s\t%s" % r for r in sub[:50]])
 write("short_line.txt", table(sub[:10]) + [sub[10][0]] + ["%s %s" % r for r in sub[11:20]])
