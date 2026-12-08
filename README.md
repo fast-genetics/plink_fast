@@ -81,11 +81,12 @@ There is one mode: PLINK's result. No error of PLINK is corrected here, so there
 | `--clump` and `--r square` on a synthetic panel: exit status, `.clumped` or `.ld` file, log; each on the plain path, on one thread and on four | 43 runs | **0** |
 | `--clump` on the 1000 Genomes European panel (8.55 million variants), traits from the eQTL Catalogue: exit status, `.clumped` file, log; plain path, one thread, four | 508 traits | **0** |
 | `plink_fast clump` on those traits in one run: each trait's `.clumped` file | 508 traits | **0** |
+| `--r square` on that panel, for the variants of 186 traits and 20 windows of 100 to 4,000 variants: exit status, `.ld` file, log; plain path, one thread, four | 206 lists | **0** |
 
 The comparison is on Linux x86-64, the reference platform; Linux arm64, macOS and Windows
-run the first row before every release and must give the same bytes. Both public rows can
-be repeated from public data alone ([validation/public](validation/public/README.md)). The
-LD matrix has no public campaign yet, and there is no held-out review yet:
+run the first row before every release and must give the same bytes. The three public rows can
+be repeated from public data alone ([validation/public](validation/public/README.md)). There
+is no held-out review yet:
 [docs/VALIDATION.md](docs/VALIDATION.md) lists what is not validated.
 
 <a name="errors-that-are-fixed"></a>
@@ -138,7 +139,8 @@ A held-out review by an independent reviewer has not been made yet.
 Not measured yet beyond one table: a clumping costs about as much as loading the panel, so
 the gain of `plink_fast clump` grows with the number of traits, and the single run's gain
 (4.4 times) with the size of the panel's variant table. Memory is PLINK's (0.4 to 0.5 GB on
-8.55 million variants). The LD matrix has no benchmark here. See
+8.55 million variants). The LD matrix of up to 1,000 variants costs the loading of the panel (2.2 to 2.5 times less
+CPU time than PLINK), and 1.7 times less at 4,000 variants. See
 [docs/BENCHMARKS.md](docs/BENCHMARKS.md), "Where it is not faster, and what was not measured".
 
 </details>
@@ -158,8 +160,7 @@ the gain of `plink_fast clump` grows with the number of traits, and the single r
 <summary><b>Limitations</b></summary>
 
 PLINK 1 binary filesets only, sorted by position, autosomes only. Three options of `--clump`
-and one form of `--r`. A released binary for Linux x86-64 only. The LD matrix is validated
-on synthetic data and through mr_fast, not on public data here. Pruning and plink2's LD
+and one form of `--r`. A released binary for Linux x86-64 only. LD matrices were compared up to 4,000 variants. Pruning and plink2's LD
 matrix as a command are not made yet.
 
 </details>

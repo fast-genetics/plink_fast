@@ -38,6 +38,28 @@ The panel is read once, and that is the whole gain: the clumping itself is a sma
 The figure for PLINK on all traits is an estimate from the 508 that were run, not a
 measurement.
 
+## The LD matrix (`--r square`)
+
+`validation/public/ld_campaign.py`, the same panel and machine; mean CPU seconds per run, and
+for four threads the wall time. The windows were run one at a time.
+
+| Lists | Variants | Runs | PLINK 1.9 | `--plain` | `--threads 1` | `--threads 4`, CPU | `--threads 4`, wall |
+|---|---|---|---|---|---|---|---|
+| traits | 2 to 968 | 186 | 1.99 | 2.23 | 0.79 | 1.25 | 0.39 |
+| windows | 100 | 4 | 1.89 | 2.33 | 0.78 | 1.20 | 0.38 |
+| windows | 500 | 4 | 1.98 | 2.44 | 0.84 | 1.25 | 0.38 |
+| windows | 1,000 | 4 | 2.05 | 2.49 | 0.93 | 1.37 | 0.42 |
+| windows | 2,000 | 4 | 2.25 | 3.39 | 1.07 | 1.43 | 0.46 |
+| windows | 4,000 | 4 | 3.21 | 5.02 | 1.87 | 2.24 | 0.76 |
+
+Up to 1,000 variants a run is the loading of the panel in both programs, and plink_fast on
+one thread needs 2.2 to 2.5 times less CPU time. At 4,000 variants it is 1.7 times; where
+the rest of the time goes (the correlations, or writing 16 million numbers as text) was not
+measured.
+Peak memory: 656 MB for PLINK at every size, 656 MB for plink_fast up to 2,000 variants and
+839 MB at 4,000. There is no command yet that writes many matrices with the panel read once,
+which is where the gain for clumping comes from.
+
 ## Where it is not faster, and what was not measured
 
 * **Against a panel cut to the table's variants.** A user can run `plink --extract` once and
@@ -50,10 +72,12 @@ measurement.
   trait on this panel, measured by hand on 41 traits) and has no per-trait mode: several
   files given to it are clumped together. It is another program with other output; nothing
   here is compared with it.
-* **The LD matrix.** No benchmark here yet. Measured by hand for the plink2 matrix
-  (`fast_plink2`, fast-genetics/skills, issue 67): half of plink2's CPU time on one thread,
-  and slower than plink2 on the clock on four threads, because the kernel does not scale
-  with threads.
+* **The LD matrix of plink2** (`fast_plink2`) has no command and no benchmark here. Measured
+  by hand (fast-genetics/skills, issue 67): half of plink2's CPU time on one thread, and
+  slower than plink2 on the clock on four threads, because the kernel does not scale with
+  threads.
+* **The plain path** (`--plain`) is slower than PLINK for the LD matrix (table above). It is
+  there to check the fast path, not to be used.
 * **Memory:** plink_fast needs about as much as PLINK, more on the plain path.
 * **Large traits.** The largest trait here has 3,169 rows. A GWAS with millions of rows
   below `--clump-p1` was not timed.
