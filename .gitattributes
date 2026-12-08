@@ -1,2 +1,4 @@
 # Answer keys are compared byte for byte: never convert their line endings on checkout.
 crates/*/tests/** -text
+# The key of the program is compared byte for byte as well.
+tests/** -text

@@ -1,0 +1,6 @@
+SNP P
+absent0 1e-9
+absent1 1e-9
+absent2 1e-9
+absent3 1e-9
+absent4 1e-9

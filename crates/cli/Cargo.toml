@@ -1,0 +1,15 @@
+[package]
+name = "plink_fast"
+description = "LD work on a reference panel as PLINK 1.9 does it, for many runs: clumping and LD matrices"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "plink_fast"
+path = "src/main.rs"
+
+[dependencies]
+fast_plink_ld = { path = "../ld" }

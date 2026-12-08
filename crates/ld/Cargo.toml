@@ -1,0 +1,12 @@
+[package]
+name = "fast_plink_ld"
+description = "plink_fast: PLINK 1.9 --clump and --r square, with PLINK's bytes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_plink = { path = "../plink" }
+fast_libm = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.12.0" }

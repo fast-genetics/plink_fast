@@ -3,11 +3,42 @@
 plink_fast is to do the LD work on a reference panel that PLINK 1.9 and plink2 do (clumping,
 LD matrices, later pruning) for many runs at once, with PLINK's numbers.
 
-**State: the library only, no program yet.** The repository holds two crates, moved here
-from [fast_core](https://github.com/fast-genetics/fast_core) 0.11.0. The program is being
-made by the `port-tool` skill; the proposal, its scope and the measurements of step 1 are in
+**State: 0.2.0.** The program runs clumping and the LD matrix of PLINK 1.9. No binary is
+released yet (build from source), and there is no benchmark document yet. The proposal, its
+scope and the measurements of step 1 are in
 [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67). Read it
 before doing anything here.
+
+## Using it
+
+```bash
+cargo build --release      # target/release/plink_fast
+plink_fast --bfile panel --clump gwas.txt --clump-p1 5e-8 --clump-r2 0.1 --clump-kb 10000 --out run
+plink_fast --bfile panel --extract ids.txt --r square --keep-allele-order --out run
+plink_fast clump --bfile panel --in traits.tsv --clump-p1 1 --clump-r2 0.1 --clump-kb 10000 --out run
+```
+
+* **PLINK's command line.** `--clump FILE` (columns `SNP` and `P`) with `--clump-p1`,
+  `--clump-r2`, `--clump-kb` (PLINK's defaults: 0.0001, 0.5, 250) writes `PREFIX.clumped`;
+  `--extract FILE --r square --keep-allele-order` writes `PREFIX.ld`. Both write
+  `PREFIX.log`, the lines of PLINK's log that do not depend on the machine or the clock, and
+  end with PLINK's exit status. The files are PLINK 1.9's byte for byte.
+* **`clump`: many traits.** `--in TABLE` is tab-separated with a header and the columns `id`,
+  `rsid`, `pval` (other names: `--id-col`, `--snp-col`, `--p-col`). Each value of `id` is
+  clumped as PLINK clumps a file of its rows, and the panel is read once. P-values are passed
+  on as they are written. Writes `PREFIX.clumped.tsv` (`id` and the columns of PLINK's file)
+  and `PREFIX.traits.tsv` (rows, PLINK's status, clumps, warnings); `--plink-files DIR` adds
+  PLINK's own file per trait. Exit status 1 when PLINK stops on some trait.
+* `--threads N` (default all) and `--plain` (PLINK's own steps on one thread) change nothing
+  that is written.
+* An option that is not listed in `plink_fast --help` stops the program with status 2.
+* The panel is a PLINK 1 binary fileset, sorted by position, autosomes only.
+
+Do not: expect `--clump-p2`, `--clump-field`, `--clump-snp-field`, several `--clump` files,
+`--r2`, `--r` without `square`, or `--r square` without `--keep-allele-order` (PLINK then
+turns each variant to its rarer allele, which is not ported). There is one mode: PLINK's
+result. mr_fast's corrections to clumping (p-values below the smallest double, a trait with
+one row) are in mr_fast, not here.
 
 ## What of the original is here, and what is not
 
@@ -15,13 +46,17 @@ plink_fast is not PLINK and will not be all of it. Its scope is LD work on a ref
 
 | Here | As |
 |---|---|
+| `--clump` of PLINK 1.9 v1.90b7.2 with `--clump-p1`, `--clump-r2`, `--clump-kb` | `plink_fast --clump`, and `plink_fast clump` for many traits; the crate `fast_plink_ld` |
+| `--extract FILE --r square --keep-allele-order` of PLINK 1.9 | `plink_fast --r square`; the crate `fast_plink_ld` |
 | A PLINK 1 binary fileset as PLINK 1.9 v1.90b7.2 loads it | the crate `fast_plink` |
 | The LD matrix of `plink2 --r-unphased square bin4 ref-based` and its `--maf` filter (plink2 2.0.0-b.1.4) | the crate `fast_plink2` |
 
 | Not here | Why |
 |---|---|
-| A program | not made yet; until then `mr_fast clump`, `mr_fast ld` and `susie_fast ld` are the commands |
-| Clumping (`--clump`) | in mr_fast's `crates/plink` today; to come here with the program |
+| The LD matrix of plink2 as a command, for many regions | not made yet; `susie_fast ld` is the command today |
+| `--clump-p2` and the other options of `--clump`, several files in one clumping | not ported so far; the program stops |
+| `--r square` without `--keep-allele-order`, `--r2`, LD as a table | not ported so far |
+| The sex chromosomes | PLINK's rules for them are not ported; the program stops |
 | Pruning (`--indep-pairwise`), LD tables (`--r2`) | not ported so far |
 | The rest of PLINK (association tests, quality control, file conversion, PCA and so on) | out of scope: PLINK is fast there already |
 
@@ -33,7 +68,7 @@ of PLINK's LD work is added to this tool, not made as a new one. The method is t
 ## Build and test
 
 ```bash
-cargo test --release      # both answer keys, every bit; also `cargo test` (the test profile)
+cargo test --release      # every answer key, every bit; also `cargo test` (the test profile)
 ```
 
 CI (`.github/workflows/ci.yml`) runs both on every pull request and on `main`, on Linux
@@ -47,11 +82,17 @@ them on all four platforms, as fast_core did.
 | Crate | Holds | Its answer key |
 |---|---|---|
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
+| `crates/ld` (`fast_plink_ld`) | PLINK 1.9 `--clump` (`clump`, `phase`) and `--r square` (`ldmat`), each with a plain path and a fast one; `order`, an order a caller may impose on the index candidates | the program's key, and mr_fast's key, which runs the same code |
+| `crates/cli` (`plink_fast`) | the program: PLINK's command line, and `clump` for many traits | `tests/key`: 41 runs of PLINK 1.9 (`cases.tsv`), made by `validation/key/make_inputs.py` and `make_key.sh`; `crates/cli/tests/key.rs` runs each on the plain path, on one thread and on four |
 | `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
 
 ## Rules for a change
 
-* **A released routine of the two crates never changes a bit.** Tools pin them by tag. A fix,
+* **A new case of the program's key** is a line in `tests/key/cases.tsv` (and, for a new
+  input, a line in `validation/key/make_inputs.py`), then `PLINK=/path/to/plink bash
+  validation/key/make_key.sh` with the pinned PLINK 1.9. Nothing in `tests/key/expected` is
+  edited by hand.
+* **A released routine of the crates never changes a bit.** Tools pin them by tag. A fix,
   a faster kernel with other bytes, or another version of PLINK is a new routine beside the
   old one, with its own key. A faster path with the same bytes is tested against the plain one.
 * The order of floating-point operations is part of the result. Nothing calls the platform's

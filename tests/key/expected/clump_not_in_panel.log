@@ -1,0 +1,11 @@
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+Before main variant filters, 120 founders and 0 nonfounders present.
+900 variants and 120 people pass filters and QC.
+Warning: 'absent0' is missing from the main dataset, and is a top variant.
+Warning: 'absent1' is missing from the main dataset, and is a top variant.
+Warning: 'absent2' is missing from the main dataset, and is a top variant.
+Warning: 'absent3' is missing from the main dataset, and is a top variant.
+Warning: 'absent4' is missing from the main dataset, and is a top variant.
+--clump: 30 clumps formed from 30 top variants.
+Results written to out/clump_not_in_panel.clumped .
