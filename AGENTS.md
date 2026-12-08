@@ -130,7 +130,8 @@ cargo test --release      # every answer key, every bit; also `cargo test` (the 
 ```
 
 The pinned PLINK 1.9 is in `container/original/plink_original.def` (the authors' executable,
-checked by its SHA-256). The public campaign is `validation/public/campaign.py`.
+checked by its SHA-256). The public campaign is `validation/public/campaign.py`; the held-out review is in
+`validation/heldout/` and `docs/VALIDATION.md`.
 
 CI (`.github/workflows/ci.yml`) runs both on every pull request and on `main`, on Linux
 x86-64. Linux arm64, macOS on Apple silicon and Windows x86-64 run before a release and when
@@ -146,7 +147,7 @@ that one version and put back after it); its crates are those of 0.2.0, which ra
 |---|---|---|
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
 | `crates/ld` (`fast_plink_ld`) | PLINK 1.9 `--clump` (`clump`, `phase`) and `--r square` (`ldmat`; the routines named `_v2` read the `--extract` list as PLINK does, the ones without it are those released up to 0.2.1 and differ for bytes outside ASCII), each with a plain path and a fast one; `order`, an order a caller may impose on the index candidates | the program's key, and mr_fast's key, which runs the same code |
-| `crates/cli` (`plink_fast`) | the program: PLINK's command line, and `clump` for many traits | `tests/key`: 83 runs of PLINK 1.9 (`cases.tsv`), made by `validation/key/make_inputs.py` and `make_key.sh`; `crates/cli/tests/key.rs` runs each on the plain path, on one thread and on four |
+| `crates/cli` (`plink_fast`) | the program: PLINK's command line, and `clump` for many traits | `tests/key`: 86 runs of PLINK 1.9 (`cases.tsv`), made by `validation/key/make_inputs.py` and `make_key.sh`; `crates/cli/tests/key.rs` runs each on the plain path, on one thread and on four |
 | `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
 
 ## Rules for a change

@@ -160,7 +160,7 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     let threads = match a.map.get("threads").map(|v| v.as_slice()) {
         None => all,
         Some([]) => return stop5("Error: Missing --threads parameter.".into()),
-        Some([t]) => match t.parse::<usize>() { Ok(n) if n >= 1 && !t.starts_with('+') => n, _ => return stop5(format!("Error: Invalid --threads parameter '{t}'.")) },
+        Some([t]) => match t.parse::<usize>() { Ok(n) if n >= 1 => n, _ => return stop5(format!("Error: Invalid --threads parameter '{t}'.")) },
         Some(_) => return stop5("Error: --threads only accepts 1 parameter.".into()),
     };
     let run = Run::new(threads, a.has("plain"));
@@ -211,8 +211,9 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
             Ok(status_code(r.status))
         }
         (Some(_), true) => Err("plink_fast: --clump and --r in one run are not available here; make two runs.".into()),
-        (None, false) if !a.has("extract") => finish(out, &["Warning: No output requested.  Exiting.".to_string()], 10),
-        (None, false) => Err("plink_fast: nothing to do: give --clump FILE or --extract FILE --r square (plink_fast --help).".into()),
+        // PLINK ends here before it loads the fileset
+        (None, false) if a.has("extract") => finish(out, &["Warning: No output requested.  (Did you forget --make-bed?)  Exiting.".to_string()], 10),
+        (None, false) => finish(out, &["Warning: No output requested.  Exiting.".to_string()], 10),
     }
 }
 

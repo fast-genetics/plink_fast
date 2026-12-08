@@ -82,3 +82,6 @@ usage_no_dataset	! --clump inputs/subset.txt
 usage_no_output	! --bfile panel/panel
 usage_first_not_flag	! stray --bfile panel/panel --clump inputs/subset.txt
 usage_single_dash	! -bfile panel/panel -clump inputs/subset.txt -clump-p1 1
+usage_threads_plus	--clump inputs/subset.txt --clump-p1 1 --threads +1
+usage_extract_only	--extract inputs/x_block.txt
+usage_extract_only_no_files	! --bfile panel/absent --extract inputs/absent.txt
