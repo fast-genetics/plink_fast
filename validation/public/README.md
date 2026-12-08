@@ -29,3 +29,7 @@ four CPU hours of PLINK). The script's own header says what is run and compared.
 `WORK/runs.tsv` (one line per run: exit status, wall time, CPU time, peak memory) and
 `WORK/summary.tsv`, and exits 1 if any exit status, `.clumped` file or log differs from
 PLINK's. The results of the run that the documents quote are in `docs/results/`.
+
+**The LD matrix.** `ld_campaign.py` takes the same arguments (`--every 23` by default) and
+compares `--extract FILE --r square --keep-allele-order` for the variants of every N-th trait
+and for windows of the panel; it writes `WORK/ld_runs.tsv` and `WORK/ld_summary.tsv`.

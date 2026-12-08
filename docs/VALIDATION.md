@@ -41,6 +41,22 @@ this table:
 PLINK formed 717 clumps in the 508 traits and stopped on none. Every run is in
 `docs/results/public_runs.tsv`.
 
+### The LD matrix (`validation/public/ld_campaign.py`)
+
+`--extract FILE --r square --keep-allele-order` on the same panel, for 206 lists of variants:
+the variants of 186 traits of the table (every 23rd trait with at least two rows; 2 to 968
+variants, median 74), and 20 windows of 100, 500, 1,000, 2,000 and 4,000 consecutive
+variants on chromosomes 1, 6 (from 29 Mb, inside the MHC), 15 and 22.
+
+| Compared with PLINK's run | Lists | Differences |
+|---|---|---|
+| `plink_fast ... --plain`: exit status, `.ld`, log | 206 | 0 |
+| the same with `--threads 1` | 206 | 0 |
+| the same with `--threads 4` | 206 | 0 |
+
+PLINK stops on 8 of the lists (traits with 2 to 15 variants, none of which is in the panel: "No variants remaining after --extract", status 12), and plink_fast stops with the same status and log.
+Every run is in `docs/results/public_ld_runs.tsv`.
+
 ## What is not validated
 
 * **A held-out review.** The port-tool skill asks for a set of calls made and run by another
@@ -48,9 +64,8 @@ PLINK formed 717 clumps in the 508 traits and stopped on none. Every run is in
 * **PLINK against itself.** PLINK was not run twice, or with other thread counts, to show
   that its own output is stable; one thread was used throughout.
 
-* **The LD matrix on public data.** `--r square` is covered by the bundled key (10 runs) and
-  by mr_fast's key, not by this campaign. One comparison made by hand before 0.2.0 (matrices
-  of the same panel, files identical to PLINK's) has no script here.
+* **Larger LD matrices** than 4,000 variants, and matrices of variants on several
+  chromosomes at once.
 * **The other 4,056 traits of the table** against PLINK (about four CPU hours of PLINK;
   `--every 1` runs them).
 * **Other panels**: more people, missing genotypes at scale, other chromosomes' layouts than
