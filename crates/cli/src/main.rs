@@ -224,11 +224,74 @@ fn clump_many(argv: &[String]) -> Result<ExitCode, String> {
     Ok(if stopped == 0 { ExitCode::SUCCESS } else { ExitCode::from(1) })
 }
 
+/// Cases of the answer key (tests/key, from PLINK 1.9 v1.90b7.2) compiled into the program.
+macro_rules! key { ($f:literal) => { ($f, include_bytes!(concat!("../../../tests/key/", $f)) as &[u8]) }; }
+const SELF_FILES: [(&str, &[u8]); 7] = [
+    key!("panel/panel.bed"), key!("panel/panel.bim"), key!("panel/panel.fam"),
+    key!("inputs/all.txt"), key!("inputs/ties.txt"), key!("inputs/x_block.txt"), key!("inputs/x_some_absent.txt"),
+];
+macro_rules! want { ($n:literal, $e:literal) => { include_bytes!(concat!("../../../tests/key/expected/", $n, ".", $e)) as &[u8] }; }
+/// name, the options PLINK was given, its exit status, its result file (extension, bytes), its log
+const SELF_CASES: [(&str, &str, i32, Option<(&str, &[u8])>, &[u8]); 6] = [
+    ("clump_all_default", "--clump inputs/all.txt", 0, Some(("clumped", want!("clump_all_default", "clumped"))), want!("clump_all_default", "log")),
+    ("clump_all_r01", "--clump inputs/all.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000", 0, Some(("clumped", want!("clump_all_r01", "clumped"))), want!("clump_all_r01", "log")),
+    ("clump_ties", "--clump inputs/ties.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000", 0, Some(("clumped", want!("clump_ties", "clumped"))), want!("clump_ties", "log")),
+    ("clump_missing_file", "--clump inputs/absent.txt", 2, None, want!("clump_missing_file", "log")),
+    ("ld_block", "--extract inputs/x_block.txt --r square --keep-allele-order", 0, Some(("ld", want!("ld_block", "ld"))), want!("ld_block", "log")),
+    ("ld_some_absent", "--extract inputs/x_some_absent.txt --r square --keep-allele-order", 0, Some(("ld", want!("ld_some_absent", "ld"))), want!("ld_some_absent", "log")),
+];
+
+/// `selftest`: the compiled-in cases, run by this program as PLINK was run, on the plain path,
+/// on one thread and on four; exit status, result file and log must be PLINK's, byte for byte.
+fn selftest() -> Result<ExitCode, String> {
+    let exe = std::env::current_exe().map_err(|e| format!("selftest: {e}"))?;
+    let dir = std::env::temp_dir().join(format!("plink_fast_selftest_{}", std::process::id()));
+    let io = |e: std::io::Error| format!("selftest: {}: {e}", dir.display());
+    for sub in ["panel", "inputs", "out"] { std::fs::create_dir_all(dir.join(sub)).map_err(io)?; }
+    for (name, bytes) in SELF_FILES { std::fs::write(dir.join(name), bytes).map_err(io)?; }
+    let mut wrong: Vec<String> = Vec::new();
+    let (mut runs, mut files) = (0, 0);
+    for mode in [&["--plain"][..], &["--threads", "1"], &["--threads", "4"]] {
+        for (name, args, status, result, log) in SELF_CASES {
+            for ext in ["clumped", "ld", "log"] { let _ = std::fs::remove_file(dir.join(format!("out/{name}.{ext}"))); }
+            let out = std::process::Command::new(&exe).current_dir(&dir).args(["--bfile", "panel/panel"]).args(args.split(' '))
+                .args(mode).args(["--out", &format!("out/{name}")]).output().map_err(io)?;
+            runs += 1;
+            let label = format!("{name} {}", mode.join(" "));
+            if out.status.code() != Some(status) { wrong.push(format!("{label}: exit status {:?}, PLINK's {status}", out.status.code())); }
+            let mut check = |ext: &str, want: &[u8]| {
+                files += 1;
+                match std::fs::read(dir.join(format!("out/{name}.{ext}"))) {
+                    Ok(got) if got == want => {}
+                    Ok(got) => {
+                        let at = got.iter().zip(want).position(|(a, b)| a != b).unwrap_or(got.len().min(want.len()));
+                        let line = want[..at].iter().filter(|&&b| b == b'\n').count() + 1;
+                        wrong.push(format!("{label}: {name}.{ext} differs from PLINK's at line {line}"));
+                    }
+                    Err(_) => wrong.push(format!("{label}: {name}.{ext} was not written")),
+                }
+            };
+            if let Some((ext, want)) = result { check(ext, want); }
+            check("log", log);
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    if wrong.is_empty() {
+        println!("plink_fast {} selftest: {runs} runs, {files} files, every byte as PLINK v1.90b7.2 wrote it: ok", env!("CARGO_PKG_VERSION"));
+        Ok(ExitCode::SUCCESS)
+    } else {
+        println!("selftest FAILED:");
+        for w in &wrong { println!("  {w}"); }
+        Ok(ExitCode::from(1))
+    }
+}
+
 fn main() -> ExitCode {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     let r = match argv.first().map(|s| s.as_str()) {
         None | Some("--help") | Some("help") | Some("-h") => { print!("{HELP}"); return ExitCode::SUCCESS; }
         Some("version") | Some("--version") => { println!("plink_fast {} (PLINK v1.90b7.2)", env!("CARGO_PKG_VERSION")); return ExitCode::SUCCESS; }
+        Some("selftest") => selftest(),
         Some("clump") => clump_many(&argv[1..]),
         _ => plink_line(&argv),
     };
