@@ -1,0 +1,42 @@
+name	args
+clump_all_default	--clump inputs/all.txt
+clump_all_p1	--clump inputs/all.txt --clump-p1 1
+clump_all_r01	--clump inputs/all.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000
+clump_all_r0001	--clump inputs/all.txt --clump-p1 1 --clump-r2 0.001 --clump-kb 10000
+clump_all_kb1	--clump inputs/all.txt --clump-p1 1 --clump-r2 0.2 --clump-kb 1
+clump_all_kb_small	--clump inputs/all.txt --clump-p1 1e-5 --clump-r2 0.3 --clump-kb 0.5
+clump_all_p_strict	--clump inputs/all.txt --clump-p1 5e-8 --clump-r2 0.01 --clump-kb 500
+clump_subset	--clump inputs/subset.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000
+clump_shuffled	--clump inputs/shuffled.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000
+clump_ties	--clump inputs/ties.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000
+clump_duplicates	--clump inputs/duplicates.txt --clump-p1 1 --clump-r2 0.1
+clump_not_in_panel	--clump inputs/not_in_panel.txt --clump-p1 1
+clump_none_in_panel	--clump inputs/none_in_panel.txt --clump-p1 1
+clump_none_significant	--clump inputs/none_significant.txt
+clump_odd_p	--clump inputs/odd_p.txt --clump-p1 1
+clump_more_columns	--clump inputs/more_columns.txt --clump-p1 1 --clump-r2 0.1
+clump_tabs	--clump inputs/tabs.txt --clump-p1 1 --clump-r2 0.1
+clump_short_line	--clump inputs/short_line.txt --clump-p1 1
+clump_blank_lines	--clump inputs/blank_lines.txt --clump-p1 1
+clump_one	--clump inputs/one.txt --clump-p1 1
+clump_two	--clump inputs/two.txt --clump-p1 1 --clump-r2 0.001 --clump-kb 10000
+clump_header_only	--clump inputs/header_only.txt --clump-p1 1
+clump_empty	--clump inputs/empty.txt --clump-p1 1
+clump_no_p	--clump inputs/no_p.txt --clump-p1 1
+clump_no_snp	--clump inputs/no_snp.txt --clump-p1 1
+clump_two_p	--clump inputs/two_p.txt --clump-p1 1
+clump_missing_file	--clump inputs/absent.txt
+clump_bad_r2	--clump inputs/subset.txt --clump-r2 1
+clump_bad_kb	--clump inputs/subset.txt --clump-kb 0
+clump_bad_p1	--clump inputs/subset.txt --clump-p1 0
+clump_p1_text	--clump inputs/subset.txt --clump-p1 abc
+ld_block	--extract inputs/x_block.txt --r square --keep-allele-order
+ld_scattered	--extract inputs/x_scattered.txt --r square --keep-allele-order
+ld_shuffled	--extract inputs/x_shuffled.txt --r square --keep-allele-order
+ld_duplicated	--extract inputs/x_duplicated.txt --r square --keep-allele-order
+ld_some_absent	--extract inputs/x_some_absent.txt --r square --keep-allele-order
+ld_none	--extract inputs/x_none.txt --r square --keep-allele-order
+ld_one	--extract inputs/x_one.txt --r square --keep-allele-order
+ld_two	--extract inputs/x_two.txt --r square --keep-allele-order
+ld_empty	--extract inputs/x_empty.txt --r square --keep-allele-order
+ld_missing_file	--extract inputs/absent.txt --r square --keep-allele-order

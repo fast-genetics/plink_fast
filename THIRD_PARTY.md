@@ -16,6 +16,11 @@ were taken.)
   `calc_marker_reverse_bin`). The answer key of the panel (`crates/plink/tests/fixtures/panel_key`)
   holds what PLINK 1.9 v1.90b7.2 writes for synthetic filesets.
 
+* `crates/ld/src/` (`clump.rs`, `phase.rs`, `ldmat.rs`), taken from mr_fast's `crates/plink` at
+  commit 2a4cec6: `plink_ld.c` (`clump_reports`, `update_clump_histo`, `em_phase_hethet`, and
+  the correlation of `--r square`), with the command line of `plink.c`. The key of the
+  program (`tests/key/expected`) holds what PLINK 1.9 v1.90b7.2 writes for a synthetic panel.
+
 ## plink2 2.0.0-b.1.4 (GPL-3.0-or-later, Christopher Chang)
 
 * `crates/plink2`: susie_fast's `src/panel.rs` and the two bit-counting loops of its
