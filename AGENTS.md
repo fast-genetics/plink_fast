@@ -141,9 +141,11 @@ Test data and examples are synthetic or public and downloadable, never a piece o
 data cut small. If you are not sure whether something may be said, do not write it and ask
 the person who directs the work.
 
-## Where the work is tracked
+## Contributing, and where the work is tracked
 
-Every issue of the organisation is filed in
-[fast-genetics/skills](https://github.com/fast-genetics/skills/issues), whatever tool it is
-about. The rules for contributions are in its
-[CONTRIBUTING.md](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md).
+The organisation's rules are written in one place and hold here:
+[CONTRIBUTING.md of fast-genetics/skills](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md).
+Read it before starting work: where issues are filed and how work is tracked, who merges a
+pull request (the rule differs for members of the organisation and for contributors from
+outside), and the bar a tool must meet. The method for making a tool is the
+[`port-tool` skill](https://github.com/fast-genetics/skills/blob/main/plugins/fast-genetics/skills/port-tool/SKILL.md).
