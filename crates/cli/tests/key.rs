@@ -23,16 +23,20 @@ fn answer_key() {
         for line in cases.lines().skip(1).filter(|l| !l.is_empty()) {
             let (name, args) = line.split_once('\t').unwrap();
             n += 1;
-            let args: Vec<String> = args.split(' ').map(|a| if a.starts_with("inputs/") { a.to_string() } else { a.to_string() }).collect();
+            // a line that starts with "!" is the whole command line; the others are options
+            // after --bfile panel/panel. A case with --threads of its own keeps it.
+            let mut args: Vec<&str> = match args.strip_prefix("! ") { Some(whole) => whole.split(' ').collect(), None => ["--bfile", "panel/panel"].into_iter().chain(args.split(' ')).collect() };
+            if args.contains(&"--threads") { if mode == "plain" { args.push("--plain"); } } else { args.extend(&extra); }
             // run in a directory that holds the key's inputs under the names PLINK saw
             for d in ["inputs", "panel"] { let l = dir.join(d); if !l.exists() { link(&key.join(d), &l); } }
             let out = Command::new(env!("CARGO_BIN_EXE_plink_fast")).current_dir(&dir)
-                .args(["--bfile", "panel/panel"]).args(&args).args(&extra).args(["--out", &format!("out/{name}")]).output().unwrap();
+                .args(&args).args(["--out", &format!("out/{name}")]).output().unwrap();
             let status = out.status.code().unwrap_or(-1);
             let want: i32 = std::fs::read_to_string(key.join("expected").join(format!("{name}.status"))).unwrap().trim().parse().unwrap();
             if status != want { wrong.push(format!("{mode} {name}: exit status {status}, PLINK's {want}: {}", String::from_utf8_lossy(&out.stderr))); }
-            for ext in ["clumped", "ld", "log"] {
-                let mine = std::fs::read(dir.join("out").join(format!("{name}.{ext}"))).ok();
+            for ext in ["clumped", "ld", "log", "stderr"] {
+                // where PLINK stops before it opens its log, the key holds its standard error
+                let mine = if ext == "stderr" { key.join("expected").join(format!("{name}.stderr")).exists().then(|| out.stderr.clone()) } else { std::fs::read(dir.join("out").join(format!("{name}.{ext}"))).ok() };
                 let theirs = std::fs::read(key.join("expected").join(format!("{name}.{ext}"))).ok();
                 if mine != theirs {
                     wrong.push(format!("{mode} {name}.{ext}: {}", match (&mine, &theirs) {

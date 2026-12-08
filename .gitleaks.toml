@@ -1,0 +1,11 @@
+# The secret scan of CI (.github/workflows/ci.yml), with gitleaks' own rules. One kind of
+# file is left out, by the maintainer's decision of 8 December 2026: the manifest of a
+# held-out set is a list of SHA-256 hashes of files, which the rule for generic keys takes
+# for keys when the name of a call ends in a word such as "tokens". A manifest cannot be
+# reworded once its hash is posted. Nothing else is exempt.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "manifests of held-out sets: SHA-256 hashes of files"
+paths = ['''validation/heldout/[^/]+/manifest\.tsv''']

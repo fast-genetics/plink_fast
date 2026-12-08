@@ -1,0 +1,45 @@
+Held-out set for plink_fast: rules for phase 2, fixed before the tool was run.
+(Written after manifest.tsv was fixed; not itself listed in it.)
+
+Running: cwd = this directory; each call's args from calls.json (or manifest.tsv), with
+"plink_fast" in place of tools/plink. Outputs go to run/<name>.* ; compare with expected/<name>/.
+Every call carries "--threads 1" (PLINK's and the tool's option). For batch calls the first
+argument is "clump".
+
+Files compared byte for byte: <name>.clumped, <name>.ld, and the absence of each where PLINK
+wrote none. Exit status compared exactly.
+Not compared (recorded only): stdout (PLINK's progress percentages and banner; the tool logs to
+stderr), <name>.nosex (PLINK writes it whenever sex is ambiguous; AGENTS.md does not claim it;
+its absence is reported as a note, not a failure).
+
+<name>.log: compared after removing, in both files, lines that start with
+  "Hostname:", "Working directory:", "Start time:", "End time:", "Random number seed:",
+  lines "... MB RAM detected; reserving ... MB for main workspace.",
+  lines "Using N thread(s)." / "Using up to N threads ..." (depend on cores and --threads).
+Two PLINK runs of 17 calls differed only in Start time, End time, Random number seed
+(checked raw), so these are the run-to-run lines; Hostname, working directory, RAM and threads
+are machine-dependent. Strict comparison: the remaining lines in order, blank lines included.
+Lenient comparison (reported beside it): also ignoring blank lines. Calls where PLINK wrote no
+log (t_option_repeated: a duplicate flag is rejected before logging) compare exit status and
+the absence of output files only.
+
+plink_fast clump (kind batch), mapping from AGENTS.md:
+  * each value of `id` (traits in order of first appearance in the table) was written to
+    inputs/batch/<b>/trait_NNN.txt as "SNP P" + the trait's rows in table order, p-value text
+    as written in the table, and PLINK run on it with the batch's --clump-* options
+    (PLINK defaults where none are given): expected/<b>/trait_NNN/.
+  * PREFIX.clumped.tsv: expected to hold, for each trait, the rows of expected/<b>/expected_rows.tsv
+    (id, then the whitespace-split fields of each data line of that trait's .clumped).
+    Compared per trait as an ordered list of rows; the order of traits in the file and the
+    header line are not claimed precisely by AGENTS.md and are compared separately (reported,
+    not counted as failure unless rows of a trait are missing, extra, or differ).
+  * PREFIX.traits.tsv: per trait, PLINK's status (expected_traits.tsv: plink_exit) and number of
+    clumps (n_clumps); warnings compared against the Warning lines of the trait's log.
+  * --plink-files DIR (one run with it in phase 2): each trait's own file is to equal
+    expected/<b>/trait_NNN/trait_NNN.clumped byte for byte.
+  * Exit status: 1 when any trait's PLINK exit is non-zero, else 0 (expected/<b>/exit_status).
+  * Assumption: with no --clump-* option the batch command uses PLINK's defaults (0.0001, 0.5, 250).
+
+Kind unported: AGENTS.md says these are not available. Expected of the tool: it stops (status 2,
+message starting "plink_fast:"; for the chromosome-23 panel, a stop). PLINK's output is kept in
+expected/ for information only. u_unknown_option: PLINK itself exits 5 there.

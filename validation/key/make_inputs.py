@@ -53,3 +53,44 @@ write("x_none.txt", ["absent1", "absent2"])
 write("x_one.txt", ids[:1])
 write("x_two.txt", ids[100:102])
 open(os.path.join(out, "x_empty.txt"), "w").close()
+
+# ---- cases added after the held-out review of 8 December 2026 (docs/VALIDATION.md) ----
+def raw(name, data): open(os.path.join(out, name), "wb").write(data)
+# bytes of 0x80 and above in a list for --extract: PLINK ends a name at them
+raw("x_bom.txt", b"\xef\xbb\xbf" + "".join(i + "\n" for i in ids[:3]).encode())
+raw("x_high_byte.txt", (ids[0] + "é" + ids[1] + "\n" + ids[2][:4] + "é" + ids[2][4:] + "\n" + ids[3] + "\n").encode())
+# and in a table for --clump, where PLINK takes them as part of a name
+raw("high_byte.txt", ("SNP P\n" + "".join("%s %s\n" % (i[:4] + "é" + i[4:] if k == 2 else i, p) for k, (i, p) in enumerate(sub[:20]))).encode())
+raw("bom.txt", b"\xef\xbb\xbf" + "".join(l + "\n" for l in table(sub[:20])).encode())
+raw("crlf.txt", "".join(l + "\r\n" for l in table(sub[:50])).encode())
+raw("cr_only.txt", "".join(l + "\r" for l in table(sub[:50])).encode())
+write("p_junk.txt", table([(sub[0][0], "1e-5x"), (sub[1][0], "1,5e-6"), (sub[2][0], "0x1p-30"), (sub[3][0], "1e-2147483649"),
+                           (sub[4][0], "-0"), (sub[5][0], "+1e-7"), (sub[6][0], ".5e-3"), (sub[7][0], "1e-7.5"), (sub[8][0], "3.1e-1006")]))
+
+# other filesets of the same 120 people and 900 variants (tests/key/panel/<name>.*)
+import shutil
+pan = "tests/key/panel"
+bed = open(pan + "/panel.bed", "rb").read()
+bim = open(pan + "/panel.bim").read().split("\n")
+fam = [l.split() for l in open(pan + "/panel.fam")]
+def fileset(name, bed=bed, bim=bim, fam=fam):
+    open("%s/%s.bed" % (pan, name), "wb").write(bed)
+    open("%s/%s.bim" % (pan, name), "wb").write("\n".join(bim).encode())
+    open("%s/%s.fam" % (pan, name), "w").write("".join(" ".join(r) + "\n" for r in fam))
+# a .fam file with sexes, a quantitative phenotype, children of two people of the file, and
+# people with a parent who is not in it
+f = [list(r) for r in fam]
+for k, r in enumerate(f):
+    r[4] = "12"[k % 2]; r[5] = "-9" if k % 17 == 0 else "%.3f" % (unif() * 10)
+for k in range(40, 60): f[k][0] = f[0][0] if k < 50 else f[k][0]; f[k][2], f[k][3] = (f[0][1], f[1][1]) if k < 50 else ("gone1", "gone2")
+for k in range(0, 2): f[k][0] = f[0][0]
+fileset("pheno", fam=f)
+# cases and controls, some missing
+g = [list(r) for r in f]
+for k, r in enumerate(g): r[5] = "0" if k % 11 == 0 else "-9" if k % 13 == 0 else "12"[k % 3 == 0]
+fileset("casecontrol", fam=g)
+# a .bed file that does not start with PLINK's bytes
+fileset("badmagic", bed=b"\xff\xff\xff" + bed[3:])
+# a name with a byte above 0x7f, and names that occur twice
+b2 = list(bim); b2[2] = b2[2].replace(ids[2], ids[2][:4] + "é" + ids[2][4:]); fileset("highbyte", bim=b2)
+b3 = list(bim); b3[700] = b3[700].replace(ids[700], ids[650]); b3[10] = b3[10].replace(ids[10], "."); b3[11] = b3[11].replace(ids[11], "."); fileset("dupids", bim=b3)

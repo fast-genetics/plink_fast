@@ -335,13 +335,28 @@ impl Panel {
         let mut head = [0u8; 3];
         let _ = f.seek(SeekFrom::Start(0));
         let n = f.read(&mut head).unwrap_or(0);
-        let expected = self.bytes_per_variant() as u64 * self.n_lines as u64 + 3;
+        // plink.c: the size the file must have follows from its first bytes
+        let variant_major = self.bytes_per_variant() as u64 * self.n_lines as u64;
+        let sample_major = self.n_samples() as u64 * (self.n_lines as u64).div_ceil(4);
         if n == 3 && head == [0x6c, 0x1b, 0x01] {
-            if size != expected { self.bed_stop = Some(Stop::new(3, &format!("Error: Invalid .bed file size (expected {expected} bytes).\n"))); }
-        } else {
-            drop(f);
-            self.not_ported.get_or_insert_with(|| "a .bed file that does not start with the bytes of a variant-major PLINK 1 file".to_string());
+            if size != variant_major + 3 { self.bed_stop = Some(Stop::new(3, &format!("Error: Invalid .bed file size (expected {} bytes).\n", variant_major + 3))); }
+            return;
         }
+        // one of the older layouts (sample-major, a one-byte header, no header): PLINK
+        // reads it when its size fits, and this port does not
+        let expected = if n == 3 && head == [0x6c, 0x1b, 0x00] { sample_major + 3 }
+            else if n > 0 && head[0] == 1 { variant_major + 1 }
+            else if n > 0 && head[0] == 0 { sample_major + 1 }
+            else if size != sample_major { self.bed_stop = Some(Stop::new(3, "Error: Invalid header bytes in .bed file.\n")); return; }
+            else { sample_major };
+        if size != expected {
+            let message = if head[0] == b'#' || (n == 3 && &head == b"chr") { "Error: Invalid header bytes in PLINK 1 .bed file.  (Is this a UCSC Genome\nBrowser BED file instead?)\n".to_string() }
+                else { format!("Error: Invalid .bed file size (expected {expected} bytes).\n") };
+            self.bed_stop = Some(Stop::new(3, &message));
+            return;
+        }
+        drop(f);
+        self.not_ported.get_or_insert_with(|| "a .bed file that does not start with the bytes of a variant-major PLINK 1 file".to_string());
     }
 
     fn build_table(&mut self) {

@@ -67,6 +67,43 @@ text, `inf`) are not reached, so the key says nothing about them.
 * **A matrix of one variant** is written; with none, or an empty list, PLINK stops with
   status 12 [`ld_one`, `ld_none`, `ld_empty`].
 
+* **A byte outside ASCII ends a name in a list for `--extract`, and nowhere else.** PLINK
+  reads that list token by token and ends a token at a `char` that is not above the space;
+  `char` is signed, so every byte of 0x80 or above ends it too. A list saved with a UTF-8
+  byte order mark works by accident (the mark is a token of its own that names nothing), and
+  a name with an accented letter is two tokens and is never found. The readers of the `.bim`
+  file, the `.fam` file and the table for `--clump` compare unsigned bytes: there such a byte
+  is part of a name, and a byte order mark before the header `SNP` makes PLINK stop ("No
+  variant ID field") [`ld_bom`, `ld_high_byte`, `ld_high_byte_panel`, `clump_bom`,
+  `clump_high_byte`, `clump_high_byte_panel`]. Up to 0.2.1 plink_fast ended a name in the
+  list at the bytes up to the space only; the held-out review found it (docs/VALIDATION.md).
+* **Line ends**: a table for `--clump` with the line ends of Windows is read as any other; one
+  with carriage returns alone is one long line to PLINK [`clump_crlf`, `clump_cr_only`].
+* **A p-value that is not a number** is read as far as it is one: `1e-5x` is 1e-5, `1,5e-6`
+  is 1; `-0` and `nan` are taken, `inf` is "above 1" [`clump_p_junk`, `clump_odd_p`].
+* **The command line.** PLINK first looks for a flag given twice (status 5, before it opens
+  its log), then reads `--out`, opens the log, and reads the flags in alphabetical order,
+  each with its own message for a missing or surplus value (status 5). A flag may start
+  with one dash. `--clump-r2 -0.1`, `--clump-kb inf` and `--clump-p1 nan` are taken;
+  `--clump-r2 1`, `--clump-kb 0`, `--clump-p1 0` are not. A directory in the place of a file
+  opens and cannot be read (status 7). With a fileset and nothing to do PLINK ends with
+  status 10 [the `usage_` cases, `clump_r2_negative`, `clump_kb_inf`, `clump_p1_nan`,
+  `clump_directory`, `ld_directory`].
+* **The first bytes of the `.bed` file decide which size it must have.** PLINK reads five
+  layouts: the one of today (`6c 1b 01`), the sample-major one (`6c 1b 00`), two of version
+  0.99 with one byte in front (`01`, `00`), and one without any. A file whose size does not
+  fit its layout stops PLINK with "Invalid .bed file size"; a file that fits none with
+  "Invalid header bytes in .bed file" (status 3). plink_fast reads the first layout, stops
+  as PLINK does where PLINK stops, and says "not ported" for a file in one of the four old
+  layouts that PLINK would read [`clump_bad_magic`, `ld_bad_magic`].
+* **Names that occur twice in the `.bim` file** stop `--clump` (status 3, "Duplicate ID"),
+  whichever variants the table names, and do not stop `--r square` [`clump_dup_ids`,
+  `ld_dup_ids`].
+* **Sexes, phenotypes and parents in the `.fam` file** change two things only: the counts in
+  the log, and who is a founder (LD is computed on founders: people whose two parents are
+  both `0`) [`clump_pheno`, `ld_pheno`, `clump_case_control`, `ld_case_control`]. PLINK's
+  lines on the phenotypes themselves are not written by plink_fast.
+
 ## What a result rests on
 
 * The fileset as PLINK loads it (`fast_plink`): the allele PLINK counts, founders only, the

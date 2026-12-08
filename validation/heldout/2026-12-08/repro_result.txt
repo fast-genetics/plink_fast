@@ -1,0 +1,19 @@
+calls	17
+r_029_r3
+r_034_nonfound
+t_opt_p1_missing_value
+t_near_ties
+clump_114_r7
+r_eur_4_chr6
+t_simtrait1_0
+tr_none_in_panel
+clump_073_r15
+t_ties_all_equal
+r_064_oddbim
+r_032_small50
+tr_cr_only
+r_008_r15
+clump_eur_01_chr10
+r_eur_1_chr1
+batch_01_miss
+differences	0
