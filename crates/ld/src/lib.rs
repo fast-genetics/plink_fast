@@ -29,5 +29,5 @@ pub mod phase;
 pub use fast_plink::{numfmt, panel, par, wrap};
 
 pub use clump::{plink_clump, plink_clump_with, ClumpResult, GenoCache};
-pub use ldmat::{ld_matrix, plink_r_square, plink_r_square_with, LdResult, Triangle};
+pub use ldmat::{ld_matrix, ld_matrix_v2, plink_r_square, plink_r_square_v2, plink_r_square_with, plink_r_square_with_v2, LdResult, Triangle};
 pub use panel::{Panel, Run, Stop};

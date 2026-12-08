@@ -3,7 +3,7 @@
 //! The program: PLINK 1.9's command line for `--clump` and `--r square`, and `clump`, one
 //! clumping per trait of a table with the panel read once.
 use fast_plink_ld::clump::{founders_line, load_log, parse_params, pass_line, plink_clump_fast, plink_clump_ordered, ClumpResult};
-use fast_plink_ld::{par, plink_r_square_with, Panel, Run, Stop};
+use fast_plink_ld::{par, plink_r_square_with_v2, Panel, Run, Stop};
 use std::collections::HashMap;
 use std::process::ExitCode;
 
@@ -30,8 +30,10 @@ Everywhere:
 
   plink_fast selftest | version | --help
 
-PREFIX.log holds the lines of PLINK's log that do not depend on the machine or the clock.
-Exit status: PLINK's (0 done, 2 to 5 as PLINK stops); 2 for an option that is not available;
+PREFIX.log holds PLINK's log after its list of options, without the lines that depend on
+the machine or the clock and those of steps that are not made here (the .nosex file, allele
+frequencies and genotyping rate over all genotypes, the reading of phenotypes).
+Exit status: PLINK's (0 done, 2 to 12 as PLINK stops); 2 for an option that is not available;
 clump: 0, or 1 when PLINK stops on some trait (see PREFIX.traits.tsv).
 An option of PLINK that is not listed here stops the program: nothing is ignored.
 ";
@@ -94,32 +96,99 @@ fn finish(out: &str, log: &[String], status: i32) -> Result<ExitCode, String> {
 const COMMON: [(&str, usize, usize); 4] = [("bfile", 1, 1), ("out", 1, 1), ("threads", 1, 1), ("plain", 0, 0)];
 const CLUMP_OPTS: [(&str, usize, usize); 3] = [("clump-p1", 1, 1), ("clump-r2", 1, 1), ("clump-kb", 1, 1)];
 
+const MORE: &str = "For more information, try \"plink --help <flag name>\" or \"plink --help | more\".";
+
+/// A stop of PLINK's command-line reader, with PLINK's status 5: before PLINK opens its log
+/// (`out` None: an option given twice, a wrong `--out`) or after.
+fn usage_stop(out: Option<&str>, lines: &[String]) -> Result<ExitCode, String> {
+    for l in lines { eprintln!("{l}"); }
+    if let Some(out) = out { write(&format!("{out}.log"), &log_bytes(lines))?; }
+    Ok(ExitCode::from(5))
+}
+
+/// PLINK's command line: every token that starts with "-" and a letter or a second "-" is a
+/// flag, what follows up to the next flag are its parameters. PLINK looks for a flag given
+/// twice first, then reads `--out`, opens its log, and reads the flags in alphabetical order.
+fn plink_flags(argv: &[String]) -> Result<Result<HashMap<String, Vec<String>>, ExitCode>, String> {
+    const KNOWN: [&str; 11] = ["bfile", "clump", "clump-kb", "clump-p1", "clump-r2", "extract", "keep-allele-order", "out", "plain", "r", "threads"];
+    if !is_flag(&argv[0]) { return usage_stop(None, &["Error: First parameter must be a flag.".into(), MORE.into()]).map(Err); }
+    let mut flags: Vec<(String, Vec<String>)> = Vec::new();
+    let mut i = 0;
+    while i < argv.len() {
+        let name = argv[i].strip_prefix("--").unwrap_or_else(|| &argv[i][1..]).to_string();
+        if !KNOWN.contains(&name.as_str()) { return Err(format!("plink_fast: the option --{name} is not available here (plink_fast --help lists what is).")); }
+        let mut vals = Vec::new();
+        i += 1;
+        while i < argv.len() && !is_flag(&argv[i]) { vals.push(argv[i].clone()); i += 1; }
+        flags.push((name, vals));
+    }
+    let mut names: Vec<&str> = flags.iter().map(|f| f.0.as_str()).collect();
+    names.sort_unstable();
+    if let Some(w) = names.windows(2).find(|w| w[0] == w[1]) { return usage_stop(None, &[format!("Error: Duplicate --{} flag.", w[0])]).map(Err); }
+    let map: HashMap<String, Vec<String>> = flags.into_iter().collect();
+    match map.get("out").map(|v| v.len()) {
+        Some(0) => return usage_stop(None, &["Error: Missing --out parameter.".into(), MORE.into()]).map(Err),
+        Some(n) if n > 1 => return usage_stop(None, &["Error: --out only accepts 1 parameter.".into(), MORE.into()]).map(Err),
+        _ => {}
+    }
+    Ok(Ok(map))
+}
+
 /// `plink --bfile P --clump F ... --out O` and `plink --bfile P --extract F --r square --out O`.
 fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
-    let mut known: Vec<(&str, usize, usize)> = COMMON.to_vec();
-    known.extend(CLUMP_OPTS);
-    known.extend([("clump", 1, 1), ("extract", 1, 1), ("r", 0, 1), ("keep-allele-order", 0, 0)]);
-    let a = Args::parse(argv, &known)?;
-    let bfile = a.one("bfile").ok_or("plink_fast: --bfile is needed (a PLINK 1 binary fileset).")?;
+    let map = match plink_flags(argv)? { Ok(m) => m, Err(code) => return Ok(code) };
+    let a = Args { map };
     let out = a.or("out", "plink");
-    let run = a.run()?;
+    let stop5 = |msg: String| usage_stop(Some(out), &[msg, MORE.into()]);
+    let count = |k: &str| a.map.get(k).map(|v| v.len());
+    // the flags in PLINK's order, the alphabetical one
+    if count("bfile") > Some(1) { return stop5("Error: --bfile accepts at most 1 parameter.".into()); }
+    if count("clump") == Some(0) { return stop5("Error: Missing --clump parameter.".into()); }
+    for (k, which) in [("clump-kb", 0), ("clump-p1", 1), ("clump-r2", 2)] {
+        let Some(n) = count(k) else { continue };
+        if n == 0 { return stop5(format!("Error: Missing --{k} parameter.")); }
+        if n > 1 { return stop5(format!("Error: --{k} only accepts 1 parameter.")); }
+        if !a.has("clump") { return usage_stop(Some(out), &[format!("Error: --{k} must be used with --clump.")]); }
+        let mut v = ["250", "0.0001", "0.5"];
+        v[which] = a.one(k).unwrap();
+        if let Err(stop) = parse_params(v[0], v[1], v[2]) { return finish(out, &stop.log, stop.status); }
+    }
+    if count("extract") == Some(0) { return stop5("Error: Missing --extract parameter.".into()); }
+    if count("keep-allele-order") > Some(0) { return stop5("Error: --keep-allele-order doesn't accept parameters.".into()); }
+    if count("plain") > Some(0) { return Err("plink_fast: --plain takes no parameter.".into()); }
+    let all = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
+    let threads = match a.map.get("threads").map(|v| v.as_slice()) {
+        None => all,
+        Some([]) => return stop5("Error: Missing --threads parameter.".into()),
+        Some([t]) => match t.parse::<usize>() { Ok(n) if n >= 1 && !t.starts_with('+') => n, _ => return stop5(format!("Error: Invalid --threads parameter '{t}'.")) },
+        Some(_) => return stop5("Error: --threads only accepts 1 parameter.".into()),
+    };
+    let run = Run::new(threads, a.has("plain"));
+    if !a.has("bfile") { return stop5("Error: No input dataset.".into()); }
+    // what PLINK takes and this program does not
+    if a.map.get("clump").is_some_and(|v| v.len() > 1 || v[0].contains(',')) { return Err("plink_fast: several --clump files in one clumping are not available here.".into()); }
+    if count("extract") > Some(1) { return Err("plink_fast: of --extract only '--extract FILE' is available here.".into()); }
+    if a.has("r") && a.map["r"] != ["square"] { return Err("plink_fast: of --r only '--r square' is available here.".into()); }
+    let bfile = a.or("bfile", "plink");
     let panel = Panel::open_with(bfile, run);
+    // a file that cannot be read: PLINK reads its command line, loads the fileset, and only
+    // then opens the file; a directory opens, and the first read of it fails
+    let unreadable = |file: &str, before: &dyn Fn(&Panel) -> Vec<String>| -> Stop {
+        match panel.as_ref() {
+            Err(stop) => stop.clone(),
+            Ok(p) => {
+                let mut log = before(p);
+                if std::path::Path::new(file).is_dir() { log.push("Error: File read failure.".into()); Stop { status: 7, log } }
+                else { log.push(format!("Error: Failed to open {file}.")); Stop { status: 2, log } }
+            }
+        }
+    };
     match (a.one("clump"), a.has("r")) {
         (Some(file), false) => {
             if a.has("extract") { return Err("plink_fast: --extract together with --clump is not available here.".into()); }
             let (kb, p1, r2) = (a.or("clump-kb", "250"), a.or("clump-p1", "0.0001"), a.or("clump-r2", "0.5"));
             let Ok(input) = std::fs::read(file) else {
-                // PLINK reads its command line, loads the fileset, and only then opens the file
-                let stop = match (parse_params(kb, p1, r2), panel.as_ref()) {
-                    (Err(stop), _) => stop,
-                    (_, Err(stop)) => stop.clone(),
-                    (_, Ok(p)) => {
-                        let mut log = load_log(p);
-                        log.extend(founders_line(p)); log.extend(pass_line(p.len(), p));
-                        log.push(format!("Error: Failed to open {file}."));
-                        Stop { status: 2, log }
-                    }
-                };
+                let stop = unreadable(file, &|p| { let mut log = load_log(p); log.extend(founders_line(p)); log.extend(pass_line(p.len(), p)); log });
                 return finish(out, &stop.log, stop.status);
             };
             let r = fast_plink_ld::plink_clump_with(panel.as_ref(), &input, file, out, kb, p1, r2, run, None);
@@ -129,24 +198,20 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
             Ok(status_code(r.status))
         }
         (None, true) => {
-            if a.one("r") != Some("square") { return Err("plink_fast: of --r only '--r square' is available here.".into()); }
-            if CLUMP_OPTS.iter().any(|o| a.has(o.0)) { return Err("plink_fast: a --clump option without --clump.".into()); }
             if !a.has("keep-allele-order") { return Err("plink_fast: --r square is available with --keep-allele-order only (the sign of a correlation then follows the alleles of the .bim file, not which is rarer).".into()); }
             let file = a.one("extract").ok_or("plink_fast: --r square is available with --extract only (the variants of the matrix).")?;
             let Ok(ids) = std::fs::read(file) else {
-                let stop = match panel.as_ref() {
-                    Err(stop) => stop.clone(),
-                    Ok(p) => { let mut log = load_log(p); log.push(format!("Error: Failed to open {file}.")); Stop { status: 2, log } }
-                };
+                let stop = unreadable(file, &|p| load_log(p));
                 return finish(out, &stop.log, stop.status);
             };
-            let (r, _) = plink_r_square_with(panel.as_ref(), &ids, out, run);
+            let (r, _) = plink_r_square_with_v2(panel.as_ref(), &ids, out, run);
             for l in &r.log { eprintln!("{l}"); }
             write(&format!("{out}.log"), &log_bytes(&r.log))?;
             if let Some(m) = &r.ld { write(&format!("{out}.ld"), m)?; }
             Ok(status_code(r.status))
         }
         (Some(_), true) => Err("plink_fast: --clump and --r in one run are not available here; make two runs.".into()),
+        (None, false) if !a.has("extract") => finish(out, &["Warning: No output requested.  Exiting.".to_string()], 10),
         (None, false) => Err("plink_fast: nothing to do: give --clump FILE or --extract FILE --r square (plink_fast --help).".into()),
     }
 }

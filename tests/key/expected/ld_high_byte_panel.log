@@ -1,0 +1,6 @@
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+--extract: 3 variants remaining.
+Before main variant filters, 120 founders and 0 nonfounders present.
+3 variants and 120 people pass filters and QC.
+--r square to out/ld_high_byte_panel.ld ... done.

@@ -24,7 +24,8 @@ import argparse, os, resource, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 DROP = ("Hostname:", "Working directory:", "Start time:", "Random number seed:", "Ambiguous sex IDs written",
-        "Calculating allele frequencies", "Total genotyping rate", "Note: No phenotypes present", "End time")
+        "Calculating allele frequencies", "Total genotyping rate", "Note: No phenotypes present", "End time",
+        "Phenotype data is quantitative.", "Among remaining phenotypes")
 
 def keep(path):
     """The lines of a PLINK log that plink_fast writes (see validation/key/make_key.sh)."""

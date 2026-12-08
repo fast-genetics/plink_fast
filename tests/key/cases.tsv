@@ -42,3 +42,43 @@ ld_empty	--extract inputs/x_empty.txt --r square --keep-allele-order
 ld_missing_file	--extract inputs/absent.txt --r square --keep-allele-order
 clump_zero_p	--clump inputs/zero_p.txt --clump-p1 1 --clump-r2 0.99 --clump-kb 1
 clump_zero_p_wide	--clump inputs/zero_p.txt --clump-p1 1 --clump-r2 0.001 --clump-kb 10000
+ld_bom	--extract inputs/x_bom.txt --r square --keep-allele-order
+ld_high_byte	--extract inputs/x_high_byte.txt --r square --keep-allele-order
+ld_high_byte_panel	! --bfile panel/highbyte --extract inputs/x_high_byte.txt --r square --keep-allele-order
+clump_high_byte	--clump inputs/high_byte.txt --clump-p1 1
+clump_high_byte_panel	! --bfile panel/highbyte --clump inputs/high_byte.txt --clump-p1 1
+clump_bom	--clump inputs/bom.txt --clump-p1 1
+clump_crlf	--clump inputs/crlf.txt --clump-p1 1 --clump-r2 0.1
+clump_cr_only	--clump inputs/cr_only.txt --clump-p1 1 --clump-r2 0.1
+clump_p_junk	--clump inputs/p_junk.txt --clump-p1 1
+clump_r2_negative	--clump inputs/subset.txt --clump-p1 1 --clump-r2 -0.1
+clump_kb_inf	--clump inputs/subset.txt --clump-p1 1 --clump-kb inf
+clump_p1_nan	--clump inputs/subset.txt --clump-p1 nan
+clump_pheno	! --bfile panel/pheno --clump inputs/all.txt --clump-p1 1 --clump-r2 0.1
+ld_pheno	! --bfile panel/pheno --extract inputs/x_block.txt --r square --keep-allele-order
+clump_case_control	! --bfile panel/casecontrol --clump inputs/all.txt --clump-p1 1 --clump-r2 0.1
+ld_case_control	! --bfile panel/casecontrol --extract inputs/x_scattered.txt --r square --keep-allele-order
+clump_bad_magic	! --bfile panel/badmagic --clump inputs/subset.txt
+ld_bad_magic	! --bfile panel/badmagic --extract inputs/x_block.txt --r square --keep-allele-order
+clump_dup_ids	! --bfile panel/dupids --clump inputs/subset.txt --clump-p1 1
+ld_dup_ids	! --bfile panel/dupids --extract inputs/x_block.txt --r square --keep-allele-order
+clump_directory	--clump inputs --clump-p1 1
+ld_directory	--extract inputs --r square --keep-allele-order
+usage_duplicate_flag	--clump inputs/subset.txt --clump-r2 0.1 --clump-r2 0.2
+usage_missing_p1	--clump inputs/subset.txt --clump-p1
+usage_two_p1	--clump inputs/subset.txt --clump-p1 0.1 0.2
+usage_missing_r2	--clump inputs/subset.txt --clump-r2
+usage_two_kb	--clump inputs/subset.txt --clump-kb 1 2
+usage_missing_clump	--clump
+usage_missing_extract	--extract --r square --keep-allele-order
+usage_keep_allele_order_value	--extract inputs/x_block.txt --r square --keep-allele-order 1
+usage_two_bfile	! --bfile panel/panel panel/panel --clump inputs/subset.txt
+usage_bad_kb_missing_p1	--clump inputs/subset.txt --clump-kb x --clump-p1
+usage_p1_without_clump	--clump-p1 0.1
+usage_threads_0	--clump inputs/subset.txt --threads 0
+usage_threads_text	--clump inputs/subset.txt --threads x
+usage_threads_missing	--clump inputs/subset.txt --threads
+usage_no_dataset	! --clump inputs/subset.txt
+usage_no_output	! --bfile panel/panel
+usage_first_not_flag	! stray --bfile panel/panel --clump inputs/subset.txt
+usage_single_dash	! -bfile panel/panel -clump inputs/subset.txt -clump-p1 1

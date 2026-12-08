@@ -1,18 +1,28 @@
 # Validation
 
 A result is right when it is PLINK's, byte for byte: the exit status, the `.clumped` or `.ld`
-file, and the lines of the log that do not name the machine or the clock. No comparison has
-a tolerance.
+file, and the log. The log that is compared is PLINK's from the line after its list of
+options on, without the lines that depend on the machine or the clock (host, directory,
+times, seed, memory, threads) and without the lines of steps plink_fast does not make: the
+`.nosex` file, the pass over all genotypes for allele frequencies and the genotyping rate,
+and the reading of phenotypes. `keep` in `validation/key/make_key.sh` is that filter, and
+plink_fast writes exactly what it leaves. No comparison has a tolerance.
 
 ## The bundled answer key
 
 `tests/key`, made by PLINK 1.9 v1.90b7.2 itself (`validation/key/make_key.sh`) on a synthetic
-panel of 900 variants and 120 people: 43 runs, 33 of `--clump` and 10 of
-`--extract ... --r square --keep-allele-order`, with ordinary inputs and with the ones PLINK
+panel of 900 variants and 120 people: 83 runs, 47 of `--clump`, 18 of
+`--extract ... --r square --keep-allele-order` and 18 of command lines PLINK refuses or has
+nothing to do for, with ordinary inputs and with the ones PLINK
 has rules of its own for (ties, duplicates, p-values of 0 and below the smallest double, variants not in the panel, lines that are short,
 blank or tab-separated, missing columns, a missing file, options out of range, an empty
-list). 13 of them are runs PLINK stops on. `cargo test --release` runs every one on the plain
-path, on one thread and on four (129 runs), and `plink_fast clump` against the single runs.
+list). 40 of them were added after the held-out review below: bytes outside ASCII in a list,
+a table and a `.bim` file, line ends of Windows and of old Macs, p-values that are not
+numbers, option values at the edge of what PLINK takes, filesets with sexes, phenotypes and
+non-founders, with names that occur twice, and with a `.bed` file that does not start with
+PLINK's bytes, a directory in the place of a file, and bad command lines. 36 of the 83 are
+runs PLINK stops on. `cargo test --release` runs every one on the plain
+path, on one thread and on four (249 runs), and `plink_fast clump` against the single runs.
 CI runs it on Linux x86-64 on every pull request and on Linux arm64, macOS on Apple silicon
 and Windows x86-64 before a release. The crates `fast_plink` and `fast_plink2` have keys of
 their own (see the README).
@@ -59,10 +69,9 @@ Every run is in `docs/results/public_ld_runs.tsv`.
 
 ## What is not validated
 
-* **A held-out review.** The port-tool skill asks for a set of calls made and run by another
-  agent that has not seen the key. It has not been made.
-* **PLINK against itself.** PLINK was not run twice, or with other thread counts, to show
-  that its own output is stable; one thread was used throughout.
+* **PLINK against itself**, beyond 17 calls of the held-out set run twice (the same files).
+  PLINK was not run with other thread counts; one thread was used throughout.
+* **The lines of PLINK's log that plink_fast does not write** (see the top of this page).
 
 * **Larger LD matrices** than 4,000 variants, and matrices of variants on several
   chromosomes at once.

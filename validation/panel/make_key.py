@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""The answer key of fast_plink's panel: what PLINK 1.9 (v1.90b7.2, Ubuntu 24.04's `plink1.9`)
-makes of PLINK 1 binary filesets of every kind. Run on the pinned platform:
+"""The answer key of fast_plink's panel: what PLINK 1.9 v1.90b7.2 makes of PLINK 1 binary
+filesets of every kind. Run with the pinned PLINK on the PATH as `plink1.9` (or PLINK=/path):
 
     python3 make_key.py ../../crates/plink/tests/fixtures/panel_key
+
+The stored key was first made with Ubuntu 24.04's `plink1.9` package and made again on
+8 December 2026 with the authors' executable of container/original: the same files.
 
 For each case (a directory with panel.bed, panel.bim, panel.fam, synthetic) the key holds, in
 expected/: `load.tsv`, PLINK's exit status and, when it loads the fileset, the numbers of its
@@ -78,7 +81,7 @@ cases = {
 fams = {"ordinary": "plain", "family": "family", "absent_parents": "absent_parents", "phenotypes": "phenotypes", "all_ambiguous": "all_ambiguous"}
 
 def run(d, args, prefix):
-    r = subprocess.run(["plink1.9", "--bfile", os.path.join(d, "panel"), "--out", os.path.join(d, prefix)] + args, capture_output=True)
+    r = subprocess.run([os.environ.get("PLINK", "plink1.9"), "--bfile", os.path.join(d, "panel"), "--out", os.path.join(d, prefix)] + args, capture_output=True)
     return r.returncode
 
 def record(name, bim, famkind="plain", bedbytes=None, n=29):

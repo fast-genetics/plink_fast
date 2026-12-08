@@ -1,0 +1,6 @@
+900 variants loaded from .bim file.
+120 people (60 males, 60 females) loaded from .fam.
+Before main variant filters, 100 founders and 20 nonfounders present.
+900 variants and 120 people pass filters and QC.
+--clump: 246 clumps formed from 900 top variants.
+Results written to out/clump_pheno.clumped .

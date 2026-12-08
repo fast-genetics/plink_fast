@@ -78,16 +78,18 @@ There is one mode: PLINK's result. No error of PLINK is corrected here, so there
 
 | What was compared with PLINK 1.9 v1.90b7.2 | How much | Different |
 |---|---:|---:|
-| `--clump` and `--r square` on a synthetic panel: exit status, `.clumped` or `.ld` file, log; each on the plain path, on one thread and on four | 43 runs | **0** |
+| `--clump` and `--r square` on a synthetic panel: exit status, `.clumped` or `.ld` file, log; each on the plain path, on one thread and on four | 83 runs | **0** |
 | `--clump` on the 1000 Genomes European panel (8.55 million variants), traits from the eQTL Catalogue: exit status, `.clumped` file, log; plain path, one thread, four | 508 traits | **0** |
 | `plink_fast clump` on those traits in one run: each trait's `.clumped` file | 508 traits | **0** |
 | `--r square` on that panel, for the variants of 186 traits and 20 windows of 100 to 4,000 variants: exit status, `.ld` file, log; plain path, one thread, four | 206 lists | **0** |
 
 The comparison is on Linux x86-64, the reference platform; Linux arm64, macOS and Windows
 run the first row before every release and must give the same bytes. The three public rows can
-be repeated from public data alone ([validation/public](validation/public/README.md)). There
-is no held-out review yet:
-[docs/VALIDATION.md](docs/VALIDATION.md) lists what is not validated.
+be repeated from public data alone ([validation/public](validation/public/README.md)). The log
+that is compared is PLINK's without the lines plink_fast does not write (those of the machine,
+the clock, and steps it does not make). A held-out review found one wrong matrix and four
+wrong exit statuses in 0.2.1, fixed in 0.3.0:
+[docs/VALIDATION.md](docs/VALIDATION.md#held-out-review) has it, and lists what is not validated.
 
 <a name="errors-that-are-fixed"></a>
 <details>
@@ -122,14 +124,17 @@ option of PLINK. Nothing is ignored.
 <details>
 <summary><b>How it was validated</b></summary>
 
-A bundled answer key made by PLINK 1.9 itself on a synthetic panel (43 runs, 13 of which
+A bundled answer key made by PLINK 1.9 itself on a synthetic panel (83 runs, 36 of which
 PLINK stops on: ties, duplicates, p-values of 0, variants not in the panel, broken files,
-options out of range), run on every platform; and a public campaign in which PLINK and
+options out of range, bad command lines), run on every platform; and a public campaign in which PLINK and
 plink_fast clump the same 508 traits on the 1000 Genomes European panel and every file is
 compared. `python3 validation/public/campaign.py` repeats it. mr_fast's whole answer key,
 which clumps through ieugwasr, passes on the same code.
 
-A held-out review by an independent reviewer has not been made yet.
+A held-out review (8 December 2026): a reviewer that had not seen the tests made 439 calls
+with PLINK 1.9 and ran 0.2.1 on them once. All 626 traits of the tables and 380 of 381 data
+files were PLINK's; one `.ld` file was wrong and five exit statuses were not PLINK's, fixed
+in 0.3.0 ([docs/VALIDATION.md](docs/VALIDATION.md#held-out-review)).
 
 </details>
 
@@ -173,14 +178,14 @@ a bit.
 | Crate | Holds | Its answer key |
 |---|---|---|
 | `fast_plink` (`crates/plink`) | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 synthetic filesets as PLINK 1.9 v1.90b7.2 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`) |
-| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one | through the program: 43 runs of PLINK 1.9 v1.90b7.2 on a synthetic panel, status, file and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the same code |
+| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one | through the program: 83 runs of PLINK 1.9 v1.90b7.2 on a synthetic panel, status, file and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the same code |
 | `fast_plink2` (`crates/plink2`) | the LD matrix of `plink2 --r-unphased square bin4 ref-based` and plink2's `--maf` filter, from the 2-bit genotype rows of a PLINK 1 fileset; AVX-512, AVX2 or plain loops with the same bytes | 11 synthetic filesets with the matrices and kept variants of plink2 2.0.0-b.1.4 at `--maf 0.01` and `0` (`validation/plink2/make_key.sh`) |
 
 Use from a tool, pinned by tag:
 
 ```toml
-fast_plink  = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.2.1" }
-fast_plink2 = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.2.1" }
+fast_plink  = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.3.0" }
+fast_plink2 = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.3.0" }
 ```
 
 ## Upstream and licence
@@ -218,4 +223,4 @@ papers:
 
 A sentence to copy if you have used plink_fast:
 
-> Clumping was performed as in PLINK 1.9 ([Purcell et al., 2007](https://doi.org/10.1086/519795); [Chang et al., 2015](https://doi.org/10.1186/s13742-015-0047-8)) using plink_fast v0.2.1, a reimplementation of `--clump` of PLINK v1.90b7.2 that reproduces its results exactly.
+> Clumping was performed as in PLINK 1.9 ([Purcell et al., 2007](https://doi.org/10.1086/519795); [Chang et al., 2015](https://doi.org/10.1186/s13742-015-0047-8)) using plink_fast v0.3.0, a reimplementation of `--clump` of PLINK v1.90b7.2 that reproduces its results exactly.

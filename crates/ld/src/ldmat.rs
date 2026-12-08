@@ -37,13 +37,23 @@ pub struct LdResult {
     pub kept: Vec<usize>,
 }
 
-/// `--extract F`: the variants whose name is one of the tokens of the file (anything up to
-/// the space separates tokens). Returns them in the order of the panel, and how many tokens
-/// named a variant that an earlier token had named already.
-pub fn extract(panel: &Panel, file: &[u8]) -> (Vec<usize>, usize) {
+/// `--extract F` as released up to 0.2.1: tokens are separated by the bytes up to the space
+/// only. PLINK compares a signed `char`, so for it a byte of 0x80 or above separates tokens
+/// too (a list that starts with a UTF-8 byte order mark, a name with a letter outside ASCII):
+/// on such a list this routine keeps other variants than PLINK. Kept because a released
+/// routine does not change; `extract_v2` is PLINK's rule.
+pub fn extract(panel: &Panel, file: &[u8]) -> (Vec<usize>, usize) { extract_by(panel, file, false) }
+
+/// `--extract F`: the variants whose name is one of the tokens of the file. As in PLINK,
+/// whose tokens end at a `char` that is not above the space, every byte up to the space and
+/// every byte of 0x80 or above separates tokens. Returns the variants in the order of the
+/// panel, and how many tokens named a variant that an earlier token had named already.
+pub fn extract_v2(panel: &Panel, file: &[u8]) -> (Vec<usize>, usize) { extract_by(panel, file, true) }
+
+fn extract_by(panel: &Panel, file: &[u8], signed: bool) -> (Vec<usize>, usize) {
     let mut seen = vec![false; panel.len()];
     let mut duplicate_ct = 0usize;
-    for tok in file.split(|&c| c <= b' ').filter(|t| !t.is_empty()) {
+    for tok in file.split(|&c| c <= b' ' || (signed && c >= 0x80)).filter(|t| !t.is_empty()) {
         let Some(first) = panel.find(tok) else { continue };
         if seen[first] { duplicate_ct += 1; continue; }
         seen[first] = true;
@@ -86,12 +96,18 @@ fn r_of_sums(non_missing_ct: i32, dp0: i32, dp1: i32, dp2: i32, dp3: i32, dp4: i
 }
 
 /// The start of every run with `--extract`: the lines of the log, and the variants kept.
-pub fn extract_step(panel: Result<&Panel, &Stop>, extract_file: &[u8]) -> Result<(Vec<String>, Vec<usize>), LdResult> {
+/// With the tokens of `extract`; `extract_step_v2` has PLINK's.
+pub fn extract_step(panel: Result<&Panel, &Stop>, extract_file: &[u8]) -> Result<(Vec<String>, Vec<usize>), LdResult> { extract_step_by(panel, extract_file, false) }
+
+/// The start of every run with `--extract`: the lines of the log, and the variants kept.
+pub fn extract_step_v2(panel: Result<&Panel, &Stop>, extract_file: &[u8]) -> Result<(Vec<String>, Vec<usize>), LdResult> { extract_step_by(panel, extract_file, true) }
+
+fn extract_step_by(panel: Result<&Panel, &Stop>, extract_file: &[u8], signed: bool) -> Result<(Vec<String>, Vec<usize>), LdResult> {
     let fail = |log: Vec<String>, stop: Stop| { let mut log = log; log.extend(stop.log); LdResult { status: stop.status, log, ld: None, kept: Vec::new() } };
     let panel = match panel { Ok(p) => p, Err(stop) => return Err(fail(Vec::new(), stop.clone())) };
     if let Some(what) = panel.not_ported() { return Err(fail(Vec::new(), not_ported(what))); }
     let mut log = load_log(panel);
-    let (kept, duplicate_ct) = extract(panel, extract_file);
+    let (kept, duplicate_ct) = extract_by(panel, extract_file, signed);
     if kept.is_empty() { return Err(fail(log, Stop::new(12, "Error: No variants remaining after --extract.\n"))); }
     log.push(format!("--extract: {} variant{} remaining.", kept.len(), if kept.len() == 1 { "" } else { "s" }));
     if duplicate_ct != 0 { log.push(format!("Warning: At least {duplicate_ct} duplicate ID{} in --extract file.", if duplicate_ct == 1 { "" } else { "s" })); }
@@ -102,9 +118,16 @@ pub fn extract_step(panel: Result<&Panel, &Stop>, extract_file: &[u8]) -> Result
 }
 
 /// The whole run. `extract_file` holds the bytes of the file given to `--extract`, and
+/// `out_name` is the value of `--out` (it appears in the log). With the tokens of `extract`;
+/// `plink_r_square_v2` has PLINK's.
+pub fn plink_r_square(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str) -> LdResult { r_square_by(panel, extract_file, out_name, false) }
+
+/// The whole run. `extract_file` holds the bytes of the file given to `--extract`, and
 /// `out_name` is the value of `--out` (it appears in the log).
-pub fn plink_r_square(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str) -> LdResult {
-    let (mut log, kept) = match extract_step(panel, extract_file) { Ok(x) => x, Err(r) => return r };
+pub fn plink_r_square_v2(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str) -> LdResult { r_square_by(panel, extract_file, out_name, true) }
+
+fn r_square_by(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str, signed: bool) -> LdResult {
+    let (mut log, kept) = match extract_step_by(panel, extract_file, signed) { Ok(x) => x, Err(r) => return r };
     let panel = panel.ok().unwrap();
     if panel.founder_ct() < 2 {
         log.push("Warning: Skipping --r since there are less than two founders.".into());
@@ -137,11 +160,18 @@ pub fn plink_r_square(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_nam
 }
 
 /// The LD matrix as `ieugwasr::ld_matrix_local` asks PLINK for it: `ids` are written one per
+/// line into the file for `--extract`. The names of the files in the log are `{in}`. With
+/// the tokens of `extract`; `ld_matrix_v2` has PLINK's.
+pub fn ld_matrix(panel: &Panel, ids: &[&str]) -> LdResult { plink_r_square(Ok(panel), &id_file(ids), "{in}") }
+
+/// The LD matrix as `ieugwasr::ld_matrix_local` asks PLINK for it: `ids` are written one per
 /// line into the file for `--extract`. The names of the files in the log are `{in}`.
-pub fn ld_matrix(panel: &Panel, ids: &[&str]) -> LdResult {
+pub fn ld_matrix_v2(panel: &Panel, ids: &[&str]) -> LdResult { plink_r_square_v2(Ok(panel), &id_file(ids), "{in}") }
+
+fn id_file(ids: &[&str]) -> Vec<u8> {
     let mut file = Vec::new();
     for id in ids { file.extend_from_slice(id.as_bytes()); file.push(b'\n'); }
-    plink_r_square(Ok(panel), &file, "{in}")
+    file
 }
 
 // ---- the fast path: the same file, sooner ----
@@ -237,11 +267,18 @@ fn r_cell_fast(y: &[u64], cy: &Counted, x: &[u64], cx: &Counted, words: usize) -
 }
 
 /// `plink_r_square`, on the fast path unless `run` is plain; then also the cells as texts,
-/// when PLINK writes the file.
-pub fn plink_r_square_with(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str, run: Run) -> (LdResult, Option<Triangle>) {
-    if run.plain { return (plink_r_square(panel, extract_file, out_name), None); }
+/// when PLINK writes the file. With the tokens of `extract`; `plink_r_square_with_v2` has
+/// PLINK's.
+pub fn plink_r_square_with(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str, run: Run) -> (LdResult, Option<Triangle>) { r_square_with_by(panel, extract_file, out_name, run, false) }
+
+/// `plink_r_square_v2`, on the fast path unless `run` is plain; then also the cells as
+/// texts, when PLINK writes the file.
+pub fn plink_r_square_with_v2(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str, run: Run) -> (LdResult, Option<Triangle>) { r_square_with_by(panel, extract_file, out_name, run, true) }
+
+fn r_square_with_by(panel: Result<&Panel, &Stop>, extract_file: &[u8], out_name: &str, run: Run, signed: bool) -> (LdResult, Option<Triangle>) {
+    if run.plain { return (r_square_by(panel, extract_file, out_name, signed), None); }
     // the steps of plink_r_square
-    let (mut log, kept) = match extract_step(panel, extract_file) { Ok(x) => x, Err(r) => return (r, None) };
+    let (mut log, kept) = match extract_step_by(panel, extract_file, signed) { Ok(x) => x, Err(r) => return (r, None) };
     let panel = panel.ok().unwrap();
     if panel.founder_ct() < 2 {
         log.push("Warning: Skipping --r since there are less than two founders.".into());
@@ -258,7 +295,7 @@ pub fn plink_r_square_with(panel: Result<&Panel, &Stop>, extract_file: &[u8], ou
     let markers: Vec<u32> = kept.iter().map(|&i| i as u32).collect();
     let mut geno = vec![0u64; m * per];
     // a file that cannot be read: the plain path says what follows from that
-    if panel.load_genos(&markers, false, &mut geno, run.threads).is_err() { return (plink_r_square(Ok(panel), extract_file, out_name), None); }
+    if panel.load_genos(&markers, false, &mut geno, run.threads).is_err() { return (r_square_by(Ok(panel), extract_file, out_name, signed), None); }
     let set = |k: usize| &geno[k * per..(k + 1) * per];
     let founders = panel.founder_ct() as u32;
     let counted: Vec<Counted> = (0..m).map(|k| {

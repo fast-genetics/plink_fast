@@ -1,0 +1,6 @@
+900 variants loaded from .bim file.
+120 people (60 males, 60 females) loaded from .fam.
+--extract: 40 variants remaining.
+Before main variant filters, 100 founders and 20 nonfounders present.
+40 variants and 120 people pass filters and QC.
+--r square to out/ld_pheno.ld ... done.
