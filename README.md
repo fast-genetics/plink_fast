@@ -51,3 +51,21 @@ cargo test --release      # both keys, every bit; also `cargo test`
 ```
 
 Licence: GPL-3.0-or-later. The originals followed are listed in `THIRD_PARTY.md`.
+
+## How to cite
+
+PLINK is the work of Shaun Purcell, Christopher Chang and colleagues. Please cite their
+papers:
+
+* Purcell S, Neale B, Todd-Brown K, et al. (2007). [PLINK: a tool set for whole-genome
+  association and population-based linkage analyses](https://doi.org/10.1086/519795).
+  *American Journal of Human Genetics* 81:559-575.
+* Chang CC, Chow CC, Tellier LCAM, Vattikuti S, Purcell SM, Lee JJ (2015). [Second-generation
+  PLINK: rising to the challenge of larger and richer datasets](https://doi.org/10.1186/s13742-015-0047-8).
+  *GigaScience* 4:7.
+
+In your methods, also say that you used plink_fast and which version. A sentence to copy;
+change the version to the one you ran (`plink_fast --version`). For LD matrices, write "LD
+matrices were computed" and `--r square` in place of "Clumping was performed" and `--clump`.
+
+> Clumping was performed as in PLINK 1.9 ([Purcell et al., 2007](https://doi.org/10.1086/519795); [Chang et al., 2015](https://doi.org/10.1186/s13742-015-0047-8)) using plink_fast v0.2.1, a reimplementation of `--clump` of PLINK v1.90b7.2 that reproduces its results exactly.
