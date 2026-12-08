@@ -3,13 +3,21 @@
 LD work on a reference panel as PLINK does it, for many runs: clumping, LD matrices, later
 pruning. Part of [fast-genetics](https://github.com/fast-genetics).
 
-**State: 0.2.0, the first program.** `plink_fast` runs PLINK 1.9's `--clump` and
+**State: 0.2.1.** `plink_fast` runs PLINK 1.9's `--clump` and
 `--r square --keep-allele-order` with PLINK's own command line and writes PLINK's files byte
 for byte, and `plink_fast clump` clumps every trait of a table in one run with the panel
-read once. It is not all of PLINK and will not be: see `AGENTS.md`. No binary is released
-yet: build it with `cargo build --release` (a Rust toolchain is all it needs). The proposal
+read once. It is not all of PLINK and will not be: see `AGENTS.md`. The proposal
 and its measurements are in
 [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67).
+
+```bash
+curl -L -o plink_fast https://github.com/fast-genetics/plink_fast/releases/latest/download/plink_fast-x86_64-linux
+chmod +x plink_fast && ./plink_fast selftest     # Linux x86-64, glibc 2.17 or newer, nothing else needed
+```
+
+On Linux arm64, macOS and Windows build it from source (`cargo build --release`; a Rust
+toolchain is all it needs) and run `target/release/plink_fast selftest`. Containers:
+`ghcr.io/fast-genetics/plink_fast:X.Y.Z` and `plink_fast-X.Y.Z-x86_64.sif` on the release page.
 
 ```bash
 plink_fast --bfile panel --clump gwas.txt --clump-p1 5e-8 --clump-r2 0.1 --clump-kb 10000 --out run     # as plink

@@ -1,0 +1,35 @@
+# Apptainer / Singularity image of plink_fast, built from source. From a clean checkout of a tag:
+#   apptainer build plink_fast-X.Y.Z-x86_64.sif container/plink_fast.def
+#   apptainer run plink_fast-X.Y.Z-x86_64.sif selftest
+#   apptainer run plink_fast-X.Y.Z-x86_64.sif --help
+Bootstrap: docker
+From: rust:1-bookworm
+Stage: build
+
+%files
+    Cargo.toml /src/Cargo.toml
+    Cargo.lock /src/Cargo.lock
+    crates /src/crates
+    tests/key /src/tests/key
+
+%post
+    cd /src && cargo build --release --locked
+
+Bootstrap: docker
+From: debian:bookworm-slim
+Stage: final
+
+%files from build
+    /src/target/release/plink_fast /usr/local/bin/plink_fast
+
+%test
+    plink_fast selftest
+
+%runscript
+    exec plink_fast "$@"
+
+%help
+    plink_fast: LD work on a reference panel as PLINK 1.9 (v1.90b7.2) does it, for many runs:
+    --clump and --r square with PLINK's command line and PLINK's files, byte for byte, and
+    clump, one clumping per trait of a table with the panel read once. Run with --help for
+    the options.

@@ -3,8 +3,8 @@
 plink_fast is to do the LD work on a reference panel that PLINK 1.9 and plink2 do (clumping,
 LD matrices, later pruning) for many runs at once, with PLINK's numbers.
 
-**State: 0.2.0.** The program runs clumping and the LD matrix of PLINK 1.9. No binary is
-released yet (build from source), and there is no benchmark document yet. The proposal, its
+**State: 0.2.1.** The program runs clumping and the LD matrix of PLINK 1.9. There is no
+benchmark document yet. The proposal, its
 scope and the measurements of step 1 are in
 [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67). Read it
 before doing anything here.
@@ -12,7 +12,19 @@ before doing anything here.
 ## Using it
 
 ```bash
-cargo build --release      # target/release/plink_fast
+curl -L -o plink_fast https://github.com/fast-genetics/plink_fast/releases/latest/download/plink_fast-x86_64-linux
+chmod +x plink_fast && ./plink_fast selftest     # Linux x86-64, glibc 2.17 or newer, nothing else needed
+```
+
+Other platforms (Linux arm64, macOS on Apple silicon, Windows x86-64): no binary is released;
+build from source with `cargo build --release` and run `target/release/plink_fast selftest`.
+Containers: `ghcr.io/fast-genetics/plink_fast:X.Y.Z` (Docker) and
+`plink_fast-X.Y.Z-x86_64.sif` on the release page. `selftest` runs six cases of the bundled
+key on the plain path, on one thread and on four, compares every byte with PLINK's, prints
+`... selftest: 18 runs, 33 files, every byte as PLINK v1.90b7.2 wrote it: ok` and exits 0, or
+prints `selftest FAILED:` with the file and line that differ and exits 1.
+
+```bash
 plink_fast --bfile panel --clump gwas.txt --clump-p1 5e-8 --clump-r2 0.1 --clump-kb 10000 --out run
 plink_fast --bfile panel --extract ids.txt --r square --keep-allele-order --out run
 plink_fast clump --bfile panel --in traits.tsv --clump-p1 1 --clump-r2 0.1 --clump-kb 10000 --out run
@@ -101,7 +113,11 @@ them on all four platforms, as fast_core did.
 * No code that only one architecture can run without a portable path beside it.
 * **Releasing:** raise the version in `Cargo.toml` and write `docs/releases/vX.Y.Z.md` in the
   pull request. When it is merged and every test has passed on `main` on all four platforms,
-  CI tags the merge commit and publishes the release. Nobody makes a tag by hand.
+  CI tags the merge commit and publishes the release. Nobody makes a tag by hand. The same run builds
+  the Linux x86-64 binary and the Apptainer image, runs `selftest` in both, attaches them to
+  the release with their checksums, and pushes the Docker image
+  `ghcr.io/fast-genetics/plink_fast`. Started by hand it builds and tests all of it and
+  publishes nothing: do that on the branch before merging a pull request that raises the version.
 * Known and open: the LD kernel gains little from threads (measured in issue 67: plink2 is
   faster on four threads for large matrices).
 

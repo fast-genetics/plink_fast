@@ -10,6 +10,11 @@
 # on all four platforms; this repository does so in its place. Start it by hand on the branch
 # before merging a pull request that raises the version:
 #   gh workflow run ci.yml --ref <branch>
+#
+# A release also builds the binary of Linux x86-64 (in manylinux2014, glibc 2.17) and the
+# Apptainer image, runs selftest in both, attaches them to the release with their checksums,
+# and pushes the Docker image ghcr.io/fast-genetics/plink_fast. Started by hand, the binary
+# and the image are built and tested and nothing is published.
 name: CI
 on:
   push:
@@ -88,21 +93,116 @@ jobs:
         run: cargo test --release --locked --no-fail-fast
       - name: Tests, test profile
         run: cargo test --locked --no-fail-fast
+  binary:
+    # The binary of the reference platform, Linux x86-64, built in manylinux2014 so that it
+    # needs glibc 2.17 only. Before a release, and by hand (then nothing is published).
+    needs: version
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && needs.version.outputs.new == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ASSET: plink_fast-x86_64-linux
+      IMAGE: quay.io/pypa/manylinux2014_x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test in manylinux2014 (glibc 2.17)
+        run: |
+          docker run --rm -v "$PWD":/src -w /src $IMAGE bash -euc '
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            . "$HOME/.cargo/env"
+            cargo test --release --locked --no-fail-fast
+            cargo build --release --locked'
+          echo "newest glibc symbol needed:"
+          objdump -T target/release/plink_fast | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1
+          docker run --rm -v "$PWD/target/release":/dist $IMAGE /dist/plink_fast selftest
+      - name: Selftest on the runner
+        run: target/release/plink_fast selftest
+      - name: Keep the binary for the release
+        run: |
+          mkdir dist
+          cp target/release/plink_fast dist/$ASSET
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ASSET }}
+          path: dist/${{ env.ASSET }}
+          retention-days: 7
+  apptainer:
+    # The Apptainer image, from container/plink_fast.def and the sources of this commit.
+    needs: version
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && needs.version.outputs.new == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SIF: plink_fast-${{ needs.version.outputs.version }}-x86_64.sif
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Apptainer
+        run: |
+          sudo add-apt-repository -y ppa:apptainer/ppa
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq apptainer
+          apptainer --version
+      - name: Build the image from this commit
+        run: |
+          mkdir dist
+          sudo apptainer build dist/$SIF container/plink_fast.def
+          sudo chown "$(id -u):$(id -g)" dist/$SIF
+      - name: Selftest in the image, and what the image says about itself
+        run: |
+          apptainer run dist/$SIF selftest
+          apptainer inspect --all dist/$SIF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SIF }}
+          path: dist/${{ env.SIF }}
+          retention-days: 7
   release:
     # A version in Cargo.toml without its tag: once every test has passed on main, on every
     # platform, the merge commit is tagged vX.Y.Z and released with the notes of
     # docs/releases/vX.Y.Z.md. So a pull request that raises the version and adds its notes is
     # released by merging it.
-    needs: [version, test, platforms]
+    needs: [version, test, platforms, binary, apptainer]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Tag and release the new version
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Tag and release the new version, with the binary, the image and their checksums
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=${{ needs.version.outputs.version }}
-          gh release create "v$v" --target "$GITHUB_SHA" --title "plink_fast $v" --notes-file "docs/releases/v$v.md"
+          (cd dist && for f in *; do sha256sum "$f" > "$f.sha256"; done)
+          gh release create "v$v" dist/* --target "$GITHUB_SHA" --title "plink_fast $v" --notes-file "docs/releases/v$v.md"
+  container:
+    # The Docker image ghcr.io/fast-genetics/plink_fast:<version> (and :latest), after the release.
+    needs: [version, release]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true'
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, check and push the image
+        run: |
+          IMG=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/plink_fast
+          V=${{ needs.version.outputs.version }}
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build -f container/Dockerfile -t $IMG:$V -t $IMG:latest \
+            --label org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY .
+          docker run --rm $IMG:$V selftest
+          # the registry sometimes drops a connection: try each push up to three times
+          push () { for i in 1 2 3; do docker push "$1" && return 0; sleep 20; done; return 1; }
+          push $IMG:$V
+          push $IMG:latest
