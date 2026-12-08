@@ -1,57 +1,207 @@
-# plink_fast
+<h1 align="center">plink_fast</h1>
 
-LD work on a reference panel as PLINK does it, for many runs: clumping, LD matrices, later
-pruning. Part of [fast-genetics](https://github.com/fast-genetics).
+<p align="center"><b>Clumping and LD matrices on a reference panel, for many runs at once.<br>PLINK 1.9's output files, byte for byte, at 4.4× less CPU time per run, and every trait of a table in one run.</b></p>
 
-**State: 0.2.1.** `plink_fast` runs PLINK 1.9's `--clump` and
-`--r square --keep-allele-order` with PLINK's own command line and writes PLINK's files byte
-for byte, and `plink_fast clump` clumps every trait of a table in one run with the panel
-read once. It is not all of PLINK and will not be: see `AGENTS.md`. The proposal
-and its measurements are in
-[fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67).
+<p align="center">
+  <a href="https://github.com/fast-genetics/plink_fast/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fast-genetics/plink_fast?color=2a78d6"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-2a78d6"></a>
+  <a href="#install"><img alt="platform" src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-59636e"></a>
+  <a href="docs/VALIDATION.md"><img alt="validated" src="https://img.shields.io/badge/validated-508%20traits%20identical-1baf7a"></a>
+</p>
+
+| 4.4× | 0 of 508 | 1 file |
+|:---:|:---:|:---:|
+| less CPU time for one clumping on a panel of 8.55 million variants; 4,564 traits in 2 CPU seconds in one run | traits differ from PLINK 1.9 v1.90b7.2 | no dependencies, Linux, macOS, Windows |
+
+plink_fast is a rewrite in Rust of two things PLINK 1.9 does on a reference panel: clumping
+(`--clump`) and the LD matrix (`--r square`). The method is PLINK's, operation for operation,
+so the files are PLINK's. A run of PLINK spends nearly all its time loading the panel, and a
+pipeline pays that once per trait; `plink_fast clump` reads the panel once for every trait
+of a table. For a single clumping on a small panel PLINK itself takes a fraction of a
+second, and nothing is gained.
+
+It covers LD work on a reference panel, not all of PLINK, and will not: [what is here and what is not](AGENTS.md#what-of-the-original-is-here-and-what-is-not).
+Its crates are also the PLINK routines of the other fast-genetics tools (below, "The crates").
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/clump-dark.svg">
+  <img alt="CPU seconds per trait for clumping on the 1000 Genomes European panel: PLINK 1.9 3.39, plink_fast with PLINK's command line 0.77, plink_fast clump 0.0004 (2.0 seconds for all 4,564 traits)" src="docs/img/clump-light.svg" width="760">
+</picture>
+
+<sub>Grey: PLINK 1.9 v1.90b7.2, one run per trait on one thread (1,724 CPU seconds for 508 traits). Blue, middle: plink_fast run the same way (392). Blue, bottom: `plink_fast clump` on the whole table of 4,564 traits, 2.0 CPU seconds in all, divided by the traits. One run on one machine with 4 cores; [docs/BENCHMARKS.md](docs/BENCHMARKS.md).</sub>
+
+## Install
 
 ```bash
 curl -L -o plink_fast https://github.com/fast-genetics/plink_fast/releases/latest/download/plink_fast-x86_64-linux
-chmod +x plink_fast && ./plink_fast selftest     # Linux x86-64, glibc 2.17 or newer, nothing else needed
+chmod +x plink_fast && ./plink_fast selftest
 ```
 
-On Linux arm64, macOS and Windows build it from source (`cargo build --release`; a Rust
-toolchain is all it needs) and run `target/release/plink_fast selftest`. Containers:
-`ghcr.io/fast-genetics/plink_fast:X.Y.Z` and `plink_fast-X.Y.Z-x86_64.sif` on the release page.
+One file, nothing else to install: Linux on Intel or AMD, glibc 2.17 or newer, the reference
+platform, where results are identical to PLINK 1.9. On other systems build it from source,
+which needs a Rust toolchain and a minute:
 
 ```bash
-plink_fast --bfile panel --clump gwas.txt --clump-p1 5e-8 --clump-r2 0.1 --clump-kb 10000 --out run     # as plink
-plink_fast --bfile panel --extract ids.txt --r square --keep-allele-order --out run                     # as plink
-plink_fast clump --bfile panel --in traits.tsv --clump-p1 1 --clump-r2 0.1 --clump-kb 10000 --out run   # one clumping per id
+git clone https://github.com/fast-genetics/plink_fast && cd plink_fast
+cargo build --release && target/release/plink_fast selftest
 ```
 
-On public data (the 1000 Genomes phase 3 European panel of 8.55 million variants, a table of
-4,564 traits with 709,545 rows), on one machine with 4 cores: `plink_fast clump` clumps all
-traits in 2.0 CPU seconds on one thread and 0.5 GB. PLINK 1.9, one run per trait, needs 3.4
-CPU seconds per trait on that panel (1,724 for the 508 traits that were run, so about 15,500
-for all); plink_fast with PLINK's command line needs 0.77. Every file of the 508 traits was
-PLINK's, byte for byte. Where the gain is smaller (a panel first cut to the table's
-variants) and what was not measured: [docs/BENCHMARKS.md](docs/BENCHMARKS.md); what was
-compared: [docs/VALIDATION.md](docs/VALIDATION.md).
+| System | Results |
+|---|---|
+| Linux, arm64 | identical on the bundled key |
+| macOS on Apple silicon | identical on the bundled key |
+| Windows, x86-64 | identical on the bundled key |
+
+`selftest` checks the build on your machine: six runs of the bundled key on the plain path,
+on one thread and on four, every byte against PLINK's. There is one mode, so it has nothing
+to choose. Containers: `docker run ghcr.io/fast-genetics/plink_fast:latest` (or
+`apptainer pull docker://ghcr.io/fast-genetics/plink_fast:latest`), or the Apptainer image
+of the release, `plink_fast-X.Y.Z-x86_64.sif`.
+
+## Quick start
+
+```bash
+plink_fast clump --bfile panel --in traits.tsv --clump-p1 1 --clump-r2 0.1 --clump-kb 10000 --out run   # one clumping per id
+plink_fast --bfile panel --clump gwas.txt --clump-p1 5e-8 --clump-r2 0.1 --clump-kb 10000 --out run     # as plink
+plink_fast --bfile panel --extract ids.txt --r square --keep-allele-order --out run                     # as plink
+```
+
+In: a PLINK 1 binary fileset, and a table with the columns `id`, `rsid`, `pval` (first
+line) or PLINK's own `--clump` file or list of variants (the other two). Out:
+`run.clumped.tsv` with the index variants of every trait, or PLINK's `run.clumped` and
+`run.ld`. A runnable copy on the bundled data: `examples/run.sh`.
+
+There is one mode: PLINK's result. No error of PLINK is corrected here, so there is no
+`--exact` to give.
+
+## Is it really the same?
+
+| What was compared with PLINK 1.9 v1.90b7.2 | How much | Different |
+|---|---:|---:|
+| `--clump` and `--r square` on a synthetic panel: exit status, `.clumped` or `.ld` file, log; each on the plain path, on one thread and on four | 43 runs | **0** |
+| `--clump` on the 1000 Genomes European panel (8.55 million variants), traits from the eQTL Catalogue: exit status, `.clumped` file, log; plain path, one thread, four | 508 traits | **0** |
+| `plink_fast clump` on those traits in one run: each trait's `.clumped` file | 508 traits | **0** |
+
+The comparison is on Linux x86-64, the reference platform; Linux arm64, macOS and Windows
+run the first row before every release and must give the same bytes. Both public rows can
+be repeated from public data alone ([validation/public](validation/public/README.md)). The
+LD matrix has no public campaign yet, and there is no held-out review yet:
+[docs/VALIDATION.md](docs/VALIDATION.md) lists what is not validated.
+
+<a name="errors-that-are-fixed"></a>
+<details>
+<summary><b>Errors of PLINK that are fixed here</b></summary>
+
+None was found in `--clump` or `--r square`, and none is corrected: the one mode is PLINK's
+result. What PLINK does that a user may not expect is reproduced and written down in
+[docs/PLINK_NOTES.md](docs/PLINK_NOTES.md), above all this: variants whose p-value is stored
+as 0 are tied, and PLINK takes them as index variants in the order of the panel, not by
+strength.
+
+</details>
+
+<details>
+<summary><b>Commands and options</b></summary>
+
+| Command | Options | Writes |
+|---|---|---|
+| `plink_fast --bfile P --clump FILE` | `--clump-p1` (0.0001), `--clump-r2` (0.5), `--clump-kb` (250), `--out` | `OUT.clumped`, `OUT.log` |
+| `plink_fast --bfile P --extract FILE --r square --keep-allele-order` | `--out` | `OUT.ld`, `OUT.log` |
+| `plink_fast clump --bfile P --in TABLE` | the three `--clump-*` options, `--id-col`, `--snp-col`, `--p-col`, `--plink-files DIR`, `--out` | `OUT.clumped.tsv`, `OUT.traits.tsv` |
+| `plink_fast selftest`, `version`, `--help` | | |
+
+Everywhere: `--threads N` (default all) and `--plain` (PLINK's own steps on one thread);
+neither changes a byte that is written. Not available, and the program stops when asked:
+`--clump-p2`, `--clump-field`, `--clump-snp-field`, several `--clump` files, `--r2`, `--r`
+without `square` or without `--keep-allele-order`, the sex chromosomes, and every other
+option of PLINK. Nothing is ignored.
+
+</details>
+
+<details>
+<summary><b>How it was validated</b></summary>
+
+A bundled answer key made by PLINK 1.9 itself on a synthetic panel (43 runs, 13 of which
+PLINK stops on: ties, duplicates, p-values of 0, variants not in the panel, broken files,
+options out of range), run on every platform; and a public campaign in which PLINK and
+plink_fast clump the same 508 traits on the 1000 Genomes European panel and every file is
+compared. `python3 validation/public/campaign.py` repeats it. mr_fast's whole answer key,
+which clumps through ieugwasr, passes on the same code.
+
+A held-out review by an independent reviewer has not been made yet.
+
+</details>
+
+<details>
+<summary><b>Time and memory as the problem grows</b></summary>
+
+Not measured yet beyond one table: a clumping costs about as much as loading the panel, so
+the gain of `plink_fast clump` grows with the number of traits, and the single run's gain
+(4.4 times) with the size of the panel's variant table. Memory is PLINK's (0.4 to 0.5 GB on
+8.55 million variants). The LD matrix has no benchmark here. See
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md), "Where it is not faster, and what was not measured".
+
+</details>
+
+<details>
+<summary><b>How it is fast without changing the result</b></summary>
+
+* The panel is opened once for all traits, and only the genotypes a run needs are read.
+* The variant table is read on several threads, into the same panel as PLINK's loader gives.
+* Clumps are formed chromosome by chromosome on the threads; with many traits, each trait
+  runs on one thread and the traits side by side.
+* `--plain` runs PLINK's own steps on one thread; the tests require the same bytes from both.
+
+</details>
+
+<details>
+<summary><b>Limitations</b></summary>
+
+PLINK 1 binary filesets only, sorted by position, autosomes only. Three options of `--clump`
+and one form of `--r`. A released binary for Linux x86-64 only. The LD matrix is validated
+on synthetic data and through mr_fast, not on public data here. Pruning and plink2's LD
+matrix as a command are not made yet.
+
+</details>
+
+## The crates
+
+Other tools take PLINK's routines from here, pinned by tag. A released routine never changes
+a bit.
 
 | Crate | Holds | Its answer key |
 |---|---|---|
 | `fast_plink` (`crates/plink`) | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 synthetic filesets as PLINK 1.9 v1.90b7.2 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`) |
-| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one | through the program: 41 runs of PLINK 1.9 v1.90b7.2 on a synthetic panel, status, file and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the same code |
+| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one | through the program: 43 runs of PLINK 1.9 v1.90b7.2 on a synthetic panel, status, file and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the same code |
 | `fast_plink2` (`crates/plink2`) | the LD matrix of `plink2 --r-unphased square bin4 ref-based` and plink2's `--maf` filter, from the 2-bit genotype rows of a PLINK 1 fileset; AVX-512, AVX2 or plain loops with the same bytes | 11 synthetic filesets with the matrices and kept variants of plink2 2.0.0-b.1.4 at `--maf 0.01` and `0` (`validation/plink2/make_key.sh`) |
 
 Use from a tool, pinned by tag:
 
 ```toml
-fast_plink  = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.2.0" }
-fast_plink2 = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.2.0" }
+fast_plink  = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.2.1" }
+fast_plink2 = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.2.1" }
 ```
 
-```bash
-cargo test --release      # both keys, every bit; also `cargo test`
-```
+## Upstream and licence
 
-Licence: GPL-3.0-or-later. The originals followed are listed in `THIRD_PARTY.md`.
+| | |
+|---|---|
+| Original | [PLINK 1.9](https://www.cog-genomics.org/plink/1.9/) v1.90b7.2, by Shaun Purcell and Christopher Chang; for the crate `fast_plink2`, [PLINK 2](https://www.cog-genomics.org/plink/2.0/) 2.0.0-b.1.4, by Christopher Chang |
+| Licence of the original | GPL-3 (PLINK 1.9), GPL-3.0-or-later (PLINK 2) |
+| What was ported | `crates/plink` follows PLINK 1.9's loading of a fileset and its writing of numbers; `crates/ld` follows `--clump` and `--r square` of `plink_ld.c`; `crates/plink2` follows plink2's `--r-unphased` and `--maf`; all operation for operation |
+| Other code followed | none (files and notices in [THIRD_PARTY.md](THIRD_PARTY.md)) |
+| Licence of plink_fast | GPL-3.0-or-later |
+
+## More
+
+- [AGENTS.md](AGENTS.md): every command and option, compact, for people, scripts and AI agents, and how to work on this repository
+- [docs/VALIDATION.md](docs/VALIDATION.md): how it was tested, and how to repeat it
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): what was timed, and where it is not faster
+- [docs/PLINK_NOTES.md](docs/PLINK_NOTES.md): what PLINK does that a user may not expect, p-values of 0 above all
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to report a result that differs from the original, and how to contribute
+- The proposal and its measurements: [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67)
+
+Written by Claude (Anthropic's AI model) under the direction of camwolford.
 
 ## How to cite
 
