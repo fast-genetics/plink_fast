@@ -1,0 +1,56 @@
+# Validation
+
+A result is right when it is PLINK's, byte for byte: the exit status, the `.clumped` or `.ld`
+file, and the lines of the log that do not name the machine or the clock. No comparison has
+a tolerance.
+
+## The bundled answer key
+
+`tests/key`, made by PLINK 1.9 v1.90b7.2 itself (`validation/key/make_key.sh`) on a synthetic
+panel of 900 variants and 120 people: 41 runs, 31 of `--clump` and 10 of
+`--extract ... --r square --keep-allele-order`, with ordinary inputs and with the ones PLINK
+has rules of its own for (ties, duplicates, variants not in the panel, lines that are short,
+blank or tab-separated, missing columns, a missing file, options out of range, an empty
+list). 13 of them are runs PLINK stops on. `cargo test --release` runs every one on the plain
+path, on one thread and on four (123 runs), and `plink_fast clump` against the single runs.
+CI runs it on Linux x86-64 on every pull request and on `main`. The crates `fast_plink` and `fast_plink2` have keys of
+their own (see the README).
+
+mr_fast's whole answer key, which holds clumping and LD matrices against PLINK through
+ieugwasr, passes on `fast_plink_ld` as well (159 tests; run in mr_fast).
+
+## The public campaign
+
+PLINK 1.9 and plink_fast on public data: the 1000 Genomes phase 3 European panel (503 people,
+8,550,156 variants) and a table of gene expression in blood from the eQTL Catalogue (4,564
+genes as traits, 709,545 rows). How to get both and run it: `validation/public/README.md`.
+
+Every ninth trait of the sorted ids was run, 508 traits with 1 to 3,169 rows (median 41),
+with `--clump-p1 1 --clump-r2 0.1 --clump-kb 10000`, as `ieugwasr::ld_clump()` is called on
+this table:
+
+| Compared with PLINK's one run per trait | Runs | Differences |
+|---|---|---|
+| `plink_fast --clump ... --plain`: exit status, `.clumped`, log | 508 | 0 |
+| the same with `--threads 1` | 508 | 0 |
+| the same with `--threads 4` | 508 | 0 |
+| `plink_fast clump` on the table of the 508 traits: each trait's `.clumped` file | 508 | 0 |
+| `plink_fast clump` on all 4,564 traits, one thread against four: the output file | 1 | 0 |
+
+PLINK formed 717 clumps in the 508 traits and stopped on none. Every run is in
+`docs/results/public_runs.tsv`.
+
+## What is not validated
+
+* **The LD matrix on public data.** `--r square` is covered by the bundled key (10 runs) and
+  by mr_fast's key, not by this campaign. One comparison made by hand before 0.2.0 (matrices
+  of the same panel, files identical to PLINK's) has no script here.
+* **The other 4,056 traits of the table** against PLINK (about four CPU hours of PLINK;
+  `--every 1` runs them).
+* **Other panels**: more people, missing genotypes at scale, other chromosomes' layouts than
+  this panel has.
+* **`fast_plink2`** (plink2's `--r-unphased` and `--maf`) has no command here; it is
+  validated through its own key and through susie_fast's campaign.
+* **macOS, Windows and Linux arm64.** The bundled key gave PLINK's bytes on all three for
+  0.2.0, the last version run there. No workflow runs on them since; later versions are only
+  compile-checked for them.

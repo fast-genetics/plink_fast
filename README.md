@@ -25,13 +25,14 @@ plink_fast --bfile panel --extract ids.txt --r square --keep-allele-order --out 
 plink_fast clump --bfile panel --in traits.tsv --clump-p1 1 --clump-r2 0.1 --clump-kb 10000 --out run   # one clumping per id
 ```
 
-Measured once, on one machine with 4 cores, on public data (the 1000 Genomes phase 3
-European panel of 8.55 million variants, 4,564 traits with 709,545 rows): `plink_fast clump`
-needs 2.1 CPU seconds on one thread and 0.5 GB. PLINK 1.9, one run per trait, needs about
-3.3 CPU seconds per trait on that panel (about 15,000 for all; estimated from 41 traits), or
-about 0.11 per trait (about 480 for all) when the panel is first cut to the table's
-variants. The index variants were PLINK's in all 41 traits compared. A benchmark with its
-scripts is still to be written (`docs/BENCHMARKS.md`).
+On public data (the 1000 Genomes phase 3 European panel of 8.55 million variants, a table of
+4,564 traits with 709,545 rows), on one machine with 4 cores: `plink_fast clump` clumps all
+traits in 2.0 CPU seconds on one thread and 0.5 GB. PLINK 1.9, one run per trait, needs 3.4
+CPU seconds per trait on that panel (1,724 for the 508 traits that were run, so about 15,500
+for all); plink_fast with PLINK's command line needs 0.77. Every file of the 508 traits was
+PLINK's, byte for byte. Where the gain is smaller (a panel first cut to the table's
+variants) and what was not measured: [docs/BENCHMARKS.md](docs/BENCHMARKS.md); what was
+compared: [docs/VALIDATION.md](docs/VALIDATION.md).
 
 | Crate | Holds | Its answer key |
 |---|---|---|
