@@ -13,8 +13,7 @@ has rules of its own for (ties, duplicates, variants not in the panel, lines tha
 blank or tab-separated, missing columns, a missing file, options out of range, an empty
 list). 13 of them are runs PLINK stops on. `cargo test --release` runs every one on the plain
 path, on one thread and on four (123 runs), and `plink_fast clump` against the single runs.
-CI runs it on Linux x86-64 on every pull request and on Linux arm64, macOS on Apple silicon
-and Windows x86-64 before a release. The crates `fast_plink` and `fast_plink2` have keys of
+CI runs it on Linux x86-64 on every pull request and on `main`. The crates `fast_plink` and `fast_plink2` have keys of
 their own (see the README).
 
 mr_fast's whole answer key, which holds clumping and LD matrices against PLINK through
@@ -52,4 +51,6 @@ PLINK formed 717 clumps in the 508 traits and stopped on none. Every run is in
   this panel has.
 * **`fast_plink2`** (plink2's `--r-unphased` and `--maf`) has no command here; it is
   validated through its own key and through susie_fast's campaign.
-* **macOS, Windows and Linux arm64** run the bundled key before a release, not the campaign.
+* **macOS, Windows and Linux arm64.** The bundled key gave PLINK's bytes on all three for
+  0.2.0, the last version run there. No workflow runs on them since; later versions are only
+  compile-checked for them.

@@ -85,10 +85,13 @@ cargo test --release      # every answer key, every bit; also `cargo test` (the 
 ```
 
 CI (`.github/workflows/ci.yml`) runs both on every pull request and on `main`, on Linux
-x86-64. Linux arm64, macOS on Apple silicon and Windows x86-64 run before a release and when
-the workflow is started by hand (`gh workflow run ci.yml --ref <branch>`): every bit on every
-one, or no release is made. Other tools take the crates from here, so this repository tests
-them on all four platforms, as fast_core did.
+x86-64, the reference platform. No workflow runs on Linux arm64, macOS or Windows, as in the
+other tools (fast-genetics/skills, issue 26). The crates ran on all four up to 0.2.0 and gave
+every bit there; later code is checked for them only by compiling
+(`cargo check --release --tests --target aarch64-apple-darwin`, `x86_64-pc-windows-msvc`,
+`aarch64-unknown-linux-gnu`) and by the portable paths, which the tests run on x86-64. That is
+weaker than running the tests there: a tool that builds on these crates for another platform
+should run its own `selftest` on it.
 
 ## Which crate holds what
 
@@ -113,7 +116,7 @@ them on all four platforms, as fast_core did.
 * The crates hand on no type of fast_core, so a tool can take them at any tag of either.
 * No code that only one architecture can run without a portable path beside it.
 * **Releasing:** raise the version in `Cargo.toml` and write `docs/releases/vX.Y.Z.md` in the
-  pull request. When it is merged and every test has passed on `main` on all four platforms,
+  pull request. When it is merged and every test has passed on `main`,
   CI tags the merge commit and publishes the release. Nobody makes a tag by hand. The same run builds
   the Linux x86-64 binary and the Apptainer image, runs `selftest` in both, attaches them to
   the release with their checksums, and pushes the Docker image

@@ -4,14 +4,12 @@
 # A pull request and an ordinary push to main: Linux x86-64, the reference platform, with the
 # oldest Rust the crates accept and with stable.
 #
-# A release (a push to main whose version in Cargo.toml has no release yet) and a run started
-# by hand: also Linux arm64, macOS on Apple silicon and Windows x86-64. Every platform must
-# give every bit. The crates fast_plink and fast_plink2 came from fast_core, which tested them
-# on all four platforms; this repository does so in its place. Start it by hand on the branch
-# before merging a pull request that raises the version:
-#   gh workflow run ci.yml --ref <branch>
+# No job runs on Linux arm64, macOS or Windows, as in the other tools of the organisation
+# (fast-genetics/skills#26): Linux x86-64 is the reference platform. The code that differs by
+# architecture keeps a portable path beside it, which the tests run here, and
+# `cargo check --release --tests --target <triple>` covers the rest before a push.
 #
-# A release also builds the binary of Linux x86-64 (in manylinux2014, glibc 2.17) and the
+# A release (a push to main whose version in Cargo.toml has no release yet) builds the binary of Linux x86-64 (in manylinux2014, glibc 2.17) and the
 # Apptainer image, runs selftest in both, attaches them to the release with their checksums,
 # and pushes the Docker image ghcr.io/fast-genetics/plink_fast. Started by hand, the binary
 # and the image are built and tested and nothing is published.
@@ -63,31 +61,6 @@ jobs:
         run: |
           rustup toolchain install ${{ matrix.toolchain }} --profile minimal --no-self-update
           rustup default ${{ matrix.toolchain }}
-          rustc --version
-      - name: Tests, release profile (what a tool ships)
-        run: cargo test --release --locked --no-fail-fast
-      - name: Tests, test profile
-        run: cargo test --locked --no-fail-fast
-  platforms:
-    # the other platforms: before a release, and by hand
-    needs: version
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && needs.version.outputs.new == 'true')
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04-arm, macos-latest, windows-2022]    # macos-latest is Apple silicon
-    name: ${{ matrix.os }}, Rust stable
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-      - name: Rust
-        shell: bash
-        run: |
-          rustup toolchain install stable --profile minimal --no-self-update
-          rustup default stable
           rustc --version
       - name: Tests, release profile (what a tool ships)
         run: cargo test --release --locked --no-fail-fast
@@ -161,11 +134,11 @@ jobs:
           path: dist/${{ env.SIF }}
           retention-days: 7
   release:
-    # A version in Cargo.toml without its tag: once every test has passed on main, on every
-    # platform, the merge commit is tagged vX.Y.Z and released with the notes of
+    # A version in Cargo.toml without its tag: once every test has passed on main,
+    # the merge commit is tagged vX.Y.Z and released with the notes of
     # docs/releases/vX.Y.Z.md. So a pull request that raises the version and adds its notes is
     # released by merging it.
-    needs: [version, test, platforms, binary, apptainer]
+    needs: [version, test, binary, apptainer]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true'
     runs-on: ubuntu-24.04
     permissions:
