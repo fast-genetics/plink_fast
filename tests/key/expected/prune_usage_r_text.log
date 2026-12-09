@@ -1,0 +1,2 @@
+Error: Invalid --indep-pairwise r^2 threshold 'abc'.
+For more information, try "plink --help <flag name>" or "plink --help | more".

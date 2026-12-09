@@ -1,0 +1,5 @@
+Warning: --indep-pairwise step size should be 1 when window size is in kb
+units.
+207 variants loaded from .bim file.
+131 people (0 males, 0 females, 131 ambiguous) loaded from .fam.
+Error: Failed to open prune/absent.txt.

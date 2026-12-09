@@ -4,6 +4,7 @@
 //! clumping per trait of a table with the panel read once.
 use fast_plink_ld::clump::{founders_line, load_log, pass_line, plink_clump_fast, plink_clump_ordered, ClumpResult};
 use fast_plink_ld::clump_opts::{file_names, parse_flags, plink_clump_opts, ClumpFile, ClumpOptions};
+use fast_plink_ld::prune::{self, PruneParams};
 use fast_plink_ld::{par, plink_r_square_with_v2, Panel, Run, Stop};
 use std::collections::HashMap;
 use std::process::ExitCode;
@@ -27,6 +28,9 @@ One run, PLINK's command line (the same files, byte for byte):
       (--clump-range and --clump-range-border are not available)
   plink_fast --bfile PANEL --extract FILE --r square --keep-allele-order --out PREFIX
       writes PREFIX.ld and PREFIX.log
+  plink_fast --bfile PANEL --indep-pairwise WINDOW['kb'] STEP R2 [--extract FILE] [--keep-allele-order] --out PREFIX
+  plink_fast --bfile PANEL --indep-pairphase WINDOW['kb'] STEP R2 [--extract FILE] [--keep-allele-order] --out PREFIX
+      writes PREFIX.prune.in, PREFIX.prune.out and PREFIX.log
 
 Many traits in one run, the panel read once:
   plink_fast clump --bfile PANEL --in TABLE --out PREFIX [--clump-p1 X] [--clump-p2 X] [--clump-r2 X] [--clump-kb X]
@@ -122,13 +126,14 @@ fn usage_stop(out: Option<&str>, lines: &[String]) -> Result<ExitCode, String> {
 /// flag, what follows up to the next flag are its parameters. PLINK looks for a flag given
 /// twice first, then reads `--out`, opens its log, and reads the flags in alphabetical order.
 fn plink_flags(argv: &[String]) -> Result<Result<HashMap<String, Vec<String>>, ExitCode>, String> {
-    const KNOWN: [&str; 22] = ["bfile", "clump", "clump-kb", "clump-p1", "clump-r2", "extract", "keep-allele-order", "out", "plain", "r", "threads",
+    const KNOWN: [&str; 24] = ["bfile", "clump", "clump-kb", "clump-p1", "clump-r2", "extract", "indep-pairphase", "indep-pairwise", "keep-allele-order", "out", "plain", "r", "threads",
         "clump-allow-overlap", "clump-annotate", "clump-best", "clump-field", "clump-index-first", "clump-p2", "clump-range", "clump-range-border", "clump-replicate", "clump-snp-field", "clump-verbose"];
     if !is_flag(&argv[0]) { return usage_stop(None, &["Error: First parameter must be a flag.".into(), MORE.into()]).map(Err); }
     let mut flags: Vec<(String, Vec<String>)> = Vec::new();
     let mut i = 0;
     while i < argv.len() {
         let name = argv[i].strip_prefix("--").unwrap_or_else(|| &argv[i][1..]).to_string();
+        if name == "indep" { return Err("plink_fast: --indep (pruning by the variance inflation factor) is not available here; --indep-pairwise and --indep-pairphase are.".into()); }
         if !KNOWN.contains(&name.as_str()) { return Err(format!("plink_fast: the option --{name} is not available here (plink_fast --help lists what is).")); }
         let mut vals = Vec::new();
         i += 1;
@@ -147,7 +152,8 @@ fn plink_flags(argv: &[String]) -> Result<Result<HashMap<String, Vec<String>>, E
     Ok(Ok(map))
 }
 
-/// `plink --bfile P --clump F ... --out O` and `plink --bfile P --extract F --r square --out O`.
+/// `plink --bfile P --clump F ... --out O`, `plink --bfile P --extract F --r square --out O` and
+/// `plink --bfile P --indep-pairwise W S T --out O`.
 fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     let map = match plink_flags(argv)? { Ok(m) => m, Err(code) => return Ok(code) };
     let a = Args { map };
@@ -159,6 +165,20 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     // the --clump... flags, with PLINK's messages in its order
     let clump_opts = match parse_flags(&a.map) { Ok(o) => o, Err(stop) => return finish(out, &stop.log, stop.status) };
     if count("extract") == Some(0) { return stop5("Error: Missing --extract parameter.".into()); }
+    // --indep-pairphase, then --indep-pairwise; what PLINK logs while it reads them stays in
+    // front of a later stop
+    let mut prune: Option<(PruneParams, Vec<String>)> = None;
+    for flag in ["indep-pairphase", "indep-pairwise"] {
+        let Some(vals) = a.map.get(flag) else { continue };
+        if prune.is_some() { return usage_stop(Some(out), &["Error: Conflicting --indep... commands.".to_string()]); }
+        match prune::parse_params(flag, vals) {
+            Ok(p) => prune = Some(p),
+            Err(stop) if stop.status == -1 => return Err(stop.log.join("\n")),
+            Err(stop) => return finish(out, &stop.log, stop.status),
+        }
+    }
+    let said: Vec<String> = prune.as_ref().map(|p| p.1.clone()).unwrap_or_default();
+    let stop5 = |msg: String| usage_stop(Some(out), &said.iter().cloned().chain([msg, MORE.into()]).collect::<Vec<_>>());
     if count("keep-allele-order") > Some(0) { return stop5("Error: --keep-allele-order doesn't accept parameters.".into()); }
     if count("plain") > Some(0) { return Err("plink_fast: --plain takes no parameter.".into()); }
     let all = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
@@ -173,6 +193,7 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     // what PLINK takes and this program does not
     if count("extract") > Some(1) { return Err("plink_fast: of --extract only '--extract FILE' is available here.".into()); }
     if a.has("r") && a.map["r"] != ["square"] { return Err("plink_fast: of --r only '--r square' is available here.".into()); }
+    if prune.is_some() && (a.has("clump") || a.has("r")) { return Err("plink_fast: --indep-pairwise or --indep-pairphase together with --clump or --r is not available here; make two runs.".into()); }
     let bfile = a.or("bfile", "plink");
     let panel = Panel::open_with(bfile, run);
     // a file that cannot be read: PLINK reads its command line, loads the fileset, and only
@@ -187,6 +208,26 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
             }
         }
     };
+    if let Some((params, warnings)) = &prune {
+        let ids = match a.one("extract") {
+            None => None,
+            Some(file) => match std::fs::read(file) {
+                Ok(ids) => Some(ids),
+                Err(_) => {
+                    let stop = unreadable(file, &|p| load_log(p));
+                    // a fileset this program refuses says so alone
+                    let log: Vec<String> = if stop.status == -1 { stop.log } else { warnings.iter().cloned().chain(stop.log).collect() };
+                    return finish(out, &log, stop.status);
+                }
+            },
+        };
+        let r = prune::plink_indep(panel.as_ref(), ids.as_deref(), a.has("keep-allele-order"), params, warnings, out, run);
+        for l in &r.log { eprintln!("{l}"); }
+        write(&format!("{out}.log"), &log_bytes(&r.log))?;
+        if let Some(f) = &r.prune_in { write(&format!("{out}.prune.in"), f)?; }
+        if let Some(f) = &r.prune_out { write(&format!("{out}.prune.out"), f)?; }
+        return Ok(status_code(r.status));
+    }
     match (a.one("clump"), a.has("r")) {
         (Some(file), false) => {
             if a.has("extract") { return Err("plink_fast: --extract together with --clump is not available here.".into()); }

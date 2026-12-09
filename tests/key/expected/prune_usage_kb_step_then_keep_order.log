@@ -1,0 +1,4 @@
+Warning: --indep-pairwise step size should be 1 when window size is in kb
+units.
+Error: --keep-allele-order doesn't accept parameters.
+For more information, try "plink --help <flag name>" or "plink --help | more".

@@ -1,0 +1,12 @@
+Warning: --indep-pairwise step size should be 1 when window size is in kb
+units.
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+Before main variant filters, 120 founders and 0 nonfounders present.
+900 variants and 120 people pass filters and QC.
+Pruned 61 variants from chromosome 1, leaving 239.
+Pruned 38 variants from chromosome 2, leaving 262.
+Pruned 28 variants from chromosome 22, leaving 272.
+Pruning complete.  127 of 900 variants removed.
+Marker lists written to out/prune_kb_step_over.prune.in and
+out/prune_kb_step_over.prune.out .

@@ -417,6 +417,9 @@ impl Panel {
     /// The number of the line of variant `i` among the lines of the `.bim` file (on the fast
     /// path every line is a variant).
     fn line_of(&self, i: usize) -> u64 { if self.uidx.is_empty() { i as u64 } else { self.uidx[i] as u64 } }
+    /// Whether the `.bim` file has a line of chromosome `code` (0 to 22), also when none of its
+    /// variants was loaded.
+    pub fn has_chromosome(&self, code: u8) -> bool { self.blocks.iter().any(|b| b.chrom == code) }
     /// Positions decrease somewhere within a chromosome (PLINK's UNSORTED_BP).
     pub fn unsorted_bp(&self) -> bool { self.unsorted_bp }
     /// Why the computations refuse this fileset, if they do.

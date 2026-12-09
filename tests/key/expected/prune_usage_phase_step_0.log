@@ -1,0 +1,2 @@
+Error: Invalid increment '0' for --indep-pairphase.
+For more information, try "plink --help <flag name>" or "plink --help | more".

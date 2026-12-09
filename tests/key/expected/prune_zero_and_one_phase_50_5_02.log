@@ -1,0 +1,6 @@
+4 variants loaded from .bim file.
+20 people (0 males, 0 females, 20 ambiguous) loaded from .fam.
+Before main variant filters, 20 founders and 0 nonfounders present.
+4 variants and 20 people pass filters and QC.
+--indep-pairphase: Ignoring 3 chromosome 0 variants.
+Error: Too few variants for --indep-pairphase.
