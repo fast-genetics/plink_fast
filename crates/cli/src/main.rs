@@ -195,6 +195,10 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     // the --clump... flags, with PLINK's messages in its order
     let clump_opts = match parse_flags(&a.map) { Ok(o) => o, Err(stop) => return finish(out, &stop.log, stop.status) };
     if count("extract") == Some(0) { return stop5("Error: Missing --extract parameter.".into()); }
+    if count("extract") > Some(2) { return stop5("Error: --extract accepts at most 2 parameters.".into()); }
+    // two parameters are PLINK's '--extract range FILE' ('range' first or second), which is
+    // not ported and refused further down; any other pair is PLINK's own error
+    if count("extract") == Some(2) && !a.map["extract"].iter().any(|v| v == "range") { return stop5("Error: Invalid --extract parameter sequence.".into()); }
     // --indep-pairphase, then --indep-pairwise; what PLINK logs while it reads them stays in
     // front of a later stop
     let mut prune: Option<(PruneParams, Vec<String>)> = None;
@@ -230,7 +234,7 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     if !released_r { if let Err(e) = ld_cli.post() { return ld_stop(e); } }
     if !a.has("bfile") { return stop5("Error: No input dataset.".into()); }
     // what PLINK takes and this program does not
-    if count("extract") > Some(1) { return Err("plink_fast: of --extract only '--extract FILE' is available here.".into()); }
+    if count("extract") > Some(1) { return Err("plink_fast: '--extract range FILE' is not available here; of --extract only '--extract FILE' is.".into()); }
     if prune.is_some() && (a.has("clump") || a.has("r") || a.has("r2") || a.has("ld")) { return Err("plink_fast: --indep-pairwise or --indep-pairphase together with --clump, --r, --r2 or --ld is not available here; make two runs.".into()); }
     if !released_r && ld_cli.wanted() {
         if a.has("clump") { return Err("plink_fast: --clump together with --r, --r2 or --ld in one run is not available here; make two runs.".into()); }

@@ -951,3 +951,7 @@ ldt_l_d_v7_20_v7_22_midp	! --bfile panel/ldt_d --ld v7_20 v7_22 hwe-midp
 ldt_l_d_v7_40_v7_41	! --bfile panel/ldt_d --ld v7_40 v7_41
 ldt_l_d_v7_40_v7_41_midp	! --bfile panel/ldt_d --ld v7_40 v7_41 hwe-midp
 ldt_l_panel	--ld rs10001 rs10003
+usage_extract_two	--extract inputs/x_block.txt inputs/x_some_absent.txt --r square --keep-allele-order
+usage_extract_three	--extract inputs/x_block.txt inputs/x_some_absent.txt inputs/all.txt --r square --keep-allele-order
+usage_extract_two_prune	! --bfile prune/a --indep-pairwise 50 5 0.2 --extract inputs/x_block.txt inputs/x_some_absent.txt
+usage_extract_two_clump	--clump inputs/all.txt --extract inputs/x_block.txt inputs/x_some_absent.txt
