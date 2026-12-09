@@ -203,3 +203,108 @@ pub fn clump_r2(counts: &[u32; 9]) -> Option<f64> {
     }
     Some(cur_r2)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `em_phase_hethet` as released up to 0.3.0, word for word: the reference of
+    /// `the_split_routine_gives_the_released_bits`.
+    fn em_phase_hethet_released(counts: &[u32; 9]) -> Option<Freqs> {
+        let known11 = (2 * counts[0] + counts[1] + counts[3]) as f64;
+        let known12 = (2 * counts[2] + counts[1] + counts[5]) as f64;
+        let known21 = (2 * counts[6] + counts[3] + counts[7]) as f64;
+        let known22 = (2 * counts[8] + counts[5] + counts[7]) as f64;
+        let center_ct = counts[4];
+        let center_ct_d = center_ct as i32 as f64;
+        let twice_tot = known11 + known12 + known21 + known22 + 2.0 * center_ct_d;
+        let mut sol_start_idx = 0usize;
+        let mut sol_end_idx;
+        let mut solutions = [0.0f64; 3];
+        if twice_tot == 0.0 { return None; }
+        let twice_tot_recip = 1.0 / twice_tot;
+        let mut freq11 = known11 * twice_tot_recip;
+        let freq12 = known12 * twice_tot_recip;
+        let freq21 = known21 * twice_tot_recip;
+        let freq22 = known22 * twice_tot_recip;
+        let prod_1122 = freq11 * freq22;
+        let prod_1221 = freq12 * freq21;
+        let half_hethet_share = center_ct_d * twice_tot_recip;
+        let freq1x = freq11 + freq12 + half_hethet_share;
+        let freq2x = 1.0 - freq1x;
+        let freqx1 = freq11 + freq21 + half_hethet_share;
+        let freqx2 = 1.0 - freqx1;
+        if center_ct != 0 {
+            if prod_1122 != 0.0 || prod_1221 != 0.0 {
+                sol_end_idx = cubic_real_roots(0.5 * (freq11 + freq22 - freq12 - freq21 - 3.0 * half_hethet_share),
+                    0.5 * (prod_1122 + prod_1221 + half_hethet_share * (freq12 + freq21 - freq11 - freq22 + half_hethet_share)),
+                    -0.5 * half_hethet_share * prod_1122, &mut solutions);
+                while sol_end_idx != 0 && solutions[sol_end_idx - 1] > half_hethet_share + SMALLISH_EPSILON { sol_end_idx -= 1; }
+                while sol_start_idx < sol_end_idx && solutions[sol_start_idx] < -SMALLISH_EPSILON { sol_start_idx += 1; }
+                if sol_start_idx == sol_end_idx {
+                    // the lost root is a double root at one of the boundary points
+                    sol_start_idx = 0;
+                    sol_end_idx = 2;
+                    solutions[0] = 0.0;
+                    solutions[1] = half_hethet_share;
+                } else {
+                    if solutions[sol_start_idx] < 0.0 { solutions[sol_start_idx] = 0.0; }
+                    if solutions[sol_end_idx - 1] > half_hethet_share { solutions[sol_end_idx - 1] = half_hethet_share; }
+                }
+            } else {
+                solutions[0] = 0.0;
+                let nonzero_freq_xx = freq11 + freq22;
+                let nonzero_freq_xy = freq12 + freq21;
+                if (nonzero_freq_xx + SMALLISH_EPSILON < half_hethet_share + nonzero_freq_xy) && (nonzero_freq_xy + SMALLISH_EPSILON < half_hethet_share + nonzero_freq_xx) {
+                    sol_end_idx = 3;
+                    solutions[1] = (half_hethet_share + nonzero_freq_xy - nonzero_freq_xx) * 0.5;
+                    solutions[2] = half_hethet_share;
+                } else {
+                    sol_end_idx = 2;
+                    solutions[1] = half_hethet_share;
+                }
+            }
+            let mut best_sol = solutions[sol_start_idx];
+            if sol_end_idx > sol_start_idx + 1 {
+                // select largest log likelihood
+                let mut best_lnlike = calc_lnlike(known11, known12, known21, known22, center_ct_d, freq11, freq12, freq21, freq22, half_hethet_share, best_sol);
+                let mut cur_sol_idx = sol_start_idx + 1;
+                loop {
+                    let incr_1122 = solutions[cur_sol_idx];
+                    let cur_lnlike = calc_lnlike(known11, known12, known21, known22, center_ct_d, freq11, freq12, freq21, freq22, half_hethet_share, incr_1122);
+                    if cur_lnlike > best_lnlike {
+                        best_lnlike = cur_lnlike;
+                        best_sol = incr_1122;
+                    }
+                    cur_sol_idx += 1;
+                    if cur_sol_idx >= sol_end_idx { break; }
+                }
+            }
+            freq11 += best_sol;
+        } else if prod_1122 == 0.0 && prod_1221 == 0.0 {
+            return None;
+        }
+        Some(Freqs { freq1x, freq2x, freqx1, freqx2, freq11 })
+    }
+
+    /// From 0.4.0 on `em_phase_hethet` computes its four sums and hands them to
+    /// `em_phase_known`, which is the rest of the released body. On fresh tables of every
+    /// size the two forms must give the same bits.
+    #[test]
+    fn the_split_routine_gives_the_released_bits() {
+        let mut st = 0x9E3779B97F4A7C15u64;
+        let mut next = move || { st ^= st << 13; st ^= st >> 7; st ^= st << 17; st };
+        let bits = |f: Option<Freqs>| f.map(|f| [f.freq1x, f.freq2x, f.freqx1, f.freqx2, f.freq11].map(f64::to_bits));
+        let (mut with, mut without) = (0u32, 0u32);
+        for k in 0..400_000u32 {
+            // cells up to 3, 15, 255, 4,095 or a million, and tables with many empty cells
+            let top = [4u64, 16, 256, 4096, 1_000_001][(k % 5) as usize];
+            let mut c = [0u32; 9];
+            for x in c.iter_mut() { *x = if (k / 5) % 3 == 0 && next() % 3 == 0 { 0 } else { (next() % top) as u32 }; }
+            let (new, old) = (bits(em_phase_hethet(&c)), bits(em_phase_hethet_released(&c)));
+            assert_eq!(new, old, "table {c:?}");
+            if new.is_some() { with += 1 } else { without += 1 }
+        }
+        assert!(with > 300_000 && without > 100, "{with} {without}");
+    }
+}
