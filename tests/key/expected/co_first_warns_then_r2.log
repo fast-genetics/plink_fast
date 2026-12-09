@@ -1,0 +1,2 @@
+Warning: --clump-index-first has no effect when there is only one --clump file.
+Error: Invalid --clump-r2 parameter '2'.

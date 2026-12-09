@@ -102,6 +102,18 @@ fn comma_list(params: &[String]) -> Vec<Vec<u8>> {
 /// is not ported.
 #[allow(clippy::neg_cmp_op_on_partial_ord)]
 pub fn parse_flags(flags: &HashMap<String, Vec<String>>) -> Result<Option<(ClumpOptions, Vec<String>)>, Stop> {
+    let mut notes: Vec<String> = Vec::new();
+    match parse_flags_noting(flags, &mut notes) {
+        Ok(Some(opts)) => Ok(Some((opts, notes))),
+        Ok(None) => Ok(None),
+        // a warning that main logged before it stopped stays in the log; what is refused here has one line
+        Err(stop) if stop.status == 5 => { notes.extend(stop.log); Err(Stop { status: 5, log: notes }) }
+        Err(stop) => Err(stop),
+    }
+}
+
+#[allow(clippy::neg_cmp_op_on_partial_ord)]
+fn parse_flags_noting(flags: &HashMap<String, Vec<String>>, notes: &mut Vec<String>) -> Result<Option<ClumpOptions>, Stop> {
     let get = |k: &str| flags.get(k);
     let stop = |lines: Vec<String>| Stop { status: 5, log: lines };
     let more = |line: String| stop(vec![line, MORE.to_string()]);
@@ -112,7 +124,6 @@ pub fn parse_flags(flags: &HashMap<String, Vec<String>>) -> Result<Option<(Clump
     };
     let zero = |k: &str, n: usize| -> Result<(), Stop> { if n > 0 { Err(more(format!("Error: --{k} doesn't accept parameters."))) } else { Ok(()) } };
     let with_clump = |k: &str| stop(vec![format!("Error: --{k} must be used with --clump.")]);
-    let mut notes: Vec<String> = Vec::new();
     // 0: no --clump; 1: one file; 2: several, as main counts them
     let mut fname_ct = 0;
     if let Some(v) = get("clump") {
@@ -231,7 +242,7 @@ pub fn parse_flags(flags: &HashMap<String, Vec<String>>) -> Result<Option<(Clump
     }
     opts.params = parse_params(kb, p1, r2)?;
     if let Some(x) = p2 { opts.params.p2 = x; }
-    Ok(Some((opts, notes)))
+    Ok(Some(opts))
 }
 
 /// One file of `--clump`: its name as given, and its bytes or how opening or reading it

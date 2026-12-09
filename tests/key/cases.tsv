@@ -317,3 +317,6 @@ co_unsorted_annotate	! --bfile panel/co_unsorted --clump inputs/co_a.txt --clump
 co_unsorted_missing	! --bfile panel/co_unsorted --clump inputs/absent.txt --clump-p2 0.5
 co_no_bed	! --bfile panel/absent --clump inputs/co_a.txt,inputs/co_b.txt --clump-index-first
 co_bad_magic_two	! --bfile panel/badmagic --clump inputs/co_a.txt --clump-index-first --clump-p2 0.5
+co_first_warns_then_p2	--clump inputs/co_a.txt --clump-index-first --clump-p1 0.5 --clump-p2 0.2
+co_first_warns_then_replicate	--clump inputs/co_a.txt --clump-index-first --clump-replicate
+co_first_warns_then_r2	--clump inputs/co_a.txt --clump-index-first --clump-r2 2
