@@ -1,0 +1,390 @@
+name	kind	args
+t_files_comma	plink	--bfile d/syn --clump d/s1.txt,d/s2.txt --clump-p1 1e-4
+t_files_space	plink	--bfile d/syn --clump d/s1.txt d/s2.txt --clump-p1 1e-4
+t_files_three	plink	--bfile d/syn --clump d/s1.txt d/s2.txt d/s4.txt --clump-p1 1e-3 --clump-p2 0.05
+t_files_comma_space	plink	--bfile d/syn --clump d/s1.txt, d/s2.txt --clump-p1 1e-4
+t_files_same_twice	plink	--bfile d/syn --clump d/s1.txt d/s1.txt --clump-p1 1e-4
+t_files_same_twice_verbose	plink	--bfile d/syn --clump d/s1.txt,d/s1.txt --clump-verbose --clump-p1 1e-4
+t_p2_only	plink	--bfile d/syn --clump d/s1.txt --clump-p2 0.05
+t_p2_eq_p1	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.001 --clump-p2 0.001
+t_p2_below_p1	plink	--bfile d/syn --clump d/s1.txt --clump-p1 1 --clump-p2 0.05
+t_p2_before_p1	plink	--bfile d/syn --clump d/s1.txt --clump-p2 0.2 --clump-p1 0.01
+t_p2_gt1	plink	--bfile d/syn --clump d/s1.txt --clump-p2 1.5
+t_p2_one	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.5 --clump-p2 1 --clump-r2 0.3
+t_p2_default_below_p1	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.05
+t_p2_text	plink	--bfile d/syn --clump d/s1.txt --clump-p2 abc
+t_field_pval	plink	--bfile d/syn --clump d/s2.txt --clump-field PVAL
+t_field_two	plink	--bfile d/syn --clump d/s2.txt --clump-field PVAL P
+t_field_two_rev	plink	--bfile d/syn --clump d/s2.txt --clump-field P PVAL
+t_field_comma_one_name	plink	--bfile d/syn --clump d/s2.txt --clump-field P,PVAL
+t_field_missing	plink	--bfile d/syn --clump d/s1.txt --clump-field PVAL
+t_field_across_files	plink	--bfile d/syn --clump d/s1.txt d/s1r.txt --clump-field PVAL P --clump-snp-field ID SNP
+t_snpfield_id	plink	--bfile d/syn --clump d/s3.txt --clump-snp-field ID
+t_snpfield_pref	plink	--bfile d/syn --clump d/s5.txt --clump-snp-field SNP MARKER --clump-field P_BOLT P
+t_snpfield_pref_rev	plink	--bfile d/syn --clump d/s5.txt --clump-snp-field MARKER SNP --clump-field P P_BOLT --clump-p1 0.01
+t_snpfield_missing	plink	--bfile d/syn --clump d/s1.txt --clump-snp-field RSID
+t_field_dup_with_snp	plink	--bfile d/syn --clump d/s1.txt --clump-snp-field SNP --clump-field SNP
+t_annot_dup_field	plink	--bfile d/syn --clump d/s1.txt --clump-verbose --clump-annotate P
+t_index_first_one_file	plink	--bfile d/syn --clump d/s1.txt --clump-index-first
+t_index_first	plink	--bfile d/syn --clump d/s1.txt d/s2.txt --clump-index-first --clump-p1 1e-3
+t_index_first_verbose	plink	--bfile d/syn --clump d/s2.txt d/s1.txt --clump-index-first --clump-verbose --clump-field P
+t_replicate	plink	--bfile d/syn --clump d/s1.txt d/s1r.txt --clump-field P PVAL --clump-snp-field SNP ID --clump-replicate --clump-p1 1e-3
+t_replicate_one_file	plink	--bfile d/syn --clump d/s1.txt --clump-replicate
+t_replicate_best	plink	--bfile d/syn --clump d/s1.txt d/s2.txt --clump-index-first --clump-best --clump-replicate
+t_overlap	plink	--bfile d/syn --clump d/s1.txt --clump-allow-overlap --clump-p1 0.01 --clump-r2 0.2
+t_overlap_verbose	plink	--bfile d/syn --clump d/s1.txt --clump-allow-overlap --clump-verbose --clump-p1 0.001 --clump-r2 0.3
+t_overlap_best	plink	--bfile d/syn --clump d/s1.txt --clump-allow-overlap --clump-best --clump-p1 0.001
+t_verbose	plink	--bfile d/syn --clump d/s1.txt --clump-verbose
+t_verbose_missing_top	plink	--bfile d/syn --clump d/s3.txt --clump-verbose --clump-p1 1e-3
+t_missing_top_plain	plink	--bfile d/syn --clump d/s3.txt --clump-p1 1e-3
+t_best	plink	--bfile d/syn --clump d/s1.txt --clump-best
+t_best_two_files_no_first	plink	--bfile d/syn --clump d/s1.txt d/s2.txt --clump-best
+t_best_three_files	plink	--bfile d/syn --clump d/s1.txt d/s2.txt d/s4.txt --clump-best --clump-index-first
+t_best_annot	plink	--bfile d/syn --clump d/s1.txt --clump-best --clump-annotate BETA,A1
+t_best_annot_two	plink	--bfile d/syn --clump d/s2.txt d/s1.txt --clump-best --clump-index-first --clump-annotate BETA --clump-field P
+t_annot_no_verbose	plink	--bfile d/syn --clump d/s1.txt --clump-annotate BETA
+t_annot_space	plink	--bfile d/syn --clump d/s1.txt --clump-verbose --clump-annotate BETA SE A1
+t_annot_comma	plink	--bfile d/syn --clump d/s1.txt --clump-verbose --clump-annotate BETA,SE,A1
+t_annot_missing_one_of_two	plink	--bfile d/syn --clump d/s1.txt d/s2.txt --clump-verbose --clump-annotate BETA NOTE
+t_annot_text	plink	--bfile d/syn --clump d/s3.txt --clump-verbose --clump-annotate TAG A1 --clump-p1 1e-3
+t_verbose_best_annot	plink	--bfile d/syn --clump d/s1.txt --clump-verbose --clump-best --clump-annotate SE
+t_ties_zero	plink	--bfile d/syn --clump d/s4.txt --clump-p1 1e-4 --clump-p2 0.01 --clump-verbose
+t_ties_zero_overlap	plink	--bfile d/syn --clump d/s4.txt --clump-allow-overlap --clump-best
+t_crlf	plink	--bfile d/syn --clump d/s3crlf.txt d/s1.txt --clump-verbose --clump-p1 1e-3
+t_kb_large	plink	--bfile d/syn --clump d/s1.txt d/s1r.txt --clump-snp-field SNP ID --clump-field P PVAL --clump-kb 5000 --clump-r2 0.05
+t_r2_zero	plink	--bfile d/syn --clump d/s1.txt --clump-r2 0 --clump-kb 50 --clump-verbose
+t_weak	plink	--bfile d/syn --clump d/weak.txt d/s1r.txt --clump-snp-field SNP ID --clump-field P PVAL --clump-index-first
+t_weak_verbose	plink	--bfile d/syn --clump d/weak.txt --clump-verbose
+t_onlyhdr_with	plink	--bfile d/syn --clump d/s1.txt,d/onlyhdr.txt --clump-p2 0.05
+e_neg	plink	--bfile d/syn --clump d/s1.txt d/neg.txt --clump-verbose
+e_gt1	plink	--bfile d/syn --clump d/gt1.txt --clump-p1 0.5 --clump-p2 0.6 --clump-best
+e_gt1_b	plink	--bfile d/syn --clump d/s1.txt d/gt1.txt --clump-p2 0.06
+e_empty	plink	--bfile d/syn --clump d/s1.txt d/empty.txt --clump-p2 0.05
+e_nop	plink	--bfile d/syn --clump d/nop.txt --clump-field P PVAL
+e_dupcol	plink	--bfile d/syn --clump d/s1.txt d/dupcol.txt --clump-verbose
+e_nofile	plink	--bfile d/syn --clump d/s1.txt d/nothere.txt --clump-verbose
+e_dup_bim	plink	--bfile d/syndup --clump d/s1.txt --clump-verbose
+e_twice_flag	plink	--bfile d/syn --clump d/s1.txt --clump-verbose --clump-verbose
+e_verbose_arg	plink	--bfile d/syn --clump d/s1.txt --clump-verbose yes
+e_field_noarg	plink	--bfile d/syn --clump d/s1.txt --clump-field
+e_best_without_clump	plink	--bfile d/syn --clump-best --r2
+r_gz_opts	plink	--bfile d/syn --clump d/s1.txt.gz --clump-verbose
+r_range	plink	--bfile d/syn --clump d/s1.txt --clump-range d/ranges.txt
+r_range_border	plink	--bfile d/syn --clump d/s1.txt --clump-verbose --clump-range d/ranges.txt --clump-range-border 20
+t_annot_absent	plink	--bfile d/syn --clump d/s1.txt --clump-verbose --clump-annotate NOTHERE
+t_annot_absent_two	plink	--bfile d/syn --clump d/s1.txt --clump-best --clump-annotate NOTHERE,BETA
+t_eur_verbose_annot	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-verbose --clump-annotate FUNC BETA --clump-p1 1e-3 --clump-r2 0.2
+t_eur_best	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-best --clump-annotate A2 --clump-p1 1e-3 --clump-r2 0.1
+t_eur_replicate	plink	--bfile d/eur9 --clump d/eur9_t1.txt,d/eur9_t2.txt --clump-replicate --clump-p1 0.01 --clump-p2 0.2 --clump-r2 0.1
+x000_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.001 --clump-r2 0.5 --clump-kb 250 --clump-p2 0.2
+x001_syn	plink	--bfile d/syn --clump d/s1r.txt,d/s4.txt,d/s5.txt --clump-p1 0.01 --clump-kb 250 --clump-field P PVAL P_BOLT --clump-snp-field ID MARKER SNP
+x002_syn	plink	--bfile d/syn --clump d/s2.txt --clump-r2 0.5 --clump-snp-field SNP
+x003_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.001 --clump-r2 0.5 --clump-index-first
+x004_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt d/eur9_t1.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-replicate
+x005_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.0001 --clump-r2 0.1 --clump-kb 250 --clump-allow-overlap
+x006_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.001 --clump-r2 0.1 --clump-verbose
+x007_syn	plink	--bfile d/syn --clump d/s1.txt d/s4.txt d/s3.txt --clump-r2 0.05
+x008_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt
+x009_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-p1 5e-08 --clump-replicate --clump-allow-overlap
+x010_syn	plink	--bfile d/syn --clump d/s2.txt --clump-kb 25 --clump-snp-field SNP
+x011_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.0001 --clump-kb 500 --clump-allow-overlap
+x012_syn	plink	--bfile d/syn --clump d/s5.txt --clump-allow-overlap --clump-verbose --clump-best
+x013_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 0.0001 --clump-r2 0.1 --clump-snp-field SNP --clump-allow-overlap
+x014_syn	plink	--bfile d/syn --clump d/s2.txt --clump-r2 0.8 --clump-field PVAL P --clump-best
+x015_syn	plink	--bfile d/syn --clump d/s1.txt,d/s2.txt,d/s4.txt --clump-p1 0.01 --clump-r2 0.2 --clump-field PVAL P --clump-snp-field SNP
+x016_syn	plink	--bfile d/syn --clump d/s5.txt --clump-kb 25
+x017_syn	plink	--bfile d/syn --clump d/s1r.txt,d/s1.txt --clump-p1 0.001 --clump-p2 0.001 --clump-field P PVAL --clump-snp-field SNP ID
+x018_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.05 --clump-verbose --clump-best
+x019_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.05 --clump-r2 0.1 --clump-index-first --clump-allow-overlap
+x020_syn	plink	--bfile d/syn --clump d/s3.txt,d/s1.txt,d/s4.txt --clump-r2 0.1 --clump-snp-field SNP ID --clump-allow-overlap
+x021_syn	plink	--bfile d/syn --clump d/s3.txt d/s4.txt d/s1.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-snp-field ID SNP --clump-index-first --clump-verbose
+x022_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.0001 --clump-r2 0.1 --clump-p2 0.2 --clump-index-first --clump-verbose
+x023_syn	plink	--bfile d/syn --clump d/s1.txt d/s4.txt d/s1r.txt --clump-p1 0.0001 --clump-r2 0.2 --clump-p2 0.05 --clump-field PVAL P --clump-snp-field SNP ID
+x024_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt,d/eur9_t2.txt --clump-p1 0.01
+x025_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.01 --clump-snp-field MARKER SNP --clump-allow-overlap
+x026_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-r2 0.5 --clump-p2 1
+x027_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt d/eur16_t1.txt
+x028_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt,d/eur16_t1.txt --clump-p1 5e-08 --clump-field P --clump-snp-field SNP --clump-replicate --clump-allow-overlap --clump-verbose
+x029_syn	plink	--bfile d/syn --clump d/s3.txt,d/s2.txt --clump-snp-field ID SNP --clump-index-first --clump-allow-overlap --clump-verbose --clump-best
+x030_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.01 --clump-r2 0.1 --clump-kb 2000 --clump-p2 0.2 --clump-field P PVAL
+x031_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt,d/eur16_t2.txt --clump-p1 0.05 --clump-field P --clump-index-first --clump-replicate --clump-allow-overlap --clump-best
+x032_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 5e-08 --clump-snp-field SNP
+x033_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.001 --clump-r2 0.05 --clump-kb 250 --clump-p2 0.05 --clump-field P P_BOLT --clump-allow-overlap --clump-best
+x034_syn	plink	--bfile d/syn --clump d/s1r.txt d/s4.txt --clump-p1 5e-08 --clump-kb 500 --clump-p2 0.2 --clump-field PVAL P --clump-snp-field ID SNP --clump-index-first --clump-replicate
+x035_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt,d/eur16_t1.txt --clump-p1 0.01 --clump-p2 0.05 --clump-field P --clump-replicate
+x036_syn	plink	--bfile d/syn --clump d/s3.txt,d/s4.txt --clump-p1 0.05 --clump-index-first --clump-allow-overlap --clump-best
+x037_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-p2 0.2 --clump-snp-field MARKER SNP --clump-index-first
+x038_syn	plink	--bfile d/syn --clump d/s1.txt d/s2.txt d/s4.txt --clump-p1 0.05 --clump-kb 25 --clump-field P PVAL --clump-snp-field SNP --clump-allow-overlap
+x039_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt d/eur9_t1.txt --clump-r2 0.8 --clump-field P --clump-index-first --clump-allow-overlap
+x040_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.0001 --clump-field P --clump-snp-field SNP --clump-index-first --clump-allow-overlap --clump-verbose --clump-best
+x041_syn	plink	--bfile d/syn --clump d/s3.txt --clump-allow-overlap --clump-verbose --clump-annotate TAG A1
+x042_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-r2 0.5 --clump-kb 500 --clump-field P --clump-index-first --clump-verbose
+x043_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.05 --clump-kb 250 --clump-field P --clump-index-first --clump-verbose --clump-annotate CHR,A1
+x044_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.01 --clump-r2 0.8 --clump-p2 0.05 --clump-field P
+x045_syn	plink	--bfile d/syn --clump d/s2.txt,d/s4.txt --clump-p1 0.05 --clump-field P PVAL --clump-snp-field SNP --clump-index-first --clump-replicate --clump-allow-overlap --clump-verbose
+x046_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-field P --clump-index-first --clump-verbose --clump-annotate FUNC
+x047_syn	plink	--bfile d/syn --clump d/s3.txt,d/s1r.txt --clump-p1 0.001 --clump-r2 0.5 --clump-p2 1 --clump-field PVAL P --clump-snp-field SNP ID --clump-index-first --clump-replicate --clump-best
+x048_syn	plink	--bfile d/syn --clump d/s1r.txt d/s1.txt --clump-p2 0.2 --clump-field P PVAL --clump-snp-field ID SNP --clump-index-first
+x049_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p2 0.05 --clump-field P --clump-allow-overlap
+x050_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.01 --clump-kb 100 --clump-p2 1
+x051_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-index-first --clump-best --clump-annotate NOTE,PVAL
+x052_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.05 --clump-kb 500 --clump-field P --clump-snp-field SNP --clump-allow-overlap --clump-verbose --clump-annotate CHR A1 BP
+x053_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-p2 0.2 --clump-field PVAL --clump-snp-field ID --clump-best
+x054_syn	plink	--bfile d/syn --clump d/s4.txt d/s1.txt --clump-p1 0.001 --clump-r2 0.05 --clump-field P --clump-index-first --clump-replicate
+x055_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.05 --clump-r2 0.2 --clump-p2 0.2 --clump-field P --clump-snp-field SNP --clump-index-first --clump-verbose --clump-best
+x056_syn	plink	--bfile d/syn --clump d/s2.txt d/s1.txt --clump-p1 5e-08 --clump-kb 500 --clump-replicate
+x057_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.0001 --clump-p2 0.2 --clump-field P --clump-snp-field SNP ID --clump-index-first --clump-allow-overlap
+x058_syn	plink	--bfile d/syn --clump d/s3.txt,d/s1r.txt --clump-p1 0.001 --clump-p2 0.01 --clump-field PVAL P --clump-snp-field SNP ID --clump-replicate --clump-verbose --clump-annotate A1
+x059_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.0001 --clump-kb 500 --clump-p2 0.01 --clump-field P --clump-index-first --clump-best
+x060_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.001 --clump-allow-overlap
+x061_syn	plink	--bfile d/syn --clump d/s3.txt,d/s1.txt,d/s2.txt --clump-kb 250 --clump-p2 0.05 --clump-field P PVAL --clump-allow-overlap
+x062_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-kb 2000 --clump-p2 0.05 --clump-allow-overlap
+x063_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 0.01 --clump-r2 0.05 --clump-field PVAL --clump-snp-field ID
+x064_syn	plink	--bfile d/syn --clump d/s2.txt,d/s3.txt --clump-p1 0.01 --clump-r2 0.2 --clump-kb 2000 --clump-p2 0.01 --clump-index-first --clump-replicate --clump-verbose --clump-best
+x065_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.001 --clump-kb 250 --clump-p2 0.01 --clump-field P --clump-index-first --clump-best
+x066_syn	plink	--bfile d/syn --clump d/s3.txt d/s5.txt --clump-p1 5e-08 --clump-r2 0.1 --clump-p2 0.001 --clump-allow-overlap
+x067_syn	plink	--bfile d/syn --clump d/s2.txt,d/s1r.txt --clump-p1 0.0001 --clump-kb 2000 --clump-field PVAL P --clump-snp-field SNP ID --clump-allow-overlap
+x068_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.05 --clump-r2 0.5 --clump-index-first
+x069_syn	plink	--bfile d/syn --clump d/s1.txt,d/s2.txt,d/s5.txt --clump-r2 0.2 --clump-kb 500 --clump-p2 0.2 --clump-field P_BOLT PVAL P --clump-index-first --clump-verbose
+x070_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.01 --clump-p2 1 --clump-snp-field SNP --clump-index-first --clump-verbose
+x071_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt,d/eur9_t2.txt --clump-p1 5e-08 --clump-kb 2000 --clump-allow-overlap
+x072_syn	plink	--bfile d/syn --clump d/s1r.txt d/s2.txt d/s4.txt --clump-p1 0.01 --clump-field PVAL P --clump-snp-field SNP ID --clump-replicate --clump-verbose
+x073_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.0001 --clump-r2 0.05 --clump-p2 0.05 --clump-field P P_BOLT --clump-snp-field MARKER SNP --clump-verbose
+x074_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 5e-08 --clump-r2 0.2 --clump-field P PVAL --clump-allow-overlap --clump-best
+x075_syn	plink	--bfile d/syn --clump d/s3.txt d/s2.txt d/s1r.txt --clump-r2 0.5 --clump-field PVAL P --clump-snp-field ID SNP --clump-replicate
+x076_syn	plink	--bfile d/syn --clump d/s1.txt,d/s1r.txt,d/s4.txt --clump-p1 5e-08 --clump-p2 1 --clump-field PVAL P --clump-snp-field SNP ID --clump-replicate
+x077_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 0.001 --clump-r2 0.5 --clump-kb 250 --clump-p2 0.2 --clump-field PVAL --clump-snp-field ID --clump-index-first --clump-verbose
+x078_syn	plink	--bfile d/syn --clump d/s1.txt d/s5.txt --clump-p1 0.0001 --clump-r2 0.5 --clump-replicate
+x079_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.01 --clump-r2 0.2 --clump-field P --clump-snp-field SNP --clump-index-first --clump-allow-overlap
+x080_syn	plink	--bfile d/syn --clump d/s5.txt d/s3.txt d/s2.txt --clump-p1 0.0001 --clump-r2 0.05 --clump-p2 1 --clump-index-first
+x081_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt d/eur16_t1.txt --clump-r2 0.2 --clump-kb 250 --clump-field P --clump-index-first --clump-allow-overlap --clump-best
+x082_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.01 --clump-field P --clump-snp-field ID SNP --clump-index-first
+x083_syn	plink	--bfile d/syn --clump d/s4.txt,d/s1r.txt --clump-p1 0.001 --clump-r2 0.05 --clump-field PVAL P --clump-snp-field ID SNP --clump-index-first --clump-allow-overlap
+x084_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 5e-08 --clump-r2 0.1 --clump-kb 250 --clump-index-first --clump-verbose
+x085_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-kb 250 --clump-field P
+x086_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt,d/eur16_t1.txt --clump-p1 0.01 --clump-kb 2000 --clump-snp-field SNP
+x087_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.01 --clump-r2 0.1 --clump-p2 0.01 --clump-snp-field SNP --clump-index-first --clump-verbose --clump-best --clump-annotate FUNC CHR
+x088_syn	plink	--bfile d/syn --clump d/s1.txt,d/s2.txt --clump-field PVAL P --clump-snp-field SNP --clump-verbose --clump-annotate BETA
+x089_syn	plink	--bfile d/syn --clump d/s1.txt,d/s3.txt,d/s5.txt --clump-p1 0.001 --clump-r2 0.05 --clump-field P_BOLT P --clump-verbose
+x090_syn	plink	--bfile d/syn --clump d/s1.txt,d/s3.txt --clump-p1 0.0001 --clump-r2 0.1 --clump-snp-field SNP ID
+x091_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.05 --clump-kb 2000 --clump-field P --clump-snp-field SNP --clump-index-first
+x092_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt d/eur9_t1.txt --clump-p1 0.001 --clump-snp-field SNP --clump-verbose
+x093_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt d/eur16_t1.txt --clump-p1 5e-08 --clump-r2 0.1 --clump-snp-field SNP --clump-index-first --clump-replicate --clump-allow-overlap
+x094_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.01 --clump-r2 0.05 --clump-kb 250 --clump-field P --clump-allow-overlap
+x095_syn	plink	--bfile d/syn --clump d/s1.txt --clump-kb 100 --clump-p2 0.05 --clump-field P --clump-verbose --clump-annotate SE,BETA,CHR
+x096_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt,d/eur16_t2.txt --clump-index-first --clump-replicate --clump-allow-overlap
+x097_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt,d/eur9_t2.txt --clump-p1 0.05 --clump-r2 0.2 --clump-kb 100 --clump-snp-field SNP --clump-replicate --clump-verbose --clump-annotate A2
+x098_syn	plink	--bfile d/syn --clump d/s1.txt,d/s3.txt,d/s4.txt --clump-p1 0.0001 --clump-kb 25 --clump-replicate
+x099_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt d/eur9_t1.txt --clump-p1 5e-08 --clump-r2 0.2 --clump-kb 250 --clump-field P --clump-allow-overlap
+x100_syn	plink	--bfile d/syn --clump d/s3.txt,d/s5.txt --clump-p1 0.05 --clump-field P P_BOLT --clump-index-first --clump-replicate --clump-best
+x101_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 5e-08 --clump-kb 250 --clump-field P --clump-snp-field SNP --clump-allow-overlap
+x102_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.01 --clump-r2 0.1 --clump-index-first --clump-verbose
+x103_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt,d/eur9_t2.txt --clump-p1 0.05 --clump-index-first --clump-allow-overlap --clump-verbose
+x104_syn	plink	--bfile d/syn --clump d/s4.txt,d/s1.txt --clump-p1 0.0001 --clump-r2 0.5 --clump-p2 1
+x105_syn	plink	--bfile d/syn --clump d/s1r.txt d/s5.txt --clump-r2 0.8 --clump-kb 250 --clump-field P P_BOLT PVAL --clump-snp-field SNP ID MARKER --clump-index-first --clump-replicate --clump-allow-overlap
+x106_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.01 --clump-field P PVAL
+x107_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.0001 --clump-field P P_BOLT --clump-snp-field MARKER SNP --clump-verbose
+x108_syn	plink	--bfile d/syn --clump d/s2.txt d/s1.txt d/s4.txt --clump-p1 0.01 --clump-index-first
+x109_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.001 --clump-kb 500
+x110_syn	plink	--bfile d/syn --clump d/s1.txt,d/s5.txt --clump-p1 0.0001 --clump-r2 0.2 --clump-kb 2000 --clump-snp-field SNP MARKER --clump-index-first --clump-replicate --clump-verbose
+x111_syn	plink	--bfile d/syn --clump d/s5.txt,d/s1.txt,d/s3.txt --clump-p1 5e-08 --clump-kb 25 --clump-index-first --clump-allow-overlap --clump-verbose
+x112_syn	plink	--bfile d/syn --clump d/s3.txt --clump-r2 0.5 --clump-allow-overlap
+x113_syn	plink	--bfile d/syn --clump d/s4.txt --clump-kb 25 --clump-verbose
+x114_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 0.001 --clump-r2 0.1 --clump-snp-field SNP --clump-index-first --clump-replicate --clump-allow-overlap
+x115_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.05 --clump-snp-field SNP --clump-index-first --clump-allow-overlap --clump-verbose
+x116_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.05 --clump-r2 0.05 --clump-p2 1 --clump-snp-field SNP --clump-index-first --clump-verbose
+x117_syn	plink	--bfile d/syn --clump d/s3.txt d/s4.txt d/s1.txt --clump-r2 0.8 --clump-kb 500 --clump-replicate
+x118_syn	plink	--bfile d/syn --clump d/s4.txt d/s3.txt --clump-p1 0.01 --clump-r2 0.8 --clump-kb 2000 --clump-field P --clump-index-first --clump-best
+x119_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.01
+x120_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt d/eur9_t1.txt --clump-p1 0.05 --clump-kb 2000 --clump-index-first --clump-allow-overlap
+x121_syn	plink	--bfile d/syn --clump d/s5.txt d/s4.txt d/s2.txt --clump-p1 0.001 --clump-r2 0.1 --clump-replicate --clump-verbose
+x122_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 5e-08 --clump-r2 0.1 --clump-field P --clump-allow-overlap --clump-verbose
+x123_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.05 --clump-r2 0.2 --clump-kb 250 --clump-p2 1
+x124_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.0001 --clump-field P --clump-allow-overlap
+x125_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 5e-08 --clump-r2 0.1 --clump-kb 250
+x126_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.01 --clump-r2 0.8
+x127_syn	plink	--bfile d/syn --clump d/s3.txt,d/s2.txt,d/s1r.txt --clump-p1 0.05 --clump-kb 2000 --clump-field P PVAL --clump-snp-field SNP ID --clump-replicate --clump-allow-overlap --clump-verbose
+x128_syn	plink	--bfile d/syn --clump d/s4.txt,d/s1.txt,d/s5.txt --clump-p1 0.01 --clump-r2 0.8 --clump-snp-field SNP MARKER --clump-index-first
+x129_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-field P --clump-snp-field SNP --clump-allow-overlap
+x130_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-kb 250 --clump-field PVAL --clump-snp-field ID
+x131_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-r2 0.1
+x132_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-r2 0.05 --clump-kb 250 --clump-snp-field SNP
+x133_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt d/eur16_t1.txt --clump-p1 0.01 --clump-r2 0.5 --clump-replicate --clump-allow-overlap
+x134_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt d/eur9_t1.txt --clump-r2 0.5 --clump-replicate --clump-allow-overlap
+x135_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.01 --clump-r2 0.8 --clump-snp-field SNP --clump-index-first
+x136_syn	plink	--bfile d/syn --clump d/s4.txt,d/s3.txt --clump-p1 0.01 --clump-r2 0.05 --clump-kb 100 --clump-p2 0.01 --clump-field P --clump-index-first --clump-allow-overlap
+x137_syn	plink	--bfile d/syn --clump d/s4.txt,d/s3.txt,d/s2.txt --clump-p1 5e-08 --clump-r2 0.05 --clump-field PVAL P --clump-snp-field SNP ID --clump-index-first --clump-verbose
+x138_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.001 --clump-r2 0.1 --clump-p2 1 --clump-snp-field SNP --clump-index-first --clump-allow-overlap
+x139_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 0.05 --clump-field PVAL --clump-snp-field ID --clump-verbose --clump-best
+x140_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 5e-08 --clump-kb 100 --clump-p2 0.001 --clump-field PVAL --clump-snp-field ID
+x141_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.0001 --clump-r2 0.5 --clump-field P_BOLT P --clump-allow-overlap
+x142_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.05 --clump-r2 0.5 --clump-field P --clump-index-first --clump-best
+x143_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt d/eur9_t2.txt --clump-p1 0.0001 --clump-r2 0.1
+x144_syn	plink	--bfile d/syn --clump d/s2.txt d/s3.txt d/s4.txt --clump-p1 0.001 --clump-r2 0.2 --clump-kb 250 --clump-index-first --clump-replicate
+x145_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.05 --clump-p2 0.05 --clump-field P
+x146_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.05 --clump-p2 0.05 --clump-index-first --clump-verbose --clump-best
+x147_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.001 --clump-r2 0.8 --clump-p2 0.001 --clump-snp-field SNP --clump-allow-overlap --clump-verbose
+x148_syn	plink	--bfile d/syn --clump d/s2.txt,d/s1.txt,d/s3.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-index-first
+x149_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt,d/eur9_t2.txt --clump-p1 5e-08 --clump-snp-field SNP --clump-index-first
+x150_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.001 --clump-kb 250 --clump-p2 1 --clump-field P PVAL --clump-verbose --clump-best
+x151_syn	plink	--bfile d/syn --clump d/s3.txt d/s5.txt d/s2.txt --clump-p1 0.01 --clump-r2 0.2 --clump-kb 250 --clump-index-first
+x152_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 5e-08 --clump-r2 0.8 --clump-best
+x153_syn	plink	--bfile d/syn --clump d/s3.txt,d/s2.txt,d/s1r.txt --clump-p1 0.0001 --clump-p2 0.2 --clump-field P PVAL --clump-snp-field ID SNP --clump-replicate --clump-allow-overlap
+x154_syn	plink	--bfile d/syn --clump d/s3.txt,d/s2.txt,d/s1.txt --clump-p1 0.0001 --clump-p2 0.001
+x155_syn	plink	--bfile d/syn --clump d/s1.txt,d/s2.txt,d/s3.txt --clump-p1 0.01
+x156_syn	plink	--bfile d/syn --clump d/s1r.txt,d/s3.txt --clump-p1 0.01 --clump-kb 2000 --clump-field P PVAL --clump-snp-field ID SNP --clump-verbose --clump-annotate A1
+x157_syn	plink	--bfile d/syn --clump d/s2.txt,d/s5.txt --clump-p1 5e-08 --clump-kb 250 --clump-p2 0.001 --clump-snp-field MARKER SNP --clump-replicate --clump-allow-overlap
+x158_syn	plink	--bfile d/syn --clump d/s3.txt d/s1.txt --clump-p1 0.0001 --clump-r2 0.05 --clump-field P --clump-allow-overlap --clump-verbose
+x159_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-p1 0.05 --clump-r2 0.2 --clump-kb 2000 --clump-p2 0.05 --clump-field P --clump-index-first
+x160_syn	plink	--bfile d/syn --clump d/s1r.txt d/s4.txt --clump-p1 0.01 --clump-r2 0.1 --clump-kb 500 --clump-p2 0.2 --clump-field P PVAL --clump-snp-field SNP ID
+x161_syn	plink	--bfile d/syn --clump d/s1.txt --clump-snp-field SNP --clump-index-first --clump-allow-overlap --clump-best --clump-annotate CHR SE
+x162_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.001 --clump-p2 1 --clump-allow-overlap
+x163_syn	plink	--bfile d/syn --clump d/s1r.txt,d/s3.txt --clump-p1 0.001 --clump-r2 0.05 --clump-kb 500 --clump-field PVAL P --clump-snp-field SNP ID
+x164_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 5e-08 --clump-r2 0.8 --clump-kb 500 --clump-snp-field SNP --clump-verbose --clump-best
+x165_syn	plink	--bfile d/syn --clump d/s1.txt,d/s5.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-p2 1 --clump-field P_BOLT P --clump-replicate --clump-verbose
+x166_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-p2 0.01 --clump-field P --clump-snp-field SNP --clump-index-first --clump-allow-overlap --clump-best
+x167_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.01
+x168_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.0001 --clump-p2 0.001 --clump-best --clump-annotate A1
+x169_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt,d/eur16_t1.txt --clump-kb 25 --clump-p2 1 --clump-index-first --clump-verbose
+x170_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.001 --clump-index-first --clump-allow-overlap
+x171_syn	plink	--bfile d/syn --clump d/s5.txt d/s1r.txt --clump-p1 0.001 --clump-kb 100 --clump-p2 1 --clump-field PVAL P_BOLT P --clump-snp-field SNP MARKER ID --clump-replicate
+x172_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt,d/eur9_t2.txt --clump-p1 5e-08 --clump-p2 0.01 --clump-field P --clump-replicate
+x173_syn	plink	--bfile d/syn --clump d/s2.txt d/s1.txt d/s1r.txt --clump-p1 0.001 --clump-kb 100 --clump-field P PVAL --clump-snp-field ID SNP --clump-verbose
+x174_syn	plink	--bfile d/syn --clump d/s3.txt d/s1.txt --clump-p1 0.0001 --clump-p2 0.001 --clump-field P --clump-allow-overlap
+x175_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-r2 0.8 --clump-field PVAL --clump-snp-field ID
+x176_syn	plink	--bfile d/syn --clump d/s3.txt d/s4.txt d/s5.txt --clump-p1 0.01 --clump-r2 0.1 --clump-kb 250 --clump-p2 0.01 --clump-allow-overlap
+x177_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.05 --clump-p2 1 --clump-index-first --clump-allow-overlap --clump-best
+x178_syn	plink	--bfile d/syn --clump d/s4.txt d/s1.txt --clump-kb 250 --clump-field P --clump-snp-field SNP
+x179_syn	plink	--bfile d/syn --clump d/s3.txt,d/s1.txt --clump-p1 0.001 --clump-index-first --clump-verbose --clump-annotate A1
+x180_syn	plink	--bfile d/syn --clump d/s4.txt,d/s5.txt --clump-r2 0.2 --clump-p2 0.05 --clump-snp-field MARKER SNP --clump-allow-overlap
+x181_syn	plink	--bfile d/syn --clump d/s2.txt,d/s1r.txt --clump-p1 0.001 --clump-kb 250 --clump-p2 0.001 --clump-field PVAL P --clump-snp-field SNP ID --clump-index-first
+x182_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.0001
+x183_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.01 --clump-r2 0.05 --clump-kb 2000 --clump-snp-field SNP MARKER --clump-index-first --clump-allow-overlap
+x184_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-best
+x185_syn	plink	--bfile d/syn --clump d/s2.txt d/s4.txt d/s1r.txt --clump-p1 0.01 --clump-r2 0.1 --clump-kb 100 --clump-field PVAL P --clump-snp-field SNP ID --clump-index-first --clump-allow-overlap --clump-verbose
+x186_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-kb 250 --clump-allow-overlap --clump-verbose --clump-annotate BETA,A1,CHR
+x187_syn	plink	--bfile d/syn --clump d/s4.txt,d/s2.txt --clump-p1 5e-08 --clump-r2 0.2 --clump-kb 500
+x188_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 0.0001 --clump-verbose
+x189_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt,d/eur16_t1.txt --clump-kb 2000 --clump-snp-field SNP --clump-allow-overlap --clump-verbose
+x190_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt,d/eur16_t2.txt --clump-p1 0.001 --clump-kb 100 --clump-field P --clump-allow-overlap --clump-verbose --clump-annotate BP FUNC
+x191_syn	plink	--bfile d/syn --clump d/s4.txt d/s1r.txt --clump-p1 0.0001 --clump-r2 0.05 --clump-field PVAL P --clump-snp-field SNP ID --clump-index-first
+x192_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.05 --clump-snp-field SNP --clump-index-first --clump-allow-overlap --clump-best
+x193_syn	plink	--bfile d/syn --clump d/s4.txt d/s1r.txt d/s5.txt --clump-r2 0.1 --clump-p2 0.05 --clump-field P PVAL P_BOLT --clump-snp-field ID MARKER SNP --clump-index-first
+x194_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-kb 2000 --clump-allow-overlap
+x195_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.001 --clump-field P --clump-snp-field SNP --clump-verbose --clump-best --clump-annotate FUNC,BETA
+x196_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.01 --clump-r2 0.2 --clump-p2 0.01 --clump-snp-field SNP --clump-verbose --clump-best
+x197_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.01 --clump-r2 0.5 --clump-kb 500 --clump-index-first --clump-allow-overlap --clump-verbose
+x198_syn	plink	--bfile d/syn --clump d/s3.txt d/s1.txt --clump-p1 0.01 --clump-r2 0.05 --clump-index-first --clump-allow-overlap --clump-verbose
+x199_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.01 --clump-r2 0.5 --clump-verbose --clump-best
+x200_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.05 --clump-r2 0.1 --clump-p2 0.05 --clump-best
+x201_syn	plink	--bfile d/syn --clump d/s5.txt d/s3.txt --clump-p1 5e-08 --clump-kb 2000 --clump-field P P_BOLT --clump-index-first --clump-replicate --clump-verbose
+x202_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.01 --clump-r2 0.2 --clump-kb 2000 --clump-field P --clump-snp-field SNP --clump-index-first
+x203_syn	plink	--bfile d/syn --clump d/s1.txt d/s1r.txt --clump-p1 0.001 --clump-field PVAL P --clump-snp-field SNP ID --clump-index-first --clump-allow-overlap --clump-best
+x204_syn	plink	--bfile d/syn --clump d/s2.txt d/s5.txt d/s1.txt --clump-p1 0.0001 --clump-r2 0.5 --clump-index-first --clump-allow-overlap
+x205_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p2 0.01 --clump-snp-field MARKER SNP --clump-index-first --clump-verbose
+x206_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-r2 0.2 --clump-field P --clump-snp-field SNP --clump-index-first --clump-best
+x207_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-snp-field SNP --clump-index-first --clump-best --clump-annotate BP,BETA,CHR
+x208_syn	plink	--bfile d/syn --clump d/s5.txt d/s1r.txt --clump-p1 0.0001 --clump-field P PVAL P_BOLT --clump-snp-field SNP MARKER ID --clump-index-first
+x209_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.05 --clump-r2 0.1 --clump-kb 500 --clump-p2 0.2 --clump-field P --clump-allow-overlap --clump-verbose
+x210_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt d/eur9_t1.txt --clump-p1 0.001 --clump-field P --clump-snp-field SNP --clump-replicate
+x211_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 5e-08 --clump-kb 100 --clump-field P --clump-snp-field SNP --clump-best
+x212_syn	plink	--bfile d/syn --clump d/s2.txt d/s5.txt --clump-p1 0.01 --clump-r2 0.5 --clump-p2 0.05 --clump-replicate
+x213_syn	plink	--bfile d/syn --clump d/s1r.txt,d/s3.txt --clump-p2 0.05 --clump-field PVAL P --clump-snp-field SNP ID
+x214_syn	plink	--bfile d/syn --clump d/s1.txt,d/s1r.txt --clump-p1 0.001 --clump-field P PVAL --clump-snp-field ID SNP --clump-index-first
+x215_syn	plink	--bfile d/syn --clump d/s1.txt,d/s5.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-p2 1 --clump-field P_BOLT P --clump-snp-field MARKER SNP --clump-index-first --clump-replicate --clump-best
+x216_syn	plink	--bfile d/syn --clump d/s4.txt d/s1r.txt --clump-p1 5e-08 --clump-r2 0.8 --clump-p2 0.01 --clump-field PVAL P --clump-snp-field SNP ID
+x217_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.01 --clump-kb 25 --clump-snp-field MARKER SNP
+x218_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt d/eur9_t2.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-p2 0.001 --clump-index-first --clump-replicate --clump-verbose --clump-best --clump-annotate FUNC,A2,CHR
+x219_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-snp-field SNP --clump-best --clump-annotate FUNC CHR
+x220_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.05 --clump-kb 2000 --clump-index-first --clump-allow-overlap --clump-verbose
+x221_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-p1 0.0001 --clump-r2 0.05 --clump-p2 0.2 --clump-field P --clump-snp-field SNP --clump-replicate --clump-allow-overlap
+x222_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.05 --clump-r2 0.1 --clump-kb 2000
+x223_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt,d/eur16_t2.txt --clump-p1 0.05 --clump-r2 0.2 --clump-snp-field SNP
+x224_syn	plink	--bfile d/syn --clump d/s1.txt d/s1r.txt --clump-p1 0.0001 --clump-kb 500 --clump-field P PVAL --clump-snp-field SNP ID
+x225_syn	plink	--bfile d/syn --clump d/s2.txt d/s1.txt d/s3.txt --clump-p1 0.05 --clump-kb 500 --clump-verbose
+x226_syn	plink	--bfile d/syn --clump d/s1.txt,d/s1r.txt --clump-field PVAL P --clump-snp-field ID SNP --clump-replicate
+x227_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 0.05 --clump-kb 250 --clump-field P --clump-snp-field SNP --clump-index-first --clump-allow-overlap
+x228_syn	plink	--bfile d/syn --clump d/s4.txt,d/s1.txt --clump-p1 0.001 --clump-p2 0.05 --clump-field P
+x229_syn	plink	--bfile d/syn --clump d/s4.txt d/s1.txt --clump-p1 5e-08 --clump-r2 0.8 --clump-kb 2000 --clump-p2 0.01 --clump-snp-field SNP
+x230_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-index-first --clump-allow-overlap --clump-best
+x231_syn	plink	--bfile d/syn --clump d/s1r.txt,d/s2.txt --clump-p1 5e-08 --clump-r2 0.1 --clump-kb 2000 --clump-p2 0.05 --clump-field P PVAL --clump-snp-field ID SNP --clump-index-first --clump-replicate --clump-allow-overlap --clump-verbose --clump-best
+x232_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 5e-08 --clump-r2 0.05 --clump-kb 250 --clump-p2 0.01 --clump-field P --clump-verbose --clump-annotate FUNC
+x233_syn	plink	--bfile d/syn --clump d/s5.txt,d/s1.txt,d/s1r.txt --clump-p1 5e-08 --clump-field PVAL P P_BOLT --clump-snp-field ID SNP MARKER --clump-index-first --clump-allow-overlap
+x234_syn	plink	--bfile d/syn --clump d/s4.txt d/s2.txt --clump-p1 0.05 --clump-kb 500 --clump-p2 1 --clump-index-first --clump-replicate
+x235_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.001 --clump-kb 25 --clump-field P --clump-index-first --clump-allow-overlap
+x236_syn	plink	--bfile d/syn --clump d/s5.txt --clump-p1 0.05 --clump-r2 0.2 --clump-index-first
+x237_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.0001 --clump-r2 0.2 --clump-kb 100 --clump-p2 1 --clump-best
+x238_syn	plink	--bfile d/syn --clump d/s5.txt d/s1r.txt --clump-p1 0.0001 --clump-kb 500 --clump-field PVAL P P_BOLT --clump-snp-field ID MARKER SNP
+x239_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 0.01 --clump-r2 0.5 --clump-kb 250
+x240_syn	plink	--bfile d/syn --clump d/s1.txt d/s1r.txt d/s5.txt --clump-p1 5e-08 --clump-field PVAL P_BOLT P --clump-snp-field SNP ID MARKER --clump-replicate --clump-allow-overlap
+x241_syn	plink	--bfile d/syn --clump d/s1r.txt d/s4.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-kb 25 --clump-field P PVAL --clump-snp-field ID SNP --clump-allow-overlap
+x242_syn	plink	--bfile d/syn --clump d/s3.txt,d/s2.txt --clump-p1 0.001 --clump-p2 0.001 --clump-field PVAL P --clump-snp-field ID SNP --clump-replicate
+x243_syn	plink	--bfile d/syn --clump d/s2.txt --clump-r2 0.8 --clump-kb 250 --clump-index-first --clump-allow-overlap --clump-verbose --clump-best
+x244_syn	plink	--bfile d/syn --clump d/s4.txt d/s3.txt --clump-p1 0.01 --clump-r2 0.2 --clump-p2 0.2 --clump-allow-overlap --clump-verbose
+x245_eur9	plink	--bfile d/eur9 --clump d/eur9_t1.txt --clump-p1 0.05 --clump-kb 100 --clump-p2 0.05 --clump-verbose --clump-best --clump-annotate BETA,FUNC
+x246_syn	plink	--bfile d/syn --clump d/s1.txt,d/s1r.txt --clump-p1 5e-08 --clump-r2 0.05 --clump-p2 0.01 --clump-field P PVAL --clump-snp-field SNP ID --clump-allow-overlap
+x247_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 0.05 --clump-kb 250 --clump-p2 0.2 --clump-field PVAL --clump-snp-field ID --clump-best
+x248_syn	plink	--bfile d/syn --clump d/s1.txt d/s5.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-p2 0.01 --clump-snp-field MARKER SNP
+x249_syn	plink	--bfile d/syn --clump d/s1.txt --clump-p1 5e-08 --clump-r2 0.2 --clump-kb 250 --clump-field P --clump-verbose --clump-annotate A1 BP
+x250_syn	plink	--bfile d/syn --clump d/s1r.txt d/s5.txt d/s3.txt --clump-p1 0.01 --clump-field PVAL P P_BOLT --clump-snp-field SNP ID MARKER --clump-index-first --clump-verbose
+x251_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.001 --clump-r2 0.5 --clump-field P --clump-index-first --clump-allow-overlap --clump-verbose --clump-annotate BP
+x252_syn	plink	--bfile d/syn --clump d/s1.txt,d/s4.txt,d/s2.txt --clump-p1 0.001 --clump-kb 500 --clump-snp-field SNP --clump-allow-overlap
+x253_syn	plink	--bfile d/syn --clump d/s1.txt,d/s5.txt,d/s3.txt --clump-p1 0.01 --clump-r2 0.2 --clump-kb 25 --clump-field P_BOLT P --clump-allow-overlap --clump-verbose
+x254_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-p1 0.001 --clump-verbose
+x255_syn	plink	--bfile d/syn --clump d/s2.txt,d/s5.txt --clump-p1 0.01 --clump-p2 0.01 --clump-snp-field SNP MARKER --clump-allow-overlap --clump-verbose
+x256_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 0.0001 --clump-kb 250 --clump-field P --clump-index-first --clump-verbose --clump-annotate A1,ID
+x257_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.001 --clump-field P --clump-snp-field SNP --clump-index-first
+x258_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt d/eur16_t2.txt --clump-p1 0.001 --clump-r2 0.05 --clump-snp-field SNP
+x259_syn	plink	--bfile d/syn --clump d/s5.txt --clump-verbose --clump-annotate MARKER
+x260_syn	plink	--bfile d/syn --clump d/s3.txt --clump-p1 5e-08 --clump-p2 1 --clump-field P --clump-snp-field SNP ID --clump-index-first
+x261_syn	plink	--bfile d/syn --clump d/s1.txt,d/s5.txt --clump-p1 0.05
+x262_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 5e-08 --clump-r2 0.2 --clump-kb 100 --clump-verbose
+x263_syn	plink	--bfile d/syn --clump d/s3.txt --clump-field P --clump-snp-field ID SNP
+x264_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.01 --clump-r2 0.5 --clump-index-first
+x265_syn	plink	--bfile d/syn --clump d/s3.txt --clump-r2 0.2 --clump-kb 2000 --clump-allow-overlap --clump-best --clump-annotate TAG
+x266_syn	plink	--bfile d/syn --clump d/s3.txt,d/s5.txt --clump-r2 0.2 --clump-field P P_BOLT --clump-allow-overlap --clump-verbose
+x267_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt d/eur16_t1.txt --clump-p1 0.05 --clump-r2 0.8 --clump-field P --clump-index-first --clump-replicate --clump-allow-overlap
+x268_syn	plink	--bfile d/syn --clump d/s2.txt --clump-p1 0.001 --clump-r2 0.5
+x269_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.001 --clump-r2 0.8 --clump-kb 2000 --clump-p2 0.01 --clump-best
+x270_syn	plink	--bfile d/syn --clump d/s3.txt d/s4.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-index-first
+x271_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt --clump-p1 0.01 --clump-kb 25 --clump-best --clump-annotate A1,A2,BP
+x272_syn	plink	--bfile d/syn --clump d/s3.txt d/s4.txt --clump-p1 0.05 --clump-snp-field SNP ID --clump-replicate --clump-verbose
+x273_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.0001 --clump-r2 0.8 --clump-kb 250 --clump-snp-field SNP --clump-index-first --clump-allow-overlap --clump-verbose
+x274_syn	plink	--bfile d/syn --clump d/s2.txt,d/s1.txt --clump-p1 0.0001 --clump-kb 500 --clump-p2 0.2 --clump-replicate
+x275_syn	plink	--bfile d/syn --clump d/s3.txt,d/s2.txt --clump-p1 5e-08 --clump-r2 0.1 --clump-p2 1
+x276_syn	plink	--bfile d/syn --clump d/s3.txt d/s5.txt --clump-p1 5e-08 --clump-r2 0.2 --clump-snp-field ID SNP MARKER --clump-index-first
+x277_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.01 --clump-snp-field SNP
+x278_syn	plink	--bfile d/syn --clump d/s1.txt d/s3.txt d/s4.txt --clump-p1 0.01 --clump-r2 0.5 --clump-kb 25 --clump-index-first --clump-allow-overlap --clump-verbose
+x279_syn	plink	--bfile d/syn --clump d/s5.txt,d/s1.txt --clump-p1 0.05 --clump-r2 0.05 --clump-p2 0.05 --clump-index-first --clump-verbose
+x280_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.0001 --clump-r2 0.1 --clump-index-first --clump-verbose
+x281_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 0.05 --clump-kb 100 --clump-p2 0.05 --clump-field PVAL --clump-snp-field ID
+x282_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-p1 0.01 --clump-r2 0.1 --clump-kb 2000 --clump-best
+x283_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 0.05 --clump-replicate --clump-allow-overlap
+x284_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.001 --clump-r2 0.8 --clump-p2 0.01 --clump-snp-field SNP --clump-verbose --clump-best
+x285_syn	plink	--bfile d/syn --clump d/s4.txt d/s5.txt --clump-index-first
+x286_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt,d/eur16_t2.txt --clump-p1 0.0001 --clump-r2 0.5 --clump-kb 500 --clump-p2 0.001 --clump-index-first --clump-replicate
+x287_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt,d/eur9_t1.txt --clump-p1 0.001 --clump-kb 25 --clump-p2 0.01 --clump-snp-field SNP
+x288_syn	plink	--bfile d/syn --clump d/s2.txt,d/s1r.txt --clump-field PVAL P --clump-snp-field SNP ID --clump-allow-overlap
+x289_syn	plink	--bfile d/syn --clump d/s3.txt,d/s1r.txt,d/s5.txt --clump-p1 0.01 --clump-p2 1 --clump-field P_BOLT PVAL P --clump-snp-field SNP ID MARKER --clump-index-first --clump-verbose
+x290_syn	plink	--bfile d/syn --clump d/s1r.txt d/s3.txt --clump-p1 5e-08 --clump-r2 0.5 --clump-kb 25 --clump-field P PVAL --clump-snp-field ID SNP --clump-index-first --clump-verbose --clump-best
+x291_eur16	plink	--bfile d/eur16 --clump d/eur16_t1.txt --clump-field P --clump-snp-field SNP --clump-allow-overlap
+x292_eur9	plink	--bfile d/eur9 --clump d/eur9_t2.txt --clump-p1 0.001 --clump-r2 0.2 --clump-p2 0.01 --clump-field P --clump-snp-field SNP --clump-index-first
+x293_syn	plink	--bfile d/syn --clump d/s1r.txt d/s1.txt d/s2.txt --clump-p1 0.0001 --clump-kb 500 --clump-field P PVAL --clump-snp-field SNP ID --clump-index-first --clump-verbose
+x294_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.001 --clump-r2 0.2 --clump-kb 100 --clump-field P --clump-verbose --clump-best
+x295_eur16	plink	--bfile d/eur16 --clump d/eur16_t2.txt,d/eur16_t1.txt --clump-p1 5e-08 --clump-r2 0.8 --clump-index-first --clump-allow-overlap
+x296_syn	plink	--bfile d/syn --clump d/s4.txt --clump-p1 0.01 --clump-field P
+x297_syn	plink	--bfile d/syn --clump d/s1r.txt,d/s4.txt,d/s1.txt --clump-p1 5e-08 --clump-r2 0.05 --clump-field PVAL P --clump-snp-field ID SNP
+x298_syn	plink	--bfile d/syn --clump d/s1r.txt --clump-p1 0.001 --clump-r2 0.05 --clump-field PVAL --clump-snp-field ID --clump-verbose --clump-annotate A1
+x299_syn	plink	--bfile d/syn --clump d/s3.txt d/s4.txt --clump-kb 500 --clump-replicate
+m_p2_default	multi	--bfile d/syn --in d/mt1.tsv --clump-p1 1e-3 --clump-r2 0.2 --plink-files pf
+m_p2_005	multi	--bfile d/syn --in d/mt1.tsv --clump-p1 1e-4 --clump-p2 0.05 --plink-files pf
+m_p2_1	multi	--bfile d/syn --in d/mt1.tsv --clump-p1 0.01 --clump-p2 1 --clump-r2 0.1 --clump-kb 500 --plink-files pf
+m_p2_eq_p1	multi	--bfile d/syn --in d/mt1.tsv --clump-p1 0.001 --clump-p2 0.001 --plink-files pf
+m_p2_small	multi	--bfile d/syn --in d/mt1.tsv --clump-p1 1e-6 --clump-p2 1e-5 --clump-kb 100 --plink-files pf
+m_errors_p2	multi	--bfile d/syn --in d/mt2.tsv --clump-p1 1e-3 --clump-p2 0.3 --plink-files pf
+m_errors_default	multi	--bfile d/syn --in d/mt2.tsv --plink-files pf
+m_cols_p2	multi	--bfile d/syn --in d/mt3.tsv --id-col pheno --snp-col snp --p-col p --clump-p2 0.02 --clump-r2 0.3 --plink-files pf
+m_cols_p2_kb	multi	--bfile d/syn --in d/mt3.tsv --id-col pheno --snp-col snp --p-col p --clump-p1 5e-8 --clump-p2 5e-8 --clump-kb 1000 --plink-files pf
+m_p2_below_p1	multi	--bfile d/syn --in d/mt1.tsv --clump-p1 0.1 --clump-p2 0.05 --plink-files pf
+m_p2_nofiles	multi	--bfile d/syn --in d/mt1.tsv --clump-p1 1e-3 --clump-p2 0.2
+m_p2_order	multi	--bfile d/syn --clump-p2 0.04 --in d/mt1.tsv --clump-p1 2e-4 --plink-files pf

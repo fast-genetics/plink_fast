@@ -40,18 +40,18 @@ source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18d
 
 [[package]]
 name = "fast_plink"
-version = "0.3.0"
+version = "0.4.0"
 
 [[package]]
 name = "fast_plink2"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "rayon",
 ]
 
 [[package]]
 name = "fast_plink_ld"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "fast_libm",
  "fast_plink",
@@ -59,9 +59,11 @@ dependencies = [
 
 [[package]]
 name = "plink_fast"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
+ "fast_plink2",
  "fast_plink_ld",
+ "rayon",
 ]
 
 [[package]]

@@ -1,0 +1,6 @@
+12 variants loaded from .bim file.
+5 people (0 males, 0 females, 5 ambiguous) loaded from .fam.
+Before main variant filters, 1 founder and 4 nonfounders present.
+12 variants and 5 people pass filters and QC.
+Warning: Skipping --indep-pairwise since there are less than two founders.
+(--make-founders may come in handy here.)

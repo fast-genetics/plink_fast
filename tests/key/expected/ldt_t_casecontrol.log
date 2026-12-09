@@ -1,0 +1,6 @@
+900 variants loaded from .bim file.
+120 people (60 males, 60 females) loaded from .fam.
+--extract: 25 variants remaining.
+Before main variant filters, 100 founders and 20 nonfounders present.
+25 variants and 120 people pass filters and QC.
+--r2 with-freqs to out/ldt_t_casecontrol.ld ... done.

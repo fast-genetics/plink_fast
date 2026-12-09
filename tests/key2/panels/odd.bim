@@ -1,0 +1,10 @@
+7 dup 0 500 A G
+7 dup 0 600 ACGT A
+7 rsA 0 700 0 C
+7 rsB 0 800 . T
+7 rsC 0 900 A 0
+7 rsD 0 1000 T .
+7 dup 0 1100 G GA
+7 rsE 0 1200 <DEL> T
+7 rsF 0 1300 A A
+7 rsG 0 1400 C C

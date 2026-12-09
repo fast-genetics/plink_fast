@@ -85,3 +85,896 @@ usage_single_dash	! -bfile panel/panel -clump inputs/subset.txt -clump-p1 1
 usage_threads_plus	--clump inputs/subset.txt --clump-p1 1 --threads +1
 usage_extract_only	--extract inputs/x_block.txt
 usage_extract_only_no_files	! --bfile panel/absent --extract inputs/absent.txt
+co_two_comma	--clump inputs/co_a.txt,inputs/co_b.txt --clump-p1 1e-5 --clump-r2 0.2
+co_two_space	--clump inputs/co_a.txt inputs/co_b.txt --clump-p1 1e-5 --clump-r2 0.2
+co_two_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-p1 1e-5 --clump-r2 0.2
+co_three_mixed	--clump inputs/co_a.txt,inputs/co_b.txt inputs/co_rep.txt --clump-p1 1e-3 --clump-r2 0.1 --clump-kb 1000
+co_commas_odd	--clump ,inputs/co_a.txt,,inputs/co_b.txt, --clump-p1 1e-5 --clump-r2 0.2
+co_only_commas	--clump ,,
+co_same_twice	--clump inputs/co_a.txt,inputs/co_a.txt --clump-p1 1e-5 --clump-r2 0.2
+co_two_defaults	--clump inputs/co_a.txt,inputs/co_b.txt
+co_two_wide	--clump inputs/co_a.txt,inputs/co_b.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_three_fields	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-p1 1e-4 --clump-r2 0.1
+co_three_fields_order	--clump inputs/co_c.txt,inputs/co_a.txt,inputs/co_b.txt --clump-snp-field MARKER SNP --clump-field PVAL P --clump-p1 1e-4 --clump-r2 0.1
+co_c_no_snp_field	--clump inputs/co_a.txt,inputs/co_c.txt --clump-field P PVAL
+co_c_no_p_field	--clump inputs/co_a.txt,inputs/co_c.txt --clump-snp-field SNP MARKER
+co_c_first_no_field	--clump inputs/co_c.txt,inputs/co_a.txt
+co_c_alone	--clump inputs/co_c.txt --clump-snp-field MARKER --clump-field PVAL --clump-p1 1 --clump-r2 0.1
+co_fields_id_first	--clump inputs/co_fields.txt --clump-snp-field ID SNP --clump-field PVAL P --clump-p1 1e-3
+co_fields_snp_first	--clump inputs/co_fields.txt --clump-snp-field SNP ID --clump-field P PVAL --clump-p1 1e-3
+co_fields_default	--clump inputs/co_fields.txt --clump-p1 1e-3
+co_field_only	--clump inputs/co_fields.txt --clump-field PVAL --clump-p1 1e-3
+co_snp_field_only	--clump inputs/co_fields.txt --clump-snp-field ID --clump-p1 1e-3
+co_field_absent_name	--clump inputs/co_fields.txt --clump-field NOPE P --clump-snp-field NOPE2 --clump-p1 1e-3
+co_field_three_names	--clump inputs/co_fields.txt --clump-field X Y PVAL Z P --clump-snp-field Q ID --clump-p1 1e-3
+co_field_same_name	--clump inputs/co_fields.txt --clump-snp-field SNP --clump-field SNP
+co_field_twice	--clump inputs/co_fields.txt --clump-field P P
+co_snp_field_twice	--clump inputs/co_fields.txt --clump-snp-field ID SNP ID
+co_field_comma	--clump inputs/co_fields.txt --clump-field P,PVAL
+co_field_p_as_snp	--clump inputs/co_fields.txt --clump-snp-field P
+co_field_lowercase	--clump inputs/co_fields.txt --clump-field p
+co_dup_snp	--clump inputs/co_dup_snp.txt
+co_dup_low	--clump inputs/co_dup_low.txt --clump-snp-field SNP ID --clump-p1 1
+co_dup_low_id	--clump inputs/co_dup_low.txt --clump-snp-field ID SNP --clump-p1 1
+co_dup_high	--clump inputs/co_dup_high.txt --clump-snp-field SNP ID --clump-p1 1
+co_dup_high_id	--clump inputs/co_dup_high.txt --clump-snp-field ID SNP --clump-p1 1
+co_dup_second_file	--clump inputs/co_a.txt,inputs/co_dup_snp.txt
+co_p2_default	--clump inputs/co_a.txt --clump-p2 0.01
+co_p2_one	--clump inputs/all.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-kb 10000
+co_p2_one_wide	--clump inputs/all.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_p2_small	--clump inputs/all.txt --clump-p1 1e-8 --clump-p2 1e-6 --clump-r2 0.1
+co_p2_eq_p1	--clump inputs/all.txt --clump-p1 0.001 --clump-p2 0.001 --clump-r2 0.1
+co_p2_005	--clump inputs/all.txt --clump-p2 0.05 --clump-r2 0.1
+co_p2_02	--clump inputs/all.txt --clump-p2 0.2 --clump-r2 0.1
+co_p2_p1_large	--clump inputs/all.txt --clump-p1 0.5 --clump-p2 0.6 --clump-r2 0.1
+co_p2_p1_one	--clump inputs/all.txt --clump-p1 1 --clump-p2 1
+co_p2_exp	--clump inputs/all.txt --clump-p2 1E-3 --clump-p1 1e-3
+co_p2_below_p1	--clump inputs/all.txt --clump-p1 0.01 --clump-p2 0.001
+co_p2_below_default_p1	--clump inputs/all.txt --clump-p2 0.00001
+co_p2_above_one	--clump inputs/all.txt --clump-p2 1.5
+co_p2_text	--clump inputs/all.txt --clump-p2 abc
+co_p2_nan	--clump inputs/all.txt --clump-p2 nan
+co_p2_junk	--clump inputs/all.txt --clump-p2 0.5x
+co_p2_missing	--clump inputs/all.txt --clump-p2
+co_p2_two	--clump inputs/all.txt --clump-p2 0.1 0.2
+co_p2_without_clump	--clump-p2 0.1
+co_thresh	--clump inputs/co_thresh.txt --clump-p1 1 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p2_005	--clump inputs/co_thresh.txt --clump-p1 1 --clump-p2 0.05 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p2_edge	--clump inputs/co_thresh.txt --clump-p1 0.01 --clump-p2 0.010000000000000002 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p1_edge	--clump inputs/co_thresh.txt --clump-p1 0.05 --clump-p2 0.05 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p1_small	--clump inputs/co_thresh.txt --clump-p1 1e-8 --clump-p2 1e-8 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p1_tiny	--clump inputs/co_thresh.txt --clump-p1 1e-300 --clump-p2 1e-300 --clump-r2 0.001 --clump-kb 10000
+co_thresh_narrow	--clump inputs/co_thresh.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.99 --clump-kb 1
+co_thresh_two	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_thresh_two_narrow	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-p1 1 --clump-p2 0.05 --clump-r2 0.99 --clump-kb 1
+co_thresh_two_first	--clump inputs/co_thresh2.txt,inputs/co_thresh.txt --clump-p1 1e-4 --clump-r2 0.5 --clump-index-first
+co_rep	--clump inputs/co_rep.txt --clump-p1 1 --clump-r2 0.1
+co_rep_default	--clump inputs/co_rep.txt
+co_rep_p2	--clump inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.9 --clump-kb 1
+co_rep_two	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.9 --clump-kb 1
+co_rep_two_order	--clump inputs/co_rep2.txt,inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.9 --clump-kb 1
+co_rep_two_wide	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 1 --clump-p2 0.5 --clump-r2 0.05 --clump-kb 5000
+co_rep_two_first	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-index-first
+co_rep_two_first_order	--clump inputs/co_rep2.txt,inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-index-first
+co_rep_two_replicate	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-replicate
+co_rep_two_overlap	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-allow-overlap
+co_rep_two_verbose	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-verbose
+co_rep_verbose	--clump inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-verbose
+co_rep_best	--clump inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-best
+co_rep_two_best	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-best --clump-index-first
+co_first_one_file	--clump inputs/co_a.txt --clump-index-first --clump-r2 0.2
+co_first_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-index-first --clump-r2 0.2
+co_first_two_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-index-first --clump-r2 0.2
+co_first_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-index-first --clump-p1 1e-3 --clump-p2 1 --clump-r2 0.1 --clump-kb 1000
+co_first_none	--clump inputs/co_one_p.txt,inputs/co_a.txt --clump-index-first
+co_first_value	--clump inputs/co_a.txt,inputs/co_b.txt --clump-index-first 1
+co_first_without_clump	--clump-index-first
+co_replicate	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-r2 0.2
+co_replicate_wide	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_replicate_strict	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-p1 1e-6 --clump-p2 1e-6 --clump-r2 0.8
+co_replicate_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-replicate --clump-r2 0.2
+co_replicate_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-index-first --clump-r2 0.2
+co_replicate_same	--clump inputs/co_a.txt,inputs/co_a.txt --clump-replicate --clump-r2 0.2
+co_replicate_one_file	--clump inputs/co_a.txt --clump-replicate
+co_replicate_without_clump	--clump-replicate
+co_replicate_value	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate yes
+co_replicate_verbose	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-verbose --clump-r2 0.2
+co_overlap	--clump inputs/all.txt --clump-allow-overlap --clump-p1 1 --clump-r2 0.1
+co_overlap_default	--clump inputs/all.txt --clump-allow-overlap
+co_overlap_wide	--clump inputs/subset.txt --clump-allow-overlap --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_overlap_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-allow-overlap --clump-p1 1e-3 --clump-p2 0.5 --clump-r2 0.1
+co_overlap_rep	--clump inputs/co_rep.txt --clump-allow-overlap --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_overlap_replicate	--clump inputs/co_a.txt,inputs/co_b.txt --clump-allow-overlap --clump-replicate --clump-r2 0.2
+co_overlap_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-allow-overlap --clump-index-first --clump-r2 0.2
+co_overlap_value	--clump inputs/all.txt --clump-allow-overlap 1
+co_overlap_without_clump	--clump-allow-overlap
+co_verbose	--clump inputs/all.txt --clump-verbose
+co_verbose_wide	--clump inputs/subset.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_verbose_p1	--clump inputs/all.txt --clump-verbose --clump-p1 1 --clump-r2 0.1
+co_verbose_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-r2 0.2
+co_verbose_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-verbose --clump-p1 1e-3 --clump-p2 1 --clump-r2 0.1
+co_verbose_overlap	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-allow-overlap --clump-r2 0.2
+co_verbose_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-index-first --clump-r2 0.2
+co_verbose_thresh	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_verbose_none	--clump inputs/none_significant.txt --clump-verbose
+co_verbose_one	--clump inputs/one.txt --clump-p1 1 --clump-verbose
+co_verbose_value	--clump inputs/all.txt --clump-verbose 1
+co_verbose_without_clump	--clump-verbose
+co_annotate	--clump inputs/co_b.txt --clump-verbose --clump-annotate A1,OR --clump-r2 0.2
+co_annotate_space	--clump inputs/co_b.txt --clump-verbose --clump-annotate OR A1 CHR --clump-r2 0.2
+co_annotate_one	--clump inputs/co_b.txt --clump-verbose --clump-annotate BP --clump-r2 0.2 --clump-p2 1
+co_annotate_two_files	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-annotate A1,OR --clump-r2 0.2
+co_annotate_two_files_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-verbose --clump-annotate OR,A1 --clump-r2 0.2 --clump-p2 0.5
+co_annotate_absent	--clump inputs/co_b.txt --clump-verbose --clump-annotate NOPE --clump-r2 0.2
+co_annotate_snp	--clump inputs/co_b.txt --clump-verbose --clump-annotate SNP
+co_annotate_p	--clump inputs/co_b.txt --clump-verbose --clump-annotate A1,P
+co_annotate_twice	--clump inputs/co_b.txt --clump-verbose --clump-annotate A1,A1
+co_annotate_dup_col	--clump inputs/co_dup_annot.txt --clump-verbose --clump-annotate A1
+co_annotate_dup_col_unused	--clump inputs/co_dup_annot.txt --clump-verbose --clump-p1 1
+co_annotate_plain	--clump inputs/co_b.txt --clump-annotate A1
+co_annotate_missing	--clump inputs/co_b.txt --clump-verbose --clump-annotate
+co_annotate_without_clump	--clump-annotate A1
+co_annotate_short	--clump inputs/co_short.txt --clump-verbose --clump-annotate X --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_annotate_rep	--clump inputs/co_rep.txt,inputs/co_b.txt --clump-verbose --clump-annotate A1,OR --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_short	--clump inputs/co_short.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_best	--clump inputs/all.txt --clump-best
+co_best_p1	--clump inputs/all.txt --clump-best --clump-p1 1 --clump-r2 0.1
+co_best_p2	--clump inputs/all.txt --clump-best --clump-p1 1e-6 --clump-p2 1 --clump-r2 0.3 --clump-kb 1000
+co_best_subset	--clump inputs/subset.txt --clump-best --clump-p1 1 --clump-r2 0.001 --clump-kb 10000
+co_best_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best
+co_best_two_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best --clump-index-first --clump-r2 0.2
+co_best_two_first_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-best --clump-index-first --clump-r2 0.2 --clump-p2 1
+co_best_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_a.txt --clump-best --clump-index-first
+co_best_verbose	--clump inputs/all.txt --clump-best --clump-verbose --clump-r2 0.3
+co_best_annotate	--clump inputs/co_b.txt --clump-best --clump-annotate A1,OR --clump-r2 0.2
+co_best_annotate_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best --clump-index-first --clump-annotate A1,OR --clump-r2 0.2 --clump-p2 1
+co_best_overlap	--clump inputs/all.txt --clump-best --clump-allow-overlap --clump-r2 0.2
+co_best_replicate	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best --clump-index-first --clump-replicate --clump-r2 0.2
+co_best_thresh	--clump inputs/co_thresh.txt --clump-best --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_best_value	--clump inputs/all.txt --clump-best 1
+co_best_without_clump	--clump-best
+co_absent	--clump inputs/co_absent_a.txt --clump-p1 1e-3
+co_absent_two	--clump inputs/co_absent_a.txt,inputs/co_absent_b.txt --clump-p1 1e-3
+co_absent_two_order	--clump inputs/co_absent_b.txt,inputs/co_absent_a.txt --clump-p1 1e-6
+co_absent_first	--clump inputs/co_absent_a.txt,inputs/co_absent_b.txt --clump-p1 1e-3 --clump-index-first
+co_absent_verbose	--clump inputs/co_absent_a.txt,inputs/co_absent_b.txt --clump-p1 1e-3 --clump-verbose
+co_absent_verbose_one	--clump inputs/not_in_panel.txt --clump-p1 1e-12 --clump-verbose
+co_absent_best	--clump inputs/co_absent_a.txt --clump-p1 1e-3 --clump-best
+co_neg_second	--clump inputs/co_a.txt,inputs/co_neg.txt
+co_neg_first	--clump inputs/co_neg.txt,inputs/co_a.txt
+co_big_p_second	--clump inputs/co_a.txt,inputs/co_big_p.txt
+co_big_p_best	--clump inputs/co_big_p.txt --clump-best
+co_big_p_p2	--clump inputs/co_big_p.txt --clump-p1 1 --clump-p2 1
+co_missing_second	--clump inputs/co_a.txt,inputs/absent.txt
+co_missing_first	--clump inputs/absent.txt,inputs/co_a.txt
+co_missing_both	--clump inputs/absent1.txt,inputs/absent2.txt
+co_empty_second	--clump inputs/co_a.txt,inputs/empty.txt
+co_empty_first	--clump inputs/empty.txt,inputs/co_a.txt
+co_header_only_second	--clump inputs/co_a.txt,inputs/header_only.txt --clump-r2 0.2
+co_directory_second	--clump inputs/co_a.txt,inputs
+co_no_p_second	--clump inputs/co_a.txt,inputs/no_p.txt
+co_one_p	--clump inputs/co_one_p.txt,inputs/co_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.2
+co_bom_second	--clump inputs/co_a.txt,inputs/bom.txt
+co_crlf_two	--clump inputs/crlf.txt,inputs/cr_only.txt,inputs/tabs.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_odd_p_two	--clump inputs/co_a.txt,inputs/p_junk.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_zero_p_two	--clump inputs/zero_p.txt,inputs/ties.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_zero_p_p2	--clump inputs/zero_p.txt --clump-p1 1e-300 --clump-p2 1e-300 --clump-r2 0.001 --clump-kb 10000
+co_ties_p2	--clump inputs/ties.txt --clump-p1 1e-8 --clump-p2 1e-8 --clump-r2 0.1 --clump-kb 10000
+co_ties_verbose	--clump inputs/ties.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-kb 10000 --clump-verbose
+co_dup_ids_two	! --bfile panel/dupids --clump inputs/co_a.txt,inputs/co_b.txt
+co_pheno_two	! --bfile panel/pheno --clump inputs/co_a.txt,inputs/co_b.txt --clump-r2 0.2 --clump-verbose
+co_mix	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-r2 0.1
+co_mix_default	! --bfile panel/co_mix --clump inputs/co_m_a.txt
+co_mix_p2	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.05 --clump-kb 1000
+co_mix_two	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-p1 1e-3 --clump-p2 0.5 --clump-r2 0.1
+co_mix_verbose	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.05 --clump-kb 1000
+co_mix_verbose_two	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-verbose --clump-p1 1e-2 --clump-p2 1 --clump-r2 0.01 --clump-annotate A1,INFO
+co_mix_verbose_annot	! --bfile panel/co_mix --clump inputs/co_m_b.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-annotate INFO
+co_mix_best	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-best --clump-p1 1 --clump-p2 1 --clump-r2 0.01 --clump-kb 1000
+co_mix_best_two	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-best --clump-index-first --clump-p1 1e-2 --clump-p2 1 --clump-r2 0.01 --clump-annotate INFO,A1
+co_mix_best_overlap	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-best --clump-allow-overlap --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.3
+co_mix_overlap	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-allow-overlap --clump-p1 1 --clump-p2 1 --clump-r2 0.3
+co_mix_replicate	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-replicate --clump-p1 1 --clump-p2 0.05 --clump-r2 0.5
+co_mix_first	! --bfile panel/co_mix --clump inputs/co_m_b.txt,inputs/co_m_a.txt --clump-index-first --clump-p1 1 --clump-p2 0.05 --clump-r2 0.5
+co_mix_negative_r2	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 -1 --clump-kb 1000 --clump-verbose
+co_mix_zero_r2	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 0 --clump-kb 1000 --clump-best
+co_mix_threads	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-verbose --threads 4
+co_two_threads	--clump inputs/co_a.txt,inputs/co_b.txt --clump-p1 1e-5 --clump-p2 0.5 --clump-r2 0.2 --threads 4
+co_range_border	--clump inputs/co_a.txt --clump-range-border 5
+co_range_without_clump	--clump-range inputs/co_b.txt
+co_usage_field_without_clump	--clump-field P
+co_usage_snp_field_without_clump	--clump-snp-field SNP
+co_usage_field_missing	--clump inputs/co_a.txt --clump-field
+co_usage_snp_field_missing	--clump inputs/co_a.txt --clump-snp-field
+co_usage_order	--clump inputs/co_a.txt --clump-verbose 1 --clump-p2 7 --clump-best 2
+co_usage_replicate_best	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-best 3
+co_mix_first_ok	! --bfile panel/co_mix --clump inputs/co_m_b.txt,inputs/co_m_a.txt --clump-index-first --clump-p1 0.01 --clump-p2 0.05 --clump-r2 0.5
+co_mix_replicate_ok	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-replicate --clump-p1 0.01 --clump-p2 0.05 --clump-r2 0.5
+co_rep_two_wide_ok	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.5 --clump-p2 0.5 --clump-r2 0.05 --clump-kb 5000
+co_thresh_p2_005_ok	--clump inputs/co_thresh.txt --clump-p1 0.01 --clump-p2 0.05 --clump-r2 0.001 --clump-kb 10000
+co_thresh_two_narrow_ok	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-p1 0.05 --clump-p2 0.05 --clump-r2 0.99 --clump-kb 1
+co_trailing_comma_first	--clump inputs/co_rep.txt, --clump-index-first --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_trailing_comma_replicate	--clump inputs/co_rep.txt, --clump-replicate --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_trailing_comma_best	--clump ,inputs/co_rep.txt --clump-best --clump-index-first --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_trailing_comma_verbose	--clump inputs/co_rep.txt, --clump-index-first --clump-verbose --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_comma_then_space	--clump inputs/co_a.txt, inputs/co_b.txt --clump-replicate --clump-r2 0.2
+co_space_comma_space	--clump inputs/co_a.txt inputs/co_b.txt, inputs/co_c.txt --clump-r2 0.2
+co_usage_p1_alone	--clump-p1
+co_usage_kb_two_alone	--clump-kb 1 2
+co_annotate_or_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-annotate OR --clump-r2 0.2
+co_best_annotate_or	--clump inputs/co_b.txt,inputs/co_a.txt --clump-best --clump-index-first --clump-annotate OR --clump-r2 0.2 --clump-p2 1
+co_p2_p1_nan	--clump inputs/all.txt --clump-p1 nan --clump-p2 0.5 --clump-r2 0.2
+co_p2_hex	--clump inputs/all.txt --clump-p1 0.1 --clump-p2 0x1p-3 --clump-r2 0.2
+co_p2_plus	--clump inputs/all.txt --clump-p2 +.5 --clump-r2 0.2
+co_p2_dup_flag	--clump inputs/all.txt --clump-p2 0.1 --clump-p2 0.2
+co_same_twice_first_verbose	--clump inputs/co_a.txt,inputs/co_a.txt --clump-index-first --clump-verbose --clump-r2 0.2
+co_header_only_first	--clump inputs/header_only.txt,inputs/co_a.txt --clump-index-first
+co_nofounders_two	! --bfile panel/co_nofounders --clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose
+co_nofounders_annotate	! --bfile panel/co_nofounders --clump inputs/co_a.txt,inputs/co_b.txt --clump-annotate A1
+co_nofounders_dup_field	! --bfile panel/co_nofounders --clump inputs/co_a.txt,inputs/co_b.txt --clump-field P P
+co_unsorted_two	! --bfile panel/co_unsorted --clump inputs/co_a.txt,inputs/co_b.txt
+co_unsorted_annotate	! --bfile panel/co_unsorted --clump inputs/co_a.txt --clump-annotate A1
+co_unsorted_missing	! --bfile panel/co_unsorted --clump inputs/absent.txt --clump-p2 0.5
+co_no_bed	! --bfile panel/absent --clump inputs/co_a.txt,inputs/co_b.txt --clump-index-first
+co_bad_magic_two	! --bfile panel/badmagic --clump inputs/co_a.txt --clump-index-first --clump-p2 0.5
+co_first_warns_then_p2	--clump inputs/co_a.txt --clump-index-first --clump-p1 0.5 --clump-p2 0.2
+co_first_warns_then_replicate	--clump inputs/co_a.txt --clump-index-first --clump-replicate
+co_first_warns_then_r2	--clump inputs/co_a.txt --clump-index-first --clump-r2 2
+prune_default	--indep-pairwise 50 5 0.2
+prune_r05	--indep-pairwise 50 5 0.5
+prune_r08_step1	--indep-pairwise 30 1 0.8
+prune_window2	--indep-pairwise 2 1 0.5
+prune_window3_step2	--indep-pairwise 3 2 0.3
+prune_step_equals_window	--indep-pairwise 10 10 0.3
+prune_window_all	--indep-pairwise 300 1 0.1
+prune_window_over_all	--indep-pairwise 5000 7 0.1
+prune_window_100000	--indep-pairwise 100000 3 0.2
+prune_r0	--indep-pairwise 50 5 0
+prune_r_tiny	--indep-pairwise 50 5 1e-400
+prune_r_almost_1	--indep-pairwise 50 5 0.999999999
+prune_r_hex	--indep-pairwise 50 5 0x1p-2
+prune_r_nan	--indep-pairwise 50 5 nan
+prune_kb	--indep-pairwise 200kb 1 0.2
+prune_kb_upper	--indep-pairwise 200KB 1 0.2
+prune_kb_mixed	--indep-pairwise 200Kb 1 0.2
+prune_kb_word	--indep-pairwise 200 kb 1 0.2
+prune_kb_word_upper	--indep-pairwise 200 KB 1 0.5
+prune_kb_step5	--indep-pairwise 200kb 5 0.2
+prune_kb_word_step5	--indep-pairwise 200 kb 5 0.2
+prune_kb_1	--indep-pairwise 1kb 1 0.2
+prune_kb_1_word	--indep-pairwise 1 kb 1 0.2
+prune_kb_10	--indep-pairwise 10kb 1 0.5
+prune_kb_large	--indep-pairwise 100000kb 1 0.2
+prune_kb_wraps	--indep-pairwise 5000000kb 1 0.2
+prune_kb_wraps_small	--indep-pairwise 4294968kb 1 0.2
+prune_kb_step_over	--indep-pairwise 50kb 40 0.4
+prune_keep_allele_order	--indep-pairwise 50 5 0.2 --keep-allele-order
+prune_threads4	--indep-pairwise 50 5 0.2 --threads 4
+prune_extract_block	--extract inputs/x_block.txt --indep-pairwise 50 5 0.2
+prune_extract_scattered	--extract inputs/x_scattered.txt --indep-pairwise 5 1 0.01
+prune_extract_scattered_kb	--extract inputs/x_scattered.txt --indep-pairwise 3000kb 1 0.01
+prune_extract_shuffled	--extract inputs/x_shuffled.txt --indep-pairwise 50 5 0.1
+prune_extract_duplicated	--extract inputs/x_duplicated.txt --indep-pairwise 50 5 0.2
+prune_extract_some_absent	--extract inputs/x_some_absent.txt --indep-pairwise 50 5 0.2
+prune_extract_one	--extract inputs/x_one.txt --indep-pairwise 50 5 0.2
+prune_extract_two	--extract inputs/x_two.txt --indep-pairwise 50 5 0.2
+prune_extract_none	--extract inputs/x_none.txt --indep-pairwise 50 5 0.2
+prune_extract_missing_file	--extract inputs/absent.txt --indep-pairwise 50 5 0.2
+prune_extract_directory	--extract inputs --indep-pairwise 50 5 0.2
+prune_phase_default	--indep-pairphase 50 5 0.2
+prune_phase_r05	--indep-pairphase 50 5 0.5
+prune_phase_r08_step1	--indep-pairphase 30 1 0.8
+prune_phase_window2	--indep-pairphase 2 1 0.5
+prune_phase_r0	--indep-pairphase 50 5 0
+prune_phase_r_nan	--indep-pairphase 50 5 nan
+prune_phase_kb	--indep-pairphase 200kb 1 0.2
+prune_phase_kb_word_step5	--indep-pairphase 200 kb 5 0.2
+prune_phase_keep_allele_order	--indep-pairphase 50 5 0.2 --keep-allele-order
+prune_phase_extract	--extract inputs/x_scattered.txt --indep-pairphase 5 1 0.01
+prune_phase_threads4	--indep-pairphase 50 5 0.2 --threads 4
+prune_pheno	! --bfile panel/pheno --indep-pairwise 50 5 0.2
+prune_phase_pheno	! --bfile panel/pheno --indep-pairphase 50 5 0.2
+prune_case_control	! --bfile panel/casecontrol --indep-pairwise 50 5 0.3
+prune_dup_ids	! --bfile panel/dupids --indep-pairwise 50 5 0.2
+prune_dup_ids_extract	! --bfile panel/dupids --extract inputs/x_block.txt --indep-pairwise 50 5 0.2
+prune_high_byte	! --bfile panel/highbyte --indep-pairwise 50 5 0.2
+prune_bad_magic	! --bfile panel/badmagic --indep-pairwise 50 5 0.2
+prune_absent_fileset	! --bfile panel/absent --indep-pairwise 50 5 0.2
+prune_a_r0	! --bfile prune/a --indep-pairwise 50 5 0
+prune_a_phase_r0	! --bfile prune/a --indep-pairphase 50 5 0
+prune_a_r005	! --bfile prune/a --indep-pairwise 50 5 0.05
+prune_a_phase_r005	! --bfile prune/a --indep-pairphase 50 5 0.05
+prune_a_r02	! --bfile prune/a --indep-pairwise 50 5 0.2
+prune_a_phase_r02	! --bfile prune/a --indep-pairphase 50 5 0.2
+prune_a_r05	! --bfile prune/a --indep-pairwise 50 5 0.5
+prune_a_phase_r05	! --bfile prune/a --indep-pairphase 50 5 0.5
+prune_a_r08	! --bfile prune/a --indep-pairwise 50 5 0.8
+prune_a_phase_r08	! --bfile prune/a --indep-pairphase 50 5 0.8
+prune_a_r095	! --bfile prune/a --indep-pairwise 50 5 0.95
+prune_a_phase_r095	! --bfile prune/a --indep-pairphase 50 5 0.95
+prune_a_r09999	! --bfile prune/a --indep-pairwise 50 5 0.9999
+prune_a_phase_r09999	! --bfile prune/a --indep-pairphase 50 5 0.9999
+prune_a_w2_s1	! --bfile prune/a --indep-pairwise 2 1 0.6
+prune_a_phase_w2_s1	! --bfile prune/a --indep-pairphase 2 1 0.6
+prune_a_w3_s1	! --bfile prune/a --indep-pairwise 3 1 0.6
+prune_a_phase_w3_s1	! --bfile prune/a --indep-pairphase 3 1 0.6
+prune_a_w4_s3	! --bfile prune/a --indep-pairwise 4 3 0.6
+prune_a_phase_w4_s3	! --bfile prune/a --indep-pairphase 4 3 0.6
+prune_a_w7_s2	! --bfile prune/a --indep-pairwise 7 2 0.6
+prune_a_phase_w7_s2	! --bfile prune/a --indep-pairphase 7 2 0.6
+prune_a_w20_s20	! --bfile prune/a --indep-pairwise 20 20 0.6
+prune_a_phase_w20_s20	! --bfile prune/a --indep-pairphase 20 20 0.6
+prune_a_w1000_s1	! --bfile prune/a --indep-pairwise 1000 1 0.6
+prune_a_phase_w1000_s1	! --bfile prune/a --indep-pairphase 1000 1 0.6
+prune_a_1kb_s1	! --bfile prune/a --indep-pairwise 1kb 1 0.6
+prune_a_phase_1kb_s1	! --bfile prune/a --indep-pairphase 1kb 1 0.6
+prune_a_2kb_s1	! --bfile prune/a --indep-pairwise 2kb 1 0.6
+prune_a_phase_2kb_s1	! --bfile prune/a --indep-pairphase 2kb 1 0.6
+prune_a_5kb_s1	! --bfile prune/a --indep-pairwise 5kb 1 0.6
+prune_a_phase_5kb_s1	! --bfile prune/a --indep-pairphase 5kb 1 0.6
+prune_a_20kb_s1	! --bfile prune/a --indep-pairwise 20kb 1 0.6
+prune_a_phase_20kb_s1	! --bfile prune/a --indep-pairphase 20kb 1 0.6
+prune_a_20kb_s3	! --bfile prune/a --indep-pairwise 20kb 3 0.6
+prune_a_phase_20kb_s3	! --bfile prune/a --indep-pairphase 20kb 3 0.6
+prune_a_100kb_s1	! --bfile prune/a --indep-pairwise 100kb 1 0.6
+prune_a_phase_100kb_s1	! --bfile prune/a --indep-pairphase 100kb 1 0.6
+prune_a_1000kb_s1	! --bfile prune/a --indep-pairwise 1000kb 1 0.6
+prune_a_phase_1000kb_s1	! --bfile prune/a --indep-pairphase 1000kb 1 0.6
+prune_a_1000kb_s7	! --bfile prune/a --indep-pairwise 1000kb 7 0.6
+prune_a_phase_1000kb_s7	! --bfile prune/a --indep-pairphase 1000kb 7 0.6
+prune_a_4294967kb_s1	! --bfile prune/a --indep-pairwise 4294967kb 1 0.6
+prune_a_phase_4294967kb_s1	! --bfile prune/a --indep-pairphase 4294967kb 1 0.6
+prune_a_4294968kb_s1	! --bfile prune/a --indep-pairwise 4294968kb 1 0.6
+prune_a_phase_4294968kb_s1	! --bfile prune/a --indep-pairphase 4294968kb 1 0.6
+prune_a_2147483646kb_s1	! --bfile prune/a --indep-pairwise 2147483646kb 1 0.6
+prune_a_phase_2147483646kb_s1	! --bfile prune/a --indep-pairphase 2147483646kb 1 0.6
+prune_a_keep_allele_order	! --bfile prune/a --indep-pairwise 50 5 0.5 --keep-allele-order
+prune_a_phase_keep_allele_order	! --bfile prune/a --indep-pairphase 50 5 0.5 --keep-allele-order
+prune_a_keep_allele_order_kb	! --bfile prune/a --indep-pairwise 30kb 1 0.9 --keep-allele-order
+prune_a_r_nan	! --bfile prune/a --indep-pairwise 50 5 nan
+prune_a_phase_r_nan	! --bfile prune/a --indep-pairphase 50 5 nan
+prune_a_threads2	! --bfile prune/a --indep-pairwise 50 5 0.5 --threads 2
+prune_a_threads4	! --bfile prune/a --indep-pairwise 50 5 0.5 --threads 4
+prune_a_phase_threads4	! --bfile prune/a --indep-pairphase 50 5 0.5 --threads 4
+prune_a_extract_mixed	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairwise 50 5 0.5
+prune_a_extract_mixed_kb	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairwise 40kb 1 0.5
+prune_a_phase_extract_mixed	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairphase 50 5 0.5
+prune_a_extract_two_chr	! --bfile prune/a --extract prune/x_two_chr.txt --indep-pairwise 50 5 0.5
+prune_a_extract_zero	! --bfile prune/a --extract prune/x_zero.txt --indep-pairwise 50 5 0.5
+prune_a_phase_extract_zero	! --bfile prune/a --extract prune/x_zero.txt --indep-pairphase 50 5 0.5
+prune_a_extract_pair	! --bfile prune/a --extract prune/x_pair.txt --indep-pairwise 50 5 0.5
+prune_a_phase_extract_pair	! --bfile prune/a --extract prune/x_pair.txt --indep-pairphase 50 5 0.5
+prune_b_50_5_03	! --bfile prune/b --indep-pairwise 50 5 0.3
+prune_b_phase_50_5_03	! --bfile prune/b --indep-pairphase 50 5 0.3
+prune_b_8_3_07	! --bfile prune/b --indep-pairwise 8 3 0.7
+prune_b_phase_8_3_07	! --bfile prune/b --indep-pairphase 8 3 0.7
+prune_b_25kb_1_05	! --bfile prune/b --indep-pairwise 25kb 1 0.5
+prune_b_phase_25kb_1_05	! --bfile prune/b --indep-pairphase 25kb 1 0.5
+prune_wide_50_5_03	! --bfile prune/wide --indep-pairwise 50 5 0.3
+prune_wide_phase_50_5_03	! --bfile prune/wide --indep-pairphase 50 5 0.3
+prune_wide_6_2_08	! --bfile prune/wide --indep-pairwise 6 2 0.8
+prune_wide_phase_6_2_08	! --bfile prune/wide --indep-pairphase 6 2 0.8
+prune_wide_30kb_1_05	! --bfile prune/wide --indep-pairwise 30kb 1 0.5
+prune_wide_phase_30kb_1_05	! --bfile prune/wide --indep-pairphase 30kb 1 0.5
+prune_founder1_50_5_02	! --bfile prune/founder1 --indep-pairwise 50 5 0.2
+prune_founder1_phase_50_5_02	! --bfile prune/founder1 --indep-pairphase 50 5 0.2
+prune_founder2_50_5_02	! --bfile prune/founder2 --indep-pairwise 50 5 0.2
+prune_founder2_phase_50_5_02	! --bfile prune/founder2 --indep-pairphase 50 5 0.2
+prune_founder2_50_5_09	! --bfile prune/founder2 --indep-pairwise 50 5 0.9
+prune_founder2_phase_50_5_09	! --bfile prune/founder2 --indep-pairphase 50 5 0.9
+prune_three_50_5_02	! --bfile prune/three --indep-pairwise 50 5 0.2
+prune_three_phase_50_5_02	! --bfile prune/three --indep-pairphase 50 5 0.2
+prune_three_4_1_07	! --bfile prune/three --indep-pairwise 4 1 0.7
+prune_three_phase_4_1_07	! --bfile prune/three --indep-pairphase 4 1 0.7
+prune_var1_50_5_02	! --bfile prune/var1 --indep-pairwise 50 5 0.2
+prune_var1_phase_50_5_02	! --bfile prune/var1 --indep-pairphase 50 5 0.2
+prune_var2_50_5_02	! --bfile prune/var2 --indep-pairwise 50 5 0.2
+prune_var2_phase_50_5_02	! --bfile prune/var2 --indep-pairphase 50 5 0.2
+prune_var2_1kb_1_02	! --bfile prune/var2 --indep-pairwise 1kb 1 0.2
+prune_var2_phase_1kb_1_02	! --bfile prune/var2 --indep-pairphase 1kb 1 0.2
+prune_zero_and_one_50_5_02	! --bfile prune/zero_and_one --indep-pairwise 50 5 0.2
+prune_zero_and_one_phase_50_5_02	! --bfile prune/zero_and_one --indep-pairphase 50 5 0.2
+prune_zero_only_50_5_02	! --bfile prune/zero_only --indep-pairwise 50 5 0.2
+prune_zero_only_phase_50_5_02	! --bfile prune/zero_only --indep-pairphase 50 5 0.2
+prune_unsorted_50_5_02	! --bfile prune/unsorted --indep-pairwise 50 5 0.2
+prune_unsorted_phase_50_5_02	! --bfile prune/unsorted --indep-pairphase 50 5 0.2
+prune_split_50_5_02	! --bfile prune/split --indep-pairwise 50 5 0.2
+prune_split_phase_50_5_02	! --bfile prune/split --indep-pairphase 50 5 0.2
+prune_short_50_5_02	! --bfile prune/short --indep-pairwise 50 5 0.2
+prune_short_phase_50_5_02	! --bfile prune/short --indep-pairphase 50 5 0.2
+prune_usage_window_1	--indep-pairwise 1 5 0.2
+prune_usage_window_0	--indep-pairwise 0 5 0.2
+prune_usage_window_0kb	--indep-pairwise 0kb 1 0.2
+prune_usage_window_negative	--indep-pairwise -5 5 0.2
+prune_usage_window_text	--indep-pairwise abc 5 0.2
+prune_usage_window_fraction	--indep-pairwise 2.5 1 0.5
+prune_usage_window_junk	--indep-pairwise 50abc 5 0.2
+prune_usage_window_k	--indep-pairwise 50k 5 0.2
+prune_usage_window_kbx	--indep-pairwise 50kbx 5 0.2
+prune_usage_window_plus	--indep-pairwise +50 5 0.2
+prune_usage_window_zeros	--indep-pairwise 0050 5 0.2
+prune_usage_window_kb_only	--indep-pairwise kb 5 0.2
+prune_usage_window_too_large	--indep-pairwise 2147483647 5 0.2
+prune_usage_window_exponent	--indep-pairwise 5e1 5 0.2
+prune_usage_step_0	--indep-pairwise 50 0 0.2
+prune_usage_step_fraction	--indep-pairwise 50 2.5 0.2
+prune_usage_step_float	--indep-pairwise 50 5.0 0.2
+prune_usage_step_exponent	--indep-pairwise 50 5e0 0.2
+prune_usage_step_text	--indep-pairwise 50 x 0.2
+prune_usage_step_junk	--indep-pairwise 50 5x 0.2
+prune_usage_step_negative	--indep-pairwise 50 -1 0.2
+prune_usage_step_too_large	--indep-pairwise 50 2147483647 0.2
+prune_usage_r_1	--indep-pairwise 50 5 1
+prune_usage_r_over	--indep-pairwise 50 5 1.5
+prune_usage_r_negative	--indep-pairwise 50 5 -0.1
+prune_usage_r_minus_zero	--indep-pairwise 50 5 -0
+prune_usage_r_text	--indep-pairwise 50 5 abc
+prune_usage_r_junk	--indep-pairwise 50 5 0.2x
+prune_usage_r_inf	--indep-pairwise 50 5 inf
+prune_usage_r_comma	--indep-pairwise 50 5 0,2
+prune_usage_two_params	--indep-pairwise 50 0.2
+prune_usage_one_param	--indep-pairwise 50
+prune_usage_no_param	--indep-pairwise
+prune_usage_five_params	--indep-pairwise 50 kb 5 0.2 1
+prune_usage_four_not_kb	--indep-pairwise 50 5 1 0.2
+prune_usage_four_kbx	--indep-pairwise 50 kbx 1 0.2
+prune_usage_kb_twice	--indep-pairwise 50kb kb 1 0.2
+prune_usage_window_1_kb_word	--indep-pairwise 1 kb 5 0.9
+prune_usage_twice	--indep-pairwise 50 5 0.2 --indep-pairwise 50 5 0.2
+prune_usage_both	--indep-pairwise 50 5 0.2 --indep-pairphase 50 5 0.2
+prune_usage_both_first_bad	--indep-pairwise 50 5 0.2 --indep-pairphase 1 5 0.2
+prune_usage_both_second_bad	--indep-pairwise 1 5 0.2 --indep-pairphase 50 5 0.2
+prune_usage_kb_step_then_bad_r	--indep-pairwise 50kb 5 2
+prune_usage_no_dataset	! --indep-pairwise 50 5 0.2
+prune_usage_single_dash	! -bfile panel/panel -indep-pairwise 50 5 0.2
+prune_usage_bad_and_missing_extract	--indep-pairwise 1 5 0.2 --extract
+prune_usage_bad_and_keep_value	--indep-pairwise 1 5 0.2 --keep-allele-order 1
+prune_usage_bad_and_threads	--indep-pairwise 50 5 2 --threads 0
+prune_usage_phase_window_1	--indep-pairphase 1 5 0.2
+prune_usage_phase_step_0	--indep-pairphase 50 0 0.2
+prune_usage_phase_r_1	--indep-pairphase 50 5 1
+prune_usage_phase_two_params	--indep-pairphase 50 0.2
+prune_usage_phase_four_not_kb	--indep-pairphase 50 5 1 0.2
+prune_usage_phase_five_params	--indep-pairphase 50 kb 5 0.2 1
+prune_usage_phase_twice	--indep-pairphase 50 5 0.2 --indep-pairphase 50 5 0.2
+prune_usage_phase_kb_step	--indep-pairphase 200kb 3 0.4
+prune_step_over_window_all	--indep-pairwise 300 2147483646 0.1
+prune_phase_step_over_window_all	--indep-pairphase 300 2147483646 0.1
+prune_step_over_kb	--indep-pairwise 300 kb 2147483646 0.1
+prune_a_w100_s150	! --bfile prune/a --indep-pairwise 100 150 0.6
+prune_a_phase_w100_s150	! --bfile prune/a --indep-pairphase 100 150 0.6
+prune_a_w90_s91	! --bfile prune/a --indep-pairwise 90 91 0.6
+prune_a_1_kb_s1	! --bfile prune/a --indep-pairwise 1 kb 1 0.6
+prune_a_phase_1_kb_s1	! --bfile prune/a --indep-pairphase 1 kb 1 0.6
+prune_a_3_kb_s2	! --bfile prune/a --indep-pairwise 3 kb 2 0.6
+prune_a_phase_3_kb_s2	! --bfile prune/a --indep-pairphase 3 kb 2 0.6
+prune_a_extract_step_over	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairwise 40 41 0.5
+prune_usage_kb_step_then_keep_order	--indep-pairwise 50kb 5 0.2 --keep-allele-order 1
+prune_usage_kb_step_then_threads	--indep-pairwise 50kb 5 0.2 --threads 0
+prune_usage_kb_step_then_no_dataset	! --indep-pairwise 50kb 5 0.2
+prune_usage_kb_no_fileset	! --bfile prune/absent --indep-pairphase 50kb 5 0.2
+prune_usage_kb_no_extract_file	! --bfile prune/a --extract prune/absent.txt --indep-pairwise 50kb 5 0.2
+prune_negative_50_5_02	! --bfile prune/negative --indep-pairwise 50 5 0.2
+prune_negative_phase_50_5_02	! --bfile prune/negative --indep-pairphase 50 5 0.2
+prune_negative_kb	! --bfile prune/negative --indep-pairwise 1 kb 1 0.2
+ldt_m_r_sq_all	! --bfile panel/ldt_a --r square
+ldt_m_r2_sq_all	! --bfile panel/ldt_a --r2 square
+ldt_m_r_sq	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square
+ldt_m_r2_sq	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square
+ldt_m_r2_sq_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square --keep-allele-order
+ldt_m_r_sq_kao_noextract	! --bfile panel/ldt_a --r square --keep-allele-order
+ldt_m_r_sq0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square0
+ldt_m_r2_sq0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square0
+ldt_m_r_tri	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r triangle
+ldt_m_r2_tri	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 triangle
+ldt_m_r_tri_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r triangle --keep-allele-order
+ldt_m_r_sq_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square spaces
+ldt_m_r2_sq_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 spaces square
+ldt_m_r_sq0_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square0 spaces
+ldt_m_r2_tri_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 triangle spaces
+ldt_m_r_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r bin
+ldt_m_r2_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 bin
+ldt_m_r_sq_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square bin
+ldt_m_r2_sq_bin_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square bin --keep-allele-order
+ldt_m_r_sq0_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square0 bin
+ldt_m_r2_tri_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 triangle bin
+ldt_m_r_tri_bin_all	! --bfile panel/ldt_a --r triangle bin
+ldt_m_r_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r bin4
+ldt_m_r2_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 bin4
+ldt_m_r_sq_bin4_all	! --bfile panel/ldt_a --r square bin4
+ldt_m_r2_sq_bin4_all	! --bfile panel/ldt_a --r2 square bin4
+ldt_m_r_sq0_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r bin4 square0
+ldt_m_r2_tri_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 triangle bin4
+ldt_m_r_tri_bin4_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r triangle bin4 --keep-allele-order
+ldt_m_r_sq_yes	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square yes-really
+ldt_m_r_sq_t4	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square --threads 4
+ldt_m_r2_one	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r2 square
+ldt_m_r_one_tri	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r triangle
+ldt_m_r_one_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r square0 bin
+ldt_m_r_two	! --bfile panel/ldt_a --extract inputs/ldt_x_two.txt --r square
+ldt_m_r_odd	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r square
+ldt_m_r2_odd	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 triangle
+ldt_m_r_odd_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r square bin4
+ldt_m_r2_odd_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 square bin
+ldt_m_r_none	! --bfile panel/ldt_a --extract inputs/x_none.txt --r square
+ldt_m_r_extract_absent	! --bfile panel/ldt_a --extract inputs/absent.txt --r square
+ldt_m_b_r_sq	! --bfile panel/ldt_b --r square
+ldt_m_b_r2_tri	! --bfile panel/ldt_b --r2 triangle
+ldt_m_b_r_bin4	! --bfile panel/ldt_b --r square bin4
+ldt_m_b_r2_bin	! --bfile panel/ldt_b --r2 square0 bin
+ldt_m_c_r_sq	! --bfile panel/ldt_c --r square
+ldt_m_c_r2_tri	! --bfile panel/ldt_c --r2 triangle
+ldt_m_c_r_bin4	! --bfile panel/ldt_c --r square bin4
+ldt_m_c_r2_bin	! --bfile panel/ldt_c --r2 square0 bin
+ldt_m_d_r_sq	! --bfile panel/ldt_d --r square
+ldt_m_d_r2_tri	! --bfile panel/ldt_d --r2 triangle
+ldt_m_d_r_bin4	! --bfile panel/ldt_d --r square bin4
+ldt_m_d_r2_bin	! --bfile panel/ldt_d --r2 square0 bin
+ldt_m_panel_r	--extract inputs/x_block.txt --r square
+ldt_m_panel_r2	--extract inputs/x_block.txt --r2 square
+ldt_m_panel_r2_scattered	--extract inputs/x_scattered.txt --r2 triangle
+ldt_m_panel_shuffled	--extract inputs/x_shuffled.txt --r square0 spaces
+ldt_m_pheno	! --bfile panel/pheno --extract inputs/x_block.txt --r2 square
+ldt_m_casecontrol	! --bfile panel/casecontrol --extract inputs/x_scattered.txt --r square
+ldt_m_dupids	! --bfile panel/dupids --extract inputs/x_block.txt --r square
+ldt_m_highbyte	! --bfile panel/highbyte --extract inputs/x_high_byte.txt --r2 square
+ldt_m_neg	! --bfile panel/ldt_neg --extract inputs/ldt_x_a.txt --r square
+ldt_m_dup	! --bfile panel/ldt_dup --extract inputs/ldt_x_few.txt --r2 triangle
+ldt_m_1f	! --bfile panel/ldt_1f --extract inputs/ldt_x_a.txt --r square
+ldt_m_0f	! --bfile panel/ldt_0f --extract inputs/ldt_x_a.txt --r2 square bin
+ldt_m_bpuns	! --bfile panel/ldt_bpuns --extract inputs/ldt_x_few.txt --r square
+ldt_m_cmuns	! --bfile panel/ldt_cmuns --extract inputs/ldt_x_few.txt --r2 square
+ldt_m_cmbad	! --bfile panel/ldt_cmbad --extract inputs/ldt_x_few.txt --r2 square
+ldt_m_cmbad_cm	! --bfile panel/ldt_cmbad --extract inputs/ldt_x_few.txt --r2 square --ld-window-cm 1
+ldt_m_cmuns_cm	! --bfile panel/ldt_cmuns --extract inputs/ldt_x_few.txt --r2 square --ld-window-cm 1
+ldt_m_badmagic	! --bfile panel/badmagic --extract inputs/x_block.txt --r2 square
+ldt_e_00	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square gz bin
+ldt_e_01	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square bin gz
+ldt_e_02	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square triangle
+ldt_e_03	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square0 square
+ldt_e_04	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square inter-chr
+ldt_e_05	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr triangle
+ldt_e_06	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square dprime
+ldt_e_07	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime-signed square
+ldt_e_08	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d square0
+ldt_e_09	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square with-freqs
+ldt_e_10	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r with-freqs triangle
+ldt_e_11	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square in-phase
+ldt_e_12	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 in-phase square
+ldt_e_13	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r spaces
+ldt_e_14	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 spaces with-freqs
+ldt_e_15	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square bin spaces
+ldt_e_16	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r spaces bin4 triangle
+ldt_e_17	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square single-prec
+ldt_e_18	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r bogus
+ldt_e_19	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d dprime
+ldt_e_20	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 dprime d
+ldt_e_21	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime dprime-signed
+ldt_e_22	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime-signed dprime
+ldt_e_23	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d dprime-signed
+ldt_e_24	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 dprime-signed d
+ldt_e_25	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square bin bin4
+ldt_e_26	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 a b c d e f g
+ldt_e_27	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square yes-really spaces bin extra
+ldt_e_28	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r --r2
+ldt_e_29	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --r square
+ldt_e_30	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square --ld-window 5
+ldt_e_31	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 triangle --ld-window-kb 5
+ldt_e_32	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square --ld-window-r2 0
+ldt_e_33	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square --ld-snp v1_1
+ldt_e_34	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square --ld-snps v1_1
+ldt_e_35	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 bin --ld-snp-list inputs/ldt_snps.txt
+ldt_e_36	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window 5
+ldt_e_37	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window-kb 5
+ldt_e_38	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window-r2 0.1
+ldt_e_39	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window-cm 1
+ldt_e_40	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-snp v1_1
+ldt_e_41	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-snps v1_1
+ldt_e_42	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-snp-list inputs/ldt_snps.txt
+ldt_e_43	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp v1_1 --ld-snps v1_2
+ldt_e_44	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snps v1_2 --ld-snp-list inputs/ldt_snps.txt
+ldt_e_45	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp v1_1 --ld-snp-list inputs/ldt_snps.txt
+ldt_e_46	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window 5
+ldt_e_47	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r inter-chr --ld-window-kb 5
+ldt_e_48	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-cm 5
+ldt_e_49	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-r2 0.9
+ldt_e_50	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r --ld-window-r2 0.9
+ldt_e_51	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square --ld-window-cm 1
+ldt_e_52	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window
+ldt_e_53	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window 3 4
+ldt_e_54	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window-kb
+ldt_e_55	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window-r2
+ldt_e_56	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window-cm
+ldt_e_57	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp
+ldt_e_58	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp a b
+ldt_e_59	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snps
+ldt_e_60	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp-list
+ldt_e_61	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp-list a b
+ldt_e_62	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --r2
+ldt_e_63	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r yes-really
+ldt_e_64	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 yes-really square yes-really
+ldt_e_65	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square square
+ldt_e_66	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d d
+ldt_e_67	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 with-freqs with-freqs
+ldt_e_68	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 in-phase in-phase dprime
+ldt_e_69	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r inter-chr inter-chr
+ldt_t_r2	! --bfile panel/ldt_a --r2
+ldt_t_r	! --bfile panel/ldt_a --r
+ldt_t_r2_kao	! --bfile panel/ldt_a --r2 --keep-allele-order
+ldt_t_r_kao	! --bfile panel/ldt_a --r --keep-allele-order
+ldt_t_r2_x	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2
+ldt_t_r2_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 --ld-window-r2 0
+ldt_t_r_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r --ld-window-r2 0
+ldt_t_r_w05	! --bfile panel/ldt_a --r --ld-window-r2 0.5
+ldt_t_r2_w05	! --bfile panel/ldt_a --r2 --ld-window-r2 0.5
+ldt_t_r2_w1	! --bfile panel/ldt_a --r2 --ld-window-r2 1
+ldt_t_r2_w_big	! --bfile panel/ldt_a --r2 --ld-window-r2 1.5
+ldt_t_r2_w_neg	! --bfile panel/ldt_a --r2 --ld-window-r2 -0.1
+ldt_t_r2_w_text	! --bfile panel/ldt_a --r2 --ld-window-r2 abc
+ldt_t_r2_w_exp	! --bfile panel/ldt_a --r2 --ld-window-r2 1e-1
+ldt_t_win_2	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2
+ldt_t_win_3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 3
+ldt_t_win_4	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 4
+ldt_t_win_99999	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999
+ldt_t_win_1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 1
+ldt_t_win_0	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 0
+ldt_t_win_x	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window x
+ldt_t_win_m3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window -3
+ldt_t_win_2_5	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2.5
+ldt_t_win_3x	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 3x
+ldt_t_win_p3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window +3
+ldt_t_win_2147483647	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2147483647
+ldt_t_win_2147483648	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2147483648
+ldt_t_kb_0	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 0
+ldt_t_kb_1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 1
+ldt_t_kb_5_5	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 5.5
+ldt_t_kb_20	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 20
+ldt_t_kb_1e9	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 1e9
+ldt_t_kb_m1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb -1
+ldt_t_kb_abc	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb abc
+ldt_t_kb_0_001	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 0.001
+ldt_t_kb_2147483_646	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 2147483.646
+ldt_t_kb_2147483_7	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 2147483.7
+ldt_t_kb_5kb	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 5kb
+ldt_t_cm_0	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 0
+ldt_t_cm_0_05	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 0.05
+ldt_t_cm_0_5	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 0.5
+ldt_t_cm_100	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 100
+ldt_t_cm_m1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm -1
+ldt_t_cm_abc	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm abc
+ldt_t_cm_1em3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 1e-3
+ldt_t_cm_r	! --bfile panel/ldt_a --r --ld-window-cm 0.3 --ld-window-kb 100000
+ldt_t_cm0	! --bfile panel/ldt_cm0 --r2 --ld-window 99999 --ld-window-cm 0.2
+ldt_t_cmuns	! --bfile panel/ldt_cmuns --r2 --ld-window-cm 0.2
+ldt_t_cmuns_nocm	! --bfile panel/ldt_cmuns --r2
+ldt_t_cmuns_inter	! --bfile panel/ldt_cmuns --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-cm 0.2
+ldt_t_cmbad	! --bfile panel/ldt_cmbad --r2 --ld-window-cm 0.2
+ldt_t_cmbad_nocm	! --bfile panel/ldt_cmbad --extract inputs/ldt_x_a.txt --r2
+ldt_t_d_cm	! --bfile panel/ldt_d --r2 --ld-window-cm 0.2
+ldt_t_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 inter-chr
+ldt_t_inter_r	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r inter-chr
+ldt_t_inter_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-r2 0
+ldt_t_inter_all	! --bfile panel/ldt_a --r2 inter-chr --ld-window-r2 0.6
+ldt_t_inter_yes	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r inter-chr yes-really
+ldt_t_freqs	! --bfile panel/ldt_a --r2 with-freqs
+ldt_t_freqs_r	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r with-freqs --ld-window-r2 0
+ldt_t_freqs_kao	! --bfile panel/ldt_a --r2 with-freqs --keep-allele-order
+ldt_t_phase	! --bfile panel/ldt_a --r2 in-phase
+ldt_t_phase_r	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r in-phase --ld-window-r2 0
+ldt_t_phase_kao	! --bfile panel/ldt_a --r in-phase --keep-allele-order
+ldt_t_phase_freqs	! --bfile panel/ldt_a --r2 in-phase with-freqs
+ldt_t_phase_freqs_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 inter-chr in-phase with-freqs
+ldt_t_d	! --bfile panel/ldt_a --r2 d
+ldt_t_dprime	! --bfile panel/ldt_a --r2 dprime
+ldt_t_dps	! --bfile panel/ldt_a --r2 dprime-signed
+ldt_t_r_d	! --bfile panel/ldt_a --r d
+ldt_t_r_dprime	! --bfile panel/ldt_a --r dprime
+ldt_t_r_dps	! --bfile panel/ldt_a --r dprime-signed
+ldt_t_d_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 d --ld-window-r2 0
+ldt_t_dprime_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 dprime --ld-window-r2 0
+ldt_t_dps_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r dprime-signed --ld-window-r2 0
+ldt_t_r_d_w0_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r d --ld-window-r2 0 --keep-allele-order
+ldt_t_dprime_kao	! --bfile panel/ldt_a --r2 dprime --keep-allele-order
+ldt_t_dprime_all	! --bfile panel/ldt_a --r2 dprime in-phase with-freqs
+ldt_t_dps_all_r	! --bfile panel/ldt_a --r dprime-signed with-freqs in-phase
+ldt_t_d_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 d inter-chr with-freqs
+ldt_t_dprime_inter_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime inter-chr in-phase --ld-window-r2 0
+ldt_t_dprime_win	! --bfile panel/ldt_a --r2 dprime --ld-window 4 --ld-window-kb 30 --ld-window-r2 0.05
+ldt_t_dprime_cm	! --bfile panel/ldt_a --r2 dprime-signed --ld-window-cm 0.2 --ld-window 99999
+ldt_t_dprime_yes	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 dprime yes-really
+ldt_t_odd	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 --ld-window-r2 0
+ldt_t_odd_r	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r in-phase with-freqs --ld-window-r2 0
+ldt_t_odd_dprime	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 dprime in-phase with-freqs --ld-window-r2 0
+ldt_t_odd_dps	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r dprime-signed --ld-window-r2 0
+ldt_t_odd_d	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r d --ld-window-r2 0
+ldt_t_one	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r2
+ldt_t_two	! --bfile panel/ldt_a --extract inputs/ldt_x_two.txt --r2 --ld-window-r2 0
+ldt_t_none	! --bfile panel/ldt_a --extract inputs/x_none.txt --r2
+ldt_t_snp	! --bfile panel/ldt_a --r2 --ld-snp v1_34
+ldt_t_snp_r	! --bfile panel/ldt_a --r --ld-snp v1_34 --ld-window-r2 0
+ldt_t_snp_long	! --bfile panel/ldt_a --r2 --ld-snp a_rather_long_variant_name_62 --ld-window-r2 0 --ld-window 6
+ldt_t_snp_first	! --bfile panel/ldt_a --r2 --ld-snp v1_1 --ld-window-r2 0
+ldt_t_snp_last	! --bfile panel/ldt_a --r2 --ld-snp v5_40 --ld-window-r2 0
+ldt_t_snp_absent	! --bfile panel/ldt_a --r2 --ld-snp absent
+ldt_t_snp_extracted_out	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp v5_40
+ldt_t_snp_inter	! --bfile panel/ldt_a --r2 inter-chr --ld-snp v1_34
+ldt_t_mis_snp	! --bfile panel/ldt_a --r2 --ld-snp v1_34 inter-chr
+ldt_t_mis_w	! --bfile panel/ldt_a --r --ld-window-r2 0 in-phase
+ldt_t_mis_snps	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 --ld-snps v1_1-v1_10 inter-chr
+ldt_t_snp_inter_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r inter-chr with-freqs in-phase --ld-snp v1_34 --ld-window-r2 0
+ldt_t_snp_dprime	! --bfile panel/ldt_a --r2 dprime --ld-snp v1_34 --ld-window-r2 0 --ld-window 99999 --ld-window-kb 40
+ldt_t_snp_dprime_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 dprime-signed inter-chr with-freqs --ld-snp v2_1
+ldt_t_snp_kb0	! --bfile panel/ldt_a --r2 --ld-snp v1_29 --ld-window-kb 0 --ld-window-r2 0
+ldt_t_snp_cm	! --bfile panel/ldt_a --r2 --ld-snp v1_34 --ld-window-cm 0.05 --ld-window-r2 0 --ld-window 99999
+ldt_t_snp_odd	! --bfile panel/ldt_a --r2 --ld-snp v1_7 --ld-window-r2 0
+ldt_t_snps	! --bfile panel/ldt_a --r2 --ld-snps v1_2-v1_6,v2_3 v5_1
+ldt_t_snps_w0	! --bfile panel/ldt_a --r --ld-snps v1_2-v1_6,v2_3 v5_1 --ld-window-r2 0 --ld-window 4
+ldt_t_snps_one	! --bfile panel/ldt_a --r2 --ld-snps v1_34
+ldt_t_snps_absent	! --bfile panel/ldt_a --r2 --ld-snps v1_2,absent
+ldt_t_snps_range_absent	! --bfile panel/ldt_a --r2 --ld-snps v1_2-absent
+ldt_t_snps_reversed	! --bfile panel/ldt_a --r2 --ld-snps v1_6-v1_2
+ldt_t_snps_same	! --bfile panel/ldt_a --r2 --ld-snps v1_6-v1_6
+ldt_t_snps_twice	! --bfile panel/ldt_a --r2 --ld-snps v1_6,v1_6
+ldt_t_snps_twice2	! --bfile panel/ldt_a --r2 --ld-snps v1_6 v1_7 v1_6
+ldt_t_snps_overlap	! --bfile panel/ldt_a --r2 --ld-snps v1_2-v1_6 v1_4-v1_8 --ld-window-r2 0 --ld-window 3
+ldt_t_snps_cross	! --bfile panel/ldt_a --r2 --ld-snps v1_59-v2_3 --ld-window-r2 0 --ld-window 3
+ldt_t_snps_comma_end	! --bfile panel/ldt_a --r2 --ld-snps v1_2,
+ldt_t_snps_dash_end	! --bfile panel/ldt_a --r2 --ld-snps v1_2-
+ldt_t_snps_two_dash	! --bfile panel/ldt_a --r2 --ld-snps v1_2-v1_4-v1_6
+ldt_t_snps_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 inter-chr --ld-snps v1_1-v1_10
+ldt_t_snps_dup_panel	! --bfile panel/ldt_dup --r2 --ld-snps v1_3
+ldt_t_snp_dup_panel	! --bfile panel/ldt_dup --r2 --ld-snp v1_3 --ld-window-r2 0
+ldt_t_list	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps.txt
+ldt_t_list_w0	! --bfile panel/ldt_a --r in-phase --ld-snp-list inputs/ldt_snps.txt --ld-window-r2 0 --ld-window 5
+ldt_t_list_some_absent	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_some_absent.txt
+ldt_t_list_none	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_none.txt
+ldt_t_list_twice	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_twice.txt
+ldt_t_list_oneline	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_oneline.txt --ld-window-r2 0.4
+ldt_t_list_empty	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_empty.txt
+ldt_t_list_missing	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/absent.txt
+ldt_t_list_dir	! --bfile panel/ldt_a --r2 --ld-snp-list inputs
+ldt_t_list_inter_dprime	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 inter-chr dprime --ld-snp-list inputs/ldt_snps.txt
+ldt_t_list_extract	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 --ld-snp-list inputs/ldt_x_a2.txt --ld-window-r2 0 --ld-window 3
+ldt_t_list_dup_panel	! --bfile panel/ldt_dup --r2 --ld-snp-list inputs/ldt_snps.txt
+ldt_t_bpuns	! --bfile panel/ldt_bpuns --r2
+ldt_t_bpuns_inter	! --bfile panel/ldt_bpuns --extract inputs/ldt_x_a.txt --r2 inter-chr
+ldt_t_bpuns_dprime	! --bfile panel/ldt_bpuns --r2 dprime
+ldt_t_bpuns_snp	! --bfile panel/ldt_bpuns --r2 --ld-snp v1_34
+ldt_t_1f	! --bfile panel/ldt_1f --r2
+ldt_t_0f	! --bfile panel/ldt_0f --r dprime
+ldt_t_neg	! --bfile panel/ldt_neg --r2
+ldt_t_neg_snp	! --bfile panel/ldt_neg --r2 --ld-snp v1_5
+ldt_t_neg_snps	! --bfile panel/ldt_neg --r2 --ld-snps v1_3-v1_8 --ld-window 4 --ld-window-r2 0
+ldt_t_neg_kb	! --bfile panel/ldt_neg --r with-freqs --ld-window-kb 8 --ld-window 99999
+ldt_t_neg_dprime	! --bfile panel/ldt_neg --r2 dprime
+ldt_t_dup	! --bfile panel/ldt_dup --r2 in-phase
+ldt_t_pb_r2	! --bfile panel/ldt_b --r2
+ldt_t_pb_r_all	! --bfile panel/ldt_b --r in-phase with-freqs --ld-window 5 --ld-window-r2 0.01
+ldt_t_pb_dprime	! --bfile panel/ldt_b --r2 dprime with-freqs in-phase --ld-window 6 --ld-window-r2 0
+ldt_t_pb_dps	! --bfile panel/ldt_b --r dprime-signed --ld-window-kb 20
+ldt_t_pb_inter	! --bfile panel/ldt_b --r2 inter-chr with-freqs
+ldt_t_pc_r2	! --bfile panel/ldt_c --r2
+ldt_t_pc_r_all	! --bfile panel/ldt_c --r in-phase with-freqs --ld-window 5 --ld-window-r2 0.01
+ldt_t_pc_dprime	! --bfile panel/ldt_c --r2 dprime with-freqs in-phase --ld-window 6 --ld-window-r2 0
+ldt_t_pc_dps	! --bfile panel/ldt_c --r dprime-signed --ld-window-kb 20
+ldt_t_pc_inter	! --bfile panel/ldt_c --r2 inter-chr with-freqs
+ldt_t_pd_r2	! --bfile panel/ldt_d --r2
+ldt_t_pd_r_all	! --bfile panel/ldt_d --r in-phase with-freqs --ld-window 5 --ld-window-r2 0.01
+ldt_t_pd_dprime	! --bfile panel/ldt_d --r2 dprime with-freqs in-phase --ld-window 6 --ld-window-r2 0
+ldt_t_pd_dps	! --bfile panel/ldt_d --r dprime-signed --ld-window-kb 20
+ldt_t_pd_inter	! --bfile panel/ldt_d --r2 inter-chr with-freqs
+ldt_t_panel	--r2
+ldt_t_panel_r	--extract inputs/x_block.txt --r in-phase with-freqs --ld-window-r2 0
+ldt_t_panel_dprime	--extract inputs/x_scattered.txt --r2 dprime inter-chr
+ldt_t_pheno	! --bfile panel/pheno --extract inputs/x_block.txt --r2 dprime-signed
+ldt_t_casecontrol	! --bfile panel/casecontrol --extract inputs/x_scattered.txt --r2 with-freqs --ld-window-r2 0
+ldt_t_dupids	! --bfile panel/dupids --extract inputs/x_block.txt --r2
+ldt_t_highbyte	! --bfile panel/highbyte --extract inputs/x_high_byte.txt --r2 in-phase --ld-window-r2 0
+ldt_t_badmagic	! --bfile panel/badmagic --r2
+ldt_t_absent_panel	! --bfile panel/absent --r2
+ldt_t_t4	! --bfile panel/ldt_a --r2 in-phase --threads 4
+ldt_t_dprime_t4	! --bfile panel/ldt_a --r2 dprime --threads 4
+ldt_l_00	! --bfile panel/ldt_a --ld v1_1 v1_2
+ldt_l_01	! --bfile panel/ldt_a --ld v1_16 v1_17
+ldt_l_02	! --bfile panel/ldt_a --ld v1_18 v1_19
+ldt_l_03	! --bfile panel/ldt_a --ld v1_9 v1_32
+ldt_l_04	! --bfile panel/ldt_a --ld v1_9 v1_1
+ldt_l_05	! --bfile panel/ldt_a --ld v1_1 v1_9
+ldt_l_06	! --bfile panel/ldt_a --ld v1_3 v1_1
+ldt_l_07	! --bfile panel/ldt_a --ld v1_1 v1_3
+ldt_l_08	! --bfile panel/ldt_a --ld v1_5 v1_2
+ldt_l_09	! --bfile panel/ldt_a --ld v1_7 v1_1
+ldt_l_10	! --bfile panel/ldt_a --ld v1_1 v1_7
+ldt_l_11	! --bfile panel/ldt_a --ld v1_11 v1_13
+ldt_l_12	! --bfile panel/ldt_a --ld v1_11 v1_34
+ldt_l_13	! --bfile panel/ldt_a --ld v1_13 v1_15
+ldt_l_14	! --bfile panel/ldt_a --ld v1_21 v1_22
+ldt_l_15	! --bfile panel/ldt_a --ld v1_21 v1_9
+ldt_l_16	! --bfile panel/ldt_a --ld v1_15 v1_16
+ldt_l_17	! --bfile panel/ldt_a --ld v1_1 absent
+ldt_l_18	! --bfile panel/ldt_a --ld absent v1_1
+ldt_l_19	! --bfile panel/ldt_a --ld v1_1 v1_1
+ldt_l_20	! --bfile panel/ldt_a --ld v1_2 v5_40
+ldt_l_21	! --bfile panel/ldt_a --ld a_rather_long_variant_name_62 v2_1
+ldt_l_22	! --bfile panel/ldt_a --ld v2_1 a_rather_long_variant_name_62
+ldt_l_23	! --bfile panel/ldt_a --ld v2_10 v2_11
+ldt_l_24	! --bfile panel/ldt_a --ld v2_20 v2_22
+ldt_l_25	! --bfile panel/ldt_a --ld v5_3 v5_4
+ldt_l_26	! --bfile panel/ldt_a --ld v5_30 v5_31
+ldt_l_27	! --bfile panel/ldt_a --ld v1_44 v1_45
+ldt_l_28	! --bfile panel/ldt_a --ld v1_3 v1_5
+ldt_l_29	! --bfile panel/ldt_a --ld v1_9 v1_9
+ldt_l_30	! --bfile panel/ldt_a --ld v1_40 v1_42
+ldt_l_31	! --bfile panel/ldt_a --ld v2_30 v2_33
+ldt_l_midp	! --bfile panel/ldt_a --ld v1_1 v1_2 hwe-midp
+ldt_l_midp_het	! --bfile panel/ldt_a --ld v1_9 v1_32 hwe-midp
+ldt_l_midp_het2	! --bfile panel/ldt_a --ld v1_9 v1_1 hwe-midp
+ldt_l_bad3	! --bfile panel/ldt_a --ld v1_1 v1_2 midp
+ldt_l_one	! --bfile panel/ldt_a --ld v1_1
+ldt_l_four	! --bfile panel/ldt_a --ld v1_1 v1_2 hwe-midp x
+ldt_l_none	! --bfile panel/ldt_a --ld
+ldt_l_kao	! --bfile panel/ldt_a --ld v1_1 v1_2 --keep-allele-order
+ldt_l_kao2	! --bfile panel/ldt_a --ld v1_18 v1_19 --keep-allele-order
+ldt_l_extract	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --ld v1_1 v1_4
+ldt_l_extract_out	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --ld v1_1 v1_2
+ldt_l_with_r2	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld v1_1 v1_2 --r2
+ldt_l_with_r_sq	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld v1_1 v1_2 --r square
+ldt_l_with_r_fail	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld v1_1 absent --r square
+ldt_l_0f	! --bfile panel/ldt_0f --ld v1_1 v1_2
+ldt_l_1f	! --bfile panel/ldt_1f --ld v1_1 v1_2
+ldt_l_dup	! --bfile panel/ldt_dup --ld v1_3 v1_1
+ldt_l_dup2	! --bfile panel/ldt_dup --ld v1_1 v1_3
+ldt_l_neg	! --bfile panel/ldt_neg --ld v1_5 v1_1
+ldt_l_bpuns	! --bfile panel/ldt_bpuns --ld v1_16 v1_17
+ldt_l_b_v3_1_v3_2	! --bfile panel/ldt_b --ld v3_1 v3_2
+ldt_l_b_v3_1_v3_2_midp	! --bfile panel/ldt_b --ld v3_1 v3_2 hwe-midp
+ldt_l_b_v3_9_v3_32	! --bfile panel/ldt_b --ld v3_9 v3_32
+ldt_l_b_v3_9_v3_32_midp	! --bfile panel/ldt_b --ld v3_9 v3_32 hwe-midp
+ldt_l_b_v3_9_v3_55	! --bfile panel/ldt_b --ld v3_9 v3_55
+ldt_l_b_v3_9_v3_55_midp	! --bfile panel/ldt_b --ld v3_9 v3_55 hwe-midp
+ldt_l_b_v3_40_v3_41	! --bfile panel/ldt_b --ld v3_40 v3_41
+ldt_l_b_v3_40_v3_41_midp	! --bfile panel/ldt_b --ld v3_40 v3_41 hwe-midp
+ldt_l_b_v3_11_v3_13	! --bfile panel/ldt_b --ld v3_11 v3_13
+ldt_l_b_v3_11_v3_13_midp	! --bfile panel/ldt_b --ld v3_11 v3_13 hwe-midp
+ldt_l_c_v0_1_v0_2	! --bfile panel/ldt_c --ld v0_1 v0_2
+ldt_l_c_v0_1_v0_2_midp	! --bfile panel/ldt_c --ld v0_1 v0_2 hwe-midp
+ldt_l_c_v4_1_v4_2	! --bfile panel/ldt_c --ld v4_1 v4_2
+ldt_l_c_v4_1_v4_2_midp	! --bfile panel/ldt_c --ld v4_1 v4_2 hwe-midp
+ldt_l_c_v0_3_v4_3	! --bfile panel/ldt_c --ld v0_3 v4_3
+ldt_l_c_v0_3_v4_3_midp	! --bfile panel/ldt_c --ld v0_3 v4_3 hwe-midp
+ldt_l_d_v7_1_v7_2	! --bfile panel/ldt_d --ld v7_1 v7_2
+ldt_l_d_v7_1_v7_2_midp	! --bfile panel/ldt_d --ld v7_1 v7_2 hwe-midp
+ldt_l_d_v7_9_v7_32	! --bfile panel/ldt_d --ld v7_9 v7_32
+ldt_l_d_v7_9_v7_32_midp	! --bfile panel/ldt_d --ld v7_9 v7_32 hwe-midp
+ldt_l_d_v7_20_v7_22	! --bfile panel/ldt_d --ld v7_20 v7_22
+ldt_l_d_v7_20_v7_22_midp	! --bfile panel/ldt_d --ld v7_20 v7_22 hwe-midp
+ldt_l_d_v7_40_v7_41	! --bfile panel/ldt_d --ld v7_40 v7_41
+ldt_l_d_v7_40_v7_41_midp	! --bfile panel/ldt_d --ld v7_40 v7_41 hwe-midp
+ldt_l_panel	--ld rs10001 rs10003
+usage_extract_two	--extract inputs/x_block.txt inputs/x_some_absent.txt --r square --keep-allele-order
+usage_extract_three	--extract inputs/x_block.txt inputs/x_some_absent.txt inputs/all.txt --r square --keep-allele-order
+usage_extract_two_prune	! --bfile prune/a --indep-pairwise 50 5 0.2 --extract inputs/x_block.txt inputs/x_some_absent.txt
+usage_extract_two_clump	--clump inputs/all.txt --extract inputs/x_block.txt inputs/x_some_absent.txt
+prune_big_pp_256	! --bfile prune/big --indep-pairphase 256 1 0.5
+prune_big_pp_257	! --bfile prune/big --indep-pairphase 257 1 0.5
+prune_big_pp_300	! --bfile prune/big --indep-pairphase 300 1 0.5
+prune_big_pp_318	! --bfile prune/big --indep-pairphase 318 1 0.2
+prune_big_pp_400_step	! --bfile prune/big --indep-pairphase 400 7 0.4
+prune_big_pp_512	! --bfile prune/big --indep-pairphase 512 1 0.5
+prune_big_pp_513	! --bfile prune/big --indep-pairphase 513 1 0.5
+prune_big_pp_600_step	! --bfile prune/big --indep-pairphase 600 3 0.5
+prune_big_pp_700	! --bfile prune/big --indep-pairphase 700 1 0.8
+prune_big_pp_1024	! --bfile prune/big --indep-pairphase 1024 1 0.5
+prune_big_pp_1025	! --bfile prune/big --indep-pairphase 1025 1 0.9
+prune_big_pp_1100	! --bfile prune/big --indep-pairphase 1100 1 0.3
+prune_big_pp_2000	! --bfile prune/big --indep-pairphase 2000 1 0.5
+prune_big_pp_150kb	! --bfile prune/big --indep-pairphase 150kb 1 0.5
+prune_big_pp_300kb	! --bfile prune/big --indep-pairphase 300 kb 1 0.5
+prune_big_pp_700kb	! --bfile prune/big --indep-pairphase 700kb 1 0.4
+prune_big_pp_1200kb	! --bfile prune/big --indep-pairphase 1200kb 1 0.6
+prune_big_pp_kb_step	! --bfile prune/big --indep-pairphase 400kb 2 0.5
+prune_big_pp_extract	! --bfile prune/big --indep-pairphase 500 1 0.5 --extract prune/x_big.txt
+prune_big_pp_extract_kb	! --bfile prune/big --indep-pairphase 500kb 1 0.3 --extract prune/x_big.txt
+prune_big_pp_order	! --bfile prune/big --indep-pairphase 450 1 0.5 --keep-allele-order
+prune_big_pw_400	! --bfile prune/big --indep-pairwise 400 1 0.5
+prune_big_pw_600kb	! --bfile prune/big --indep-pairwise 600kb 1 0.3

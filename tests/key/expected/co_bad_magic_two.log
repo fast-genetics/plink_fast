@@ -1,0 +1,4 @@
+Warning: --clump-index-first has no effect when there is only one --clump file.
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+Error: Invalid header bytes in .bed file.

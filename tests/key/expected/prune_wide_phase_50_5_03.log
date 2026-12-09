@@ -1,0 +1,9 @@
+150 variants loaded from .bim file.
+2000 people (0 males, 0 females, 2000 ambiguous) loaded from .fam.
+Before main variant filters, 1930 founders and 70 nonfounders present.
+150 variants and 2000 people pass filters and QC.
+Pruned 109 variants from chromosome 9, leaving 11.
+Pruned 28 variants from chromosome 10, leaving 2.
+Pruning complete.  137 of 150 variants removed.
+Marker lists written to out/prune_wide_phase_50_5_03.prune.in and
+out/prune_wide_phase_50_5_03.prune.out .

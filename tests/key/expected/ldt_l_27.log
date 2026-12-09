@@ -1,0 +1,29 @@
+150 variants loaded from .bim file.
+83 people (28 males, 27 females, 28 ambiguous) loaded from .fam.
+Before main variant filters, 77 founders and 6 nonfounders present.
+150 variants and 83 people pass filters and QC.
+--ld v1_44 v1_45:
+Multiple haplotype phasing solutions; sample size, HWE, or random mating
+assumption may be violated.
+HWE exact test p-values
+-----------------------
+   v1_44: 1
+   v1_45: 0.473657
+Solution #1:
+   R-sq = 0.00428702     D' = 1
+   Haplotype     Frequency    Expectation under LE
+   ---------     ---------    --------------------
+          CG      0                       0.002572
+          TG      0.396104                0.393532
+          CA      0.006494                0.003921
+          TA      0.597403                0.599975
+   In phase alleles are CA/TG
+Solution #2:
+   R-sq = 0.00996464     D' = 1
+   Haplotype     Frequency    Expectation under LE
+   ---------     ---------    --------------------
+          CG      0.006494                0.002572
+          TG      0.389610                0.393532
+          CA      0                       0.003921
+          TA      0.603896                0.599975
+   In phase alleles are CG/TA

@@ -1,0 +1,4 @@
+Warning: --indep-pairwise step size should be 1 when window size is in kb
+units.
+Error: Invalid --indep-pairwise r^2 threshold '2'.
+For more information, try "plink --help <flag name>" or "plink --help | more".

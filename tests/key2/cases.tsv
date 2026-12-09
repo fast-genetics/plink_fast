@@ -1,0 +1,264 @@
+name	port	args
+a_all	same	--bfile panels/a --r-unphased square bin4 ref-based
+a_maf001	same	--bfile panels/a --maf 0.01 --chr 1,2 --r-unphased square bin4 ref-based
+a_maf0	same	--bfile panels/a --chr 1 --maf 0 --r-unphased square bin4 ref-based
+a_maf_default	same	--bfile panels/a --chr 1 --maf --r-unphased square bin4 ref-based
+a_maf005	same	--bfile panels/a --chr 1 --maf 0.05 --r-unphased square bin4 ref-based
+a_maf05	same	--bfile panels/a --chr 1 --maf 0.5 --r-unphased square bin4 ref-based
+a_maf_e	same	--bfile panels/a --chr 1 --maf 1e-2 --r-unphased square bin4 ref-based
+a_maf_tiny	same	--bfile panels/a --chr 1 --maf 5e-324 --r-unphased square bin4 ref-based
+a_maf_small	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf 1e-300 --r-unphased square bin4 ref-based
+a_maf_smallest_normal	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf 2.3e-308 --r-unphased square bin4 ref-based
+a_maf_denormal	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf 1e-310 --r-unphased square bin4 ref-based
+a_maf_underflow	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf 1e-400 --r-unphased square bin4 ref-based
+a_maf_forms1	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf .01 --r-unphased square bin4 ref-based
+a_maf_forms2	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf 1.E-2 --r-unphased square bin4 ref-based
+a_maf_forms3	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf +00.07 --r-unphased square bin4 ref-based
+a_maf_inf	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf inf --r-unphased square bin4 ref-based
+a_maf_hex	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf 0x1p-7 --r-unphased square bin4 ref-based
+a_maf_trailing	same	--bfile panels/a --chr 1 --from-bp 30000 --to-bp 46570 --maf 0.01x --r-unphased square bin4 ref-based
+a_maf_at	same	--bfile panels/a --chr 1 --maf 0.0076923076923076927 --r-unphased square bin4 ref-based
+a_maf_above	same	--bfile panels/a --chr 1 --maf 0.00769230769230770 --r-unphased square bin4 ref-based
+a_maf_051	same	--bfile panels/a --chr 1 --maf 0.51 --r-unphased square bin4 ref-based
+a_maf_1	same	--bfile panels/a --chr 1 --maf 1 --r-unphased square bin4 ref-based
+a_maf_neg	same	--bfile panels/a --maf -0.1 --r-unphased square bin4 ref-based
+a_maf_text	same	--bfile panels/a --maf abc --r-unphased square bin4 ref-based
+a_maf_two	same	--bfile panels/a --maf 0.1 0.2 --r-unphased square bin4 ref-based
+a_maf_mode	refused	--bfile panels/a --maf 0.01:minor --r-unphased square bin4 ref-based
+nf_all	same	--bfile panels/nf --r-unphased square bin4 ref-based
+nf_maf001	same	--bfile panels/nf --maf 0.01 --r-unphased square bin4 ref-based
+s64_all	same	--bfile panels/s64 --r-unphased square bin4 ref-based
+s64_maf001	same	--bfile panels/s64 --maf 0.01 --r-unphased square bin4 ref-based
+s65_all	same	--bfile panels/s65 --r-unphased square bin4 ref-based
+s65_maf001	same	--bfile panels/s65 --maf 0.01 --r-unphased square bin4 ref-based
+s63_all	same	--bfile panels/s63 --r-unphased square bin4 ref-based
+s63_maf001	same	--bfile panels/s63 --maf 0.01 --r-unphased square bin4 ref-based
+s3_all	same	--bfile panels/s3 --r-unphased square bin4 ref-based
+s3_maf001	same	--bfile panels/s3 --maf 0.01 --r-unphased square bin4 ref-based
+s2_all	same	--bfile panels/s2 --r-unphased square bin4 ref-based
+s2_maf001	same	--bfile panels/s2 --maf 0.01 --r-unphased square bin4 ref-based
+big_all	same	--bfile panels/big --r-unphased square bin4 ref-based
+big_maf001	same	--bfile panels/big --maf 0.01 --r-unphased square bin4 ref-based
+chrname_all	same	--bfile panels/chrname --r-unphased square bin4 ref-based
+chrname_maf001	same	--bfile panels/chrname --maf 0.01 --r-unphased square bin4 ref-based
+males_all	same	--bfile panels/males --r-unphased square bin4 ref-based
+males_maf001	same	--bfile panels/males --maf 0.01 --r-unphased square bin4 ref-based
+odd_all	same	--bfile panels/odd --r-unphased square bin4 ref-based
+odd_maf001	same	--bfile panels/odd --maf 0.01 --r-unphased square bin4 ref-based
+pos_all	same	--bfile panels/pos --r-unphased square bin4 ref-based
+pos_maf001	same	--bfile panels/pos --maf 0.01 --r-unphased square bin4 ref-based
+negpos_all	same	--bfile panels/negpos --r-unphased square bin4 ref-based
+negpos_maf001	same	--bfile panels/negpos --maf 0.01 --r-unphased square bin4 ref-based
+cm_all	same	--bfile panels/cm --r-unphased square bin4 ref-based
+cm_maf001	same	--bfile panels/cm --maf 0.01 --r-unphased square bin4 ref-based
+s1_all	same	--bfile panels/s1 --r-unphased square bin4 ref-based
+s1_empty_window	same	--bfile panels/s1 --chr 4 --from-bp 1 --to-bp 2 --r-unphased square bin4 ref-based
+s1_other_chr	same	--bfile panels/s1 --chr 5 --r-unphased square bin4 ref-based
+chrname_maf_exact	same	--bfile panels/chrname --maf 0.01 --chr chr1 --r-unphased square bin4 ref-based
+chrname_maf_002	same	--bfile panels/chrname --maf 0.02 --r-unphased square bin4 ref-based
+chrname_maf_0021	same	--bfile panels/chrname --maf 0.021 --r-unphased square bin4 ref-based
+w_first	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+w_first_maf	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 26153 --maf 0.01 --r-unphased square bin4 ref-based
+w_one	same	--bfile panels/a --chr 1 --from-bp 16241 --to-bp 16241 --r-unphased square bin4 ref-based
+w_none	same	--bfile panels/a --chr 1 --from-bp 16242 --to-bp 16264 --r-unphased square bin4 ref-based
+w_from_only	same	--bfile panels/a --chr 1 --from-bp 40000 --r-unphased square bin4 ref-based
+w_to_only	same	--bfile panels/a --chr chr1 --to-bp 12000 --r-unphased square bin4 ref-based
+w_nocall	same	--bfile panels/a --chr 1 --from-bp 13440 --to-bp 14800 --r-unphased square bin4 ref-based
+w_nocall_maf	same	--bfile panels/a --chr 1 --from-bp 13440 --to-bp 14800 --maf 0.01 --r-unphased square bin4 ref-based
+w_no_chr	same	--bfile panels/a --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+w_two_chr	same	--bfile panels/a --chr 1,2 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+w_same_chr_twice	same	--bfile panels/a --chr 1,1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+w_reversed	same	--bfile panels/a --chr 1 --from-bp 200 --to-bp 100 --r-unphased square bin4 ref-based
+w_large_to	same	--bfile panels/a --chr 22 --from-bp 0 --to-bp 2147483648 --r-unphased square bin4 ref-based
+w_plus	same	--bfile panels/a --chr 1 --from-bp +10952 --to-bp 026153 --r-unphased square bin4 ref-based
+w_text	same	--bfile panels/a --chr 1 --from-bp 5x --r-unphased square bin4 ref-based
+w_two_values	same	--bfile panels/a --chr 1 --from-bp 5 --to-bp 5 6 --r-unphased square bin4 ref-based
+w_no_value	same	--bfile panels/a --chr 1 --from-bp --to-bp 5 --r-unphased square bin4 ref-based
+w_twice	same	--bfile panels/a --chr 1 --from-bp 5 --from-bp 5 --r-unphased square bin4 ref-based
+w_fraction	refused	--bfile panels/a --chr 1 --from-bp 1.5 --to-bp 20000 --r-unphased square bin4 ref-based
+w_negative	refused	--bfile panels/a --chr 1 --from-bp -1 --to-bp 20000 --r-unphased square bin4 ref-based
+w_kb	refused	--bfile panels/a --chr 1 --from-kb 10 --to-kb 20 --r-unphased square bin4 ref-based
+pos_edges	same	--bfile panels/pos --chr 9 --from-bp 0 --to-bp 5 --r-unphased square bin4 ref-based
+pos_top	same	--bfile panels/pos --chr 9 --from-bp 5 --to-bp 2147483646 --r-unphased square bin4 ref-based
+pos_same	same	--bfile panels/pos --chr 9 --from-bp 5 --to-bp 5 --r-unphased square bin4 ref-based
+negpos_window	same	--bfile panels/negpos --chr 9 --from-bp 0 --to-bp 250 --r-unphased square bin4 ref-based
+chr_2	same	--bfile panels/a --chr 2 --r-unphased square bin4 ref-based
+chr_list	same	--bfile panels/a --chr 1,22 --maf 0.25 --r-unphased square bin4 ref-based
+chr_args	same	--bfile panels/a --chr 22 1 --maf 0.3 --r-unphased square bin4 ref-based
+chr_range	same	--bfile panels/a --chr 1-2 --maf 0.3 --r-unphased square bin4 ref-based
+chr_all	same	--bfile panels/a --chr 1-22 --maf 0.4 --r-unphased square bin4 ref-based
+chr_prefix	same	--bfile panels/a --chr chr2 --maf 0.4 --r-unphased square bin4 ref-based
+chr_upper	same	--bfile panels/a --chr CHR22 --maf 0.4 --r-unphased square bin4 ref-based
+chr_zeros	same	--bfile panels/a --chr 02 --maf 0.4 --r-unphased square bin4 ref-based
+chr_comma	same	--bfile panels/a --chr 2, --maf 0.4 --r-unphased square bin4 ref-based
+chr_absent	same	--bfile panels/a --chr 17 --r-unphased square bin4 ref-based
+chr_part_absent	same	--bfile panels/a --chr 17,22 --maf 0.3 --r-unphased square bin4 ref-based
+chr_range_same	same	--bfile panels/a --chr 9-9 --r-unphased square bin4 ref-based
+chr_range_down	same	--bfile panels/a --chr 9-8 --r-unphased square bin4 ref-based
+chr_no_value	same	--bfile panels/a --chr --r-unphased square bin4 ref-based
+chr_twice	same	--bfile panels/a --chr 1 --chr 2 --r-unphased square bin4 ref-based
+chr_x	refused	--bfile panels/a --chr X --r-unphased square bin4 ref-based
+chr_23	refused	--bfile panels/a --chr 23 --r-unphased square bin4 ref-based
+chr_0	refused	--bfile panels/a --chr 0 --r-unphased square bin4 ref-based
+chr_name	refused	--bfile panels/a --chr abc --r-unphased square bin4 ref-based
+chr_range_x	refused	--bfile panels/a --chr 1-X --r-unphased square bin4 ref-based
+chrname_chr	same	--bfile panels/chrname --chr 2 --r-unphased square bin4 ref-based
+chrname_window	same	--bfile panels/chrname --chr chr1 --from-bp 10000 --to-bp 14000 --maf 0.01 --r-unphased square bin4 ref-based
+split_chr1	same	--bfile panels/a_chr1 --maf 0.01 --r-unphased square bin4 ref-based
+split_chr2	same	--bfile panels/a_chr2 --maf 0.01 --r-unphased square bin4 ref-based
+split_chr22	same	--bfile panels/a_chr22 --maf 0.01 --r-unphased square bin4 ref-based
+split_chr2_window	same	--bfile panels/a_chr2 --chr 2 --from-bp 17481 --to-bp 41496 --r-unphased square bin4 ref-based
+split_chr2_other	same	--bfile panels/a_chr2 --chr 1 --r-unphased square bin4 ref-based
+x_block	same	--bfile panels/a --extract inputs/x_block.txt --r-unphased square bin4 ref-based
+x_spread	same	--bfile panels/a --extract inputs/x_spread.txt --r-unphased square bin4 ref-based
+x_shuffled	same	--bfile panels/a --extract inputs/x_shuffled.txt --r-unphased square bin4 ref-based
+x_some_absent	same	--bfile panels/a --extract inputs/x_some_absent.txt --r-unphased square bin4 ref-based
+x_none	same	--bfile panels/a --extract inputs/x_none.txt --r-unphased square bin4 ref-based
+x_one	same	--bfile panels/a --extract inputs/x_one.txt --r-unphased square bin4 ref-based
+x_nocall	same	--bfile panels/a --extract inputs/x_nocall.txt --r-unphased square bin4 ref-based
+x_twice	same	--bfile panels/a --extract inputs/x_twice.txt --r-unphased square bin4 ref-based
+x_same_line	same	--bfile panels/a --extract inputs/x_same_line.txt --r-unphased square bin4 ref-based
+x_empty	same	--bfile panels/a --extract inputs/x_empty.txt --r-unphased square bin4 ref-based
+x_no_newline	same	--bfile panels/a --extract inputs/x_no_newline.txt --r-unphased square bin4 ref-based
+x_bom	same	--bfile panels/a --extract inputs/x_bom.txt --r-unphased square bin4 ref-based
+x_chr2	same	--bfile panels/a --extract inputs/x_chr2.txt --r-unphased square bin4 ref-based
+x_absent_file	same	--bfile panels/a --extract inputs/absent.txt --r-unphased square bin4 ref-based
+x_two_files	same	--bfile panels/a --extract inputs/x_block.txt inputs/x_spread.txt --r-unphased square bin4 ref-based
+x_two_one_absent	same	--bfile panels/a --extract inputs/x_block.txt inputs/absent.txt --r-unphased square bin4 ref-based
+x_directory	same	--bfile panels/a --extract inputs --r-unphased square bin4 ref-based
+x_no_value	same	--bfile panels/a --extract --r-unphased square bin4 ref-based
+x_range	refused	--bfile panels/a --extract range inputs/x_one.txt --r-unphased square bin4 ref-based
+x_maf	same	--bfile panels/a --extract inputs/x_spread.txt --maf 0.01 --r-unphased square bin4 ref-based
+x_chr_maf	same	--bfile panels/a --extract inputs/x_shuffled.txt --chr 2 --maf 0.05 --r-unphased square bin4 ref-based
+x_window	same	--bfile panels/a --extract inputs/x_spread.txt --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+x_window_none	same	--bfile panels/a --extract inputs/x_chr2.txt --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+x_nocall_maf	same	--bfile panels/a --extract inputs/x_nocall.txt --maf 0.01 --r-unphased square bin4 ref-based
+x_dup_names	same	--bfile panels/odd --extract inputs/x_dup.txt --r-unphased square bin4 ref-based
+x_nf	same	--bfile panels/nf --extract inputs/x_block.txt --r-unphased square bin4 ref-based
+m_bin	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin ref-based
+m_bin4_only	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased bin4 ref-based
+m_bin_only	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased bin ref-based
+m_square0	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square0 bin4 ref-based
+m_triangle	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased triangle bin4 ref-based
+m_square0_bin	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square0 bin ref-based
+m_triangle_bin	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased triangle bin ref-based
+m_order	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased ref-based bin4 square
+m_yes_really	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based yes-really allow-ambiguous-allele
+m_bin_maf	same	--bfile panels/a --chr 22 --maf 0.01 --r-unphased square bin ref-based
+m_bin_nf	same	--bfile panels/nf --r-unphased bin ref-based
+m_bin_big	same	--bfile panels/big --r-unphased bin ref-based
+m_bin_s3	same	--bfile panels/s3 --r-unphased bin ref-based
+m_bin_s65	same	--bfile panels/s65 --maf 0.01 --r-unphased triangle bin ref-based
+m_two_enc	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 bin ref-based
+m_two_shapes	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square triangle bin4 ref-based
+m_unknown	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based foo
+m_twice	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --r-unphased square bin4 ref-based
+m_no_ref	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4
+m_text	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square ref-based
+m_zs	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square zs ref-based
+m_table	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased ref-based
+m_inter_chr	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased inter-chr bin4 ref-based
+m_cols	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based cols=id
+m_r2	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r2-unphased square bin4 ref-based
+m_phased	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-phased square bin4 ref-based
+m_window_kb	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --ld-window-kb 5
+m_parallel	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --parallel 1 2
+m_keep	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --keep-founders
+cl_no_input	same	--r-unphased square bin4 ref-based
+cl_bfile_no_value	same	--bfile --r-unphased square bin4 ref-based
+cl_bfile_two	same	--bfile panels/a panels/a --r-unphased square bin4 ref-based
+cl_bfile_absent	same	--bfile panels/nope --r-unphased square bin4 ref-based
+cl_threads_0	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --threads 0
+cl_threads_text	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --threads x
+cl_threads_2	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --threads 2
+cl_first_not_flag	same	panels/a --r-unphased square bin4 ref-based
+cl_single_dash	same	-bfile panels/a -chr 1 -from-bp 10952 -to-bp 20000 -r-unphased square bin4 ref-based
+cl_unknown_flag	refused	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 20000 --r-unphased square bin4 ref-based --foo
+sex_all	refused	--bfile panels/x --r-unphased square bin4 ref-based
+sex_chr1	same	--bfile panels/x --chr 1 --r-unphased square bin4 ref-based
+sex_chr1_maf	same	--bfile panels/x --chr 1 --maf 0.05 --r-unphased square bin4 ref-based
+sex_x23	refused	--bfile panels/x23 --r-unphased square bin4 ref-based
+sex_x23_chr1	same	--bfile panels/x23 --chr 1 --maf 0.01 --r-unphased square bin4 ref-based
+sex_contig	refused	--bfile panels/contig --r-unphased square bin4 ref-based
+sex_contig_chr1	same	--bfile panels/contig --chr 1 --r-unphased square bin4 ref-based
+sex_extract_autosomes	same	--bfile panels/x --extract inputs/x_x_chr1.txt --r-unphased square bin4 ref-based
+sex_extract_mixed	refused	--bfile panels/x --extract inputs/x_x_mixed.txt --r-unphased square bin4 ref-based
+sex_extract_none	same	--bfile panels/x --extract inputs/x_none.txt --r-unphased square bin4 ref-based
+order_all	same	--bfile panels/order --r-unphased square bin4 ref-based
+order_window	same	--bfile panels/order --chr 8 --from-bp 150 --to-bp 450 --r-unphased square bin4 ref-based
+order_empty_window	same	--bfile panels/order --chr 8 --from-bp 1 --to-bp 2 --r-unphased square bin4 ref-based
+order_extract_sorted	same	--bfile panels/order --extract inputs/x_order_sorted.txt --r-unphased square bin4 ref-based
+order_extract_none	same	--bfile panels/order --extract inputs/x_none.txt --r-unphased square bin4 ref-based
+order_maf_none	same	--bfile panels/order --maf 0.6 --r-unphased square bin4 ref-based
+order2_chr9	same	--bfile panels/order2 --chr 9 --r-unphased square bin4 ref-based
+order2_chr8	same	--bfile panels/order2 --chr 8 --r-unphased square bin4 ref-based
+order2_chr9_window	same	--bfile panels/order2 --chr 9 --from-bp 300 --r-unphased square bin4 ref-based
+order2_all	same	--bfile panels/order2 --r-unphased square bin4 ref-based
+order2_chr_8_10	same	--bfile panels/order2 --chr 8,10 --r-unphased square bin4 ref-based
+chrorder_all	same	--bfile panels/chrorder --r-unphased square bin4 ref-based
+chrorder_names	same	--bfile panels/chrnames8 --r-unphased square bin4 ref-based
+split_all	same	--bfile panels/split --r-unphased square bin4 ref-based
+split_other_chr	same	--bfile panels/split --chr 10 --r-unphased square bin4 ref-based
+negorder_all	same	--bfile panels/negorder --r-unphased square bin4 ref-based
+bad_bed_absent	same	--bfile panels/bad_bed_absent --r-unphased square bin4 ref-based
+bad_bed_empty	same	--bfile panels/bad_bed_empty --r-unphased square bin4 ref-based
+bad_bed_header_only	same	--bfile panels/bad_bed_header_only --r-unphased square bin4 ref-based
+bad_bed_long	same	--bfile panels/bad_bed_long --r-unphased square bin4 ref-based
+bad_bed_magic	refused	--bfile panels/bad_bed_magic --r-unphased square bin4 ref-based
+bad_bed_sample_major	refused	--bfile panels/bad_bed_sample_major --r-unphased square bin4 ref-based
+bad_bed_short	same	--bfile panels/bad_bed_short --r-unphased square bin4 ref-based
+bad_bim_5fields	same	--bfile panels/bad_bim_5fields --r-unphased square bin4 ref-based
+bad_bim_7fields	same	--bfile panels/bad_bim_7fields --r-unphased square bin4 ref-based
+bad_bim_absent	same	--bfile panels/bad_bim_absent --r-unphased square bin4 ref-based
+bad_bim_blank_line	same	--bfile panels/bad_bim_blank_line --r-unphased square bin4 ref-based
+bad_bim_comment	same	--bfile panels/bad_bim_comment --r-unphased square bin4 ref-based
+bad_bim_crlf	same	--bfile panels/bad_bim_crlf --r-unphased square bin4 ref-based
+bad_bim_empty	same	--bfile panels/bad_bim_empty --r-unphased square bin4 ref-based
+bad_bim_no_newline	same	--bfile panels/bad_bim_no_newline --r-unphased square bin4 ref-based
+bad_bim_pos_float	same	--bfile panels/bad_bim_pos_float --r-unphased square bin4 ref-based
+bad_bim_pos_text	same	--bfile panels/bad_bim_pos_text --r-unphased square bin4 ref-based
+bad_fam_3fields	same	--bfile panels/bad_fam_3fields --r-unphased square bin4 ref-based
+bad_fam_5fields	same	--bfile panels/bad_fam_5fields --r-unphased square bin4 ref-based
+bad_fam_absent	same	--bfile panels/bad_fam_absent --r-unphased square bin4 ref-based
+bad_fam_crlf	same	--bfile panels/bad_fam_crlf --r-unphased square bin4 ref-based
+bad_fam_dup_id	same	--bfile panels/bad_fam_dup_id --r-unphased square bin4 ref-based
+bad_fam_empty	same	--bfile panels/bad_fam_empty --r-unphased square bin4 ref-based
+bad_fam_extra_sample	same	--bfile panels/bad_fam_extra_sample --r-unphased square bin4 ref-based
+bad_fam_no_founder	same	--bfile panels/bad_fam_no_founder --r-unphased square bin4 ref-based
+bad_fam_no_newline	same	--bfile panels/bad_fam_no_newline --r-unphased square bin4 ref-based
+bad_fam_one_founder	same	--bfile panels/bad_fam_one_founder --r-unphased square bin4 ref-based
+bad_bim_chr27_all	same	--bfile panels/bad_bim_chr27_all --r-unphased square bin4 ref-based
+bad_bim_chr30	same	--bfile panels/bad_bim_chr30 --r-unphased square bin4 ref-based
+bad_bim_first_4fields	same	--bfile panels/bad_bim_first_4fields --r-unphased square bin4 ref-based
+bad_bim_first_5fields	refused	--bfile panels/bad_bim_first_5fields --r-unphased square bin4 ref-based
+bad_bim_first_8fields	same	--bfile panels/bad_bim_first_8fields --r-unphased square bin4 ref-based
+bad_bim_header	refused	--bfile panels/bad_bim_header --r-unphased square bin4 ref-based
+bad_bim_interior_hash	same	--bfile panels/bad_bim_interior_hash --r-unphased square bin4 ref-based
+bad_bim_leading_space	same	--bfile panels/bad_bim_leading_space --r-unphased square bin4 ref-based
+bad_bim_pos_huge	same	--bfile panels/bad_bim_pos_huge --r-unphased square bin4 ref-based
+bad_bim_pos_max	same	--bfile panels/bad_bim_pos_max --r-unphased square bin4 ref-based
+bad_bim_pos_minus_text	same	--bfile panels/bad_bim_pos_minus_text --r-unphased square bin4 ref-based
+bad_bim_pos_none	same	--bfile panels/bad_bim_pos_none --r-unphased square bin4 ref-based
+bad_bim_pos_plus	same	--bfile panels/bad_bim_pos_plus --r-unphased square bin4 ref-based
+bad_bim_trailing_blank	same	--bfile panels/bad_bim_trailing_blank --r-unphased square bin4 ref-based
+bad_fam_7fields	same	--bfile panels/bad_fam_7fields --r-unphased square bin4 ref-based
+bad_fam_blank_line	same	--bfile panels/bad_fam_blank_line --r-unphased square bin4 ref-based
+bad_fam_comment	same	--bfile panels/bad_fam_comment --r-unphased square bin4 ref-based
+bad_fam_header	refused	--bfile panels/bad_fam_header --r-unphased square bin4 ref-based
+bad_fam_interior_hash	same	--bfile panels/bad_fam_interior_hash --r-unphased square bin4 ref-based
+bad_fam_same_fid	same	--bfile panels/bad_fam_same_fid --r-unphased square bin4 ref-based
+bad_fam_spaces	same	--bfile panels/bad_fam_spaces --r-unphased square bin4 ref-based
+bad_fam_trailing_blank	same	--bfile panels/bad_fam_trailing_blank --r-unphased square bin4 ref-based
+bad_bed_short_other_chr	same	--bfile panels/bad_bed_short --chr 5 --r-unphased square bin4 ref-based
+bad_bed_short_extract_none	same	--bfile panels/bad_bed_short --extract inputs/x_none.txt --r-unphased square bin4 ref-based
+bad_bed_absent_other_chr	same	--bfile panels/bad_bed_absent --chr 5 --r-unphased square bin4 ref-based
+bad_bim_absent_extract_absent	same	--bfile panels/bad_bim_absent --extract inputs/absent.txt --r-unphased square bin4 ref-based
+bad_fam_no_founder_maf	same	--bfile panels/bad_fam_no_founder --maf 0.01 --r-unphased square bin4 ref-based
+bad_fam_one_founder_maf	same	--bfile panels/bad_fam_one_founder --maf 0.01 --r-unphased square bin4 ref-based
+bad_fam_no_founder_maf06	same	--bfile panels/bad_fam_no_founder --maf 0.6 --r-unphased square bin4 ref-based
+x_window_forced	same	--bfile panels/a --force-intersect --extract inputs/x_spread.txt --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+x_window_none_forced	same	--bfile panels/a --force-intersect --extract inputs/x_chr2.txt --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+a_maf_minor	refused	--bfile panels/a --maf 0.05 minor --r-unphased square bin4 ref-based
+a_maf_nref	refused	--bfile panels/a --maf 0.05 nref --r-unphased square bin4 ref-based
+a_maf_alt1	refused	--bfile panels/a --maf 0.05 alt1 --r-unphased square bin4 ref-based
+a_maf_major	same	--bfile panels/a --maf 0.05 major --r-unphased square bin4 ref-based

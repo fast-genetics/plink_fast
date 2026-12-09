@@ -1,0 +1,1588 @@
+name	expect	mode	verdict	detail
+mat_s193_r_square_tab_minor	ported	plain	identical	
+mat_s193_r_square_tab_minor	ported	t1	identical	
+mat_s193_r_square_tab_minor	ported	t4	identical	
+mat_s120x_r_square_tab_minor	ported	plain	identical	
+mat_s120x_r_square_tab_minor	ported	t1	identical	
+mat_s120x_r_square_tab_minor	ported	t4	identical	
+mat_s193_r_square_tab_kao	ported	plain	identical	
+mat_s193_r_square_tab_kao	ported	t1	identical	
+mat_s193_r_square_tab_kao	ported	t4	identical	
+mat_s120x_r_square_tab_kao	ported	plain	identical	
+mat_s120x_r_square_tab_kao	ported	t1	identical	
+mat_s120x_r_square_tab_kao	ported	t4	identical	
+mat_s193_r_square_spaces_minor	ported	plain	identical	
+mat_s193_r_square_spaces_minor	ported	t1	identical	
+mat_s193_r_square_spaces_minor	ported	t4	identical	
+mat_s120x_r_square_spaces_minor	ported	plain	identical	
+mat_s120x_r_square_spaces_minor	ported	t1	identical	
+mat_s120x_r_square_spaces_minor	ported	t4	identical	
+mat_s193_r_square_spaces_kao	ported	plain	identical	
+mat_s193_r_square_spaces_kao	ported	t1	identical	
+mat_s193_r_square_spaces_kao	ported	t4	identical	
+mat_s120x_r_square_spaces_kao	ported	plain	identical	
+mat_s120x_r_square_spaces_kao	ported	t1	identical	
+mat_s120x_r_square_spaces_kao	ported	t4	identical	
+mat_s193_r_square_bin_minor	ported	plain	identical	
+mat_s193_r_square_bin_minor	ported	t1	identical	
+mat_s193_r_square_bin_minor	ported	t4	identical	
+mat_s120x_r_square_bin_minor	ported	plain	identical	
+mat_s120x_r_square_bin_minor	ported	t1	identical	
+mat_s120x_r_square_bin_minor	ported	t4	identical	
+mat_s193_r_square_bin_kao	ported	plain	identical	
+mat_s193_r_square_bin_kao	ported	t1	identical	
+mat_s193_r_square_bin_kao	ported	t4	identical	
+mat_s120x_r_square_bin_kao	ported	plain	identical	
+mat_s120x_r_square_bin_kao	ported	t1	identical	
+mat_s120x_r_square_bin_kao	ported	t4	identical	
+mat_s193_r_square_bin4_minor	ported	plain	identical	
+mat_s193_r_square_bin4_minor	ported	t1	identical	
+mat_s193_r_square_bin4_minor	ported	t4	identical	
+mat_s120x_r_square_bin4_minor	ported	plain	identical	
+mat_s120x_r_square_bin4_minor	ported	t1	identical	
+mat_s120x_r_square_bin4_minor	ported	t4	identical	
+mat_s193_r_square_bin4_kao	ported	plain	identical	
+mat_s193_r_square_bin4_kao	ported	t1	identical	
+mat_s193_r_square_bin4_kao	ported	t4	identical	
+mat_s120x_r_square_bin4_kao	ported	plain	identical	
+mat_s120x_r_square_bin4_kao	ported	t1	identical	
+mat_s120x_r_square_bin4_kao	ported	t4	identical	
+mat_s193_r_square0_tab_minor	ported	plain	identical	
+mat_s193_r_square0_tab_minor	ported	t1	identical	
+mat_s193_r_square0_tab_minor	ported	t4	identical	
+mat_s120x_r_square0_tab_minor	ported	plain	identical	
+mat_s120x_r_square0_tab_minor	ported	t1	identical	
+mat_s120x_r_square0_tab_minor	ported	t4	identical	
+mat_s193_r_square0_tab_kao	ported	plain	identical	
+mat_s193_r_square0_tab_kao	ported	t1	identical	
+mat_s193_r_square0_tab_kao	ported	t4	identical	
+mat_s120x_r_square0_tab_kao	ported	plain	identical	
+mat_s120x_r_square0_tab_kao	ported	t1	identical	
+mat_s120x_r_square0_tab_kao	ported	t4	identical	
+mat_s193_r_square0_spaces_minor	ported	plain	identical	
+mat_s193_r_square0_spaces_minor	ported	t1	identical	
+mat_s193_r_square0_spaces_minor	ported	t4	identical	
+mat_s120x_r_square0_spaces_minor	ported	plain	identical	
+mat_s120x_r_square0_spaces_minor	ported	t1	identical	
+mat_s120x_r_square0_spaces_minor	ported	t4	identical	
+mat_s193_r_square0_spaces_kao	ported	plain	identical	
+mat_s193_r_square0_spaces_kao	ported	t1	identical	
+mat_s193_r_square0_spaces_kao	ported	t4	identical	
+mat_s120x_r_square0_spaces_kao	ported	plain	identical	
+mat_s120x_r_square0_spaces_kao	ported	t1	identical	
+mat_s120x_r_square0_spaces_kao	ported	t4	identical	
+mat_s193_r_square0_bin_minor	ported	plain	identical	
+mat_s193_r_square0_bin_minor	ported	t1	identical	
+mat_s193_r_square0_bin_minor	ported	t4	identical	
+mat_s120x_r_square0_bin_minor	ported	plain	identical	
+mat_s120x_r_square0_bin_minor	ported	t1	identical	
+mat_s120x_r_square0_bin_minor	ported	t4	identical	
+mat_s193_r_square0_bin_kao	ported	plain	identical	
+mat_s193_r_square0_bin_kao	ported	t1	identical	
+mat_s193_r_square0_bin_kao	ported	t4	identical	
+mat_s120x_r_square0_bin_kao	ported	plain	identical	
+mat_s120x_r_square0_bin_kao	ported	t1	identical	
+mat_s120x_r_square0_bin_kao	ported	t4	identical	
+mat_s193_r_square0_bin4_minor	ported	plain	identical	
+mat_s193_r_square0_bin4_minor	ported	t1	identical	
+mat_s193_r_square0_bin4_minor	ported	t4	identical	
+mat_s120x_r_square0_bin4_minor	ported	plain	identical	
+mat_s120x_r_square0_bin4_minor	ported	t1	identical	
+mat_s120x_r_square0_bin4_minor	ported	t4	identical	
+mat_s193_r_square0_bin4_kao	ported	plain	identical	
+mat_s193_r_square0_bin4_kao	ported	t1	identical	
+mat_s193_r_square0_bin4_kao	ported	t4	identical	
+mat_s120x_r_square0_bin4_kao	ported	plain	identical	
+mat_s120x_r_square0_bin4_kao	ported	t1	identical	
+mat_s120x_r_square0_bin4_kao	ported	t4	identical	
+mat_s193_r_triangle_tab_minor	ported	plain	identical	
+mat_s193_r_triangle_tab_minor	ported	t1	identical	
+mat_s193_r_triangle_tab_minor	ported	t4	identical	
+mat_s120x_r_triangle_tab_minor	ported	plain	identical	
+mat_s120x_r_triangle_tab_minor	ported	t1	identical	
+mat_s120x_r_triangle_tab_minor	ported	t4	identical	
+mat_s193_r_triangle_tab_kao	ported	plain	identical	
+mat_s193_r_triangle_tab_kao	ported	t1	identical	
+mat_s193_r_triangle_tab_kao	ported	t4	identical	
+mat_s120x_r_triangle_tab_kao	ported	plain	identical	
+mat_s120x_r_triangle_tab_kao	ported	t1	identical	
+mat_s120x_r_triangle_tab_kao	ported	t4	identical	
+mat_s193_r_triangle_spaces_minor	ported	plain	identical	
+mat_s193_r_triangle_spaces_minor	ported	t1	identical	
+mat_s193_r_triangle_spaces_minor	ported	t4	identical	
+mat_s120x_r_triangle_spaces_minor	ported	plain	identical	
+mat_s120x_r_triangle_spaces_minor	ported	t1	identical	
+mat_s120x_r_triangle_spaces_minor	ported	t4	identical	
+mat_s193_r_triangle_spaces_kao	ported	plain	identical	
+mat_s193_r_triangle_spaces_kao	ported	t1	identical	
+mat_s193_r_triangle_spaces_kao	ported	t4	identical	
+mat_s120x_r_triangle_spaces_kao	ported	plain	identical	
+mat_s120x_r_triangle_spaces_kao	ported	t1	identical	
+mat_s120x_r_triangle_spaces_kao	ported	t4	identical	
+mat_s193_r_triangle_bin_minor	ported	plain	identical	
+mat_s193_r_triangle_bin_minor	ported	t1	identical	
+mat_s193_r_triangle_bin_minor	ported	t4	identical	
+mat_s120x_r_triangle_bin_minor	ported	plain	identical	
+mat_s120x_r_triangle_bin_minor	ported	t1	identical	
+mat_s120x_r_triangle_bin_minor	ported	t4	identical	
+mat_s193_r_triangle_bin_kao	ported	plain	identical	
+mat_s193_r_triangle_bin_kao	ported	t1	identical	
+mat_s193_r_triangle_bin_kao	ported	t4	identical	
+mat_s120x_r_triangle_bin_kao	ported	plain	identical	
+mat_s120x_r_triangle_bin_kao	ported	t1	identical	
+mat_s120x_r_triangle_bin_kao	ported	t4	identical	
+mat_s193_r_triangle_bin4_minor	ported	plain	identical	
+mat_s193_r_triangle_bin4_minor	ported	t1	identical	
+mat_s193_r_triangle_bin4_minor	ported	t4	identical	
+mat_s120x_r_triangle_bin4_minor	ported	plain	identical	
+mat_s120x_r_triangle_bin4_minor	ported	t1	identical	
+mat_s120x_r_triangle_bin4_minor	ported	t4	identical	
+mat_s193_r_triangle_bin4_kao	ported	plain	identical	
+mat_s193_r_triangle_bin4_kao	ported	t1	identical	
+mat_s193_r_triangle_bin4_kao	ported	t4	identical	
+mat_s120x_r_triangle_bin4_kao	ported	plain	identical	
+mat_s120x_r_triangle_bin4_kao	ported	t1	identical	
+mat_s120x_r_triangle_bin4_kao	ported	t4	identical	
+mat_s193_r2_square_tab_minor	ported	plain	identical	
+mat_s193_r2_square_tab_minor	ported	t1	identical	
+mat_s193_r2_square_tab_minor	ported	t4	identical	
+mat_s120x_r2_square_tab_minor	ported	plain	identical	
+mat_s120x_r2_square_tab_minor	ported	t1	identical	
+mat_s120x_r2_square_tab_minor	ported	t4	identical	
+mat_s193_r2_square_tab_kao	ported	plain	identical	
+mat_s193_r2_square_tab_kao	ported	t1	identical	
+mat_s193_r2_square_tab_kao	ported	t4	identical	
+mat_s120x_r2_square_tab_kao	ported	plain	identical	
+mat_s120x_r2_square_tab_kao	ported	t1	identical	
+mat_s120x_r2_square_tab_kao	ported	t4	identical	
+mat_s193_r2_square_spaces_minor	ported	plain	identical	
+mat_s193_r2_square_spaces_minor	ported	t1	identical	
+mat_s193_r2_square_spaces_minor	ported	t4	identical	
+mat_s120x_r2_square_spaces_minor	ported	plain	identical	
+mat_s120x_r2_square_spaces_minor	ported	t1	identical	
+mat_s120x_r2_square_spaces_minor	ported	t4	identical	
+mat_s193_r2_square_spaces_kao	ported	plain	identical	
+mat_s193_r2_square_spaces_kao	ported	t1	identical	
+mat_s193_r2_square_spaces_kao	ported	t4	identical	
+mat_s120x_r2_square_spaces_kao	ported	plain	identical	
+mat_s120x_r2_square_spaces_kao	ported	t1	identical	
+mat_s120x_r2_square_spaces_kao	ported	t4	identical	
+mat_s193_r2_square_bin_minor	ported	plain	identical	
+mat_s193_r2_square_bin_minor	ported	t1	identical	
+mat_s193_r2_square_bin_minor	ported	t4	identical	
+mat_s120x_r2_square_bin_minor	ported	plain	identical	
+mat_s120x_r2_square_bin_minor	ported	t1	identical	
+mat_s120x_r2_square_bin_minor	ported	t4	identical	
+mat_s193_r2_square_bin_kao	ported	plain	identical	
+mat_s193_r2_square_bin_kao	ported	t1	identical	
+mat_s193_r2_square_bin_kao	ported	t4	identical	
+mat_s120x_r2_square_bin_kao	ported	plain	identical	
+mat_s120x_r2_square_bin_kao	ported	t1	identical	
+mat_s120x_r2_square_bin_kao	ported	t4	identical	
+mat_s193_r2_square_bin4_minor	ported	plain	identical	
+mat_s193_r2_square_bin4_minor	ported	t1	identical	
+mat_s193_r2_square_bin4_minor	ported	t4	identical	
+mat_s120x_r2_square_bin4_minor	ported	plain	identical	
+mat_s120x_r2_square_bin4_minor	ported	t1	identical	
+mat_s120x_r2_square_bin4_minor	ported	t4	identical	
+mat_s193_r2_square_bin4_kao	ported	plain	identical	
+mat_s193_r2_square_bin4_kao	ported	t1	identical	
+mat_s193_r2_square_bin4_kao	ported	t4	identical	
+mat_s120x_r2_square_bin4_kao	ported	plain	identical	
+mat_s120x_r2_square_bin4_kao	ported	t1	identical	
+mat_s120x_r2_square_bin4_kao	ported	t4	identical	
+mat_s193_r2_square0_tab_minor	ported	plain	identical	
+mat_s193_r2_square0_tab_minor	ported	t1	identical	
+mat_s193_r2_square0_tab_minor	ported	t4	identical	
+mat_s120x_r2_square0_tab_minor	ported	plain	identical	
+mat_s120x_r2_square0_tab_minor	ported	t1	identical	
+mat_s120x_r2_square0_tab_minor	ported	t4	identical	
+mat_s193_r2_square0_tab_kao	ported	plain	identical	
+mat_s193_r2_square0_tab_kao	ported	t1	identical	
+mat_s193_r2_square0_tab_kao	ported	t4	identical	
+mat_s120x_r2_square0_tab_kao	ported	plain	identical	
+mat_s120x_r2_square0_tab_kao	ported	t1	identical	
+mat_s120x_r2_square0_tab_kao	ported	t4	identical	
+mat_s193_r2_square0_spaces_minor	ported	plain	identical	
+mat_s193_r2_square0_spaces_minor	ported	t1	identical	
+mat_s193_r2_square0_spaces_minor	ported	t4	identical	
+mat_s120x_r2_square0_spaces_minor	ported	plain	identical	
+mat_s120x_r2_square0_spaces_minor	ported	t1	identical	
+mat_s120x_r2_square0_spaces_minor	ported	t4	identical	
+mat_s193_r2_square0_spaces_kao	ported	plain	identical	
+mat_s193_r2_square0_spaces_kao	ported	t1	identical	
+mat_s193_r2_square0_spaces_kao	ported	t4	identical	
+mat_s120x_r2_square0_spaces_kao	ported	plain	identical	
+mat_s120x_r2_square0_spaces_kao	ported	t1	identical	
+mat_s120x_r2_square0_spaces_kao	ported	t4	identical	
+mat_s193_r2_square0_bin_minor	ported	plain	identical	
+mat_s193_r2_square0_bin_minor	ported	t1	identical	
+mat_s193_r2_square0_bin_minor	ported	t4	identical	
+mat_s120x_r2_square0_bin_minor	ported	plain	identical	
+mat_s120x_r2_square0_bin_minor	ported	t1	identical	
+mat_s120x_r2_square0_bin_minor	ported	t4	identical	
+mat_s193_r2_square0_bin_kao	ported	plain	identical	
+mat_s193_r2_square0_bin_kao	ported	t1	identical	
+mat_s193_r2_square0_bin_kao	ported	t4	identical	
+mat_s120x_r2_square0_bin_kao	ported	plain	identical	
+mat_s120x_r2_square0_bin_kao	ported	t1	identical	
+mat_s120x_r2_square0_bin_kao	ported	t4	identical	
+mat_s193_r2_square0_bin4_minor	ported	plain	identical	
+mat_s193_r2_square0_bin4_minor	ported	t1	identical	
+mat_s193_r2_square0_bin4_minor	ported	t4	identical	
+mat_s120x_r2_square0_bin4_minor	ported	plain	identical	
+mat_s120x_r2_square0_bin4_minor	ported	t1	identical	
+mat_s120x_r2_square0_bin4_minor	ported	t4	identical	
+mat_s193_r2_square0_bin4_kao	ported	plain	identical	
+mat_s193_r2_square0_bin4_kao	ported	t1	identical	
+mat_s193_r2_square0_bin4_kao	ported	t4	identical	
+mat_s120x_r2_square0_bin4_kao	ported	plain	identical	
+mat_s120x_r2_square0_bin4_kao	ported	t1	identical	
+mat_s120x_r2_square0_bin4_kao	ported	t4	identical	
+mat_s193_r2_triangle_tab_minor	ported	plain	identical	
+mat_s193_r2_triangle_tab_minor	ported	t1	identical	
+mat_s193_r2_triangle_tab_minor	ported	t4	identical	
+mat_s120x_r2_triangle_tab_minor	ported	plain	identical	
+mat_s120x_r2_triangle_tab_minor	ported	t1	identical	
+mat_s120x_r2_triangle_tab_minor	ported	t4	identical	
+mat_s193_r2_triangle_tab_kao	ported	plain	identical	
+mat_s193_r2_triangle_tab_kao	ported	t1	identical	
+mat_s193_r2_triangle_tab_kao	ported	t4	identical	
+mat_s120x_r2_triangle_tab_kao	ported	plain	identical	
+mat_s120x_r2_triangle_tab_kao	ported	t1	identical	
+mat_s120x_r2_triangle_tab_kao	ported	t4	identical	
+mat_s193_r2_triangle_spaces_minor	ported	plain	identical	
+mat_s193_r2_triangle_spaces_minor	ported	t1	identical	
+mat_s193_r2_triangle_spaces_minor	ported	t4	identical	
+mat_s120x_r2_triangle_spaces_minor	ported	plain	identical	
+mat_s120x_r2_triangle_spaces_minor	ported	t1	identical	
+mat_s120x_r2_triangle_spaces_minor	ported	t4	identical	
+mat_s193_r2_triangle_spaces_kao	ported	plain	identical	
+mat_s193_r2_triangle_spaces_kao	ported	t1	identical	
+mat_s193_r2_triangle_spaces_kao	ported	t4	identical	
+mat_s120x_r2_triangle_spaces_kao	ported	plain	identical	
+mat_s120x_r2_triangle_spaces_kao	ported	t1	identical	
+mat_s120x_r2_triangle_spaces_kao	ported	t4	identical	
+mat_s193_r2_triangle_bin_minor	ported	plain	identical	
+mat_s193_r2_triangle_bin_minor	ported	t1	identical	
+mat_s193_r2_triangle_bin_minor	ported	t4	identical	
+mat_s120x_r2_triangle_bin_minor	ported	plain	identical	
+mat_s120x_r2_triangle_bin_minor	ported	t1	identical	
+mat_s120x_r2_triangle_bin_minor	ported	t4	identical	
+mat_s193_r2_triangle_bin_kao	ported	plain	identical	
+mat_s193_r2_triangle_bin_kao	ported	t1	identical	
+mat_s193_r2_triangle_bin_kao	ported	t4	identical	
+mat_s120x_r2_triangle_bin_kao	ported	plain	identical	
+mat_s120x_r2_triangle_bin_kao	ported	t1	identical	
+mat_s120x_r2_triangle_bin_kao	ported	t4	identical	
+mat_s193_r2_triangle_bin4_minor	ported	plain	identical	
+mat_s193_r2_triangle_bin4_minor	ported	t1	identical	
+mat_s193_r2_triangle_bin4_minor	ported	t4	identical	
+mat_s120x_r2_triangle_bin4_minor	ported	plain	identical	
+mat_s120x_r2_triangle_bin4_minor	ported	t1	identical	
+mat_s120x_r2_triangle_bin4_minor	ported	t4	identical	
+mat_s193_r2_triangle_bin4_kao	ported	plain	identical	
+mat_s193_r2_triangle_bin4_kao	ported	t1	identical	
+mat_s193_r2_triangle_bin4_kao	ported	t4	identical	
+mat_s120x_r2_triangle_bin4_kao	ported	plain	identical	
+mat_s120x_r2_triangle_bin4_kao	ported	t1	identical	
+mat_s120x_r2_triangle_bin4_kao	ported	t4	identical	
+mat_s64_r_bin_alone	ported	plain	identical	
+mat_s64_r_bin_alone	ported	t1	identical	
+mat_s64_r_bin_alone	ported	t4	identical	
+mat_s7_r_bin_alone	ported	plain	identical	
+mat_s7_r_bin_alone	ported	t1	identical	
+mat_s7_r_bin_alone	ported	t4	identical	
+mat_s64_r_bin4_alone	ported	plain	identical	
+mat_s64_r_bin4_alone	ported	t1	identical	
+mat_s64_r_bin4_alone	ported	t4	identical	
+mat_s7_r_bin4_alone	ported	plain	identical	
+mat_s7_r_bin4_alone	ported	t1	identical	
+mat_s7_r_bin4_alone	ported	t4	identical	
+mat_s64_r2_bin_alone	ported	plain	identical	
+mat_s64_r2_bin_alone	ported	t1	identical	
+mat_s64_r2_bin_alone	ported	t4	identical	
+mat_s7_r2_bin_alone	ported	plain	identical	
+mat_s7_r2_bin_alone	ported	t1	identical	
+mat_s7_r2_bin_alone	ported	t4	identical	
+mat_s64_r2_bin4_alone	ported	plain	identical	
+mat_s64_r2_bin4_alone	ported	t1	identical	
+mat_s64_r2_bin4_alone	ported	t4	identical	
+mat_s7_r2_bin4_alone	ported	plain	identical	
+mat_s7_r2_bin4_alone	ported	t1	identical	
+mat_s7_r2_bin4_alone	ported	t4	identical	
+mat_p22_0	ported	plain	identical	
+mat_p22_0	ported	t1	identical	
+mat_p22_0	ported	t4	identical	
+mat_p22_1	ported	plain	identical	
+mat_p22_1	ported	t1	identical	
+mat_p22_1	ported	t4	identical	
+mat_p22_2	ported	plain	identical	
+mat_p22_2	ported	t1	identical	
+mat_p22_2	ported	t4	identical	
+mat_p22_3	ported	plain	identical	
+mat_p22_3	ported	t1	identical	
+mat_p22_3	ported	t4	identical	
+mat_p6_0	ported	plain	identical	
+mat_p6_0	ported	t1	identical	
+mat_p6_0	ported	t4	identical	
+mat_p6_1	ported	plain	identical	
+mat_p6_1	ported	t1	identical	
+mat_p6_1	ported	t4	identical	
+mat_p6_2	ported	plain	identical	
+mat_p6_2	ported	t1	identical	
+mat_p6_2	ported	t4	identical	
+mat_p6_3	ported	plain	identical	
+mat_p6_3	ported	t1	identical	
+mat_p6_3	ported	t4	identical	
+mat_pmulti_0	ported	plain	identical	
+mat_pmulti_0	ported	t1	identical	
+mat_pmulti_0	ported	t4	identical	
+mat_pmulti_1	ported	plain	identical	
+mat_pmulti_1	ported	t1	identical	
+mat_pmulti_1	ported	t4	identical	
+mat_pmulti_2	ported	plain	identical	
+mat_pmulti_2	ported	t1	identical	
+mat_pmulti_2	ported	t4	identical	
+mat_pmulti_3	ported	plain	identical	
+mat_pmulti_3	ported	t1	identical	
+mat_pmulti_3	ported	t4	identical	
+mat_sdup_0	ported	plain	identical	
+mat_sdup_0	ported	t1	identical	
+mat_sdup_0	ported	t4	identical	
+mat_sdup_1	ported	plain	identical	
+mat_sdup_1	ported	t1	identical	
+mat_sdup_1	ported	t4	identical	
+mat_sdup_2	ported	plain	identical	
+mat_sdup_2	ported	t1	identical	
+mat_sdup_2	ported	t4	identical	
+mat_sdup_3	ported	plain	identical	
+mat_sdup_3	ported	t1	identical	
+mat_sdup_3	ported	t4	identical	
+mat_s120_full_r_square	ported	plain	identical	
+mat_s120_full_r_square	ported	t1	identical	
+mat_s120_full_r_square	ported	t4	identical	
+mat_s120_full_r2_bin4_kao	ported	plain	identical	
+mat_s120_full_r2_bin4_kao	ported	t1	identical	
+mat_s120_full_r2_bin4_kao	ported	t4	identical	
+mat_s120_bom_extract	ported	plain	identical	
+mat_s120_bom_extract	ported	t1	identical	
+mat_s120_bom_extract	ported	t4	identical	
+mat_s7_r_square0	ported	plain	identical	
+mat_s7_r_square0	ported	t1	identical	
+mat_s7_r_square0	ported	t4	identical	
+mat_sbig_extract_yesreally	ported	plain	identical	
+mat_sbig_extract_yesreally	ported	t1	identical	
+mat_sbig_extract_yesreally	ported	t4	identical	
+mat_s193_yesreally	ported	plain	identical	
+mat_s193_yesreally	ported	t1	identical	
+mat_s193_yesreally	ported	t4	identical	
+tab_000_p6	ported	plain	identical	
+tab_000_p6	ported	t1	identical	
+tab_000_p6	ported	t4	identical	
+tab_001_s193	ported	plain	identical	
+tab_001_s193	ported	t1	identical	
+tab_001_s193	ported	t4	identical	
+tab_002_s193	ported	plain	identical	
+tab_002_s193	ported	t1	identical	
+tab_002_s193	ported	t4	identical	
+tab_003_s120	ported	plain	identical	
+tab_003_s120	ported	t1	identical	
+tab_003_s120	ported	t4	identical	
+tab_004_p22	ported	plain	identical	
+tab_004_p22	ported	t1	identical	
+tab_004_p22	ported	t4	identical	
+tab_005_s120	ported	plain	FAIL_refused_but_ported	plink_fast: not ported: --r/--r2 with windows that PLINK's own loop does not define on this fileset (see NOTES)
+tab_005_s120	ported	t1	FAIL_refused_but_ported	plink_fast: not ported: --r/--r2 with windows that PLINK's own loop does not define on this fileset (see NOTES)
+tab_005_s120	ported	t4	FAIL_refused_but_ported	plink_fast: not ported: --r/--r2 with windows that PLINK's own loop does not define on this fileset (see NOTES)
+tab_006_s193	ported	plain	identical	
+tab_006_s193	ported	t1	identical	
+tab_006_s193	ported	t4	identical	
+tab_007_s64	ported	plain	identical	
+tab_007_s64	ported	t1	identical	
+tab_007_s64	ported	t4	identical	
+tab_008_p6	ported	plain	identical	
+tab_008_p6	ported	t1	identical	
+tab_008_p6	ported	t4	identical	
+tab_009_s120	ported	plain	identical	
+tab_009_s120	ported	t1	identical	
+tab_009_s120	ported	t4	identical	
+tab_010_s193	ported	plain	identical	
+tab_010_s193	ported	t1	identical	
+tab_010_s193	ported	t4	identical	
+tab_011_p22	ported	plain	identical	
+tab_011_p22	ported	t1	identical	
+tab_011_p22	ported	t4	identical	
+tab_012_s120	ported	plain	identical	
+tab_012_s120	ported	t1	identical	
+tab_012_s120	ported	t4	identical	
+tab_013_s7	ported	plain	identical	
+tab_013_s7	ported	t1	identical	
+tab_013_s7	ported	t4	identical	
+tab_014_s120	ported	plain	identical	
+tab_014_s120	ported	t1	identical	
+tab_014_s120	ported	t4	identical	
+tab_015_s120	ported	plain	identical	
+tab_015_s120	ported	t1	identical	
+tab_015_s120	ported	t4	identical	
+tab_016_s120	ported	plain	identical	
+tab_016_s120	ported	t1	identical	
+tab_016_s120	ported	t4	identical	
+tab_017_s64	ported	plain	identical	
+tab_017_s64	ported	t1	identical	
+tab_017_s64	ported	t4	identical	
+tab_018_p22	ported	plain	identical	
+tab_018_p22	ported	t1	identical	
+tab_018_p22	ported	t4	identical	
+tab_019_s193	ported	plain	identical	
+tab_019_s193	ported	t1	identical	
+tab_019_s193	ported	t4	identical	
+tab_020_pmulti	ported	plain	identical	
+tab_020_pmulti	ported	t1	identical	
+tab_020_pmulti	ported	t4	identical	
+tab_021_s120	ported	plain	identical	
+tab_021_s120	ported	t1	identical	
+tab_021_s120	ported	t4	identical	
+tab_022_pmulti	ported	plain	identical	
+tab_022_pmulti	ported	t1	identical	
+tab_022_pmulti	ported	t4	identical	
+tab_023_pmulti	ported	plain	identical	
+tab_023_pmulti	ported	t1	identical	
+tab_023_pmulti	ported	t4	identical	
+tab_024_s193	ported	plain	identical	
+tab_024_s193	ported	t1	identical	
+tab_024_s193	ported	t4	identical	
+tab_025_p6	ported	plain	identical	
+tab_025_p6	ported	t1	identical	
+tab_025_p6	ported	t4	identical	
+tab_026_s120	ported	plain	identical	
+tab_026_s120	ported	t1	identical	
+tab_026_s120	ported	t4	identical	
+tab_027_p6	ported	plain	identical	
+tab_027_p6	ported	t1	identical	
+tab_027_p6	ported	t4	identical	
+tab_028_s120	ported	plain	identical	
+tab_028_s120	ported	t1	identical	
+tab_028_s120	ported	t4	identical	
+tab_029_pmulti	ported	plain	identical	
+tab_029_pmulti	ported	t1	identical	
+tab_029_pmulti	ported	t4	identical	
+tab_030_p22	ported	plain	identical	
+tab_030_p22	ported	t1	identical	
+tab_030_p22	ported	t4	identical	
+tab_031_s120	ported	plain	identical	
+tab_031_s120	ported	t1	identical	
+tab_031_s120	ported	t4	identical	
+tab_032_s193	ported	plain	identical	
+tab_032_s193	ported	t1	identical	
+tab_032_s193	ported	t4	identical	
+tab_033_s64	ported	plain	identical	
+tab_033_s64	ported	t1	identical	
+tab_033_s64	ported	t4	identical	
+tab_034_s193	ported	plain	identical	
+tab_034_s193	ported	t1	identical	
+tab_034_s193	ported	t4	identical	
+tab_035_p22	ported	plain	identical	
+tab_035_p22	ported	t1	identical	
+tab_035_p22	ported	t4	identical	
+tab_036_s120	ported	plain	identical	
+tab_036_s120	ported	t1	identical	
+tab_036_s120	ported	t4	identical	
+tab_037_s64	ported	plain	identical	
+tab_037_s64	ported	t1	identical	
+tab_037_s64	ported	t4	identical	
+tab_038_p22	ported	plain	identical	
+tab_038_p22	ported	t1	identical	
+tab_038_p22	ported	t4	identical	
+tab_039_s64	ported	plain	identical	
+tab_039_s64	ported	t1	identical	
+tab_039_s64	ported	t4	identical	
+tab_040_s193	ported	plain	identical	
+tab_040_s193	ported	t1	identical	
+tab_040_s193	ported	t4	identical	
+tab_041_s120	ported	plain	identical	
+tab_041_s120	ported	t1	identical	
+tab_041_s120	ported	t4	identical	
+tab_042_s193	ported	plain	identical	
+tab_042_s193	ported	t1	identical	
+tab_042_s193	ported	t4	identical	
+tab_043_s7	ported	plain	identical	
+tab_043_s7	ported	t1	identical	
+tab_043_s7	ported	t4	identical	
+tab_044_p6	ported	plain	identical	
+tab_044_p6	ported	t1	identical	
+tab_044_p6	ported	t4	identical	
+tab_045_s64	ported	plain	identical	
+tab_045_s64	ported	t1	identical	
+tab_045_s64	ported	t4	identical	
+tab_046_s120	ported	plain	identical	
+tab_046_s120	ported	t1	identical	
+tab_046_s120	ported	t4	identical	
+tab_047_p22	ported	plain	identical	
+tab_047_p22	ported	t1	identical	
+tab_047_p22	ported	t4	identical	
+tab_048_s120	ported	plain	identical	
+tab_048_s120	ported	t1	identical	
+tab_048_s120	ported	t4	identical	
+tab_049_s120	ported	plain	identical	
+tab_049_s120	ported	t1	identical	
+tab_049_s120	ported	t4	identical	
+tab_050_s120	ported	plain	identical	
+tab_050_s120	ported	t1	identical	
+tab_050_s120	ported	t4	identical	
+tab_051_p22	ported	plain	identical	
+tab_051_p22	ported	t1	identical	
+tab_051_p22	ported	t4	identical	
+tab_052_p6	ported	plain	identical	
+tab_052_p6	ported	t1	identical	
+tab_052_p6	ported	t4	identical	
+tab_053_s64	ported	plain	identical	
+tab_053_s64	ported	t1	identical	
+tab_053_s64	ported	t4	identical	
+tab_054_s193	ported	plain	identical	
+tab_054_s193	ported	t1	identical	
+tab_054_s193	ported	t4	identical	
+tab_055_p22	ported	plain	identical	
+tab_055_p22	ported	t1	identical	
+tab_055_p22	ported	t4	identical	
+tab_056_s120	ported	plain	identical	
+tab_056_s120	ported	t1	identical	
+tab_056_s120	ported	t4	identical	
+tab_057_s120	ported	plain	identical	
+tab_057_s120	ported	t1	identical	
+tab_057_s120	ported	t4	identical	
+tab_058_pmulti	ported	plain	identical	
+tab_058_pmulti	ported	t1	identical	
+tab_058_pmulti	ported	t4	identical	
+tab_059_p22	ported	plain	identical	
+tab_059_p22	ported	t1	identical	
+tab_059_p22	ported	t4	identical	
+tab_060_p6	ported	plain	identical	
+tab_060_p6	ported	t1	identical	
+tab_060_p6	ported	t4	identical	
+tab_061_s193	ported	plain	identical	
+tab_061_s193	ported	t1	identical	
+tab_061_s193	ported	t4	identical	
+tab_062_s193	ported	plain	identical	
+tab_062_s193	ported	t1	identical	
+tab_062_s193	ported	t4	identical	
+tab_063_s193	ported	plain	identical	
+tab_063_s193	ported	t1	identical	
+tab_063_s193	ported	t4	identical	
+tab_064_s193	ported	plain	identical	
+tab_064_s193	ported	t1	identical	
+tab_064_s193	ported	t4	identical	
+tab_065_s120	ported	plain	identical	
+tab_065_s120	ported	t1	identical	
+tab_065_s120	ported	t4	identical	
+tab_066_s120	ported	plain	identical	
+tab_066_s120	ported	t1	identical	
+tab_066_s120	ported	t4	identical	
+tab_067_s193	ported	plain	identical	
+tab_067_s193	ported	t1	identical	
+tab_067_s193	ported	t4	identical	
+tab_068_p22	ported	plain	identical	
+tab_068_p22	ported	t1	identical	
+tab_068_p22	ported	t4	identical	
+tab_069_s193	ported	plain	identical	
+tab_069_s193	ported	t1	identical	
+tab_069_s193	ported	t4	identical	
+tab_070_p22	ported	plain	identical	
+tab_070_p22	ported	t1	identical	
+tab_070_p22	ported	t4	identical	
+tab_071_p6	ported	plain	identical	
+tab_071_p6	ported	t1	identical	
+tab_071_p6	ported	t4	identical	
+tab_072_p22	ported	plain	identical	
+tab_072_p22	ported	t1	identical	
+tab_072_p22	ported	t4	identical	
+tab_073_pmulti	ported	plain	identical	
+tab_073_pmulti	ported	t1	identical	
+tab_073_pmulti	ported	t4	identical	
+tab_074_s64	ported	plain	identical	
+tab_074_s64	ported	t1	identical	
+tab_074_s64	ported	t4	identical	
+tab_075_p6	ported	plain	identical	
+tab_075_p6	ported	t1	identical	
+tab_075_p6	ported	t4	identical	
+tab_076_p22	ported	plain	identical	
+tab_076_p22	ported	t1	identical	
+tab_076_p22	ported	t4	identical	
+tab_077_p22	ported	plain	identical	
+tab_077_p22	ported	t1	identical	
+tab_077_p22	ported	t4	identical	
+tab_078_p22	ported	plain	identical	
+tab_078_p22	ported	t1	identical	
+tab_078_p22	ported	t4	identical	
+tab_079_pmulti	ported	plain	identical	
+tab_079_pmulti	ported	t1	identical	
+tab_079_pmulti	ported	t4	identical	
+tab_080_s193	ported	plain	identical	
+tab_080_s193	ported	t1	identical	
+tab_080_s193	ported	t4	identical	
+tab_081_p6	ported	plain	identical	
+tab_081_p6	ported	t1	identical	
+tab_081_p6	ported	t4	identical	
+tab_082_s120	ported	plain	identical	
+tab_082_s120	ported	t1	identical	
+tab_082_s120	ported	t4	identical	
+tab_083_s120	ported	plain	identical	
+tab_083_s120	ported	t1	identical	
+tab_083_s120	ported	t4	identical	
+tab_084_s120	ported	plain	identical	
+tab_084_s120	ported	t1	identical	
+tab_084_s120	ported	t4	identical	
+tab_085_s120	ported	plain	identical	
+tab_085_s120	ported	t1	identical	
+tab_085_s120	ported	t4	identical	
+tab_086_s64	ported	plain	identical	
+tab_086_s64	ported	t1	identical	
+tab_086_s64	ported	t4	identical	
+tab_087_s193	ported	plain	identical	
+tab_087_s193	ported	t1	identical	
+tab_087_s193	ported	t4	identical	
+tab_088_s64	ported	plain	identical	
+tab_088_s64	ported	t1	identical	
+tab_088_s64	ported	t4	identical	
+tab_089_s120	ported	plain	identical	
+tab_089_s120	ported	t1	identical	
+tab_089_s120	ported	t4	identical	
+tab_090_s193	ported	plain	identical	
+tab_090_s193	ported	t1	identical	
+tab_090_s193	ported	t4	identical	
+tab_091_p22	ported	plain	identical	
+tab_091_p22	ported	t1	identical	
+tab_091_p22	ported	t4	identical	
+tab_092_s120	ported	plain	identical	
+tab_092_s120	ported	t1	identical	
+tab_092_s120	ported	t4	identical	
+tab_093_p6	ported	plain	identical	
+tab_093_p6	ported	t1	identical	
+tab_093_p6	ported	t4	identical	
+tab_094_s193	ported	plain	identical	
+tab_094_s193	ported	t1	identical	
+tab_094_s193	ported	t4	identical	
+tab_095_s193	ported	plain	identical	
+tab_095_s193	ported	t1	identical	
+tab_095_s193	ported	t4	identical	
+tab_096_sdup	ported	plain	identical	
+tab_096_sdup	ported	t1	identical	
+tab_096_sdup	ported	t4	identical	
+tab_097_p22	ported	plain	identical	
+tab_097_p22	ported	t1	identical	
+tab_097_p22	ported	t4	identical	
+tab_098_s120	ported	plain	identical	
+tab_098_s120	ported	t1	identical	
+tab_098_s120	ported	t4	identical	
+tab_099_s120	ported	plain	identical	
+tab_099_s120	ported	t1	identical	
+tab_099_s120	ported	t4	identical	
+tab_100_p22	ported	plain	identical	
+tab_100_p22	ported	t1	identical	
+tab_100_p22	ported	t4	identical	
+tab_101_s193	ported	plain	identical	
+tab_101_s193	ported	t1	identical	
+tab_101_s193	ported	t4	identical	
+tab_102_p22	ported	plain	identical	
+tab_102_p22	ported	t1	identical	
+tab_102_p22	ported	t4	identical	
+tab_103_s120	ported	plain	identical	
+tab_103_s120	ported	t1	identical	
+tab_103_s120	ported	t4	identical	
+tab_104_s120	ported	plain	identical	
+tab_104_s120	ported	t1	identical	
+tab_104_s120	ported	t4	identical	
+tab_105_sdup	ported	plain	identical	
+tab_105_sdup	ported	t1	identical	
+tab_105_sdup	ported	t4	identical	
+tab_106_s64	ported	plain	identical	
+tab_106_s64	ported	t1	identical	
+tab_106_s64	ported	t4	identical	
+tab_107_s64	ported	plain	identical	
+tab_107_s64	ported	t1	identical	
+tab_107_s64	ported	t4	identical	
+tab_108_s64	ported	plain	identical	
+tab_108_s64	ported	t1	identical	
+tab_108_s64	ported	t4	identical	
+tab_109_p6	ported	plain	identical	
+tab_109_p6	ported	t1	identical	
+tab_109_p6	ported	t4	identical	
+tab_110_s120	ported	plain	identical	
+tab_110_s120	ported	t1	identical	
+tab_110_s120	ported	t4	identical	
+tab_111_s193	ported	plain	identical	
+tab_111_s193	ported	t1	identical	
+tab_111_s193	ported	t4	identical	
+tab_112_s193	ported	plain	identical	
+tab_112_s193	ported	t1	identical	
+tab_112_s193	ported	t4	identical	
+tab_113_s64	ported	plain	identical	
+tab_113_s64	ported	t1	identical	
+tab_113_s64	ported	t4	identical	
+tab_114_s193	ported	plain	identical	
+tab_114_s193	ported	t1	identical	
+tab_114_s193	ported	t4	identical	
+tab_115_s120	ported	plain	identical	
+tab_115_s120	ported	t1	identical	
+tab_115_s120	ported	t4	identical	
+tab_116_s7	ported	plain	identical	
+tab_116_s7	ported	t1	identical	
+tab_116_s7	ported	t4	identical	
+tab_117_s64	ported	plain	identical	
+tab_117_s64	ported	t1	identical	
+tab_117_s64	ported	t4	identical	
+tab_118_p22	ported	plain	identical	
+tab_118_p22	ported	t1	identical	
+tab_118_p22	ported	t4	identical	
+tab_119_s120	ported	plain	identical	
+tab_119_s120	ported	t1	identical	
+tab_119_s120	ported	t4	identical	
+tab_120_s120	ported	plain	identical	
+tab_120_s120	ported	t1	identical	
+tab_120_s120	ported	t4	identical	
+tab_121_s120	ported	plain	identical	
+tab_121_s120	ported	t1	identical	
+tab_121_s120	ported	t4	identical	
+tab_122_s193	ported	plain	identical	
+tab_122_s193	ported	t1	identical	
+tab_122_s193	ported	t4	identical	
+tab_123_p22	ported	plain	identical	
+tab_123_p22	ported	t1	identical	
+tab_123_p22	ported	t4	identical	
+tab_124_s120	ported	plain	identical	
+tab_124_s120	ported	t1	identical	
+tab_124_s120	ported	t4	identical	
+tab_125_s120	ported	plain	identical	
+tab_125_s120	ported	t1	identical	
+tab_125_s120	ported	t4	identical	
+tab_126_s64	ported	plain	identical	
+tab_126_s64	ported	t1	identical	
+tab_126_s64	ported	t4	identical	
+tab_127_p6	ported	plain	identical	
+tab_127_p6	ported	t1	identical	
+tab_127_p6	ported	t4	identical	
+tab_128_p22	ported	plain	identical	
+tab_128_p22	ported	t1	identical	
+tab_128_p22	ported	t4	identical	
+tab_129_s120	ported	plain	identical	
+tab_129_s120	ported	t1	identical	
+tab_129_s120	ported	t4	identical	
+tab_130_s64	ported	plain	identical	
+tab_130_s64	ported	t1	identical	
+tab_130_s64	ported	t4	identical	
+tab_131_p22	ported	plain	identical	
+tab_131_p22	ported	t1	identical	
+tab_131_p22	ported	t4	identical	
+tab_132_p22	ported	plain	identical	
+tab_132_p22	ported	t1	identical	
+tab_132_p22	ported	t4	identical	
+tab_133_p6	ported	plain	identical	
+tab_133_p6	ported	t1	identical	
+tab_133_p6	ported	t4	identical	
+tab_134_s120	ported	plain	identical	
+tab_134_s120	ported	t1	identical	
+tab_134_s120	ported	t4	identical	
+tab_135_s7	ported	plain	identical	
+tab_135_s7	ported	t1	identical	
+tab_135_s7	ported	t4	identical	
+tab_136_s120	ported	plain	identical	
+tab_136_s120	ported	t1	identical	
+tab_136_s120	ported	t4	identical	
+tab_137_sdup	ported	plain	identical	
+tab_137_sdup	ported	t1	identical	
+tab_137_sdup	ported	t4	identical	
+tab_138_p22	ported	plain	identical	
+tab_138_p22	ported	t1	identical	
+tab_138_p22	ported	t4	identical	
+tab_139_pmulti	ported	plain	identical	
+tab_139_pmulti	ported	t1	identical	
+tab_139_pmulti	ported	t4	identical	
+tab_140_s120	ported	plain	identical	
+tab_140_s120	ported	t1	identical	
+tab_140_s120	ported	t4	identical	
+tab_141_s64	ported	plain	identical	
+tab_141_s64	ported	t1	identical	
+tab_141_s64	ported	t4	identical	
+tab_142_s120	ported	plain	identical	
+tab_142_s120	ported	t1	identical	
+tab_142_s120	ported	t4	identical	
+tab_143_s193	ported	plain	identical	
+tab_143_s193	ported	t1	identical	
+tab_143_s193	ported	t4	identical	
+tab_144_s7	ported	plain	identical	
+tab_144_s7	ported	t1	identical	
+tab_144_s7	ported	t4	identical	
+tab_145_s193	ported	plain	identical	
+tab_145_s193	ported	t1	identical	
+tab_145_s193	ported	t4	identical	
+tab_146_s120	ported	plain	identical	
+tab_146_s120	ported	t1	identical	
+tab_146_s120	ported	t4	identical	
+tab_147_s120	ported	plain	identical	
+tab_147_s120	ported	t1	identical	
+tab_147_s120	ported	t4	identical	
+tab_148_sdup	ported	plain	identical	
+tab_148_sdup	ported	t1	identical	
+tab_148_sdup	ported	t4	identical	
+tab_149_p22	ported	plain	identical	
+tab_149_p22	ported	t1	identical	
+tab_149_p22	ported	t4	identical	
+tab_150_p6	ported	plain	identical	
+tab_150_p6	ported	t1	identical	
+tab_150_p6	ported	t4	identical	
+tab_151_p22	ported	plain	identical	
+tab_151_p22	ported	t1	identical	
+tab_151_p22	ported	t4	identical	
+tab_152_s120	ported	plain	identical	
+tab_152_s120	ported	t1	identical	
+tab_152_s120	ported	t4	identical	
+tab_153_p6	ported	plain	identical	
+tab_153_p6	ported	t1	identical	
+tab_153_p6	ported	t4	identical	
+tab_154_p22	ported	plain	identical	
+tab_154_p22	ported	t1	identical	
+tab_154_p22	ported	t4	identical	
+tab_155_s193	ported	plain	identical	
+tab_155_s193	ported	t1	identical	
+tab_155_s193	ported	t4	identical	
+tab_156_p6	ported	plain	identical	
+tab_156_p6	ported	t1	identical	
+tab_156_p6	ported	t4	identical	
+tab_157_s193	ported	plain	identical	
+tab_157_s193	ported	t1	identical	
+tab_157_s193	ported	t4	identical	
+tab_158_s7	ported	plain	identical	
+tab_158_s7	ported	t1	identical	
+tab_158_s7	ported	t4	identical	
+tab_159_p6	ported	plain	identical	
+tab_159_p6	ported	t1	identical	
+tab_159_p6	ported	t4	identical	
+tab_160_s120	ported	plain	identical	
+tab_160_s120	ported	t1	identical	
+tab_160_s120	ported	t4	identical	
+tab_161_s64	ported	plain	identical	
+tab_161_s64	ported	t1	identical	
+tab_161_s64	ported	t4	identical	
+tab_162_s64	ported	plain	identical	
+tab_162_s64	ported	t1	identical	
+tab_162_s64	ported	t4	identical	
+tab_163_p6	ported	plain	identical	
+tab_163_p6	ported	t1	identical	
+tab_163_p6	ported	t4	identical	
+tab_164_s7	ported	plain	identical	
+tab_164_s7	ported	t1	identical	
+tab_164_s7	ported	t4	identical	
+tab_165_s193	ported	plain	identical	
+tab_165_s193	ported	t1	identical	
+tab_165_s193	ported	t4	identical	
+tab_166_p6	ported	plain	identical	
+tab_166_p6	ported	t1	identical	
+tab_166_p6	ported	t4	identical	
+tab_167_s120	ported	plain	identical	
+tab_167_s120	ported	t1	identical	
+tab_167_s120	ported	t4	identical	
+tab_168_pmulti	ported	plain	identical	
+tab_168_pmulti	ported	t1	identical	
+tab_168_pmulti	ported	t4	identical	
+tab_169_s193	ported	plain	identical	
+tab_169_s193	ported	t1	identical	
+tab_169_s193	ported	t4	identical	
+tab_default_s120	ported	plain	identical	
+tab_default_s120	ported	t1	identical	
+tab_default_s120	ported	t4	identical	
+tab_default_r_s120	ported	plain	identical	
+tab_default_r_s120	ported	t1	identical	
+tab_default_r_s120	ported	t4	identical	
+tab_all_mods_s193	ported	plain	identical	
+tab_all_mods_s193	ported	t1	identical	
+tab_all_mods_s193	ported	t4	identical	
+tab_d_r_s7	ported	plain	identical	
+tab_d_r_s7	ported	t1	identical	
+tab_d_r_s7	ported	t4	identical	
+tab_inter_s7	ported	plain	identical	
+tab_inter_s7	ported	t1	identical	
+tab_inter_s7	ported	t4	identical	
+tab_inter_ldsnp_s120	ported	plain	identical	
+tab_inter_ldsnp_s120	ported	t1	identical	
+tab_inter_ldsnp_s120	ported	t4	identical	
+tab_inter_ldsnps_p22	ported	plain	identical	
+tab_inter_ldsnps_p22	ported	t1	identical	
+tab_inter_ldsnps_p22	ported	t4	identical	
+tab_cm_only_s120	ported	plain	identical	
+tab_cm_only_s120	ported	t1	identical	
+tab_cm_only_s120	ported	t4	identical	
+tab_cm_zero_p22	ported	plain	identical	
+tab_cm_zero_p22	ported	t1	identical	
+tab_cm_zero_p22	ported	t4	identical	
+tab_cm_zero_s120	ported	plain	FAIL_refused_but_ported	plink_fast: not ported: --r/--r2 with windows that PLINK's own loop does not define on this fileset (see NOTES)
+tab_cm_zero_s120	ported	t1	FAIL_refused_but_ported	plink_fast: not ported: --r/--r2 with windows that PLINK's own loop does not define on this fileset (see NOTES)
+tab_cm_zero_s120	ported	t4	FAIL_refused_but_ported	plink_fast: not ported: --r/--r2 with windows that PLINK's own loop does not define on this fileset (see NOTES)
+tab_kb_frac_s120	ported	plain	identical	
+tab_kb_frac_s120	ported	t1	identical	
+tab_kb_frac_s120	ported	t4	identical	
+tab_window_big_s193	ported	plain	identical	
+tab_window_big_s193	ported	t1	identical	
+tab_window_big_s193	ported	t4	identical	
+tab_snplist_dupnames_s120	ported	plain	identical	
+tab_snplist_dupnames_s120	ported	t1	identical	
+tab_snplist_dupnames_s120	ported	t4	identical	
+tab_snps_crosschr_s120	ported	plain	identical	
+tab_snps_crosschr_s120	ported	t1	identical	
+tab_snps_crosschr_s120	ported	t4	identical	
+tab_snps_reverse_s120	ported	plain	identical	
+tab_snps_reverse_s120	ported	t1	identical	
+tab_snps_reverse_s120	ported	t4	identical	
+tab_snps_spaces_s120	ported	plain	identical	
+tab_snps_spaces_s120	ported	t1	identical	
+tab_snps_spaces_s120	ported	t4	identical	
+tab_extract_chr2_s120	ported	plain	identical	
+tab_extract_chr2_s120	ported	t1	identical	
+tab_extract_chr2_s120	ported	t4	identical	
+tab_s1f_warn	ported	plain	identical	
+tab_s1f_warn	ported	t1	identical	
+tab_s1f_warn	ported	t4	identical	
+tab_sbig_ldsnp	ported	plain	identical	
+tab_sbig_ldsnp	ported	t1	identical	
+tab_sbig_ldsnp	ported	t4	identical	
+tab_sbig_window	ported	plain	identical	
+tab_sbig_window	ported	t1	identical	
+tab_sbig_window	ported	t4	identical	
+tab_s0	either	plain	identical	
+tab_s0	either	t1	identical	
+tab_s0	either	t4	identical	
+tab_sx	refused	plain	refused_as_documented	plink_fast: not ported: a panel with variants on chromosome X (only chromosomes 0 to 22 are ported)
+tab_sx	refused	t1	refused_as_documented	plink_fast: not ported: a panel with variants on chromosome X (only chromosomes 0 to 22 are ported)
+tab_sx	refused	t4	refused_as_documented	plink_fast: not ported: a panel with variants on chromosome X (only chromosomes 0 to 22 are ported)
+mat_sx	refused	plain	refused_as_documented	plink_fast: not ported: a panel with variants on chromosome X (only chromosomes 0 to 22 are ported)
+mat_sx	refused	t1	refused_as_documented	plink_fast: not ported: a panel with variants on chromosome X (only chromosomes 0 to 22 are ported)
+mat_sx	refused	t4	refused_as_documented	plink_fast: not ported: a panel with variants on chromosome X (only chromosomes 0 to 22 are ported)
+ld_s120_basic	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v100 v101:'
+ld_s120_basic	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v100 v101:'
+ld_s120_basic	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v100 v101:'
+ld_s120_kao	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v100 v101:'
+ld_s120_kao	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v100 v101:'
+ld_s120_kao	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v100 v101:'
+ld_s120_reverse	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v101 v100:'
+ld_s120_reverse	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v101 v100:'
+ld_s120_reverse	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v101 v100:'
+ld_s120_crosschr	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 619 vs 614): original b'' port b'--ld v300 v900:'
+ld_s120_crosschr	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 619 vs 614): original b'' port b'--ld v300 v900:'
+ld_s120_crosschr	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 619 vs 614): original b'' port b'--ld v300 v900:'
+ld_s120_mono	ported	plain	identical	
+ld_s120_mono	ported	t1	identical	
+ld_s120_mono	ported	t4	identical	
+ld_s120_mono2	ported	plain	identical	
+ld_s120_mono2	ported	t1	identical	
+ld_s120_mono2	ported	t4	identical	
+ld_s120_allmissing	ported	plain	identical	
+ld_s120_allmissing	ported	t1	identical	
+ld_s120_allmissing	ported	t4	identical	
+ld_s120_allele0	ported	plain	identical	
+ld_s120_allele0	ported	t1	identical	
+ld_s120_allele0	ported	t4	identical	
+ld_s120_allhet	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 597 vs 592): original b'' port b'--ld v56 v57:'
+ld_s120_allhet	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 597 vs 592): original b'' port b'--ld v56 v57:'
+ld_s120_allhet	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 597 vs 592): original b'' port b'--ld v56 v57:'
+ld_s120_onecall	ported	plain	identical	
+ld_s120_onecall	ported	t1	identical	
+ld_s120_onecall	ported	t4	identical	
+ld_s120_rare	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 615 vs 610): original b'' port b'--ld v81 v83:'
+ld_s120_rare	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 615 vs 610): original b'' port b'--ld v81 v83:'
+ld_s120_rare	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 615 vs 610): original b'' port b'--ld v81 v83:'
+ld_s120_manymissing	ported	plain	identical	
+ld_s120_manymissing	ported	t1	identical	
+ld_s120_manymissing	ported	t4	identical	
+ld_s120_notfound	ported	plain	identical	
+ld_s120_notfound	ported	t1	identical	
+ld_s120_notfound	ported	t4	identical	
+ld_s120_same	ported	plain	identical	
+ld_s120_same	ported	t1	identical	
+ld_s120_same	ported	t4	identical	
+ld_sdup_same	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 619 vs 614): original b'' port b'--ld v20 v20:'
+ld_sdup_same	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 619 vs 614): original b'' port b'--ld v20 v20:'
+ld_sdup_same	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 619 vs 614): original b'' port b'--ld v20 v20:'
+ld_sdup_dup	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v650 v651:'
+ld_sdup_dup	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v650 v651:'
+ld_sdup_dup	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 611 vs 606): original b'' port b'--ld v650 v651:'
+ld_s120_extracted_out	ported	plain	identical	
+ld_s120_extracted_out	ported	t1	identical	
+ld_s120_extracted_out	ported	t4	identical	
+ld_s120_with_r2	ported	plain	FAIL_differs	log: byte 222 (line 5; sizes 660 vs 655): original b'' port b'--ld v100 v105:'
+ld_s120_with_r2	ported	t1	FAIL_differs	log: byte 222 (line 5; sizes 660 vs 655): original b'' port b'--ld v100 v105:'
+ld_s120_with_r2	ported	t4	FAIL_differs	log: byte 222 (line 5; sizes 660 vs 655): original b'' port b'--ld v100 v105:'
+ld_s120_with_matrix	ported	plain	FAIL_differs	log: byte 256 (line 6; sizes 679 vs 674): original b'' port b'--ld v610 v611:'
+ld_s120_with_matrix	ported	t1	FAIL_differs	log: byte 256 (line 6; sizes 679 vs 674): original b'' port b'--ld v610 v611:'
+ld_s120_with_matrix	ported	t4	FAIL_differs	log: byte 256 (line 6; sizes 679 vs 674): original b'' port b'--ld v610 v611:'
+ld_s7	ported	plain	FAIL_differs	log: byte 209 (line 5; sizes 586 vs 581): original b'' port b'--ld v2 v3:'
+ld_s7	ported	t1	FAIL_differs	log: byte 209 (line 5; sizes 586 vs 581): original b'' port b'--ld v2 v3:'
+ld_s7	ported	t4	FAIL_differs	log: byte 209 (line 5; sizes 586 vs 581): original b'' port b'--ld v2 v3:'
+ld_s7_kao_midp	ported	plain	FAIL_differs	log: byte 209 (line 5; sizes 596 vs 591): original b'' port b'--ld v31 v40:'
+ld_s7_kao_midp	ported	t1	FAIL_differs	log: byte 209 (line 5; sizes 596 vs 591): original b'' port b'--ld v31 v40:'
+ld_s7_kao_midp	ported	t4	FAIL_differs	log: byte 209 (line 5; sizes 596 vs 591): original b'' port b'--ld v31 v40:'
+ld_s1f	ported	plain	identical	
+ld_s1f	ported	t1	identical	
+ld_s1f	ported	t4	identical	
+ld_bad_param	ported	plain	identical	
+ld_bad_param	ported	t1	identical	
+ld_bad_param	ported	t4	identical	
+ld_one_param	ported	plain	identical	
+ld_one_param	ported	t1	identical	
+ld_one_param	ported	t4	identical	
+ld_p6	ported	plain	FAIL_differs	log: byte 221 (line 5; sizes 621 vs 616): original b'' port b'--ld rs2508015 rs12211068:'
+ld_p6	ported	t1	FAIL_differs	log: byte 221 (line 5; sizes 621 vs 616): original b'' port b'--ld rs2508015 rs12211068:'
+ld_p6	ported	t4	FAIL_differs	log: byte 221 (line 5; sizes 621 vs 616): original b'' port b'--ld rs2508015 rs12211068:'
+ld_p22_kao	ported	plain	FAIL_differs	log: byte 219 (line 5; sizes 1212 vs 1203): original b'' port b'--ld rs146848311 rs36577:'
+ld_p22_kao	ported	t1	FAIL_differs	log: byte 219 (line 5; sizes 1212 vs 1203): original b'' port b'--ld rs146848311 rs36577:'
+ld_p22_kao	ported	t4	FAIL_differs	log: byte 219 (line 5; sizes 1212 vs 1203): original b'' port b'--ld rs146848311 rs36577:'
+ld_shwe_000	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v1 v2:'
+ld_shwe_000	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v1 v2:'
+ld_shwe_000	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v1 v2:'
+ld_shwe_000_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v1 v2:'
+ld_shwe_000_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v1 v2:'
+ld_shwe_000_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v1 v2:'
+ld_shwe_002	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 600 vs 595): original b'' port b'--ld v3 v4:'
+ld_shwe_002	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 600 vs 595): original b'' port b'--ld v3 v4:'
+ld_shwe_002	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 600 vs 595): original b'' port b'--ld v3 v4:'
+ld_shwe_002_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 600 vs 595): original b'' port b'--ld v3 v4:'
+ld_shwe_002_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 600 vs 595): original b'' port b'--ld v3 v4:'
+ld_shwe_002_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 600 vs 595): original b'' port b'--ld v3 v4:'
+ld_shwe_004	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v5 v6:'
+ld_shwe_004	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v5 v6:'
+ld_shwe_004	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v5 v6:'
+ld_shwe_004_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v5 v6:'
+ld_shwe_004_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v5 v6:'
+ld_shwe_004_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v5 v6:'
+ld_shwe_006	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v7 v8:'
+ld_shwe_006	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v7 v8:'
+ld_shwe_006	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v7 v8:'
+ld_shwe_006_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v7 v8:'
+ld_shwe_006_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v7 v8:'
+ld_shwe_006_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v7 v8:'
+ld_shwe_008	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v9 v10:'
+ld_shwe_008	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v9 v10:'
+ld_shwe_008	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v9 v10:'
+ld_shwe_008_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v9 v10:'
+ld_shwe_008_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v9 v10:'
+ld_shwe_008_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v9 v10:'
+ld_shwe_010	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v11 v12:'
+ld_shwe_010	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v11 v12:'
+ld_shwe_010	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v11 v12:'
+ld_shwe_010_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v11 v12:'
+ld_shwe_010_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v11 v12:'
+ld_shwe_010_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v11 v12:'
+ld_shwe_012	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v13 v14:'
+ld_shwe_012	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v13 v14:'
+ld_shwe_012	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v13 v14:'
+ld_shwe_012_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v13 v14:'
+ld_shwe_012_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v13 v14:'
+ld_shwe_012_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v13 v14:'
+ld_shwe_014	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v15 v16:'
+ld_shwe_014	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v15 v16:'
+ld_shwe_014	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v15 v16:'
+ld_shwe_014_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v15 v16:'
+ld_shwe_014_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v15 v16:'
+ld_shwe_014_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v15 v16:'
+ld_shwe_016	ported	plain	identical	
+ld_shwe_016	ported	t1	identical	
+ld_shwe_016	ported	t4	identical	
+ld_shwe_016_midp	ported	plain	identical	
+ld_shwe_016_midp	ported	t1	identical	
+ld_shwe_016_midp	ported	t4	identical	
+ld_shwe_018	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1166 vs 1157): original b'' port b'--ld v19 v20:'
+ld_shwe_018	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1166 vs 1157): original b'' port b'--ld v19 v20:'
+ld_shwe_018	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1166 vs 1157): original b'' port b'--ld v19 v20:'
+ld_shwe_018_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1173 vs 1164): original b'' port b'--ld v19 v20:'
+ld_shwe_018_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1173 vs 1164): original b'' port b'--ld v19 v20:'
+ld_shwe_018_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1173 vs 1164): original b'' port b'--ld v19 v20:'
+ld_shwe_020	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v21 v22:'
+ld_shwe_020	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v21 v22:'
+ld_shwe_020	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v21 v22:'
+ld_shwe_020_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v21 v22:'
+ld_shwe_020_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v21 v22:'
+ld_shwe_020_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v21 v22:'
+ld_shwe_022	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1176 vs 1167): original b'' port b'--ld v23 v24:'
+ld_shwe_022	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1176 vs 1167): original b'' port b'--ld v23 v24:'
+ld_shwe_022	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1176 vs 1167): original b'' port b'--ld v23 v24:'
+ld_shwe_022_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v23 v24:'
+ld_shwe_022_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v23 v24:'
+ld_shwe_022_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v23 v24:'
+ld_shwe_024	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v25 v26:'
+ld_shwe_024	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v25 v26:'
+ld_shwe_024	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v25 v26:'
+ld_shwe_024_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v25 v26:'
+ld_shwe_024_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v25 v26:'
+ld_shwe_024_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v25 v26:'
+ld_shwe_026	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1183 vs 1174): original b'' port b'--ld v27 v28:'
+ld_shwe_026	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1183 vs 1174): original b'' port b'--ld v27 v28:'
+ld_shwe_026	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1183 vs 1174): original b'' port b'--ld v27 v28:'
+ld_shwe_026_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v27 v28:'
+ld_shwe_026_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v27 v28:'
+ld_shwe_026_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v27 v28:'
+ld_shwe_028	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v29 v30:'
+ld_shwe_028	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v29 v30:'
+ld_shwe_028	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v29 v30:'
+ld_shwe_028_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v29 v30:'
+ld_shwe_028_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v29 v30:'
+ld_shwe_028_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v29 v30:'
+ld_shwe_030	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v31 v32:'
+ld_shwe_030	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v31 v32:'
+ld_shwe_030	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v31 v32:'
+ld_shwe_030_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v31 v32:'
+ld_shwe_030_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v31 v32:'
+ld_shwe_030_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 608 vs 603): original b'' port b'--ld v31 v32:'
+ld_shwe_032	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v33 v34:'
+ld_shwe_032	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v33 v34:'
+ld_shwe_032	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v33 v34:'
+ld_shwe_032_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v33 v34:'
+ld_shwe_032_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v33 v34:'
+ld_shwe_032_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v33 v34:'
+ld_shwe_034	ported	plain	identical	
+ld_shwe_034	ported	t1	identical	
+ld_shwe_034	ported	t4	identical	
+ld_shwe_034_midp	ported	plain	identical	
+ld_shwe_034_midp	ported	t1	identical	
+ld_shwe_034_midp	ported	t4	identical	
+ld_shwe_036	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v37 v38:'
+ld_shwe_036	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v37 v38:'
+ld_shwe_036	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v37 v38:'
+ld_shwe_036_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v37 v38:'
+ld_shwe_036_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v37 v38:'
+ld_shwe_036_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v37 v38:'
+ld_shwe_038	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v39 v40:'
+ld_shwe_038	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v39 v40:'
+ld_shwe_038	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v39 v40:'
+ld_shwe_038_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v39 v40:'
+ld_shwe_038_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v39 v40:'
+ld_shwe_038_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v39 v40:'
+ld_shwe_040	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v41 v42:'
+ld_shwe_040	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v41 v42:'
+ld_shwe_040	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v41 v42:'
+ld_shwe_040_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v41 v42:'
+ld_shwe_040_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v41 v42:'
+ld_shwe_040_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v41 v42:'
+ld_shwe_042	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v43 v44:'
+ld_shwe_042	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v43 v44:'
+ld_shwe_042	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v43 v44:'
+ld_shwe_042_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v43 v44:'
+ld_shwe_042_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v43 v44:'
+ld_shwe_042_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v43 v44:'
+ld_shwe_044	ported	plain	identical	
+ld_shwe_044	ported	t1	identical	
+ld_shwe_044	ported	t4	identical	
+ld_shwe_044_midp	ported	plain	identical	
+ld_shwe_044_midp	ported	t1	identical	
+ld_shwe_044_midp	ported	t4	identical	
+ld_shwe_046	ported	plain	identical	
+ld_shwe_046	ported	t1	identical	
+ld_shwe_046	ported	t4	identical	
+ld_shwe_046_midp	ported	plain	identical	
+ld_shwe_046_midp	ported	t1	identical	
+ld_shwe_046_midp	ported	t4	identical	
+ld_shwe_048	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 614 vs 609): original b'' port b'--ld v49 v50:'
+ld_shwe_048	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 614 vs 609): original b'' port b'--ld v49 v50:'
+ld_shwe_048	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 614 vs 609): original b'' port b'--ld v49 v50:'
+ld_shwe_048_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 614 vs 609): original b'' port b'--ld v49 v50:'
+ld_shwe_048_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 614 vs 609): original b'' port b'--ld v49 v50:'
+ld_shwe_048_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 614 vs 609): original b'' port b'--ld v49 v50:'
+ld_shwe_050	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 592 vs 587): original b'' port b'--ld v51 v52:'
+ld_shwe_050	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 592 vs 587): original b'' port b'--ld v51 v52:'
+ld_shwe_050	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 592 vs 587): original b'' port b'--ld v51 v52:'
+ld_shwe_050_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 592 vs 587): original b'' port b'--ld v51 v52:'
+ld_shwe_050_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 592 vs 587): original b'' port b'--ld v51 v52:'
+ld_shwe_050_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 592 vs 587): original b'' port b'--ld v51 v52:'
+ld_shwe_052	ported	plain	identical	
+ld_shwe_052	ported	t1	identical	
+ld_shwe_052	ported	t4	identical	
+ld_shwe_052_midp	ported	plain	identical	
+ld_shwe_052_midp	ported	t1	identical	
+ld_shwe_052_midp	ported	t4	identical	
+ld_shwe_054	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v55 v56:'
+ld_shwe_054	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v55 v56:'
+ld_shwe_054	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1182 vs 1173): original b'' port b'--ld v55 v56:'
+ld_shwe_054_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v55 v56:'
+ld_shwe_054_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v55 v56:'
+ld_shwe_054_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1196 vs 1187): original b'' port b'--ld v55 v56:'
+ld_shwe_056	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v57 v58:'
+ld_shwe_056	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v57 v58:'
+ld_shwe_056	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v57 v58:'
+ld_shwe_056_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v57 v58:'
+ld_shwe_056_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v57 v58:'
+ld_shwe_056_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v57 v58:'
+ld_shwe_058	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v59 v60:'
+ld_shwe_058	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v59 v60:'
+ld_shwe_058	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v59 v60:'
+ld_shwe_058_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v59 v60:'
+ld_shwe_058_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v59 v60:'
+ld_shwe_058_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v59 v60:'
+ld_shwe_060	ported	plain	identical	
+ld_shwe_060	ported	t1	identical	
+ld_shwe_060	ported	t4	identical	
+ld_shwe_060_midp	ported	plain	identical	
+ld_shwe_060_midp	ported	t1	identical	
+ld_shwe_060_midp	ported	t4	identical	
+ld_shwe_062	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v63 v64:'
+ld_shwe_062	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v63 v64:'
+ld_shwe_062	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v63 v64:'
+ld_shwe_062_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v63 v64:'
+ld_shwe_062_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v63 v64:'
+ld_shwe_062_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v63 v64:'
+ld_shwe_064	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v65 v66:'
+ld_shwe_064	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v65 v66:'
+ld_shwe_064	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v65 v66:'
+ld_shwe_064_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v65 v66:'
+ld_shwe_064_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v65 v66:'
+ld_shwe_064_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v65 v66:'
+ld_shwe_066	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1184 vs 1175): original b'' port b'--ld v67 v68:'
+ld_shwe_066	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1184 vs 1175): original b'' port b'--ld v67 v68:'
+ld_shwe_066	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1184 vs 1175): original b'' port b'--ld v67 v68:'
+ld_shwe_066_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v67 v68:'
+ld_shwe_066_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v67 v68:'
+ld_shwe_066_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1190 vs 1181): original b'' port b'--ld v67 v68:'
+ld_shwe_068	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v69 v70:'
+ld_shwe_068	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v69 v70:'
+ld_shwe_068	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v69 v70:'
+ld_shwe_068_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v69 v70:'
+ld_shwe_068_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v69 v70:'
+ld_shwe_068_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v69 v70:'
+ld_shwe_070	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 593 vs 588): original b'' port b'--ld v71 v72:'
+ld_shwe_070	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 593 vs 588): original b'' port b'--ld v71 v72:'
+ld_shwe_070	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 593 vs 588): original b'' port b'--ld v71 v72:'
+ld_shwe_070_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 593 vs 588): original b'' port b'--ld v71 v72:'
+ld_shwe_070_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 593 vs 588): original b'' port b'--ld v71 v72:'
+ld_shwe_070_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 593 vs 588): original b'' port b'--ld v71 v72:'
+ld_shwe_072	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v73 v74:'
+ld_shwe_072	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v73 v74:'
+ld_shwe_072	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v73 v74:'
+ld_shwe_072_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v73 v74:'
+ld_shwe_072_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v73 v74:'
+ld_shwe_072_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v73 v74:'
+ld_shwe_074	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 594 vs 589): original b'' port b'--ld v75 v76:'
+ld_shwe_074	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 594 vs 589): original b'' port b'--ld v75 v76:'
+ld_shwe_074	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 594 vs 589): original b'' port b'--ld v75 v76:'
+ld_shwe_074_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 594 vs 589): original b'' port b'--ld v75 v76:'
+ld_shwe_074_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 594 vs 589): original b'' port b'--ld v75 v76:'
+ld_shwe_074_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 594 vs 589): original b'' port b'--ld v75 v76:'
+ld_shwe_076	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v77 v78:'
+ld_shwe_076	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v77 v78:'
+ld_shwe_076	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v77 v78:'
+ld_shwe_076_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v77 v78:'
+ld_shwe_076_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v77 v78:'
+ld_shwe_076_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v77 v78:'
+ld_shwe_078	ported	plain	identical	
+ld_shwe_078	ported	t1	identical	
+ld_shwe_078	ported	t4	identical	
+ld_shwe_078_midp	ported	plain	identical	
+ld_shwe_078_midp	ported	t1	identical	
+ld_shwe_078_midp	ported	t4	identical	
+ld_shwe_080	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v81 v82:'
+ld_shwe_080	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v81 v82:'
+ld_shwe_080	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v81 v82:'
+ld_shwe_080_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v81 v82:'
+ld_shwe_080_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v81 v82:'
+ld_shwe_080_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 601 vs 596): original b'' port b'--ld v81 v82:'
+ld_shwe_082	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v83 v84:'
+ld_shwe_082	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v83 v84:'
+ld_shwe_082	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v83 v84:'
+ld_shwe_082_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v83 v84:'
+ld_shwe_082_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v83 v84:'
+ld_shwe_082_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v83 v84:'
+ld_shwe_084	ported	plain	identical	
+ld_shwe_084	ported	t1	identical	
+ld_shwe_084	ported	t4	identical	
+ld_shwe_084_midp	ported	plain	identical	
+ld_shwe_084_midp	ported	t1	identical	
+ld_shwe_084_midp	ported	t4	identical	
+ld_shwe_086	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v87 v88:'
+ld_shwe_086	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v87 v88:'
+ld_shwe_086	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v87 v88:'
+ld_shwe_086_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v87 v88:'
+ld_shwe_086_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v87 v88:'
+ld_shwe_086_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 603 vs 598): original b'' port b'--ld v87 v88:'
+ld_shwe_088	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v89 v90:'
+ld_shwe_088	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v89 v90:'
+ld_shwe_088	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v89 v90:'
+ld_shwe_088_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v89 v90:'
+ld_shwe_088_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v89 v90:'
+ld_shwe_088_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v89 v90:'
+ld_shwe_090	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v91 v92:'
+ld_shwe_090	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v91 v92:'
+ld_shwe_090	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v91 v92:'
+ld_shwe_090_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v91 v92:'
+ld_shwe_090_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v91 v92:'
+ld_shwe_090_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v91 v92:'
+ld_shwe_092	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v93 v94:'
+ld_shwe_092	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v93 v94:'
+ld_shwe_092	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v93 v94:'
+ld_shwe_092_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v93 v94:'
+ld_shwe_092_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v93 v94:'
+ld_shwe_092_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 610 vs 605): original b'' port b'--ld v93 v94:'
+ld_shwe_094	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1144 vs 1135): original b'' port b'--ld v95 v96:'
+ld_shwe_094	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1144 vs 1135): original b'' port b'--ld v95 v96:'
+ld_shwe_094	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1144 vs 1135): original b'' port b'--ld v95 v96:'
+ld_shwe_094_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1158 vs 1149): original b'' port b'--ld v95 v96:'
+ld_shwe_094_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1158 vs 1149): original b'' port b'--ld v95 v96:'
+ld_shwe_094_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1158 vs 1149): original b'' port b'--ld v95 v96:'
+ld_shwe_096	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v97 v98:'
+ld_shwe_096	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v97 v98:'
+ld_shwe_096	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v97 v98:'
+ld_shwe_096_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v97 v98:'
+ld_shwe_096_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v97 v98:'
+ld_shwe_096_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 609 vs 604): original b'' port b'--ld v97 v98:'
+ld_shwe_098	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v99 v100:'
+ld_shwe_098	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v99 v100:'
+ld_shwe_098	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v99 v100:'
+ld_shwe_098_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v99 v100:'
+ld_shwe_098_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v99 v100:'
+ld_shwe_098_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 604 vs 599): original b'' port b'--ld v99 v100:'
+ld_shwe_100	ported	plain	identical	
+ld_shwe_100	ported	t1	identical	
+ld_shwe_100	ported	t4	identical	
+ld_shwe_100_midp	ported	plain	identical	
+ld_shwe_100_midp	ported	t1	identical	
+ld_shwe_100_midp	ported	t4	identical	
+ld_shwe_102	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v103 v104:'
+ld_shwe_102	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v103 v104:'
+ld_shwe_102	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v103 v104:'
+ld_shwe_102_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v103 v104:'
+ld_shwe_102_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v103 v104:'
+ld_shwe_102_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 602 vs 597): original b'' port b'--ld v103 v104:'
+ld_shwe_104	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 606 vs 601): original b'' port b'--ld v105 v106:'
+ld_shwe_104	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 606 vs 601): original b'' port b'--ld v105 v106:'
+ld_shwe_104	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 606 vs 601): original b'' port b'--ld v105 v106:'
+ld_shwe_104_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 606 vs 601): original b'' port b'--ld v105 v106:'
+ld_shwe_104_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 606 vs 601): original b'' port b'--ld v105 v106:'
+ld_shwe_104_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 606 vs 601): original b'' port b'--ld v105 v106:'
+ld_shwe_106	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v107 v108:'
+ld_shwe_106	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v107 v108:'
+ld_shwe_106	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v107 v108:'
+ld_shwe_106_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v107 v108:'
+ld_shwe_106_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v107 v108:'
+ld_shwe_106_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 607 vs 602): original b'' port b'--ld v107 v108:'
+ld_shwe_108	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v109 v110:'
+ld_shwe_108	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v109 v110:'
+ld_shwe_108	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v109 v110:'
+ld_shwe_108_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v109 v110:'
+ld_shwe_108_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v109 v110:'
+ld_shwe_108_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v109 v110:'
+ld_shwe_110	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v111 v112:'
+ld_shwe_110	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v111 v112:'
+ld_shwe_110	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v111 v112:'
+ld_shwe_110_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v111 v112:'
+ld_shwe_110_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v111 v112:'
+ld_shwe_110_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 605 vs 600): original b'' port b'--ld v111 v112:'
+ld_shwe_112	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1163 vs 1154): original b'' port b'--ld v113 v114:'
+ld_shwe_112	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1163 vs 1154): original b'' port b'--ld v113 v114:'
+ld_shwe_112	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1163 vs 1154): original b'' port b'--ld v113 v114:'
+ld_shwe_112_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 1172 vs 1163): original b'' port b'--ld v113 v114:'
+ld_shwe_112_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 1172 vs 1163): original b'' port b'--ld v113 v114:'
+ld_shwe_112_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 1172 vs 1163): original b'' port b'--ld v113 v114:'
+ld_shwe_114	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v115 v116:'
+ld_shwe_114	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v115 v116:'
+ld_shwe_114	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v115 v116:'
+ld_shwe_114_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v115 v116:'
+ld_shwe_114_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v115 v116:'
+ld_shwe_114_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 612 vs 607): original b'' port b'--ld v115 v116:'
+ld_shwe_116	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 615 vs 610): original b'' port b'--ld v117 v118:'
+ld_shwe_116	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 615 vs 610): original b'' port b'--ld v117 v118:'
+ld_shwe_116	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 615 vs 610): original b'' port b'--ld v117 v118:'
+ld_shwe_116_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 615 vs 610): original b'' port b'--ld v117 v118:'
+ld_shwe_116_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 615 vs 610): original b'' port b'--ld v117 v118:'
+ld_shwe_116_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 615 vs 610): original b'' port b'--ld v117 v118:'
+ld_shwe_118	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 611 vs 606): original b'' port b'--ld v119 v120:'
+ld_shwe_118	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 611 vs 606): original b'' port b'--ld v119 v120:'
+ld_shwe_118	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 611 vs 606): original b'' port b'--ld v119 v120:'
+ld_shwe_118_midp	ported	plain	FAIL_differs	log: byte 215 (line 5; sizes 611 vs 606): original b'' port b'--ld v119 v120:'
+ld_shwe_118_midp	ported	t1	FAIL_differs	log: byte 215 (line 5; sizes 611 vs 606): original b'' port b'--ld v119 v120:'
+ld_shwe_118_midp	ported	t4	FAIL_differs	log: byte 215 (line 5; sizes 611 vs 606): original b'' port b'--ld v119 v120:'
+err_r_and_r2	ported	plain	identical	
+err_r_and_r2	ported	t1	identical	
+err_r_and_r2	ported	t4	identical	
+err_square_d	ported	plain	identical	
+err_square_d	ported	t1	identical	
+err_square_d	ported	t4	identical	
+err_d_square	ported	plain	identical	
+err_d_square	ported	t1	identical	
+err_d_square	ported	t4	identical	
+err_two_shapes	ported	plain	identical	
+err_two_shapes	ported	t1	identical	
+err_two_shapes	ported	t4	identical	
+err_bin_bin4	ported	plain	identical	
+err_bin_bin4	ported	t1	identical	
+err_bin_bin4	ported	t4	identical	
+err_spaces_bin	ported	plain	identical	
+err_spaces_bin	ported	t1	identical	
+err_spaces_bin	ported	t4	identical	
+err_spaces_alone	ported	plain	identical	
+err_spaces_alone	ported	t1	identical	
+err_spaces_alone	ported	t4	identical	
+err_d_dprime	ported	plain	identical	
+err_d_dprime	ported	t1	identical	
+err_d_dprime	ported	t4	identical	
+err_inter_square	ported	plain	identical	
+err_inter_square	ported	t1	identical	
+err_inter_square	ported	t4	identical	
+err_withfreqs_bin	ported	plain	identical	
+err_withfreqs_bin	ported	t1	identical	
+err_withfreqs_bin	ported	t4	identical	
+err_bad_mod	ported	plain	identical	
+err_bad_mod	ported	t1	identical	
+err_bad_mod	ported	t4	identical	
+err_single_prec	ported	plain	identical	
+err_single_prec	ported	t1	identical	
+err_single_prec	ported	t4	identical	
+err_seven_mods	ported	plain	identical	
+err_seven_mods	ported	t1	identical	
+err_seven_mods	ported	t4	identical	
+err_window_matrix	ported	plain	identical	
+err_window_matrix	ported	t1	identical	
+err_window_matrix	ported	t4	identical	
+err_windowkb_inter	ported	plain	identical	
+err_windowkb_inter	ported	t1	identical	
+err_windowkb_inter	ported	t4	identical	
+err_windowr2_matrix	ported	plain	identical	
+err_windowr2_matrix	ported	t1	identical	
+err_windowr2_matrix	ported	t4	identical	
+err_ldsnp_matrix	ported	plain	identical	
+err_ldsnp_matrix	ported	t1	identical	
+err_ldsnp_matrix	ported	t4	identical	
+err_window_1	ported	plain	identical	
+err_window_1	ported	t1	identical	
+err_window_1	ported	t4	identical	
+err_window_0	ported	plain	identical	
+err_window_0	ported	t1	identical	
+err_window_0	ported	t4	identical	
+err_window_neg	ported	plain	identical	
+err_window_neg	ported	t1	identical	
+err_window_neg	ported	t4	identical	
+err_window_r2_big	ported	plain	identical	
+err_window_r2_big	ported	t1	identical	
+err_window_r2_big	ported	t4	identical	
+err_window_cm_text	ported	plain	identical	
+err_window_cm_text	ported	t1	identical	
+err_window_cm_text	ported	t4	identical	
+err_window_no_value	ported	plain	identical	
+err_window_no_value	ported	t1	identical	
+err_window_no_value	ported	t4	identical	
+err_window_without_r	ported	plain	identical	
+err_window_without_r	ported	t1	identical	
+err_window_without_r	ported	t4	identical	
+err_ldsnp_without_r	ported	plain	identical	
+err_ldsnp_without_r	ported	t1	identical	
+err_ldsnp_without_r	ported	t4	identical	
+err_mod_after_flag	ported	plain	identical	
+err_mod_after_flag	ported	t1	identical	
+err_mod_after_flag	ported	t4	identical	
+err_ldsnp_notfound	ported	plain	identical	
+err_ldsnp_notfound	ported	t1	identical	
+err_ldsnp_notfound	ported	t4	identical	
+err_ldsnps_notfound	ported	plain	identical	
+err_ldsnps_notfound	ported	t1	identical	
+err_ldsnps_notfound	ported	t4	identical	
+err_ldsnplist_empty	ported	plain	identical	
+err_ldsnplist_empty	ported	t1	identical	
+err_ldsnplist_empty	ported	t4	identical	
+err_ldsnplist_absent	ported	plain	identical	
+err_ldsnplist_absent	ported	t1	identical	
+err_ldsnplist_absent	ported	t4	identical	
+err_ldsnplist_nofile	ported	plain	identical	
+err_ldsnplist_nofile	ported	t1	identical	
+err_ldsnplist_nofile	ported	t4	identical	
+err_ldsnp_and_list	ported	plain	identical	
+err_ldsnp_and_list	ported	t1	identical	
+err_ldsnp_and_list	ported	t4	identical	
+err_ldsnps_and_snp	ported	plain	identical	
+err_ldsnps_and_snp	ported	t1	identical	
+err_ldsnps_and_snp	ported	t4	identical	
+err_ldsnp_twice	ported	plain	identical	
+err_ldsnp_twice	ported	t1	identical	
+err_ldsnp_twice	ported	t4	identical	
+dup_ldsnp_dupname	ported	plain	identical	
+dup_ldsnp_dupname	ported	t1	identical	
+dup_ldsnp_dupname	ported	t4	identical	
+dup_ldsnp_dupname_other	ported	plain	identical	
+dup_ldsnp_dupname_other	ported	t1	identical	
+dup_ldsnp_dupname_other	ported	t4	identical	
+dup_ldsnps_dupname	ported	plain	identical	
+dup_ldsnps_dupname	ported	t1	identical	
+dup_ldsnps_dupname	ported	t4	identical	
+dup_ldsnplist_dupname	ported	plain	identical	
+dup_ldsnplist_dupname	ported	t1	identical	
+dup_ldsnplist_dupname	ported	t4	identical	
+dup_ldsnps_other	ported	plain	identical	
+dup_ldsnps_other	ported	t1	identical	
+dup_ldsnps_other	ported	t4	identical	
+ok_cm_zero_inside	ported	plain	identical	
+ok_cm_zero_inside	ported	t1	identical	
+ok_cm_zero_inside	ported	t4	identical	
+err_cm_unreadable	ported	plain	identical	
+err_cm_unreadable	ported	t1	identical	
+err_cm_unreadable	ported	t4	identical	
+ok_cm_unreadable_nocm	ported	plain	identical	
+ok_cm_unreadable_nocm	ported	t1	identical	
+ok_cm_unreadable_nocm	ported	t4	identical	
+ok_cm_unreadable_matrix	ported	plain	identical	
+ok_cm_unreadable_matrix	ported	t1	identical	
+ok_cm_unreadable_matrix	ported	t4	identical	
+ok_dupname_table	ported	plain	identical	
+ok_dupname_table	ported	t1	identical	
+ok_dupname_table	ported	t4	identical	
+ok_dupname_matrix	ported	plain	identical	
+ok_dupname_matrix	ported	t1	identical	
+ok_dupname_matrix	ported	t4	identical	
+err_cm_decreasing	ported	plain	identical	
+err_cm_decreasing	ported	t1	identical	
+err_cm_decreasing	ported	t4	identical	
+ok_cm_decreasing_nocm	ported	plain	identical	
+ok_cm_decreasing_nocm	ported	t1	identical	
+ok_cm_decreasing_nocm	ported	t4	identical	
+err_unsorted_table	ported	plain	identical	
+err_unsorted_table	ported	t1	identical	
+err_unsorted_table	ported	t4	identical	
+ok_unsorted_matrix	ported	plain	identical	
+ok_unsorted_matrix	ported	t1	identical	
+ok_unsorted_matrix	ported	t4	identical	
+ok_unsorted_inter	ported	plain	identical	
+ok_unsorted_inter	ported	t1	identical	
+ok_unsorted_inter	ported	t4	identical	
+err_gigantic_matrix	ported	plain	identical	
+err_gigantic_matrix	ported	t1	identical	
+err_gigantic_matrix	ported	t4	identical	
+err_gigantic_inter	ported	plain	identical	
+err_gigantic_inter	ported	t1	identical	
+err_gigantic_inter	ported	t4	identical	
+err_gigantic_inter_r2_0	ported	plain	identical	
+err_gigantic_inter_r2_0	ported	t1	identical	
+err_gigantic_inter_r2_0	ported	t4	identical	
+err_extract_none	ported	plain	identical	
+err_extract_none	ported	t1	identical	
+err_extract_none	ported	t4	identical	
+err_extract_nofile	ported	plain	identical	
+err_extract_nofile	ported	t1	identical	
+err_extract_nofile	ported	t4	identical	
+err_bfile_missing	ported	plain	identical	
+err_bfile_missing	ported	t1	identical	
+err_bfile_missing	ported	t4	identical	
+err_out_twice	ported	plain	identical	
+err_out_twice	ported	t1	identical	
+err_out_twice	ported	t4	identical	
+ref_gz	refused	plain	refused_as_documented	plink_fast: the 'gz' modifier of --r/--r2 is not available here (the bytes of PLINK's compressed file are not reproduced); leave it out and compress the file afterwards.
+ref_gz	refused	t1	refused_as_documented	plink_fast: the 'gz' modifier of --r/--r2 is not available here (the bytes of PLINK's compressed file are not reproduced); leave it out and compress the file afterwards.
+ref_gz	refused	t4	refused_as_documented	plink_fast: the 'gz' modifier of --r/--r2 is not available here (the bytes of PLINK's compressed file are not reproduced); leave it out and compress the file afterwards.
+ref_gz_matrix	refused	plain	refused_as_documented	plink_fast: the 'gz' modifier of --r/--r2 is not available here (the bytes of PLINK's compressed file are not reproduced); leave it out and compress the file afterwards.
+ref_gz_matrix	refused	t1	refused_as_documented	plink_fast: the 'gz' modifier of --r/--r2 is not available here (the bytes of PLINK's compressed file are not reproduced); leave it out and compress the file afterwards.
+ref_gz_matrix	refused	t4	refused_as_documented	plink_fast: the 'gz' modifier of --r/--r2 is not available here (the bytes of PLINK's compressed file are not reproduced); leave it out and compress the file afterwards.
+ref_dprime_flag	refused	plain	refused_as_documented	plink_fast: the option --dprime is not available here (plink_fast --help lists what is).
+ref_dprime_flag	refused	t1	refused_as_documented	plink_fast: the option --dprime is not available here (plink_fast --help lists what is).
+ref_dprime_flag	refused	t4	refused_as_documented	plink_fast: the option --dprime is not available here (plink_fast --help lists what is).
+ref_matrix_flag	refused	plain	refused_as_documented	plink_fast: the option --matrix is not available here (plink_fast --help lists what is).
+ref_matrix_flag	refused	t1	refused_as_documented	plink_fast: the option --matrix is not available here (plink_fast --help lists what is).
+ref_matrix_flag	refused	t4	refused_as_documented	plink_fast: the option --matrix is not available here (plink_fast --help lists what is).
+ref_filter_maf	refused	plain	refused_as_documented	plink_fast: the option --maf is not available here (plink_fast --help lists what is).
+ref_filter_maf	refused	t1	refused_as_documented	plink_fast: the option --maf is not available here (plink_fast --help lists what is).
+ref_filter_maf	refused	t4	refused_as_documented	plink_fast: the option --maf is not available here (plink_fast --help lists what is).
+err_nothing	ported	plain	identical	
+err_nothing	ported	t1	identical	
+err_nothing	ported	t4	identical	
+err_ld_with_clump_window	ported	plain	identical	
+err_ld_with_clump_window	ported	t1	identical	
+err_ld_with_clump_window	ported	t4	identical	

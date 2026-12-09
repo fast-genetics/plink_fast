@@ -1,0 +1,7 @@
+207 variants loaded from .bim file.
+131 people (0 males, 0 females, 131 ambiguous) loaded from .fam.
+--extract: 5 variants remaining.
+Before main variant filters, 97 founders and 34 nonfounders present.
+5 variants and 131 people pass filters and QC.
+--indep-pairwise: Ignoring 4 chromosome 0 variants.
+Error: Too few valid variants for --indep-pairwise.

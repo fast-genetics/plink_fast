@@ -1,0 +1,2 @@
+Error: --indep-pairwise requires at least 3 parameters.
+For more information, try "plink --help <flag name>" or "plink --help | more".

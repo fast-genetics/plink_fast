@@ -1,0 +1,6 @@
+nan	nan	nan	nan	nan	nan
+nan	nan	nan	nan	nan	nan
+nan	nan	nan	nan	nan	nan
+nan	nan	nan	nan	nan	nan
+nan	nan	nan	nan	1	1
+nan	nan	nan	nan	1	1

@@ -111,7 +111,13 @@ pub fn em_phase_hethet(counts: &[u32; 9]) -> Option<Freqs> {
     let known12 = (2 * counts[2] + counts[1] + counts[5]) as f64;
     let known21 = (2 * counts[6] + counts[3] + counts[7]) as f64;
     let known22 = (2 * counts[8] + counts[5] + counts[7]) as f64;
-    let center_ct = counts[4];
+    em_phase_known(known11, known12, known21, known22, counts[4])
+}
+
+/// The body of `em_phase_hethet` from the four sums of known haplotypes on: PLINK's
+/// `em_phase_hethet()` itself, for autosomes. `indep_pairphase` hands over sums that are not
+/// those of a table (prune.rs), which is why they are an argument here.
+pub(crate) fn em_phase_known(known11: f64, known12: f64, known21: f64, known22: f64, center_ct: u32) -> Option<Freqs> {
     let center_ct_d = center_ct as i32 as f64;
     let twice_tot = known11 + known12 + known21 + known22 + 2.0 * center_ct_d;
     let mut sol_start_idx = 0usize;

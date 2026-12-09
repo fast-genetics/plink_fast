@@ -1,0 +1,6 @@
+150 variants loaded from .bim file.
+83 people (28 males, 27 females, 28 ambiguous) loaded from .fam.
+Before main variant filters, 77 founders and 6 nonfounders present.
+150 variants and 83 people pass filters and QC.
+--r dprime... done.
+Results written to out/ldt_t_r_dprime.ld .

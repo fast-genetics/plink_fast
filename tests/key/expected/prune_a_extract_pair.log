@@ -1,0 +1,10 @@
+207 variants loaded from .bim file.
+131 people (0 males, 0 females, 131 ambiguous) loaded from .fam.
+--extract: 2 variants remaining.
+Before main variant filters, 97 founders and 34 nonfounders present.
+2 variants and 131 people pass filters and QC.
+--indep-pairwise: Ignoring 0 chromosome 0 variants.
+Pruned 1 variant from chromosome 1, leaving 1.
+Pruning complete.  1 of 2 variants removed.
+Marker lists written to out/prune_a_extract_pair.prune.in and
+out/prune_a_extract_pair.prune.out .

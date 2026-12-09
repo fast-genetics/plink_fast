@@ -4,8 +4,9 @@
 #   apptainer build plink_original.sif container/original/plink_original.def     (no root needed)
 #   apptainer exec plink_original.sif plink --version
 #   PLINK="apptainer exec plink_original.sif plink" bash validation/key/make_key.sh
-# The key of the crate fast_plink2 (plink2 2.0.0-b.1.4) is made in the container of
-# susie_fast's original (container/original there), which holds that plink2.
+# The keys of plink2 2.0.0-b.1.4 (the crate fast_plink2 and the plink2 command, tests/key2)
+# are made with the build of plink2_original.def beside this file; the container of
+# susie_fast's original (container/original there) holds the same plink2.
 Bootstrap: docker
 From: debian:bookworm-slim
 

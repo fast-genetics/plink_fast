@@ -1,0 +1,1946 @@
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_333    3610299   9.06e-42        9      0      0      1      0      8 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_333          0    1.000        G    1     9.06e-42 
+
+                                m5_330      -8.89    0.118 GG/AGATTACA    1      3.6e-17 
+                                m5_330      -8.89    0.118 GG/AGATTACA    2     3.51e-11 
+                                m5_331      -5.59    0.242    GG/AA    1     8.03e-23 
+                                m5_332      -1.49    0.326    GG/AA    1     8.11e-16 
+                                m5_332      -1.49    0.326    GG/AA    2      0.00775 
+                                m5_335       6.02     0.38   GA/AAT    1     6.42e-22 
+                                m5_336       8.69    0.165    GG/AA    1     5.92e-28 
+                                m5_336       8.69    0.165    GG/AA    2     5.77e-22 
+                                m5_339       18.6    0.136 GG/AGATTACA    1     1.83e-40 
+
+          RANGE: chr5:3601405..3628907
+           SPAN: 27kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_146     819987   4.19e-41        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_146          0    1.000       AT    1     4.19e-41 
+
+                                m3_146          0        1  ATAT/AA    2     7.96e-21 
+
+          RANGE: chr3:819987..819987
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_180    2402330   1.57e-40       13      0      0      0      1     12 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_180          0    1.000        A    2     1.57e-40 
+
+                                m3_180          0        1    AA/GG    1     6.74e-06 
+                                m3_181       1.95    0.149    A0/GT    1     1.61e-27 
+          variant_with_a_long_name_182       6.03    0.506   AAT/GA    1     6.17e-20 
+          variant_with_a_long_name_182       6.03    0.506   AAT/GA    2     2.14e-23 
+                                m3_183       8.28    0.112    AA/GG    1     5.09e-34 
+                                m3_184       10.9    0.408 AC/GCAGGT    1     5.83e-08 
+                                m3_184       10.9    0.408 AC/GCAGGT    2     7.18e-15 
+                                m3_185       14.7    0.748    AA/GG    1     0.000272 
+                                m3_186       17.4    0.142 AGATTACA/GG    1     7.34e-14 
+                                m3_186       17.4    0.142 AGATTACA/GG    2     2.14e-09 
+                                m3_188       23.7    0.821    AA/GG    1     5.33e-10 
+                                m3_188       23.7    0.821    AA/GG    2      7.7e-20 
+                                m3_189       25.9    0.455 AACGTACGTAC/GACGTACGTACGT    1     8.52e-30 
+
+          RANGE: chr3:2402330..2428237
+           SPAN: 25kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_228    4026625   2.88e-40       12      0      0      0      2     10 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_228          0    1.000        G    1     2.88e-40 
+
+                                m3_220      -25.6    0.331 GACGTACGTACGT/AACGTACGTAC    1      9.8e-33 
+                                m3_220      -25.6    0.331 GACGTACGTACGT/AACGTACGTAC    2     8.73e-39 
+          variant_with_a_long_name_221      -21.1    0.237    GG/AA    1     7.27e-07 
+                                m3_222      -19.1    0.202 GG/AGATTACA    1      7.9e-31 
+                                m3_222      -19.1    0.202 GG/AGATTACA    2     0.000458 
+                                m3_223      -16.3    0.744    GG/AA    1     6.47e-08 
+                                m3_224      -12.7    0.505    GT/A0    1     3.29e-09 
+                                m3_224      -12.7    0.505    GT/A0    2     6.05e-30 
+                                m3_225       -9.7    0.289    GG/AA    1     0.000234 
+                                m3_227      -3.99    0.269   GA/AAT    1      8.3e-21 
+                                m3_228          0        1    GG/AA    2     7.62e-38 
+                                m3_229       2.63    0.715 GCAGGT/AC    1     1.55e-08 
+
+          RANGE: chr3:4001051..4029257
+           SPAN: 28kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_99    3628797   2.95e-40        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_353    4411502    3.3e-40        7      0      0      0      0      7 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_353          0    1.000        0    1      3.3e-40 
+
+          variant_with_a_long_name_351      -6.26    0.132    0A/TG    1      2.5e-26 
+                                m5_352      -3.85    0.139    0A/TG    1     6.68e-37 
+                                m5_352      -3.85    0.139    0A/TG    2        9e-27 
+                                m5_354       2.01    0.153    0A/TG    1     7.34e-10 
+                                m5_354       2.01    0.153    0A/TG    2     7.89e-08 
+                                m5_355       4.99    0.119 0C/TCAGGT    1     3.03e-39 
+                                m5_357       10.3    0.222 0GATTACA/TG    1     5.76e-14 
+
+          RANGE: chr5:4405245..4421756
+           SPAN: 16kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_238    4426076   3.39e-40       14      0      0      0      0     14 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_238          0    1.000    CAGGT    1     3.39e-40 
+
+                                m3_230      -24.4    0.264 CAGGTG/CA    1     4.65e-07 
+                                m3_230      -24.4    0.264 CAGGTG/CA    2     3.38e-32 
+                                m3_231      -22.2    0.516 CAGGTG/CGATTACA    1     3.99e-21 
+                                m3_232      -19.4    0.314 CAGGTG/CA    1     9.58e-36 
+                                m3_232      -19.4    0.314 CAGGTG/CA    2     4.69e-20 
+                                m3_233      -15.8    0.279 CAGGTG/CA    1     8.68e-18 
+          variant_with_a_long_name_234      -13.7    0.524 CAGGTG/CA    1     8.16e-08 
+          variant_with_a_long_name_234      -13.7    0.524 CAGGTG/CA    2     1.91e-25 
+                                m3_235      -10.4    0.246 CAGGTG/CA    1     9.62e-18 
+                                m3_236      -7.81    0.191 CAGGTA/CAT    1     5.23e-27 
+                                m3_236      -7.81    0.191 CAGGTA/CAT    2      2.1e-23 
+                                m3_237      -2.92    0.281 CAGGTG/CA    1     9.63e-30 
+                                m3_238          0        1 CAGGTCAGGT/CC    2     2.95e-32 
+                                m3_239       2.77    0.602 CAGGTG/CA    1     2.24e-28 
+
+          RANGE: chr3:4401671..4428843
+           SPAN: 27kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1 variant_with_a_long_name_325    3217513   3.75e-40        3      0      0      1      0      2 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_325          0    1.000        G    1     3.75e-40 
+
+                                m5_328       7.38    0.155 GCAGGT/AC    1      0.00734 
+                                m5_328       7.38    0.155 GCAGGT/AC    2     6.53e-32 
+                                m5_329       11.9    0.154    GG/AA    1     7.82e-39 
+
+          RANGE: chr5:3217513..3229366
+           SPAN: 11kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_84    3212400   3.96e-40       14      2      1      0      0     11 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_84          0    1.000        A    2     3.96e-40 
+
+                                 m1_80      -10.9    0.453    AA/GG    1     9.42e-17 
+                                 m1_80      -10.9    0.453    AA/GG    2     2.91e-22 
+                                 m1_81      -8.89    0.609    AA/GG    1       0.0404 
+                                 m1_82      -5.01    0.357    AA/GG    1     6.95e-28 
+                                 m1_82      -5.01    0.357    AA/GG    2     6.19e-37 
+                                 m1_83         -2    0.419   AAT/GA    1        0.958 
+                                 m1_84          0        1    AA/GG    1        0.457 
+                                 m1_85       4.31    0.472 AC/GCAGGT    1     2.54e-22 
+                                 m1_86       7.61     0.31    AA/GG    1     2.11e-28 
+                                 m1_86       7.61     0.31    AA/GG    2     9.11e-08 
+                                 m1_87       10.4    0.147 AGATTACA/GG    1     1.61e-37 
+                                 m1_88       12.1    0.671    AA/GG    1     2.29e-05 
+                                 m1_88       12.1    0.671    AA/GG    2     3.53e-33 
+                                 m1_89       15.9    0.134    AA/GG    1     9.71e-09 
+
+          RANGE: chr1:3201453..3228337
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_311    2805063    4.2e-40        9      0      0      0      0      9 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_311          0    1.000        G    1      4.2e-40 
+
+                                m5_310      -3.83    0.226    GT/A0    1     9.26e-12 
+                                m5_310      -3.83    0.226    GT/A0    2     9.12e-07 
+                                m5_313       5.59    0.523 GACGTACGTACGT/AACGTACGTAC    1     3.71e-27 
+                                m5_314       8.27    0.511    GG/AA    1     2.42e-29 
+                                m5_314       8.27    0.511    GG/AA    2     1.94e-10 
+                                m5_317       17.6    0.559   GA/AAT    1      9.1e-05 
+                                m5_318       21.5     0.33    GG/AA    1     5.09e-05 
+                                m5_318       21.5     0.33    GG/AA    2     9.08e-39 
+                                m5_319         23    0.388 GCAGGT/AC    1     1.22e-14 
+
+          RANGE: chr5:2801236..2828039
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_200    3200387   4.23e-40        9      0      0      0      0      9 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_200          0    1.000        A    2     4.23e-40 
+
+                                m3_200          0        1  AA/ATAT    1     7.37e-30 
+                                m3_201       4.28    0.241   AG/ATA    1     6.76e-12 
+                                m3_202       7.33    0.169 ACAGGT/ATC    1     9.36e-24 
+                                m3_202       7.33    0.169 ACAGGT/ATC    2     8.25e-20 
+                                m3_204       12.5    0.152 AG/ATGATTACA    1     8.96e-15 
+                                m3_204       12.5    0.152 AG/ATGATTACA    2     4.18e-25 
+                                m3_206       19.8     0.15   AG/ATA    1     2.73e-37 
+                                m3_206       19.8     0.15   AG/ATA    2     8.55e-15 
+                                m3_207       21.3    0.275   AG/ATA    1     8.43e-15 
+
+          RANGE: chr3:3200387..3221696
+           SPAN: 21kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_98    3625515   4.26e-40       11      0      0      0      0     11 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_98          0    1.000        A    1     4.26e-40 
+
+                                 m1_90      -23.1     0.31    AA/GG    1     7.02e-06 
+                                 m1_90      -23.1     0.31    AA/GG    2     8.33e-10 
+           variant_with_a_long_name_91      -20.1    0.263    AA/GG    1     1.55e-36 
+                                 m1_92      -16.9    0.166   AAT/GA    1     5.98e-20 
+                                 m1_92      -16.9    0.166   AAT/GA    2     8.34e-25 
+                                 m1_93      -14.4    0.423    AA/GG    1     2.27e-35 
+                                 m1_95      -8.44    0.321    A0/GT    1     4.42e-23 
+                                 m1_96      -5.51    0.377 AACGTACGTAC/GACGTACGTACGT    1     2.64e-10 
+                                 m1_96      -5.51    0.377 AACGTACGTAC/GACGTACGTACGT    2     3.24e-05 
+                                 m1_97       -3.6    0.155    AA/GG    1     4.49e-13 
+                                 m1_98          0        1    AA/GG    2     7.57e-18 
+
+          RANGE: chr1:3602456..3625515
+           SPAN: 23kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_270    1200542   6.08e-40        9      0      1      0      1      7 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_270          0    1.000        G    2     6.08e-40 
+
+                                m5_270          0        1    GG/AA    1     4.59e-36 
+                                m5_271       4.73    0.145    GG/AA    1     3.77e-36 
+                                m5_272       7.59    0.173   GA/AAT    1     7.33e-18 
+                                m5_272       7.59    0.173   GA/AAT    2     0.000102 
+          variant_with_a_long_name_273       10.6    0.114    GG/AA    1      4.9e-29 
+                                m5_276       18.1    0.144 GG/AGATTACA    1     6.96e-34 
+                                m5_276       18.1    0.144 GG/AGATTACA    2     2.23e-32 
+                                m5_278       24.2    0.171    GG/AA    1       0.0186 
+                                m5_278       24.2    0.171    GG/AA    2     1.06e-12 
+
+          RANGE: chr5:1200542..1224759
+           SPAN: 24kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_60    2401408    6.8e-40       12      0      1      0      0     11 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_60          0    1.000        G    2      6.8e-40 
+
+                                 m1_60          0        1 GG/GATTACAGATTACA    1     4.79e-34 
+                                 m1_61       1.81     0.36 GG/GATTACAA    1     5.45e-34 
+                                 m1_62       5.22    0.121 GG/GATTACAA    1     2.92e-34 
+                                 m1_62       5.22    0.121 GG/GATTACAA    2     5.05e-25 
+                                 m1_63       7.99     0.42 GG/GATTACAA    1     3.83e-37 
+                                 m1_64       11.7    0.249 GG/GATTACAA    1     7.35e-29 
+                                 m1_64       11.7    0.249 GG/GATTACAA    2        0.036 
+           variant_with_a_long_name_65       15.7     0.12 GACGTACGTACGT/GATTACAACGTACGTAC    1     6.48e-38 
+                                 m1_66       17.4    0.118 GG/GATTACAA    1     8.97e-14 
+                                 m1_66       17.4    0.118 GG/GATTACAA    2      7.3e-30 
+                                 m1_67       19.9    0.503 GCAGGT/GATTACAC    1     6.18e-11 
+                                 m1_69       27.5    0.637 GG/GATTACAGATTACA    1     4.28e-25 
+
+          RANGE: chr1:2401408..2428905
+           SPAN: 27kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_28     825320   7.71e-40        9      0      0      0      0      9 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_28          0    1.000        A    2     7.71e-40 
+
+                                 m1_20      -23.2    0.397   AAT/GA    1     8.66e-35 
+                                 m1_20      -23.2    0.397   AAT/GA    2     2.96e-21 
+                                 m1_23      -14.4    0.466    AA/GG    1     5.71e-08 
+                                 m1_24      -11.7    0.124 AGATTACA/GG    1     9.33e-21 
+                                 m1_24      -11.7    0.124 AGATTACA/GG    2      4.5e-13 
+           variant_with_a_long_name_26      -5.38    0.511    AA/GG    1     7.49e-14 
+           variant_with_a_long_name_26      -5.38    0.511    AA/GG    2     5.59e-19 
+                                 m1_27      -2.25    0.196    AA/GG    1     9.72e-26 
+                                 m1_28          0        1    AA/GG    1     4.83e-17 
+
+          RANGE: chr1:802119..825320
+           SPAN: 23kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_294    2014084   8.65e-40        7      0      0      0      0      7 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_294          0    1.000        G    1     8.65e-40 
+
+                                m5_290      -12.5    0.106 GA/GATTACAAT    1     2.87e-29 
+                                m5_290      -12.5    0.106 GA/GATTACAAT    2     4.78e-33 
+                                m5_294          0        1 GG/GATTACAGATTACA    2     4.43e-27 
+                                m5_296       6.41    0.133 GG/GATTACAA    1     6.55e-26 
+                                m5_296       6.41    0.133 GG/GATTACAA    2     9.53e-25 
+                                m5_297       9.03    0.139 GG/GATTACAA    1     9.21e-36 
+          variant_with_a_long_name_299       15.2    0.115 GA/GATTACAAT    1     6.71e-39 
+
+          RANGE: chr5:2001579..2029316
+           SPAN: 27kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                         m1_3      11040   8.92e-40        7      1      0      0      0      6 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                         m1_3          0    1.000 ACGTACGTACGT    1     8.92e-40 
+
+            variant_with_a_long_name_0      -9.53    0.102 ACGTACGTACGTG/ACGTACGTACA    1        0.288 
+            variant_with_a_long_name_0      -9.53    0.102 ACGTACGTACGTG/ACGTACGTACA    2     1.78e-20 
+                                  m1_6       8.89     0.23 ACGTACGTACGTG/ACGTACGTACGATTACA    1     8.77e-11 
+                                  m1_6       8.89     0.23 ACGTACGTACGTG/ACGTACGTACGATTACA    2     6.59e-36 
+                                  m1_8       13.2     0.13 ACGTACGTACGTG/ACGTACGTACA    1     1.48e-08 
+                                  m1_8       13.2     0.13 ACGTACGTACGTG/ACGTACGTACA    2     3.57e-29 
+                                  m1_9       16.7    0.155 ACGTACGTACGTT/ACGTACGTAC0    1     1.65e-22 
+
+          RANGE: chr1:1514..27774
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_145     816134   9.73e-40        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_54    2012940   1.55e-39       12      2      0      0      1      9 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_54          0    1.000        G    2     1.55e-39 
+
+                                 m1_50      -10.4    0.355    GG/AA    1     9.62e-14 
+                                 m1_50      -10.4    0.355    GG/AA    2     4.03e-12 
+                                 m1_51      -8.35    0.392 GG/AGATTACA    1     2.39e-34 
+                                 m1_53      -2.76    0.558    GG/AA    1     1.21e-31 
+                                 m1_54          0        1    GG/AA    1     3.43e-39 
+                                 m1_55       4.45     0.24    GG/AA    1     8.71e-33 
+                                 m1_56       5.91    0.528   GA/AAT    1     6.95e-11 
+                                 m1_56       5.91    0.528   GA/AAT    2       0.0569 
+                                 m1_57       9.39    0.294    GG/AA    1        0.116 
+                                 m1_58       12.5    0.324 GCAGGT/AC    1     0.000597 
+                                 m1_58       12.5    0.324 GCAGGT/AC    2     4.04e-24 
+                                 m1_59       16.4    0.221    GG/AA    1     6.05e-13 
+
+          RANGE: chr1:2002498..2029340
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_124      13831   1.63e-39        8      0      0      0      1      7 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_124          0    1.000        A    1     1.63e-39 
+
+                                m3_120      -13.1    0.285    AA/GG    1     0.000336 
+                                m3_120      -13.1    0.285    AA/GG    2     5.84e-11 
+                                m3_122      -5.68    0.154    AA/GG    1     3.53e-15 
+                                m3_122      -5.68    0.154    AA/GG    2     2.55e-17 
+                                m3_124          0        1    AA/GG    2      3.7e-11 
+                                m3_127       8.96    0.278 AACGTACGTAC/GACGTACGTACGT    1     3.69e-36 
+                                m3_128       11.7    0.261   AAT/GA    1     3.79e-20 
+                                m3_128       11.7    0.261   AAT/GA    2     3.77e-38 
+
+          RANGE: chr3:763..25558
+           SPAN: 24kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_148     825323   1.92e-39       11      1      0      1      0      9 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_148          0    1.000    CAGGT    2     1.92e-39 
+
+                                m3_140      -24.3    0.229 CAGGTG/CA    1      0.00177 
+                                m3_140      -24.3    0.229 CAGGTG/CA    2     5.37e-08 
+                                m3_141      -20.3    0.215 CAGGTG/CGATTACA    1     1.53e-09 
+                                m3_142      -17.9    0.253 CAGGTG/CA    1     9.22e-14 
+                                m3_142      -17.9    0.253 CAGGTG/CA    2     5.96e-29 
+          variant_with_a_long_name_143      -15.9    0.173 CAGGTG/CA    1     4.96e-24 
+                                m3_144      -12.8    0.398 CAGGTG/CA    1     7.88e-11 
+                                m3_144      -12.8    0.398 CAGGTG/CA    2      7.5e-39 
+                                m3_147      -2.56    0.616 CAGGTG/CA    1     8.91e-30 
+                                m3_148          0        1 CAGGTCAGGT/CC    1     1.67e-27 
+                                m3_149       3.46    0.424 CAGGTG/CA    1        0.484 
+
+          RANGE: chr3:801001..828788
+           SPAN: 27kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_342    4006776   3.26e-39        9      1      0      0      0      8 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_342          0    1.000        A    1     3.26e-39 
+
+                                m5_340      -4.98    0.131    AA/GG    1        0.256 
+                                m5_340      -4.98    0.131    AA/GG    2      1.8e-21 
+                                m5_341      -2.81    0.111    AA/GG    1      9.8e-25 
+                                m5_342          0        1    AA/GG    2     1.67e-31 
+                                m5_346       12.1     0.17 AC/GCAGGT    1     4.04e-33 
+                                m5_346       12.1     0.17 AC/GCAGGT    2     9.43e-16 
+                                m5_348       18.1    0.342 AGATTACA/GG    1     9.62e-11 
+                                m5_348       18.1    0.342 AGATTACA/GG    2     7.57e-26 
+                                m5_349       21.7    0.228    AA/GG    1     7.44e-18 
+
+          RANGE: chr5:4001795..4028489
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_192    2807688    5.7e-39        7      1      0      0      0      6 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_192          0    1.000        G    1      5.7e-39 
+
+                                m3_191      -3.09    0.223   GA/AAT    1     4.98e-30 
+                                m3_192          0        1    GG/AA    2     4.74e-25 
+          variant_with_a_long_name_195       8.06    0.154 GG/AGATTACA    1     7.52e-31 
+                                m3_196       11.3     0.51    GG/AA    1     3.76e-23 
+                                m3_196       11.3     0.51    GG/AA    2     9.14e-16 
+                                m3_197         14    0.595    GG/AA    1     8.75e-13 
+                                m3_199       21.1    0.603    GG/AA    1        0.316 
+
+          RANGE: chr3:2804602..2828777
+           SPAN: 24kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_359    4427765   8.34e-39        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_46    1619917   8.67e-39        2      1      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_46          0    1.000        A    2     8.67e-39 
+
+                                 m1_46          0        1    AA/GG    1     2.82e-37 
+                                 m1_47       2.86    0.129   AAT/GA    1       0.0888 
+
+          RANGE: chr1:1619917..1622772
+           SPAN: 2kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_161    1605530   9.83e-39        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_316    2819408   2.51e-38        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_316          0    1.000        G    2     2.51e-38 
+
+                                m5_316          0        1    GG/AA    1     4.43e-14 
+
+          RANGE: chr5:2819408..2819408
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1 variant_with_a_long_name_247      22573   3.71e-38        5      1      0      0      0      4 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_247          0    1.000    CAGGT    1     3.71e-38 
+
+                                m5_242      -14.9    0.117 CAGGTG/CA    1      3.7e-37 
+                                m5_242      -14.9    0.117 CAGGTG/CA    2     5.24e-19 
+                                m5_248       3.36    0.159 CAGGTG/CA    1     6.32e-08 
+                                m5_248       3.36    0.159 CAGGTG/CA    2        0.094 
+                                m5_249       5.45    0.262 CAGGTG/CGATTACA    1     1.13e-10 
+
+          RANGE: chr5:7714..28022
+           SPAN: 20kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                       m1_112    4407554    3.8e-38       11      1      0      1      0      9 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m1_112          0    1.000    CAGGT    1      3.8e-38 
+
+                                m1_110      -6.34    0.134 CAGGTA/CAT    1     4.98e-08 
+                                m1_110      -6.34    0.134 CAGGTA/CAT    2     1.03e-18 
+                                m1_112          0        1 CAGGTCAGGT/CC    2     4.64e-24 
+                                m1_113       1.78    0.191 CAGGTG/CA    1        0.324 
+                                m1_114       6.28    0.204 CAGGTG/CGATTACA    1     1.48e-33 
+                                m1_114       6.28    0.204 CAGGTG/CGATTACA    2     3.77e-36 
+                                m1_115       8.08    0.256 CAGGTG/CA    1     6.27e-09 
+                                m1_116       11.3    0.299 CAGGTG/CA    1     5.16e-15 
+                                m1_116       11.3    0.299 CAGGTG/CA    2     6.46e-17 
+          variant_with_a_long_name_117       14.5     0.12 CAGGTG/CA    1     9.77e-07 
+                                m1_119       20.7    0.376 CAGGTA/CAT    1      0.00877 
+
+          RANGE: chr1:4401216..4428236
+           SPAN: 27kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_301    2404053   6.12e-38        3      0      0      0      0      3 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_301          0    1.000        C    1     6.12e-38 
+
+                                m5_302       2.09    0.173 CA/CAGGTG    1     3.27e-25 
+                                m5_302       2.09    0.173 CA/CAGGTG    2     6.51e-21 
+                                m5_305       12.6    0.124 CA/CAGGTG    1     3.65e-09 
+
+          RANGE: chr5:2404053..2416608
+           SPAN: 12kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_123       9603   6.13e-38        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2 variant_with_a_long_name_130     402127   7.16e-38        9      0      0      0      1      8 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_130          0    1.000        C    2     7.16e-38 
+
+          variant_with_a_long_name_130          0        1 CC/CAGGTCAGGT    1        4e-23 
+                                m3_131       1.77    0.132 CA/CAGGTG    1     4.41e-15 
+                                m3_132       5.54    0.269 CGATTACA/CAGGTG    1     6.79e-23 
+                                m3_132       5.54    0.269 CGATTACA/CAGGTG    2     2.06e-09 
+                                m3_133       8.06    0.157 CA/CAGGTG    1     7.73e-18 
+                                m3_135       14.8      0.1 CA/CAGGTG    1     4.18e-17 
+                                m3_137       20.1    0.233 CAT/CAGGTA    1        7e-25 
+                                m3_138       23.9     0.19 C0/CAGGTT    1     0.000436 
+                                m3_138       23.9     0.19 C0/CAGGTT    2     9.54e-33 
+
+          RANGE: chr3:402127..426054
+           SPAN: 23kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_259     429035   7.19e-38        4      2      0      0      0      2 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_259          0    1.000        A    1     7.19e-38 
+
+                                m5_252      -21.4    0.416    AA/GG    1     6.65e-08 
+                                m5_252      -21.4    0.416    AA/GG    2         0.86 
+                                m5_253      -17.4    0.285    AA/GG    1        0.111 
+                                m5_257      -5.73    0.159    AA/GG    1     1.86e-26 
+
+          RANGE: chr5:407607..429035
+           SPAN: 21kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_79    2828420   7.62e-38        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_79          0    1.000        G    1     7.62e-38 
+
+                                 m1_77      -6.23    0.213    GG/AA    1     5.67e-23 
+
+          RANGE: chr1:2822192..2828420
+           SPAN: 6kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_154    1212508   7.76e-38       11      0      0      0      0     11 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_154          0    1.000        A    2     7.76e-38 
+
+                                m3_151      -8.15    0.283    AA/GG    1     7.43e-23 
+                                m3_152      -5.26    0.344    AA/GG    1     9.39e-36 
+                                m3_152      -5.26    0.344    AA/GG    2     2.73e-35 
+                                m3_153      -2.51    0.252    AA/GG    1     9.16e-36 
+                                m3_154          0        1    AA/GG    1     1.02e-21 
+                                m3_155       4.36    0.266   AAT/GA    1      7.3e-19 
+          variant_with_a_long_name_156       7.69    0.209    AA/GG    1     3.53e-29 
+          variant_with_a_long_name_156       7.69    0.209    AA/GG    2     3.78e-29 
+                                m3_158       13.2    0.243 AACGTACGTAC/GACGTACGTACGT    1     8.98e-10 
+                                m3_158       13.2    0.243 AACGTACGTAC/GACGTACGTACGT    2     1.14e-26 
+                                m3_159       15.5    0.127 AGATTACA/GG    1     4.19e-23 
+
+          RANGE: chr3:1204358..1227972
+           SPAN: 23kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_179    2027964   8.67e-38        6      0      0      0      0      6 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_179          0    1.000        G    1     8.67e-38 
+
+                                m3_170        -26    0.192    GG/AA    1     4.36e-11 
+                                m3_170        -26    0.192    GG/AA    2     6.53e-20 
+                                m3_171      -23.4    0.191    GG/AA    1     1.09e-32 
+                                m3_173      -17.2    0.176   GA/AAT    1     8.41e-07 
+                                m3_174      -14.9    0.151    GG/AA    1     4.73e-20 
+                                m3_174      -14.9    0.151    GG/AA    2     5.74e-37 
+
+          RANGE: chr3:2001988..2027964
+           SPAN: 25kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_163    1611461   1.01e-37        2      0      0      1      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_163          0    1.000        G    1     1.01e-37 
+
+                                m3_160      -9.25    0.239    GG/AA    1     3.42e-27 
+                                m3_160      -9.25    0.239    GG/AA    2       0.0041 
+
+          RANGE: chr3:1602208..1611461
+           SPAN: 9kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_70    2801470   1.31e-37        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_70          0    1.000        G    1     1.31e-37 
+
+                                 m1_70          0        1    GG/AA    2     2.71e-11 
+
+          RANGE: chr1:2801470..2801470
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_298    2025565   3.05e-37        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_298          0    1.000        G    1     3.05e-37 
+
+                                m5_298          0        1    GG/AA    2     2.48e-33 
+
+          RANGE: chr5:2025565..2025565
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_321    3204706   3.82e-37        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_42    1607250   4.17e-37        7      0      0      0      0      7 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_42          0    1.000  GATTACA    1     4.17e-37 
+
+                                 m1_40      -6.62    0.241 GATTACAC/GCAGGT    1     4.74e-13 
+                                 m1_40      -6.62    0.241 GATTACAC/GCAGGT    2     6.17e-21 
+                                 m1_42          0        1 GATTACAGATTACA/GG    2     7.36e-17 
+                                 m1_43       1.96    0.123 GATTACAA/GG    1     2.16e-08 
+                                 m1_48       18.3    0.372 GATTACAA/GG    1     8.68e-10 
+                                 m1_48       18.3    0.372 GATTACAA/GG    2     2.29e-17 
+                                 m1_49       19.9     0.37 GATTACAC/GCAGGT    1     3.92e-20 
+
+          RANGE: chr1:1600627..1627184
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                       m1_100    4000981   6.53e-37        5      0      0      0      0      5 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m1_100          0    1.000        G    2     6.53e-37 
+
+                                m1_100          0        1    GG/AA    1     6.21e-18 
+                                m1_101       2.85    0.132   GA/AAT    1     7.59e-23 
+                                m1_103        9.6    0.126 GCAGGT/AC    1     3.42e-19 
+                                m1_105         16    0.132 GG/AGATTACA    1     5.81e-16 
+                                m1_107       21.1    0.164    GG/AA    1     9.34e-30 
+
+          RANGE: chr1:4000981..4022073
+           SPAN: 21kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2 variant_with_a_long_name_312    2807220   6.89e-37        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_312          0    1.000        G    2     6.89e-37 
+
+          variant_with_a_long_name_312          0        1 GG/GATTACAGATTACA    1     9.12e-26 
+
+          RANGE: chr5:2807220..2807220
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                         m1_7      22862   8.82e-37        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_306    2419267   1.47e-36        3      0      0      0      0      3 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_306          0    1.000        A    2     1.47e-36 
+
+                                m5_303      -9.95    0.239 AGATTACA/GG    1     7.03e-07 
+                                m5_306          0        1    AA/GG    1     3.98e-06 
+                                m5_307       2.83    0.148    AA/GG    1     6.84e-12 
+
+          RANGE: chr5:2409317..2422096
+           SPAN: 12kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_356    4419926   1.74e-36        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_356          0    1.000        A    1     1.74e-36 
+
+                                m5_356          0        1    AA/GG    2     2.77e-11 
+
+          RANGE: chr5:4419926..4419926
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1 variant_with_a_long_name_104    4013150   6.02e-36        5      0      0      0      0      5 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_104          0    1.000        G    1     6.02e-36 
+
+                                m1_102      -5.41    0.147    GG/AA    1     9.58e-07 
+                                m1_102      -5.41    0.147    GG/AA    2     6.07e-30 
+          variant_with_a_long_name_104          0        1    GG/AA    2      8.1e-33 
+                                m1_106       6.26    0.138    GG/AA    1     7.62e-17 
+                                m1_106       6.26    0.138    GG/AA    2     3.81e-26 
+
+          RANGE: chr1:4007739..4019406
+           SPAN: 11kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_258     426145   8.15e-36        1      0      0      1      0      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_258          0    1.000  GATTACA    1     8.15e-36 
+
+                                m5_258          0        1 GATTACAGATTACA/GG    2      0.00817 
+
+          RANGE: chr5:426145..426145
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                         m1_4      12479   9.78e-36        4      0      0      0      0      4 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                         m1_4          0    1.000    CAGGT    1     9.78e-36 
+
+                                  m1_1      -8.41    0.223 CAGGTG/CA    1     1.67e-06 
+                                  m1_2      -5.12    0.153 CAGGTA/CAT    1     1.11e-14 
+                                  m1_2      -5.12    0.153 CAGGTA/CAT    2     2.75e-34 
+                                  m1_4          0        1 CAGGTCAGGT/CC    2     7.95e-19 
+
+          RANGE: chr1:4073..12479
+           SPAN: 8kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_33    1210372      1e-35       14      0      0      0      0     14 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_33          0    1.000  GATTACA    1        1e-35 
+
+                                 m1_30      -8.57    0.127 GATTACAA/GG    1     7.17e-15 
+                                 m1_30      -8.57    0.127 GATTACAA/GG    2     3.99e-08 
+                                 m1_31      -4.74    0.131 GATTACAC/GCAGGT    1     4.01e-09 
+                                 m1_32      -1.88     0.65 GATTACAA/GG    1     1.78e-28 
+                                 m1_32      -1.88     0.65 GATTACAA/GG    2     6.89e-05 
+                                 m1_34       3.61    0.362 GATTACAACGTACGTAC/GACGTACGTACGT    1     6.07e-27 
+                                 m1_34       3.61    0.362 GATTACAACGTACGTAC/GACGTACGTACGT    2     6.73e-15 
+                                 m1_35       6.55    0.471 GATTACAA/GG    1     9.45e-09 
+                                 m1_36       8.75    0.122 GATTACAA/GG    1     4.67e-13 
+                                 m1_36       8.75    0.122 GATTACAA/GG    2     7.13e-05 
+                                 m1_37       11.3    0.327 GATTACAA/GG    1     4.55e-32 
+                                 m1_38       15.7    0.298 GATTACAAT/GA    1     1.74e-13 
+                                 m1_38       15.7    0.298 GATTACAAT/GA    2     7.34e-35 
+           variant_with_a_long_name_39       17.5    0.215 GATTACAA/GG    1     8.77e-19 
+
+          RANGE: chr1:1201805..1227866
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_168    1626589   1.65e-35        3      0      0      0      0      3 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_168          0    1.000        G    2     1.65e-35 
+
+                                m3_166      -6.38    0.128 GCAGGT/GATTACAC    1     7.88e-28 
+                                m3_166      -6.38    0.128 GCAGGT/GATTACAC    2     7.44e-23 
+                                m3_168          0        1 GG/GATTACAGATTACA    1     6.08e-35 
+
+          RANGE: chr3:1620209..1626589
+           SPAN: 6kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_29     829234   1.83e-35        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_215    3616197    4.4e-35       13      0      0      1      0     12 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_215          0    1.000        A    1      4.4e-35 
+
+                                m3_210      -15.5    0.164    AA/GG    1     2.71e-19 
+                                m3_210      -15.5    0.164    AA/GG    2     8.85e-20 
+                                m3_211      -12.8    0.113 AC/GCAGGT    1     6.82e-31 
+                                m3_212      -9.38    0.374    AA/GG    1     9.11e-15 
+                                m3_212      -9.38    0.374    AA/GG    2     1.15e-25 
+                                m3_214       -3.7    0.145    AA/GG    1      5.6e-12 
+                                m3_214       -3.7    0.145    AA/GG    2     7.48e-19 
+                                m3_216       3.53    0.189    AA/GG    1     6.45e-22 
+                                m3_216       3.53    0.189    AA/GG    2     5.77e-33 
+                                m3_217       5.41    0.262    AA/GG    1     3.66e-32 
+                                m3_218       9.59    0.318   AAT/GA    1     4.82e-09 
+                                m3_218       9.59    0.318   AAT/GA    2     1.64e-24 
+                                m3_219       11.3     0.34    AA/GG    1      0.00164 
+
+          RANGE: chr3:3600652..3627481
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_256     419163   8.63e-35        2      0      0      0      0      2 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_256          0    1.000        C    2     8.63e-35 
+
+                                m5_255      -1.78     0.12 CA/CAGGTG    1     9.31e-22 
+                                m5_256          0        1 CC/CAGGTCAGGT    1     5.43e-23 
+
+          RANGE: chr5:417384..419163
+           SPAN: 1kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_322    3208435    8.8e-35        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_322          0    1.000        G    1      8.8e-35 
+
+                                m5_322          0        1    GG/AA    2     5.57e-10 
+
+          RANGE: chr5:3208435..3208435
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_71    2804012   9.24e-35        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_71          0    1.000        G    1     9.24e-35 
+
+                                 m1_75         12    0.116    GG/AA    1     3.51e-30 
+
+          RANGE: chr1:2804012..2816013
+           SPAN: 12kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_267     821989    1.5e-34        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_267          0    1.000        0    1      1.5e-34 
+
+                                m5_261      -17.3    0.113    0A/TG    1     4.26e-11 
+
+          RANGE: chr5:804651..821989
+           SPAN: 17kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                         m1_5      16698   2.48e-34        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_265     817103   4.79e-34        7      0      0      0      0      7 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_265          0    1.000        C    1     4.79e-34 
+
+                                m5_264      -4.25    0.142 CA/CAGGTG    1     2.59e-23 
+                                m5_264      -4.25    0.142 CA/CAGGTG    2     6.77e-18 
+                                m5_266       3.01     0.19 CA/CAGGTG    1      1.2e-33 
+                                m5_266       3.01     0.19 CA/CAGGTG    2     6.19e-09 
+                                m5_268       9.01    0.181 CA/CAGGTG    1        2e-22 
+                                m5_268       9.01    0.181 CA/CAGGTG    2     4.04e-22 
+                                m5_269         12    0.173 CA/CAGGTG    1     7.53e-32 
+
+          RANGE: chr5:812856..829124
+           SPAN: 16kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_176    2020108   7.12e-34        1      0      1      0      0      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_176          0    1.000        G    2     7.12e-34 
+
+                                m3_176          0        1    GG/AA    1       0.0469 
+
+          RANGE: chr3:2020108..2020108
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_15     416423   7.95e-34        6      1      1      1      0      3 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_15          0    1.000  GATTACA    1     7.95e-34 
+
+                                 m1_12      -9.77    0.112 GATTACAA/GG    1        0.775 
+                                 m1_12      -9.77    0.112 GATTACAA/GG    2       0.0373 
+           variant_with_a_long_name_13      -6.21    0.208 GATTACAC/GCAGGT    1     1.46e-09 
+                                 m1_16       3.55    0.276 GATTACAA/GG    1     6.95e-26 
+                                 m1_16       3.55    0.276 GATTACAA/GG    2     2.72e-16 
+                                 m1_17       5.12    0.164 GATTACAA/GG    1      0.00183 
+
+          RANGE: chr1:406649..421538
+           SPAN: 14kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                       m1_109    4029357   8.74e-34        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_262     806696      3e-33        1      0      0      0      1      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_262          0    1.000        A    2        3e-33 
+
+                                m5_262          0        1    AA/GG    1     0.000683 
+
+          RANGE: chr5:806696..806696
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_250     401798   5.08e-33        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_250          0    1.000        A    2     5.08e-33 
+
+                                m5_250          0        1    AA/GG    1     7.54e-18 
+
+          RANGE: chr5:401798..401798
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2 variant_with_a_long_name_338    3626179   6.16e-33        1      0      0      1      0      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_338          0    1.000        G    2     6.16e-33 
+
+          variant_with_a_long_name_338          0        1    GG/AA    1       0.0083 
+
+          RANGE: chr5:3626179..3626179
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_309    2427544   6.69e-33        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_74    2813228   1.22e-32        4      0      0      0      0      4 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_74          0    1.000        A    1     1.22e-32 
+
+                                 m1_72      -6.68    0.127   AG/ATA    1     2.81e-17 
+                                 m1_72      -6.68    0.127   AG/ATA    2     8.45e-09 
+                                 m1_73      -3.62    0.129   AG/ATA    1     5.37e-10 
+                                 m1_74          0        1  AA/ATAT    2     6.62e-15 
+
+          RANGE: chr1:2806553..2813228
+           SPAN: 6kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_280    1601863   1.85e-32       10      0      1      0      0      9 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_280          0    1.000        G    1     1.85e-32 
+
+                                m5_280          0        1    GG/AA    2     1.96e-15 
+                                m5_281       1.84    0.252   GA/AAT    1     3.07e-08 
+                                m5_282        5.5    0.306 GACGTACGTACGT/AACGTACGTAC    1     2.47e-24 
+                                m5_282        5.5    0.306 GACGTACGTACGT/AACGTACGTAC    2     4.94e-25 
+                                m5_283        9.4    0.106 GCAGGT/AC    1      5.6e-17 
+          variant_with_a_long_name_286       16.7    0.486    GG/AA    1     3.28e-13 
+          variant_with_a_long_name_286       16.7    0.486    GG/AA    2       0.0429 
+                                m5_288       23.4    0.365    GG/AA    1     1.76e-29 
+                                m5_288       23.4    0.365    GG/AA    2     4.45e-27 
+                                m5_289         26    0.251    GG/AA    1     6.63e-14 
+
+          RANGE: chr5:1601863..1627862
+           SPAN: 26kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_308    2425159   1.88e-32        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_308          0    1.000       AT    1     1.88e-32 
+
+                                m5_308          0        1  ATAT/AA    2     9.13e-29 
+
+          RANGE: chr5:2425159..2425159
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1 variant_with_a_long_name_208    3225626   3.35e-32        2      0      0      0      0      2 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_208          0    1.000        G    1     3.35e-32 
+
+                                m3_205      -8.96    0.119    GG/AA    1     1.26e-21 
+          variant_with_a_long_name_208          0        1    GG/AA    2     4.53e-12 
+
+          RANGE: chr3:3216662..3225626
+           SPAN: 8kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_350    4401784   3.44e-32        3      0      0      0      0      3 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_350          0    1.000        G    1     3.44e-32 
+
+                                m5_350          0        1    GG/AA    2     6.17e-05 
+                                m5_358       24.5    0.111    GG/AA    1        3e-22 
+                                m5_358       24.5    0.111    GG/AA    2     1.54e-07 
+
+          RANGE: chr5:4401784..4426288
+           SPAN: 24kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_203    3209671   6.69e-32        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2 variant_with_a_long_name_260     802069   7.19e-32        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX) variant_with_a_long_name_260          0    1.000        A    2     7.19e-32 
+
+          variant_with_a_long_name_260          0        1    AA/GG    1     8.23e-31 
+
+          RANGE: chr5:802069..802069
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_18     425756   7.81e-32        5      0      0      0      0      5 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_18          0    1.000        A    2     7.81e-32 
+
+                                 m1_10      -23.8     0.15    AA/GG    1     8.27e-21 
+                                 m1_10      -23.8     0.15    AA/GG    2     9.14e-08 
+                                 m1_14      -12.7    0.109    AA/GG    1     8.65e-12 
+                                 m1_14      -12.7    0.109    AA/GG    2     4.37e-20 
+                                 m1_18          0        1    AA/GG    1     9.42e-24 
+
+          RANGE: chr1:401941..425756
+           SPAN: 23kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_22     808202    1.6e-31        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_22          0    1.000        C    2      1.6e-31 
+
+                                 m1_22          0        1 CC/CAGGTCAGGT    1     5.08e-21 
+
+          RANGE: chr1:808202..808202
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_300    2400920   2.69e-31        3      0      0      0      0      3 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_300          0    1.000        A    2     2.69e-31 
+
+                                m5_300          0        1    AA/GG    1     8.21e-18 
+                                m5_304       11.9    0.109    AA/GG    1     3.33e-22 
+                                m5_304       11.9    0.109    AA/GG    2     1.84e-24 
+
+          RANGE: chr5:2400920..2412773
+           SPAN: 11kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_190    2800622   6.42e-31        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_190          0    1.000        G    1     6.42e-31 
+
+                                m3_190          0        1    GG/AA    2     7.03e-30 
+
+          RANGE: chr3:2800622..2800622
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_76    2818994   7.35e-31        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_76          0    1.000    CAGGT    2     7.35e-31 
+
+                                 m1_76          0        1 CAGGTCAGGT/CC    1     5.05e-05 
+
+          RANGE: chr1:2818994..2818994
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_162    1607353   8.18e-31        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_162          0    1.000        G    2     8.18e-31 
+
+                                m3_162          0        1    GG/AA    1     2.94e-07 
+
+          RANGE: chr3:1607353..1607353
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2  variant_with_a_long_name_78    2825001    9.5e-30        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)  variant_with_a_long_name_78          0    1.000        G    2      9.5e-30 
+
+           variant_with_a_long_name_78          0        1 GG/GATTACAGATTACA    1     9.29e-29 
+
+          RANGE: chr1:2825001..2825001
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_347    4023042   2.79e-29        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_347          0    1.000        A    1     2.79e-29 
+
+                                m5_345      -7.08    0.109    AA/GG    1     1.61e-05 
+
+          RANGE: chr5:4015959..4023042
+           SPAN: 7kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_25     817778   3.21e-29        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_177    2022785   3.87e-29        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_337    3622695   5.18e-29        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_254     414494   5.61e-29        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_254          0    1.000       AT    2     5.61e-29 
+
+                                m5_254          0        1  ATAT/AA    1     3.65e-08 
+
+          RANGE: chr5:414494..414494
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_243       9898    7.9e-29        2      0      0      0      0      2 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_243          0    1.000        G    1      7.9e-29 
+
+                                m5_244       3.62    0.184    GG/AA    1     6.36e-22 
+                                m5_244       3.62    0.184    GG/AA    2     9.57e-24 
+
+          RANGE: chr5:9898..13519
+           SPAN: 3kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_326    3219287   5.72e-28        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_326          0    1.000        A    2     5.72e-28 
+
+                                m5_326          0        1  AA/ATAT    1     6.29e-22 
+
+          RANGE: chr5:3219287..3219287
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2  variant_with_a_long_name_52    2007353   9.77e-28        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)  variant_with_a_long_name_52          0    1.000        0    2     9.77e-28 
+
+           variant_with_a_long_name_52          0        1    00/TT    1     1.06e-12 
+
+          RANGE: chr1:2007353..2007353
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_284    1612525   1.92e-27        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_284          0    1.000        G    1     1.92e-27 
+
+                                m5_284          0        1    GG/AA    2     9.31e-08 
+
+          RANGE: chr5:1612525..1612525
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_129      28055   6.14e-27        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_226    4019598   7.93e-27        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_226          0    1.000        G    2     7.93e-27 
+
+                                m3_226          0        1    GG/AA    1      8.8e-22 
+
+          RANGE: chr3:4019598..4019598
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_157    1221348   3.76e-26        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_45    1615433   5.14e-26        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_134     414161   6.54e-26        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_134          0    1.000        G    1     6.54e-26 
+
+                                m3_134          0        1    GG/AA    2     7.65e-25 
+
+          RANGE: chr3:414161..414161
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_178    2024752   3.93e-25        1      0      0      0      1      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_178          0    1.000        G    2     3.93e-25 
+
+                                m3_178          0        1    GG/AA    1     0.000837 
+
+          RANGE: chr3:2024752..2024752
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_164    1613468   7.11e-25        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_164          0    1.000        A    1     7.11e-25 
+
+                                m3_164          0        1  AA/ATAT    2     6.21e-19 
+
+          RANGE: chr3:1613468..1613468
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_136     419413   9.87e-25        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_136          0    1.000        G    2     9.87e-25 
+
+                                m3_136          0        1    GG/AA    1     4.69e-13 
+
+          RANGE: chr3:419413..419413
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_19     427293   4.17e-24        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_320    3201160   7.28e-24        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_320          0    1.000        G    2     7.28e-24 
+
+                                m5_320          0        1    GG/AA    1     9.79e-06 
+
+          RANGE: chr5:3201160..3201160
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_194    2813531   5.05e-23        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_194          0    1.000        G    1     5.05e-23 
+
+                                m3_194          0        1    GG/AA    2     8.98e-09 
+
+          RANGE: chr3:2813531..2813531
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_344    4014336   2.17e-22        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_344          0    1.000 ACGTACGTAC    1     2.17e-22 
+
+                                m5_344          0        1 ACGTACGTACACGTACGTAC/ACGTACGTACGTACGTACGTACGT    2     3.16e-20 
+
+          RANGE: chr5:4014336..4014336
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_334    3613842   6.85e-22        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_334          0    1.000        A    2     6.85e-22 
+
+                                m5_334          0        1    AA/GG    1     8.57e-11 
+
+          RANGE: chr5:3613842..3613842
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_209    3227567    7.9e-22        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_44    1612687    2.5e-21        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_44          0    1.000        A    2      2.5e-21 
+
+                                 m1_44          0        1    AA/GG    1     7.35e-08 
+
+          RANGE: chr1:1612687..1612687
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_172    2007675   4.03e-21        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_172          0    1.000        G    1     4.03e-21 
+
+                                m3_172          0        1    GG/AA    2     4.47e-13 
+
+          RANGE: chr3:2007675..2007675
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_287    1622729   8.42e-21        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_327    3223349   8.83e-21        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_187    2422878   8.88e-21        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_150    1200513   1.85e-20        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_150          0    1.000  GATTACA    2     1.85e-20 
+
+                                m3_150          0        1 GATTACAGATTACA/GG    1     8.91e-09 
+
+          RANGE: chr3:1200513..1200513
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_285    1615435   4.52e-20        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_94    3613651   5.97e-20        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_94          0    1.000        C    1     5.97e-20 
+
+                                 m1_94          0        1 CC/CAGGTCAGGT    2     4.52e-10 
+
+          RANGE: chr1:3613651..3613651
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                       m1_108    4025772   9.38e-20        1      0      1      0      0      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m1_108          0    1.000        G    1     9.38e-20 
+
+                                m1_108          0        1    GG/AA    2       0.0108 
+
+          RANGE: chr1:4025772..4025772
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_291    2004027   3.97e-19        2      0      0      0      1      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_291          0    1.000        G    1     3.97e-19 
+
+                                m5_292       4.08     0.11 GCAGGT/AC    1     8.39e-10 
+                                m5_292       4.08     0.11 GCAGGT/AC    2     0.000953 
+
+          RANGE: chr5:2004027..2008105
+           SPAN: 4kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_126      19773   1.92e-18        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_126          0    1.000        A    2     1.92e-18 
+
+                                m3_126          0        1    AA/GG    1     8.16e-06 
+
+          RANGE: chr3:19773..19773
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    2                       m3_198    2825715   5.37e-18        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m3_198          0    1.000        G    2     5.37e-18 
+
+                                m3_198          0        1    GG/AA    1      3.1e-12 
+
+          RANGE: chr3:2825715..2825715
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                        m1_68    2425890   8.45e-18        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                        m1_68          0    1.000        G    2     8.45e-18 
+
+                                 m1_68          0        1    GG/AA    1      1.6e-16 
+
+          RANGE: chr1:2425890..2425890
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_343    4011256   9.78e-18        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_323    3210311   2.71e-17        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_175    2017116   2.21e-15        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_245      16093   3.95e-15        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    2                       m1_118    4425282   7.82e-15        1      0      1      0      0      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m1_118          0    1.000        G    2     7.82e-15 
+
+                                m1_118          0        1    GG/AA    1       0.0462 
+
+          RANGE: chr1:4425282..4425282
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_240       1087   8.28e-15        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_240          0    1.000  GATTACA    2     8.28e-15 
+
+                                m5_240          0        1 GATTACAGATTACA/GG    1     7.07e-12 
+
+          RANGE: chr5:1087..1087
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_139     429147   2.23e-14        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_167    1622308   5.72e-14        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_121       5049   7.07e-14        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_193    2810786   1.54e-13        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_274    1212975   4.54e-13        2      0      0      0      0      2 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_274          0    1.000    CAGGT    1     4.54e-13 
+
+                                m5_274          0        1 CAGGTCAGGT/CC    2        3e-07 
+                                m5_277       10.4    0.139 CAGGTG/CA    1     2.31e-11 
+
+          RANGE: chr5:1212975..1223352
+           SPAN: 10kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_279    1229335   6.89e-12        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_11     404020   8.05e-12        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_293    2010453   3.41e-11        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_165    1615854   4.39e-11        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_41    1603672   4.46e-11        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_125      16606   6.86e-11        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_251     403840   3.28e-10        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_241       4159   7.01e-10        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_324    3214049   3.37e-09        1      0      0      0      0      1 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_324          0    1.000        G    2     3.37e-09 
+
+                                m5_324          0        1    GG/AA    1     2.91e-05 
+
+          RANGE: chr5:3214049..3214049
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_275    1217144   7.77e-08        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    2                       m5_246      19179    8.5e-08        1      0      0      0      1      0 
+
+                                               KB      RSQ  ALLELES    F            P 
+  (INDEX)                       m5_246          0    1.000        G    2      8.5e-08 
+
+                                m5_246          0        1    GG/AA    1     0.000727 
+
+          RANGE: chr5:19179..19179
+           SPAN: 0kb
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                       m1_111    4404407   3.37e-07        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1 variant_with_a_long_name_169    1629303   7.91e-06        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_295    2015769   4.15e-05        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_315    2816732   4.47e-05        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   5    1                       m5_263     809985   9.68e-05        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   1    1                        m1_21     805782    0.00581        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+ CHR    F                          SNP         BP          P    TOTAL   NSIG    S05    S01   S001  S0001
+   3    1                       m3_213    3610375      0.896        0      0      0      0      0      0 
+
+------------------------------------------------------------------
+
+
+

@@ -1,0 +1,7 @@
+Error: Multiple variant inclusion filters specified (--extract,
+--extract-col-cond, --extract-intersect, --from/--to, --from-bp/--to-bp, --snp,
+--snps).  Add --force-intersect if you really want the intersection of these
+sets.  (If your variant IDs are unique, you can extract the union by e.g.
+running --write-snplist for each set, followed by --extract on all the .snplist
+files.)
+For more info, try "plink2 --help <flag name>" or "plink2 --help | more".

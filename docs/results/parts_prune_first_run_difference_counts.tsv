@@ -1,0 +1,14 @@
+case	kept_by_plink	kept_by_plink_fast	only_plink	only_plink_fast	plain_threads1_threads4_identical
+pairphase_200kb_1_0.5_chr1	97717	97717	1	1	yes
+pairphase_200kb_1_0.5_chr3	79500	79502	5	7	yes
+pairphase_200kb_1_0.5_chr5	72168	72170	5	7	yes
+pairphase_200kb_1_0.5_chr6	71101	71102	2	3	yes
+pairphase_200kb_1_0.5_chr9	55888	55892	2	6	yes
+pairphase_200kb_1_0.5_chr10	60776	60776	1	1	yes
+pairphase_200kb_1_0.5_chr12	57441	57445	2	6	yes
+pairphase_200kb_1_0.5_chr15	38723	38728	5	10	yes
+pairphase_200kb_1_0.5_chr16	44149	44157	9	17	yes
+pairphase_200kb_1_0.5_chr17	39875	39878	0	3	yes
+pairphase_200kb_1_0.5_chr18	36580	36582	1	3	yes
+pairphase_200kb_1_0.5_chr21	19024	19024	1	1	yes
+pairphase_200kb_1_0.5_panel	1204340	1204341	2	3	yes

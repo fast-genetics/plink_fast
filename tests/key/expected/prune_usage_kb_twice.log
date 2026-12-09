@@ -1,0 +1,10 @@
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+Before main variant filters, 120 founders and 0 nonfounders present.
+900 variants and 120 people pass filters and QC.
+Pruned 192 variants from chromosome 1, leaving 108.
+Pruned 207 variants from chromosome 2, leaving 93.
+Pruned 202 variants from chromosome 22, leaving 98.
+Pruning complete.  601 of 900 variants removed.
+Marker lists written to out/prune_usage_kb_twice.prune.in and
+out/prune_usage_kb_twice.prune.out .

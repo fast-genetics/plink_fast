@@ -1,0 +1,7 @@
+360 variants loaded from .bim file.
+123 people (62 males, 61 females) loaded from .fam.
+Before main variant filters, 114 founders and 9 nonfounders present.
+360 variants and 123 people pass filters and QC.
+--clump: 344 clumps formed from 344 top variants.
+Results written to out/co_mix_best_two.clumped .
+--clump-best: Best proxies written to out/co_mix_best_two.clumped.best .

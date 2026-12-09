@@ -1,0 +1,560 @@
+# held-out set for the plink2 command of plink_fast; made by gen/make_set.py, gen/run_original.py, gen/make_manifest.py
+# original	plink2 v2.0.0-b.1.4 64-bit (7 Nov 2026)	7876f881acd48de7fd08e5255294e892b64d2e26256c7c469396330a893eb2e5
+# script	make_set.py	b97d9e0da303e916c76dcd911bc611833f175a4c571a9919a2dfa77dbce24d6f
+# script	simulate.py	698c9acb1757472b83fa4b7812b90bfa4196ebb4fa88fd0420f860958fc3c204
+# script	common.py	d73c1b633a0aedf6a10bd3373832374c999be052cd86ba1f57962696c1e12e77
+# script	run_original.py	3d66f31367f05cbeb19cfee4836107384500ac9125b6cbfdb6df29cda3a62459
+# script	make_manifest.py	1fa53d513c1ce0d180f64960904769d80c866519166f539aa7ccf2e4bcb5e342
+# script	compare.py	7269cac4b585a3b887066eeb437763b06bccbba67cb52e0aaaa76ab069cfeb79
+# input	data/badfam.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/badfam.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/badfam.fam	ad67287a2440caaa7b56c2101fa1d56cd36eb2a92b6716b2ffa35ae46023abca
+# input	data/badpos.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/badpos.bim	ccc09147813d88a9cde81c8fd634c16cf60cebdfa2f8ed8605d25a2a62ab9567
+# input	data/badpos.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/big.bed	6e9aed846f077067b3069c538067ba1b08fcdf6434f85827c87f4b1bf6ac2dcf
+# input	data/big.bim	378364f1deb56eeac4078a3370f049655ec9b0a1359287aab8fcb63e98608bc1
+# input	data/big.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/bim5.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/bim5.bim	b043b52f9e1869d0503db92983313f8315ca427d0dd2df1a60ec11df07e0dcbb
+# input	data/bim5.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/chrnames.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/chrnames.bim	f57794cb8e0494f1a1fa9b0d741a9afd847e619e62c4af1d6a09121c2a3b4442
+# input	data/chrnames.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/dummy.bed	fabf8165cf76b41387be9893b701c2dd8b0e928705b7e7e5e30422a9147e9d21
+# input	data/dummy.bim	7310e8975e3c9c4c91d23f88736d8a688c405d64925277dafc688c6da42f3ad6
+# input	data/dummy.ext1	35c2bba9c6736ddc0ff8697fe6daa2a93877c277f08bab065a6233ec56c80861
+# input	data/dummy.ext2	e10019b96f6bf8a1a7b3986aa9f8e02bf149504ef593b5b3ed2121fe3a7904f1
+# input	data/dummy.fam	3fe0e480d1a81340eab2821c69378e2cdd35fcd63787ed2eccfab06994a6cd24
+# input	data/dummy.log	b8aa09ebdc5651a405e7ee3f8428d638369ec656f015fca5c37993fb9c06ec06
+# input	data/dupnames.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/dupnames.bim	913c495c7440c9566393aa949b4f5db7bdb81a1f42cde5cd57606a1750516ae1
+# input	data/dupnames.dup	edbccd6dcb7fc283967e23a3a35eaf5e5f22b295e8307733f60550e4193fb96a
+# input	data/dupnames.ext1	822a73ded5d7bc17216b3d5c246ffce4d90c6e72461791abe28c0a954ee6052d
+# input	data/dupnames.ext2	9812afd78b904e2779e3e329c0da4f1bb3d084e89d12c1ca02fcd88b98b7a75c
+# input	data/dupnames.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/eur1.bed	f6eae028820965bf2b992736cd2570e1961e98ef1400b0340a9148b8d700ec3c
+# input	data/eur1.bim	5398e1a46ece300ec66d46413937679fd7e6d1debf7f1da865c5c34ffa905d1c
+# input	data/eur1.ext1	804ae12748c49cba5c57954d5858bf1bf33b88a487914fb29c40bfce90e861ba
+# input	data/eur1.ext2	232d9f1d363e0f9ff97a63fb61ff5eef394c6a40897dd1661ec0ca23b935597b
+# input	data/eur1.fam	1a25d5ec4dba807e049831290805ef04275be1c3dd3706a2e400ab901cec5cc6
+# input	data/eur1.log	c7288b8606de97160402a5a2804fa1130de536d207e08a8a1a411549fb50bbbd
+# input	data/eur22.bed	5fd60338171aed90118c4c5f3f8183bd690827b260a14e5e1beed877d21b1476
+# input	data/eur22.bim	ab8f191371fb3f614eccf2861e614bd72e4a67381d03e51946ce70c9268c0f4b
+# input	data/eur22.ext1	b8b4e2194ac3dc6111ccc22bdfe567951f76ed4b93d98ecbe6bf37056e49510a
+# input	data/eur22.ext2	98c2c61c30189562c192004eed9786e276f9ab3f8dd92491bb5b74594231ee17
+# input	data/eur22.fam	1a25d5ec4dba807e049831290805ef04275be1c3dd3706a2e400ab901cec5cc6
+# input	data/eur22.log	7b14052c0f4fcebcf54c8f5aee92f5d82195fe5c3a6b8892857217d223762165
+# input	data/eur6.bed	9b60a4d92e0e64d6d15dc58a052220f49c6e1b71632d0677848ef7ba2087d726
+# input	data/eur6.bim	6b2d09714797077ed2c772c8122c142d75a1126a67a8030e18d1f0ee46d3ac2d
+# input	data/eur6.ext1	167c715a4e201ab61ff64e95f7c251e98cf50fd7919d9cbd60224d891ae6b6c1
+# input	data/eur6.ext2	c4d52e9b1ab7dc9997ad704ba4848ba17159f9f8ec3594dc10b4ef89bffa2e67
+# input	data/eur6.fam	1a25d5ec4dba807e049831290805ef04275be1c3dd3706a2e400ab901cec5cc6
+# input	data/eur6.log	9497c46b4e9c6c6e43cabea005d7e571183b38267be450b3797f8f896919c0c5
+# input	data/eurchr/chr19.bed	d8ee6144789b5a72d4adca96c6e2bada8c5a7b9f9c104d7eff321d864937e823
+# input	data/eurchr/chr19.bim	22e037a1f7a15991a45a116e5cb10291078a5ab97f42554778b99a2308099442
+# input	data/eurchr/chr19.fam	1a25d5ec4dba807e049831290805ef04275be1c3dd3706a2e400ab901cec5cc6
+# input	data/eurchr/chr19.log	757dcb87ee0d88f1e9046b6ecbbf28ae03d3798b8c98145b34bf5104e723dbe5
+# input	data/eurchr/chr21.bed	6dfbbc7997fc70168e124cf2a43e9e2ea0ad6b24e6469bb9b2a2268a1479dba3
+# input	data/eurchr/chr21.bim	19a7406a0a27a1d3143d3ac39f791a0c6f24a64d170638815ba91b488ed4cfad
+# input	data/eurchr/chr21.fam	1a25d5ec4dba807e049831290805ef04275be1c3dd3706a2e400ab901cec5cc6
+# input	data/eurchr/chr21.log	e8787d006da6f981910073781e506d4a3d989dd2082face1c77ea4d0c27c8b6f
+# input	data/eurchr/chr3.bed	d14a4f6dba143b6843626761355fd66306dc28ed8ad6790980586891578d2036
+# input	data/eurchr/chr3.bim	3090b13131a025a27bbae86c6438d106eb48d59a8f7d746edcaec23e0bc8cf91
+# input	data/eurchr/chr3.fam	1a25d5ec4dba807e049831290805ef04275be1c3dd3706a2e400ab901cec5cc6
+# input	data/eurchr/chr3.log	62527c3848478af6471b0f537b0dd212cf8d0003e027b51dc070f83d616a7b61
+# input	data/ghostparents.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/ghostparents.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/ghostparents.fam	6dcde10f8468800b85f6d0c82d365e757ebfccc7dffe55a8c4c4028c1107388a
+# input	data/hdr.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/hdr.bim	788899d126c240a5714861647868dfa0e2b4caddce6b526f0c8287181860b99a
+# input	data/hdr.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/mafgrid.bed	91b9f67c8a1ef06144c47775b899135648db09001f67ad04d1d730a069b73587
+# input	data/mafgrid.bim	cfe8fc99d8b82c3786193286770e2743a6d68e5d463e538106148eb6aee6348c
+# input	data/mafgrid.ext1	9c13de90d167f41459a5937ffe70458b5b1dd9004aa3d30bd863fb0e35b28fba
+# input	data/mafgrid.ext2	7d3d34d7e234dd8fc1dc8c08d9f1d22fba6404a08d855aca65adb789f0596f9c
+# input	data/mafgrid.fam	638691ffa549432e3fdf6a4f124223cc18a33df3ddfdb5803bf18bcc1cb8d6b7
+# input	data/multi.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/multi.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/multi.blank	22b11a674508b9993bf8c1150012fd74da8258e274421c1fa65383ea4c37dddc
+# input	data/multi.bom	fb6e45903d299bf8fb1c46d5289b88896f761e9200bfee5fb176fb4c52ac8bba
+# input	data/multi.chr0	52f4437e6fce30b5996a5e9986a35a2f28d2cdabeeb50fd1774fbec37e94db64
+# input	data/multi.crlf	67862cf63ad1ee70c1189434dbb4070680ba6bbeb1987e173744cf209819aeb5
+# input	data/multi.empty	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+# input	data/multi.ext1	1b1aa09d2f5c10a0c80a3f9ac79be14456fd8be2c6741d2d1b36ef2955023a3f
+# input	data/multi.ext2	63bd59440a4540a4549ebf8dc962c5265647c5452918a48fdb96520c21a79a97
+# input	data/multi.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/multi.lead	913ba2d2190645be6d5ee34ffb2f626c5e1f31bd3f0ed68df5f0d262d093c0fc
+# input	data/multi.noend	38d73e3c16548c840611fabd70ce275758952cb332fe629abf5780e8bac13172
+# input	data/multi.none	61e9318abed96005f7ca233fe7bc373b6b16602022a6f06b6ec401c2b3e2d6af
+# input	data/multi.oneline	e040e88feed2542927894e25c4536ab6fd39f68a028527e8da16caadec60cb5a
+# input	data/multi.sex	41036555095d4d6b0c1f36613cdc03c7a62cc8891159ad5743b534acaf6295fb
+# input	data/multi.special	9bc76f4e957573c88bee0157bc083c2de1095f1832ddba3868a78f596556134f
+# input	data/multi.tabs	539b9274f7215d3817714e8ffd06449def7d8f38d27e80f8b3c68fa09c84b216
+# input	data/multi.twice	1fa59704253c7b96da38da0c8f8ded5771b9994f863cdb460912e4669e3ffcab
+# input	data/nofam.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/nofam.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/onefounder.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/onefounder.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/onefounder.fam	e9560c8f17cee06cd10932495db12aa229b680b21a5faa9e95b21ce4b4980f65
+# input	data/onesample.bed	356f63edfb030acb882e930d22257203033ccb272aaf4ffae438c0d577b8ba19
+# input	data/onesample.bim	c5a967c1e1f9fad1670349890579864d130ac81a7206513f8c51a03b722b6729
+# input	data/onesample.fam	fde32caa9411f5c9e0b91e1928c05aec90541d68051106e641e1586ad3cd1df2
+# input	data/regA.tsv	baa50b651833dd383668c97c938a874a07dc0124fd06c8f5bd421412070e3ffa
+# input	data/regBadEnd.tsv	1e8e17fb1fb4bd9f48812e088c6cc7dc3ea4c21a6418eae4b6abf15717c370d1
+# input	data/regBig.tsv	b18d484ba8f5c63f582a53d0e81add127df5aee07834739da202eaae63e8226e
+# input	data/regC.tsv	8c0ffbe902eb83c6cce8953cb09dfbb77bb6c1ed4d8bc380f3edc66c6a4a9398
+# input	data/regCols.tsv	9c11836ae9b0d19dd701a934bbbbba2a2334fa679a9375a90b4c64e6aad541ee
+# input	data/regDec.tsv	a7c6f398012be3bdf9d17c61f740bab48847312998e4b0e1e583cc8807f86be9
+# input	data/regDupId.tsv	36dc4f51b5e544b25ec5ba35805b6b00f1a47142844bffc16c288da26575199f
+# input	data/regEur.tsv	93767d73c8be07eb12d91f4df1bcc05a7f0773e4b44af0509cf77f954ef0b8a9
+# input	data/regMg.tsv	6eeffc553b9a08458bec8d434a8324da10be3a8a2739234dc88c489b5373d374
+# input	data/regNoCol.tsv	9646c6e9c6b1daade1827bece7d7447a2ca4b48477b8c7d4404c65e7c47e3807
+# input	data/regSex.tsv	7735c030ded083ba3d9812eeefe199758c4e954a1a8655f5cc996d7b2d549649
+# input	data/shuffled.bed	bd6b45889d405cb16a6f5f7d2642358de85f2d0574bbe4ab6134a9b89a68c813
+# input	data/shuffled.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/shuffled.ext1	c43c735fd04b54424fd71bcb70e410793c2c6d4b63531ebc33ada3f50eca5913
+# input	data/shuffled.ext2	d3775d8b75a777ef579b8ce6f69fadeafd8849de2d25e335ebb85f9d6d9f1849
+# input	data/shuffled.fam	5bdb9b9e99b0d6b52fe981c16f39c59ef80699f90165e64dd6971011bfbd4a44
+# input	data/simA.bed	be6b5d10f0efcb28f98dbfb46839d2d73cf7861cdc8d19c0fe11abb08b4bba21
+# input	data/simA.bim	df05df3ba58bd5839188b1c82a839d5d2e655fb649bc9611c987a4ffb8c78e7e
+# input	data/simA.fam	28fb4704560f326498bfbab0fd14878d78c6175111121396afcd0c480c2da25e
+# input	data/simA.labs.txt	81b586a9b5a6b914d8315a934a2650e638802ba7cf45b182a707df8700b9db57
+# input	data/simA.pedigree.tsv	1663d36253f247dd6495117d13269d7058b07f0ff66174ad7711d9b175a3a063
+# input	data/simA.sim.txt	7c348f2a9b9144ebdcbb2115a803d987459630632568479becd35de7742e1db3
+# input	data/simB.bed	eb8cd6bc850b100bb80779c5dca8fb945b5b25954d7c13916fdb118b69c145d8
+# input	data/simB.bim	48f55f754b380585277997403c4dd108ee179b84f304580cf05e8a765128e560
+# input	data/simB.ext1	aec17cf7f4c4b61d4914ab580dd0e335bc40b6aed4a6a980c74700d9f10e1a00
+# input	data/simB.ext2	eacea5e77c3a9f6f89371e207bfb8452478923c4ce9c8ea79bc366c1d9fe8a77
+# input	data/simB.fam	29fffbe399c1f7c827d0122bf799a595105645f82b3ed846e26dd386a6f883c0
+# input	data/simB.labs.txt	79e657668ed3ba1f6ebabd1f4b47a9cd5e34a8b0ea4d944369da2afdaafc10ce
+# input	data/simB.pedigree.tsv	0a8603dfaf0c2163c45f6341447fad85c0d500c7c8afb27509413bbd78a4e2be
+# input	data/simB.sim.txt	b11f4c369bee1562afd095a2dc80e2f413c66a590a0a8a0960afb4858c0aa1ad
+# input	data/smajor.bed	a8053f78fd6eb4b0cfa5f3b0c1a15ee8dcbdf0ad11027e23b7fa273b53409f2c
+# input	data/smajor.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/smajor.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/split.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/split.bim	73ce603aedf4274e63e6c7faa5a0a64ed75259a17204e7244b566ea181f3dea2
+# input	data/split.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/trunc.bed	c183d0fed4b6f2db7fa868c5d5fc2a4b37abad9cd04db16502ac67e30ebea4de
+# input	data/trunc.bim	31ed9c7065e8046dde0c1c860d2063ea50d7a2b77008a373e380819b84c205de
+# input	data/trunc.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/twosample.bed	a8bb1c2b637212947fe662c8c0aa3668eee78d5fdc3e360d8312da30bba6d585
+# input	data/twosample.bim	c5a967c1e1f9fad1670349890579864d130ac81a7206513f8c51a03b722b6729
+# input	data/twosample.fam	daf0696e660fa239527b5445fdbbd1a75b0821fb42f9320bf1d0e36d73cb86ff
+# input	data/unsorted.bed	b294e9e5ea6af741b1e7780f785fc8531630cb939a72355cdebce6e431001c96
+# input	data/unsorted.bim	96ecafcb220c092fe0d055da672e9f34013f5d2f7e590910650d13ea30a13e95
+# input	data/unsorted.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	data/withsex.bed	e6311cc2c5f2ae465aef0bfda8e0048fe4b3cc28d4f4d1e372ea51d60c77b7c3
+# input	data/withsex.bim	6625b76f4b8d83b2660b156bd2667ef5527cc790ab978016878591bd5d95461a
+# input	data/withsex.ext1	3d50b6359c057fb6db8e9e8179a9870872e5ef181199020cc547f569d3b95634
+# input	data/withsex.ext2	6aa17a6fcc5c6de291baf91b027db1b8986041713f94644248c7405a08beffbf
+# input	data/withsex.fam	57d0a4d6ecef461d3866b476e93a1136632b7d2932f0184653a537897f73d50a
+# input	$EUR.bed	ffe4adc0cd22d53397050ff8584323a31958bc4cbce281b1aeb935d5555e8363
+# input	$EUR.bim	fa1084f8104ea52c24fa71bedca04b28721e0e5519b38d723b65fa68c4b689b5
+# input	$EUR.fam	a6971a3b9b7fd344009619d7d2803d7c7d77aae2b1974cf6b1b29a0fbae293cd
+id	kind	region	doc	status	matrix_sha256	vars_sha256	args
+r000_eur6	single	.	same	0	260eaaabdc5cec32f163cb7e40d1de23db8820ed83e551646dab9714e1f4ae67	167c715a4e201ab61ff64e95f7c251e98cf50fd7919d9cbd60224d891ae6b6c1	--r-unphased ref-based square bin --bfile {D}/eur6 --extract {D}/eur6.ext1
+r001_shuffled	single	.	same	0	220f6486a64647048e47148fa01e7c8c125225c63e70ef346449de02ffa4d0f5	c74a7fafe85a65bd7c4ed6ad545c0b2974dadad20182224a80e55a42d5e9b9d7	--bfile {D}/shuffled --maf 0.5 --extract {D}/shuffled.ext1 {D}/shuffled.ext2 --r-unphased square0 ref-based bin4
+r002_simB	single	.	same	0	69d5acb2862b4d37778fe4aa3d35472fdc55c47ec2a7d7fa532aa3c1154c65fb	e1985bad87c33a96886fb288a96a7c9148f432774750ca533ae7715fa02892f4	--r-unphased ref-based triangle bin --bfile {D}/simB --chr 1 --from-bp 7575 --to-bp 9367 --extract {D}/simB.ext1 {D}/simB.ext2 --force-intersect
+r003_simA	single	.	same	0	a8406e1894f136315dd7aa2d64a5c01eda9b1123071314012946fceb0e623861	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--r-unphased ref-based bin square0 --bfile {D}/simA --maf
+r004_simA	single	.	same	0	f1d735453ca97985a35502159266d98ef095f3783f709b9c7b1279ce2d7dbfc7	c5a3790a15d2123451b5c551e65730b8228861dcdc1ca4fca6a7180e1296e39f	--bfile {D}/simA --maf 0.2 --chr 1 --to-bp 114401 --r-unphased triangle ref-based bin
+r005_dummy	single	.	same	0	adabe04f5d47f17cf8897f690f972355fa7cfcda4f4c4fca5414fd8973a11b0b	62c84f9778ffeb244a50f93abbe917be5409a06975b3570e07eeb326b50d8cf9	--bfile {D}/dummy --maf 0.0101 --chr 1 --from-bp 340 --to-bp 512 --r-unphased triangle bin4 ref-based
+r006_eur22	single	.	same	0	f911a0c1232a09dc6f0eb69cd7a18960f49d87f613c266992e132a906639e725	9d39c5df9caad07b034759d08872e3e644e53dd7903ecda617f723aae8a24eb8	--bfile {D}/eur22 --maf 0 --r-unphased bin4 ref-based square
+r007_simB	single	.	same	0	e80c0cb5ff7422f7ff2771b85a06a99e12372bb13560c74f0b352c50e8bebe62	5e4665a2397f6fb185d84b27316d4edba4fbb9b332c7af8760ec7b4c3c2b55ed	--bfile {D}/simB --maf 0.33 --r-unphased bin4 ref-based square0
+r008_shuffled	single	.	same	0	ac788495be66551ac638064a14c90760018623964342f5b7a03ef2278af06de2	3221d4d1248b50c9a5b194005a517eeb6889e0d9f0413171e937029cf9252504	--bfile {D}/shuffled --maf 0.0101 --chr 5 --from-bp 36545 --to-bp 48730 --r-unphased ref-based square0 bin4
+r009_mafgrid	single	.	same	0	cec368ec137199d8ad8c89daa48bb244128467a566cfa0e675acc7abb590cbcf	228ebde400e80b020837d7be44d6b93f6358485d2652e9fa8457924260892d2f	--r-unphased bin square ref-based --bfile {D}/mafgrid --maf 0.05
+r010_dupnames	single	.	same	0	c345b566c25ff37488230f4a449deeb3f89dcc34c9cf1256dc54f0686a1121a6	206c4faed1a82debf2f677aede4e9cfbf79480633080dfb283a66d11e7282625	--r-unphased square bin4 ref-based --bfile {D}/dupnames --maf 0.5 --chr 1 5
+r011_shuffled	single	.	same	0	cc1094399c5ba68095cf9ccc9f492d01bb1eb9366232361c02d67b02eb154777	aa4abf1c3cce85cef7359062ef53c21859d74ae00e1ce8e8f869a53318b32709	--r-unphased bin4 ref-based triangle --bfile {D}/shuffled --chr 1 --from-bp 55175
+r012_dupnames	single	.	same	0	a17281ada27a6993d87c6550e85a1b9817a4ce39ecd152620c53e02a0f613827	e60010ad2f0117a6dbfc434bcdc58eb62c28cab96fa9fbf546f684d85d3d5497	--bfile {D}/dupnames --chr 1 5 --extract {D}/dupnames.ext1 {D}/dupnames.ext2 --r-unphased square bin4 ref-based
+r013_mafgrid	single	.	same	0	26d99c683bcb17b0afe5d9701a2e045e9d1ce296aa5f48763e122f03898742ae	949961ec32434445b9eee4b1aeeea20e785910d630acd34d22fcd6c97db8414d	--bfile {D}/mafgrid --maf .1 --r-unphased square0 bin ref-based
+r014_simA	single	.	same	0	fac5c8e0ffb890e67ecdfce3aaa43b04c24b04e4a1e0c9e904521da5e0b00d0c	eaa1549e0086e390f7d191d7f259a4928ab269826f9c060a599ecb12383a021d	--r-unphased triangle ref-based bin4 --bfile {D}/simA --maf 0.05
+r015_ghostparents	single	.	same	0	5f13d7d75fcddccf969e1de523ff32be25b27602b8de5b75445202130ebb78f1	18ac2c533d73d0e7ae4c49780ce2d8129f45c2e43c487032f1a15b2c7b53d829	--bfile {D}/ghostparents --maf 1e-3 --chr 1-2 --r-unphased square ref-based bin
+r016_dummy	single	.	same	0	c2a144cee8ae94dfb7730cec82c18faf85bcad8cbfab4a158f81ac3248656663	fabf37a534c0ea5dc088efd8e327b47a82240750f2c6805c694bfb154e7b0e69	--bfile {D}/dummy --maf .1 --r-unphased bin square ref-based
+r017_chrnames	single	.	same	0	660fde41e604965b6614c796298f91c291e8b7ba69b5a27cb6c93adb5fac8cde	00e4269704636c74daf9c1e48e76466a0d2a91c1af537122115b6185bb0457d9	--bfile {D}/chrnames --maf 0.0101 --chr chr1 --from-bp 56359 --to-bp 68204 --r-unphased square bin ref-based
+r018_dupnames	single	.	same	13	-	-	--r-unphased ref-based bin triangle --bfile {D}/dupnames --maf 0.5 --chr 5 --from-bp 14863
+r019_simA	single	.	same	0	500b2da9a00398b2a2e5cbd206cb20e20802de6d83e12d8af7cfb56a2e8b0429	2503d394f20a1efb053cefb202b78837e3a0d644779c7d21a2c544ca35d79984	--bfile {D}/simA --maf --chr 1 --from-bp 63651 --to-bp 79901 --r-unphased bin4 ref-based triangle
+r020_dupnames	single	.	same	0	35ccbc238cda1eb18f2bd92da42ceab2244e3526f1de50da07b5938fab087c88	820383155723423bdae1c1c8110a6fc8b953b2a9703a0f3e4a12f19370c89667	--bfile {D}/dupnames --maf 0.33 --extract {D}/dupnames.ext1 --r-unphased ref-based bin4
+r021_eur1	single	.	same	0	76be23a27e7b3ae0f0c4aa2b04fe3fdcd9954f0d7259bb55ea71193e6096a1d8	f2c533b7adf92ea0e6a01cbafdd38b190d6814e493735f8ff46991b09d37d514	--r-unphased ref-based bin triangle --bfile {D}/eur1 --maf 0 --chr 1 --from-bp 155046602 --to-bp 155068750
+r022_simA	single	.	same	0	90fbff0546a5d42b245ce04cc1650173a77aacc0dc22f6a5d3a28ba4f47b0661	ea0d5334403df58a04051fb384f03696da952ab94d52ae65c7d92be93c89fb91	--r-unphased ref-based bin square --bfile {D}/simA --maf .1 --chr 1 --from-bp 110901 --to-bp 115504
+r023_dupnames	single	.	same	0	93ce63108fecb645fcb3cf07b51131eab9a1604617274eb012456b6a0fe2c186	d79a62a03e3576f91b1a055dc0841f9fdffcdd98374cbe453d31344cbb895f6c	--r-unphased bin ref-based triangle --bfile {D}/dupnames --maf 1e-3 --chr 5,2
+r024_dummy	single	.	same	0	fc85d8c7838c74376286dea1bacec2d5bf1fec51ebe153cab02ed1745eb3d61f	e7237c0c30f0b1d193493213004a7f5c19c908a1bf04ed5bb09952e73e100450	--bfile {D}/dummy --maf 0.5 --r-unphased square0 bin4 ref-based
+r025_ghostparents	single	.	same	0	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712	6e63f6b1e0ae2c2f2615de9605d14ac56b622ebef2dedd56392fb3192bff2243	--bfile {D}/ghostparents --maf 0.5 --chr 2 --from-bp 64159 --to-bp 75175 --r-unphased bin square ref-based
+r026_simB	single	.	same	0	3792a6004b6fa850084502e04d50869a66f540a9c18a2b747cd792a30d09ae67	8fe55556b8c9235ad0c104e2876364c9ef45036f3044c781f5f84418e6f935ea	--bfile {D}/simB --maf .1 --r-unphased ref-based bin
+r027_dummy	single	.	same	0	d231fe561af366a600ec12b66e44ef3b40f0ea5daeb04a440d607edcf3122cd1	ddf574c173f56788b0158c89530c3df1f51b3b4f2494e8473c11394411ef025a	--bfile {D}/dummy --chr 1 --to-bp 712 --r-unphased triangle bin ref-based
+r028_dupnames	single	.	same	13	-	-	--r-unphased ref-based bin4 triangle --bfile {D}/dupnames --maf 0.5 --extract {D}/dupnames.ext2
+r029_simB	single	.	same	13	-	-	--r-unphased bin ref-based --bfile {D}/simB --maf 0.5 --chr 1 --from-bp 12097 --to-bp 12329
+r030_eur22	single	.	same	0	3326906dadb852a6ed47b44cd2baa9bb4eb2eef440f010b4df0ff12d34928eae	a15af8a499e7b7435c437c29cfc6c19abae652ca6870c5a1cd7aba051d3b916b	--r-unphased bin ref-based --bfile {D}/eur22 --chr 22 --from-bp 24028412 --to-bp 24100265 --extract {D}/eur22.ext1 {D}/eur22.ext2 --force-intersect
+r031_eur6	single	.	same	0	110346f4045c11403940b54be4619bbb63dd16ec0dbd778365f6aeba8c986e42	7413dfd4d65b8cbdc33d7d624da36eba9f1b62f2fe1fb676cf9d3d0bcdb2f91b	--bfile {D}/eur6 --maf 0.33 --chr 6 --from-bp 33024823 --to-bp 33034076 --r-unphased triangle bin4 ref-based
+r032_multi	single	.	same	0	f03e08f0047277086a399e8de31202984d78b86adb797ae2e1e7f15d70189b5b	4106aac1053b4345aa5de7764fc7fdd8a4bcee43272df5b893a7e92d41b9d443	--r-unphased bin4 ref-based square0 --bfile {D}/multi --maf 0.05 --chr 5,2 --extract {D}/multi.ext2
+r033_eur1	single	.	same	0	6134544ea570d34b7546a84f89a1cba60852521df0f0da0551d8c89e5a89f72b	35e9f6c4c32d7b7e5dda245067eac205c5367ba7cba7115b1c9ec41364e99d0e	--bfile {D}/eur1 --maf 0.33 --r-unphased ref-based bin square
+r034_eur22	single	.	same	0	a975eb401fef291c100e2ef4ec5654c6c9777dff8b8aeab242b15165858c0814	9d39c5df9caad07b034759d08872e3e644e53dd7903ecda617f723aae8a24eb8	--r-unphased triangle ref-based bin4 --bfile {D}/eur22 --maf 0.0101
+r035_dupnames	single	.	same	0	1581635632fd9d289623da2aedf7fbbf2eb6d4a90ddf34f4cef07ebe560614c0	21d180aae6ac2cf92c87cdcc74bd5e035f2e1dcd27884990bdae9b5787beb649	--bfile {D}/dupnames --maf 0.2 --r-unphased square ref-based bin4
+r036_dupnames	single	.	same	0	e16e8d1445c9dd0e64061987f5ecef603415142ae61a6df3e31ea7bf912efb41	40f6fa85e1033e9bdc23420f6f210b736e242db6f655fd0065caf12b1fc53ff3	--bfile {D}/dupnames --maf 0.05 --chr 1 --from-bp 36483 --to-bp 55308 --extract {D}/dupnames.ext2 --force-intersect --r-unphased bin ref-based triangle
+r037_eur6	single	.	same	0	1e0c8280421199b4e7f3d5d2b9d535f0cee1ff54571e14abfb426c74746558f8	d6803e78f9fbc440172791bebdce08fc6b6a29ec85b7ed18f21c3025269aa852	--bfile {D}/eur6 --maf 0 --r-unphased ref-based bin4 square
+r038_simB	single	.	same	0	00bb8c9b81645e836d7b8af4152a6517b916678e678f6ff9576f9486c55b1a1d	8978b9e61f5e8a448bb1d9c70243051dca109540e7c854fe69e2212eecb22e74	--bfile {D}/simB --r-unphased ref-based square bin
+r039_ghostparents	single	.	same	0	c3bdf9482ab218fd93d0f5cd9bc89f085d95eedb20f0997b90fa0f1963e16dc5	1bf1fda34905971bf5e3c202c77071752a3986d39efbc059adfbf19d0e97e6b3	--bfile {D}/ghostparents --chr 2 --from-bp 51072 --to-bp 56849 --r-unphased ref-based bin4
+r040_ghostparents	single	.	same	0	0f614884b16136678c9d8979502bd2a3dab812ee5483458e75d2bd98827196f6	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--bfile {D}/ghostparents --r-unphased square ref-based bin4
+r041_chrnames	single	.	same	0	4bb76a86f3ec41b53b086305c3eaf3eaf7cd0fa72167f4683c96def9872bf475	2d7cb53d09e77805eefb9918183f7e29766435cdbde98167cb85bc98a528fba9	--bfile {D}/chrnames --maf 0.05 --chr chr5,chr1 --r-unphased bin square0 ref-based
+r042_simA	single	.	same	0	2aee69aa25c160729acd2c7a78677c41aa1ce76d8723f75c8f9ae1b52a884aa5	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--bfile {D}/simA --maf 0.0101 --r-unphased ref-based bin
+r043_eur1	single	.	same	0	47bc863505f843c4ec0bd35f5dac07724f27a59770d4154338d04a94170c50a1	59b15b112cb493f62a453f29f39e78157a38b267f4ca47cc5f31578174cd7a13	--bfile {D}/eur1 --maf 0.2 --r-unphased bin4 ref-based triangle
+r044_chrnames	single	.	same	0	cbae10cff2329a81ccbf844c70c45f3a22b2406a424108b378eeb5b76ee32676	e1127c1ab313100ef0f137341f1e5ec5517d5037f74399ee5cf29fffc95950ad	--bfile {D}/chrnames --chr chr5,chr1 --r-unphased square0 ref-based bin
+r045_multi	single	.	same	0	caa7281c10cc61aec6222e10185ff95e2f92a4506e78712feecab0a78ccb7604	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--r-unphased triangle ref-based bin --bfile {D}/multi --maf 0
+r046_shuffled	single	.	same	0	4f60ac7b1bf96220c790fd9a76eac75b527d6bb5aa525e4fea299e99b8165cb8	c77dd25f96967a935d252956e79954539e69a6570de3409d39b2ddc59f8cc070	--bfile {D}/shuffled --maf 1e-3 --r-unphased square bin4 ref-based
+r047_shuffled	single	.	same	0	8eac83eb425321d240d4f546f0799d181d05674e59f95ee797727a1e8ebd6d9a	ffddf12226063f4ddec86a86c024d29e271705038a0b7956f18195f6431a778f	--r-unphased ref-based square0 bin4 --bfile {D}/shuffled --maf 0.05 --chr 1 --from-bp 77733 --to-bp 78986
+r048_eur1	single	.	same	0	3a05f56698c8cd63caea4f291d691b6fc467201aae480d3531686f76a46fe188	b9a1669abf6704930d0a150d04af880a571cd51673cd9c7ceef535aa7e577eef	--r-unphased bin4 ref-based --bfile {D}/eur1 --maf .1 --extract {D}/eur1.ext2
+r049_dupnames	single	.	same	0	53349c20036ec3db3b498ca424ebffffc95afb7c7fb7e73ece6d7ffbf2d7ebbe	c4c9d6ded199f2adc361560ae5561c901a9785bc8b1075c94522506b7f4ba9eb	--bfile {D}/dupnames --maf --chr 1 --from-bp 16264 --extract {D}/dupnames.ext2 --force-intersect --r-unphased ref-based triangle bin4
+r050_ghostparents	single	.	same	0	47b6162aa71457a57247b2efa0dedfc1c6e730c8f32249668f1670ca624eff9f	6175f17dfae6b0bdfd68b7811c7886a529601218f9ffe0d69c2040d9b0171973	--bfile {D}/ghostparents --maf 0.2 --r-unphased square0 ref-based bin4
+r051_simB	single	.	same	0	edaf733914456a37a87f308f6a89dad4563d34c8b375908c053ba9b0b9156df3	1b5bf5bb4fc7aba018ce81c7d80091ed642d7e90e6dcc4a4c16c1e3d6597043d	--bfile {D}/simB --maf 0.01 --extract {D}/simB.ext1 {D}/simB.ext2 --r-unphased bin4 ref-based
+r052_simB	single	.	same	0	27ad91a65b16859a737be954f9a8898a0ffe1a5080d1c6e8ade942fc652db5e5	0ca251826b1b649d5c82afe0082ef52864e405ddf560b3e85e572cc4d33ef680	--r-unphased triangle ref-based bin --bfile {D}/simB --maf 0.0101
+r053_chrnames	single	.	same	0	b4d183e4ea7025a3345a3414f8f54b2a40432d28d0a57e8711b77c981af19196	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--r-unphased ref-based bin square0 --bfile {D}/chrnames
+r054_ghostparents	single	.	same	0	0e9dd0a3972368f873c18cccb85b14a7c306cbb431b6cd9fac86542539d4f68e	c0d74fbf36398f1f74c04dd81e0d25bdbce9879e353fb22df001f89b93f368c5	--r-unphased ref-based square bin --bfile {D}/ghostparents --maf 0.01 --chr 2 --from-bp 18705 --to-bp 27179
+r055_simB	single	.	same	0	54818c943ce6ef898c0ce0878eeba5de55deb1c433f3566b990a560d7f158df4	db46581e658e34bb1dd5d255656062d55e89a8a9eafb38c54eb95f8162b3ab47	--bfile {D}/simB --maf 1e-3 --r-unphased ref-based bin
+r056_simB	single	.	same	13	-	-	--r-unphased bin triangle ref-based --bfile {D}/simB --maf 0.5 --chr 1 --from-bp 11488 --to-bp 12188 --extract {D}/simB.ext2 --force-intersect
+r057_multi	single	.	same	0	ef3928f4ad91f64d8a53576af1f2bcc603d648cadeff500cf92470d256458ada	55ccb36c7cbcb2f94dc57b8ec1c1b313b652706b63177d60e3640ab7055ff08e	--r-unphased bin4 ref-based --bfile {D}/multi --maf --chr 1 --to-bp 22376
+r058_chrnames	single	.	same	0	d636645518e7d1ac4931334a567bb9670598470f64bee931f56e8088eca9cc35	48e992d8e77b38d9d2f3260d6022f89375a64b0e38ad9fb54e3eadeb5b0a58ef	--r-unphased triangle ref-based bin --bfile {D}/chrnames --maf 0.5
+r059_dummy	single	.	same	0	58016c0ccf7bf6d7663734f9acbe4e205fd6d4f5d74949318263347eed4a7be7	387cc9432812ec89e5b72f1bd5c44b31e98955a2bed56afe894f84773c9ec346	--r-unphased ref-based square bin4 --bfile {D}/dummy
+r060_ghostparents	single	.	same	0	fb30c282816a5466ea2e8f7d677cfddf50538018f4e25eff8b58d8755588b5ea	e1127c1ab313100ef0f137341f1e5ec5517d5037f74399ee5cf29fffc95950ad	--bfile {D}/ghostparents --chr 1,5 --r-unphased square0 bin4 ref-based
+r061_eur6	single	.	same	0	f6248aec789dd7e6c78405a72374d433abbc9dc6ba153753a8484fe56ffcbff1	1c70f24b02e1dc0c092e66f360a4cbfac6c84ed703c345dd348cbc33f6648690	--bfile {D}/eur6 --maf 0.05 --r-unphased ref-based bin4
+r062_eur6	single	.	same	0	79a598637879a87440b07a0e8022e9fc7367c344b49230546628119f60882767	a018d706761508bc4fddaf652eaeb9b439bd8f297d34dec85b0dd042e466bd68	--bfile {D}/eur6 --maf --chr 6 --from-bp 33032865 --r-unphased square0 ref-based bin
+r063_dupnames	single	.	same	0	1ad698e00e883f797f212d82eabc67189a3f12d5f9347741da5520b24796ee62	470823180f66fa6246e4f177e908831ed7969172240f72eb06a1e325747699df	--bfile {D}/dupnames --maf 0.05 --chr 2,5 --r-unphased bin4 ref-based square0
+r064_chrnames	single	.	same	0	d636645518e7d1ac4931334a567bb9670598470f64bee931f56e8088eca9cc35	48e992d8e77b38d9d2f3260d6022f89375a64b0e38ad9fb54e3eadeb5b0a58ef	--bfile {D}/chrnames --maf 0.5 --chr chr1,chr2 --r-unphased ref-based bin triangle
+r065_dupnames	single	.	same	0	0c69e77606356e061473955609b713e77438db62dbe6593b6540345bb091ac74	97271f680c82cfe4de7608ab53217ec94b8a5de68dab57ef2039d0a91663d197	--bfile {D}/dupnames --r-unphased ref-based bin4 square0
+r066_shuffled	single	.	same	0	20f3ea9b221a9a16fda65fd74722e2e3599fe84e565f3af63c3962c71e8ece1f	c65e94a20a699b874edd3e9431ad0021fbc69a63db08366e9f2dfea255987ca4	--r-unphased bin triangle ref-based --bfile {D}/shuffled --maf 0.0101 --extract {D}/shuffled.ext2
+r067_multi	single	.	same	0	b948d5f1fc5c6364dd7e6f5e593c007a96bb792f289d6c208a88d7fa4afa9376	6504864cb201addab8ac7e888ea8a82c337c6ab4498fc5b6a7fa3c84a8f131ac	--r-unphased ref-based bin --bfile {D}/multi --maf --chr 5 --from-bp 23125 --to-bp 51981
+r068_shuffled	single	.	same	0	5c783ae0691fb45113aaf10480011ef7d4327b1f6c90bd68df55051a4bc79140	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--r-unphased ref-based bin --bfile {D}/shuffled
+r069_ghostparents	single	.	same	0	abe2fa170bb7ca55430072a8b4dbe74fb820f61485eebb55665c6292064556ca	add1833009ed7062122491b6d24a9d1fdf697fe3c87aeb3b2989cbf149fd69bb	--r-unphased ref-based bin4 triangle --bfile {D}/ghostparents --maf --chr 2 --from-bp 34676 --to-bp 38507
+r070_shuffled	single	.	same	0	7ec308f96a0bc8a94e376c233d2e34b43ed419fea8e9991922c1eb5590a75c43	e9610bf547b94392815211411988b4910488c8660832b76c66134a2ba9084e05	--r-unphased ref-based triangle bin4 --bfile {D}/shuffled --maf .1 --extract {D}/shuffled.ext1 {D}/shuffled.ext2
+r071_dupnames	single	.	same	0	02dfb836eb158caccbfd42971dfba3b586f3d3d61be759cf84301185f5edd33b	d08923b4b2418ae685e0378226fdc84e9f6e4a806b8b2ac280a7e26669ccd4bb	--r-unphased ref-based bin4 square0 --bfile {D}/dupnames --maf 0 --extract {D}/dupnames.ext2
+r072_ghostparents	single	.	same	0	773747359731e5c90077603339100f9e2f8d4160b65b7b00a6733d4652512d04	6175f17dfae6b0bdfd68b7811c7886a529601218f9ffe0d69c2040d9b0171973	--r-unphased bin triangle ref-based --bfile {D}/ghostparents --maf 0.2
+r073_shuffled	single	.	same	0	fe7f3f95ba806b0a18de107fb621745c101f66106cdbacad9f9e20a46d571292	b971c4d7fb10e2355732fd5e45710b407cb1c950df11dcdab156966e3104a33e	--r-unphased ref-based bin --bfile {D}/shuffled --maf 0.33
+r074_simA	single	.	same	0	517adc058958a82f1bdb498c69e41da2890c85c1806a25e217bccc69036ae644	b5d8c1989f598b4fca4f5396dda206cae0919f4bdc65b4c06131c8c2a857de61	--bfile {D}/simA --chr 1 --from-bp 112701 --to-bp 136254 --r-unphased ref-based square0 bin4
+r075_simB	single	.	same	0	39651e68c01d60edfd62f50e93e25465df8645e9ce8de2ab300f6a8c540e59cd	bf1df5b042c1981dd607fc4959f4f9c6e1d1a29ece2cee3c06b0f4b7743445d0	--bfile {D}/simB --maf 0.2 --chr 1 --from-bp 155 --to-bp 3767 --extract {D}/simB.ext1 --force-intersect --r-unphased triangle ref-based bin4
+r076_dupnames	single	.	same	0	ec40c2f6084a4296811c711458d0b111c2e36a47e0566aa2cf3817d96d16fd0f	72aa847f9134ec6fa0d775d2f3b0cb571ab31c94b540c93f8e79dfff3e38150e	--r-unphased bin4 ref-based square0 --bfile {D}/dupnames --maf 0.33 --chr 2 --from-bp 28867 --to-bp 35006
+r077_eur6	single	.	same	0	9c1910e3f844102dede5bf6f204df508b5eb2baf93d35245d8d26410e102ec7f	167c715a4e201ab61ff64e95f7c251e98cf50fd7919d9cbd60224d891ae6b6c1	--bfile {D}/eur6 --maf --extract {D}/eur6.ext1 --r-unphased bin4 ref-based
+r078_eur6	single	.	same	0	76d9263fd35257a3e0a7941aad657fca318136a3dfbaf767fe0ea883eb7714dc	167c715a4e201ab61ff64e95f7c251e98cf50fd7919d9cbd60224d891ae6b6c1	--r-unphased ref-based bin triangle --bfile {D}/eur6 --maf 0.0101 --extract {D}/eur6.ext1
+r079_simB	single	.	same	0	c7d99ffab50e1ae8c47d7f48211257bbd3b5ea806146100448a3ea1c5da5855f	db46581e658e34bb1dd5d255656062d55e89a8a9eafb38c54eb95f8162b3ab47	--bfile {D}/simB --maf 1e-3 --r-unphased square0 ref-based bin
+r080_dupnames	single	.	same	0	bce4f55c30ca5fca9b29735a69497da13a62189617c7b190d01d9aa684c46bcd	979e5809ad6c6499503a0bbc821744e173e3b2689cb3f36d57c94c1174f3acbc	--bfile {D}/dupnames --maf 0.2 --chr 1 --from-bp 60563 --to-bp 67804 --r-unphased bin ref-based
+r081_simB	single	.	same	13	-	-	--bfile {D}/simB --maf 0.5 --chr 1 --from-bp 9759 --to-bp 10018 --r-unphased bin ref-based
+r082_ghostparents	single	.	same	0	aca3be928687a2b6c90b0cef55696c2c258ffdece33f50b20533c9a5a23269c2	c77dd25f96967a935d252956e79954539e69a6570de3409d39b2ddc59f8cc070	--r-unphased ref-based square0 bin4 --bfile {D}/ghostparents --maf 1e-3
+r083_eur22	single	.	same	0	f911a0c1232a09dc6f0eb69cd7a18960f49d87f613c266992e132a906639e725	9d39c5df9caad07b034759d08872e3e644e53dd7903ecda617f723aae8a24eb8	--bfile {D}/eur22 --maf 0.01 --r-unphased bin4 square ref-based
+r084_eur6	single	.	same	13	-	-	--r-unphased ref-based bin4 --bfile {D}/eur6 --maf 0.5 --chr 6 --from-bp 33036401 --to-bp 33049568 --extract {D}/eur6.ext1 {D}/eur6.ext2 --force-intersect
+r085_simA	single	.	same	0	1d3e24e1c7004a32125e6dd99bd0b7818e394a90e096be97090e2da3286d5c48	f9a8d5ad6a5ebfb96e97ccf20848fd078b3519f6c8cf083c33cce5a058c217a3	--r-unphased bin ref-based --bfile {D}/simA --maf 1e-3 --chr 1 --from-bp 93649 --to-bp 118751
+r086_multi	single	.	same	0	e9cdbca7a5cd3934a10c1d2a70a93799d29edd9dbb62c640d7186b87a98f67c0	230c5d038f92db722dde12bde96f78f6d872c77dc166afffcf233cafd9b957e9	--r-unphased square0 bin ref-based --bfile {D}/multi --maf 1e-3 --chr 5 --from-bp 55273 --to-bp 62175
+r087_simB	single	.	same	0	00bb8c9b81645e836d7b8af4152a6517b916678e678f6ff9576f9486c55b1a1d	8978b9e61f5e8a448bb1d9c70243051dca109540e7c854fe69e2212eecb22e74	--bfile {D}/simB --maf 0 --r-unphased ref-based bin
+r088_eur1	single	.	same	0	597f4d8301d3306978a08e07d74ee702d183385989bbf71615d9805777ad3378	804ae12748c49cba5c57954d5858bf1bf33b88a487914fb29c40bfce90e861ba	--r-unphased bin4 square ref-based --bfile {D}/eur1 --maf 0.0101 --extract {D}/eur1.ext1 {D}/eur1.ext2
+r089_eur6	single	.	same	13	-	-	--bfile {D}/eur6 --maf 0.5 --extract {D}/eur6.ext1 --r-unphased square bin ref-based
+r090_mafgrid	single	.	same	0	84a56616a8e28c6d59ccc7a60457c5631ccf1c2c72ae6a88c3387d26a9256bbf	80aea9cdd5cf600a14486171d3f6ae2a51b85b5fff45a7b704affb0e2dd74965	--bfile {D}/mafgrid --chr 3 --from-bp 1010 --to-bp 3530 --extract {D}/mafgrid.ext1 --force-intersect --r-unphased bin4 ref-based square0
+r091_eur1	single	.	same	13	-	-	--bfile {D}/eur1 --maf 0.5 --extract {D}/eur1.ext1 --r-unphased bin ref-based square
+r092_eur22	single	.	same	0	1083104cd2bbd01b9854537d90bfcbfe42f6e3865154f02803a57aab578d31ff	cbd0a2410e9b50fcab590710b07d71d6088b904dfb17298848952ca02cd357a4	--bfile {D}/eur22 --maf 0.2 --chr 22 --from-bp 24014180 --to-bp 24098437 --r-unphased ref-based bin4 triangle
+r093_dupnames	single	.	same	0	fcc486ba09a11955c01e692c82bf61954f8df7bb410c021e74ed481d64150fd6	d79a62a03e3576f91b1a055dc0841f9fdffcdd98374cbe453d31344cbb895f6c	--bfile {D}/dupnames --chr 5,2 --r-unphased bin ref-based square
+r094_eur6	single	.	same	0	29068471b94f7c79196abca88bc07a845cfbc07eb35b0ca5f962557fea0515b2	a79f86581f5d7e35c910b35c42bb08625d2c0e860f3a4cb5a49f2fce8e43a629	--bfile {D}/eur6 --maf 0.2 --extract {D}/eur6.ext2 --r-unphased ref-based bin
+r095_mafgrid	single	.	same	13	-	-	--bfile {D}/mafgrid --maf 0.5 --chr 3 --from-bp 3100 --to-bp 3530 --r-unphased square ref-based bin
+r096_chrnames	single	.	same	0	13edd4439b786c6e1bc87ab3f8393a6de1780a337fb190d93c99cbfe7af8bd23	48e992d8e77b38d9d2f3260d6022f89375a64b0e38ad9fb54e3eadeb5b0a58ef	--r-unphased ref-based bin4 --bfile {D}/chrnames --maf 0.5
+r097_simA	single	.	same	0	2aee69aa25c160729acd2c7a78677c41aa1ce76d8723f75c8f9ae1b52a884aa5	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--bfile {D}/simA --maf 1e-3 --r-unphased ref-based square bin
+r098_shuffled	single	.	same	0	e9c0ae191f1fed21e8e6d209cbd3de2963611703624a650e01cc834e4d59901c	e4fa738858483ff7bf898ed71ee4ce383f8411cfd640080856746f3dc51cfa30	--bfile {D}/shuffled --maf 0.05 --chr 5 --to-bp 62176 --r-unphased square0 bin ref-based
+r099_eur1	single	.	same	0	286022a7f4a4b432fff019ab205ec9f34b7b26d577298bde4152bac4d3400a9b	35e9f6c4c32d7b7e5dda245067eac205c5367ba7cba7115b1c9ec41364e99d0e	--r-unphased triangle ref-based bin --bfile {D}/eur1 --maf 0.33
+r100_eur22	single	.	same	0	f911a0c1232a09dc6f0eb69cd7a18960f49d87f613c266992e132a906639e725	9d39c5df9caad07b034759d08872e3e644e53dd7903ecda617f723aae8a24eb8	--r-unphased ref-based square bin4 --bfile {D}/eur22 --maf 1e-3
+r101_simA	single	.	same	0	70a953a0fb553db34db91ccb415271537250ec03a35633d6902995c2e494cf1e	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--bfile {D}/simA --maf 0.01 --r-unphased ref-based bin4
+r102_simA	single	.	same	0	92614b6285bce77f63ac871196808f64bfc6b17505a5e25ccd6e153581df0c72	1da9a54a679203d6a62401e56c468f21711ee9c0a91dd45e8ce832f6eee2da84	--r-unphased ref-based bin --bfile {D}/simA --maf 0.2
+r103_eur22	single	.	same	0	eb193f565322558ed8d6a886cba1dbbbde5618b3726c8ff1e9b166e92af415a8	e551b7496cf532b82252dd420068de5799baf9e0b8de3e08fb6de4c1367837db	--bfile {D}/eur22 --maf 0.05 --chr 22 --from-bp 24062520 --r-unphased bin4 square ref-based
+r104_eur22	single	.	same	0	a514a325fa5b5f56b6a9af6b6977c91daf2ab1f6489fa52b0a3d992c95b3efa4	29b14c4e47ca96dfcda35c1932c160982523c5ce984d7a1a0a9da7c9c7eebe3b	--bfile {D}/eur22 --extract {D}/eur22.ext1 {D}/eur22.ext2 --r-unphased bin ref-based square0
+r105_multi	single	.	same	0	cbae10cff2329a81ccbf844c70c45f3a22b2406a424108b378eeb5b76ee32676	e1127c1ab313100ef0f137341f1e5ec5517d5037f74399ee5cf29fffc95950ad	--bfile {D}/multi --chr 5,1 --r-unphased ref-based square0 bin
+r106_multi	single	.	same	0	12310baf27d006342f61b3c48186483a3c1346748d73b983a7ff27048fdec75a	b62125fe187a7cd0fc6db87e62de323434c3dc407da00bc0b24e607e0217590a	--bfile {D}/multi --maf --r-unphased triangle bin4 ref-based
+r107_ghostparents	single	.	same	0	cbbe00da7bee25d61c575d9ad9fc0b8a8740b9fd89e04eef1f8eb2d0d32093bf	93247add192654a3c8a8400858fd176b945af4454c97579f5d29613f92965748	--bfile {D}/ghostparents --maf 0 --chr 2 --to-bp 43109 --r-unphased square0 bin4 ref-based
+r108_simA	single	.	same	0	70a953a0fb553db34db91ccb415271537250ec03a35633d6902995c2e494cf1e	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--bfile {D}/simA --maf 0.0101 --chr 1 --to-bp 149954 --r-unphased ref-based bin4
+r109_eur1	single	.	same	0	2e9759554edceabedc28af2e486c3566ba4f6f17b6c31b735a3ad6507d177fe9	1512ab5824cb834a7061981e57cc1f3de01f108940e784de88818bb5a9e5289d	--r-unphased square0 ref-based bin4 --bfile {D}/eur1 --maf 0.05
+r110_shuffled	single	.	same	0	89f1c96c4fcbbbf2dafb4087490b4c8943edefe6aa3786da60d428e08cccaa79	a05d3773b2a56e9ab5bb0f5ffb1dbef85da1feb3c8ab9f704e1ad9ae988bc62b	--bfile {D}/shuffled --maf 1e-3 --chr 5 --from-bp 32395 --to-bp 40997 --r-unphased ref-based square0 bin4
+r111_ghostparents	single	.	same	0	7a7ff5f7fb8371a6f061ea8cb0d4b729610eadb46ac4124fe5042f6440acbf2c	b62125fe187a7cd0fc6db87e62de323434c3dc407da00bc0b24e607e0217590a	--r-unphased ref-based triangle bin --bfile {D}/ghostparents --maf
+r112_eur6	single	.	same	0	0ca3639ab7a478067ae1fc59f26ae26fb69e4f3c144989d4ac8aa2acf581a254	d6803e78f9fbc440172791bebdce08fc6b6a29ec85b7ed18f21c3025269aa852	--r-unphased bin ref-based triangle --bfile {D}/eur6
+r113_simA	single	.	same	0	36b2b0fc486ceb52a674b2b7535cf479f025b747c8572b5af749aa51965485e0	fa87a302bab6123d098ac29e02abdff41020c91ff06b9014756e9d55a91d124c	--bfile {D}/simA --maf 0 --chr 1 --from-bp 89798 --to-bp 111001 --r-unphased ref-based bin4 square
+r114_ghostparents	single	.	same	0	0e98bec58f7c694be084587d03ab52d6936a4d88e9e409980bc81f71e8d2250c	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--bfile {D}/ghostparents --r-unphased ref-based bin
+r115_dummy	single	.	same	0	4c8adeb2ffe97c0a59622a30eb97f3374e19b3a8bf2e60192c4b556665ab10de	a6bdf8f1e2f8514aedd4696295484762bced42e2cff0f085371d35b8aba9a73d	--bfile {D}/dummy --maf 1e-3 --chr 1 --to-bp 812 --extract {D}/dummy.ext2 --force-intersect --r-unphased ref-based triangle bin
+r116_multi	single	.	same	0	1aa3a8d96a9a90659154c6275653cac263b4dc865b0edb6f6e70729907cadb3c	b62125fe187a7cd0fc6db87e62de323434c3dc407da00bc0b24e607e0217590a	--r-unphased triangle bin ref-based --bfile {D}/multi --maf
+r117_dupnames	single	.	same	0	983fbbe4dfd7b589ff1bffb976e5f12bf980f3c6600b1741ba20c301d934a9e2	7d961154842db08884c69761843d3c8d12bc83fa93352cb97adc176b60fac925	--bfile {D}/dupnames --chr 1 --from-bp 50596 --to-bp 85085 --extract {D}/dupnames.ext2 --force-intersect --r-unphased square ref-based bin4
+r118_chrnames	single	.	same	0	b5f28fb59b9e4e37ab0a9cf55ed2b5e8d37ecc380e32cc75023fbbc00df14792	2d7cb53d09e77805eefb9918183f7e29766435cdbde98167cb85bc98a528fba9	--bfile {D}/chrnames --maf 0.05 --chr chr5,chr1 --r-unphased bin4 ref-based square
+r119_eur22	single	.	same	0	cd4eeff983f93ed56f9dacfbf82133e98a8f26fd690d5c014a21155b4db92a47	9d39c5df9caad07b034759d08872e3e644e53dd7903ecda617f723aae8a24eb8	--bfile {D}/eur22 --maf 0.0101 --r-unphased square0 ref-based bin4
+r120_eur22	single	.	same	0	5f19633cb6370ce53e631adf317aad65733063cfcdd7111309350a7ac80ef972	c14a91f02d457978ab5ee5436503d81bde6671a7fe05102e5a2e98d55a0f68e1	--bfile {D}/eur22 --chr 22 --from-bp 24028008 --to-bp 24081708 --r-unphased triangle ref-based bin
+r121_chrnames	single	.	same	0	caa7281c10cc61aec6222e10185ff95e2f92a4506e78712feecab0a78ccb7604	7c65709ea5b9efc1d762d318bb964c0da0768e6f7bacfd134d1347c108c6b0b8	--r-unphased triangle bin ref-based --bfile {D}/chrnames --maf 0
+r122_simB	single	.	same	0	0f644934be61701b27961b5601b45a2894fa362c5a917cc95bf0973787e08f93	45134b938aa834b485956f7c5ccb78f8cf82f1ff69c557529644f1062676488f	--bfile {D}/simB --maf 0.33 --chr 1 --from-bp 10816 --extract {D}/simB.ext2 --force-intersect --r-unphased bin4 ref-based
+r123_ghostparents	single	.	same	0	4c12a670bbb780cc3ff32e2df0b595be4f4e70b31f7402bbb7bf4de1851ba066	e8fe91db521866af2c144177e1036e2ad57ede25bd1a3c2b70e61327b65299de	--bfile {D}/ghostparents --maf 0.33 --chr 1 --from-bp 48982 --to-bp 51842 --r-unphased triangle ref-based bin4
+r124_eur6	single	.	same	0	4dc7a70fce596de40a022ee14a5beb7fb780741071b7b8313bcdf5fca70507e2	ad6aa2ee4613900a22447bb52127a8630e99d3f64b874be637c2c7222d59cf90	--r-unphased ref-based bin4 --bfile {D}/eur6 --chr 6 --from-bp 33062016 --to-bp 33084018
+r125_multi	single	.	same	0	b3f322c2a63efac1bf7f70c7681879003fac637642079ec0ebd6c8bc295efe3e	59544b7adcb8ddae34e761b2440a58aecca8d091d840b64a0f0fd80c95aedee6	--r-unphased bin ref-based --bfile {D}/multi --maf --chr 1,5
+r126_simA	single	.	same	0	acf86e902a370db1e55faf4a60d7f43bcb3faac7c85a2e1add9938fcc62d0fb3	bfe9369347e07c27591fb592576c8ab5e35c0044f2aac6094a19868c16fc70e3	--r-unphased ref-based square0 bin --bfile {D}/simA --maf 1e-3 --chr 1 --from-bp 76801 --to-bp 89501
+r127_eur6	single	.	same	0	1e0c8280421199b4e7f3d5d2b9d535f0cee1ff54571e14abfb426c74746558f8	d6803e78f9fbc440172791bebdce08fc6b6a29ec85b7ed18f21c3025269aa852	--bfile {D}/eur6 --maf 0.01 --r-unphased ref-based square bin4
+r128_shuffled	single	.	same	0	ae2dfd2cc9868df80cd932581929c536faa595fc326737be490816b88af951b2	17e29276712de4d9a206040ae886f9e5ed1edeaf664243776fa0fa1caa93e1a1	--bfile {D}/shuffled --maf 0.2 --chr 2,1 --extract {D}/shuffled.ext1 {D}/shuffled.ext2 --r-unphased square bin ref-based
+r129_eur6	single	.	same	0	cdb5cae2c0c34ee1bd1255e139c7075c8d3e09465b63656037729953e83058de	51bec123cd5361d7382a84e11d624d4a963e8befc392901dc0c1c0c1e0c72b84	--bfile {D}/eur6 --maf 0.33 --extract {D}/eur6.ext1 {D}/eur6.ext2 --r-unphased triangle bin4 ref-based
+r130_multi	single	.	same	0	8b313c74d37cf64911bd313c5a429e16b60c3787332b6b010cdd584d6345bb03	38df848787d64d40c99aec34b49fa239354968cd8b3bd61918f519e2d29c5602	--r-unphased ref-based bin4 --bfile {D}/multi --maf .1 --chr 1 5
+r131_multi	single	.	same	0	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712	6ed45926783b1420ba5d66d61cf711cde90fe5d25edd8dbf9f3474cc9abf4a1a	--r-unphased bin ref-based --bfile {D}/multi --maf --chr 1 --from-bp 83469 --to-bp 85082 --extract {D}/multi.ext1 --force-intersect
+r132_chrnames	single	.	same	0	721734ba2c976426078449ae7d335f30ad730ab310e8d2b33a94e46250135e7b	c77dd25f96967a935d252956e79954539e69a6570de3409d39b2ddc59f8cc070	--bfile {D}/chrnames --maf 1e-3 --r-unphased triangle bin ref-based
+r133_ghostparents	single	.	same	0	a5c03a5b3ab16774d6e217644726d2661948f6d6f47ca5539dee0b4bd1b55dfc	3de9db6537ca1cad52f86cb99e860a15a9e5359d64a92f076563298a18fc04cc	--bfile {D}/ghostparents --maf 0.0101 --chr 5 --from-bp 17945 --to-bp 19210 --r-unphased square0 ref-based bin
+r134_ghostparents	single	.	same	0	6d6d22afb74b665db809cf1ad355aab11c9a3475f868970b3131b66b12786187	2d34e6e0febddaed3c49f397a9a37e1ccce7e8555053d83146390214f4ce1996	--bfile {D}/ghostparents --maf 0 --chr 2 --from-bp 19410 --to-bp 39922 --r-unphased ref-based square bin4
+r135_dupnames	single	.	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	3e88ada784a63bbdc0dea546a54423f9ec0f4be3a49cdd40afb24d8b74ba33fa	--r-unphased ref-based bin4 --bfile {D}/dupnames --maf 0.0101 --chr 5 --from-bp 23269 --to-bp 27276 --extract {D}/dupnames.ext1 {D}/dupnames.ext2 --force-intersect
+r136_ghostparents	single	.	same	0	e330a875a2250a5eee3e0076067422bdc8255061f72be505aea8545aa8d45542	4c52f652266fe63205186a5ee85f7aafcb6d584a82b62310ff0c1a5ef2697b4e	--r-unphased bin4 ref-based square0 --bfile {D}/ghostparents --maf 0.0101 --chr 2 --from-bp 74084 --to-bp 75175
+r137_shuffled	single	.	same	13	-	-	--bfile {D}/shuffled --maf 0.5 --chr 2 --from-bp 53907 --extract {D}/shuffled.ext1 {D}/shuffled.ext2 --force-intersect --r-unphased bin4 ref-based
+r138_eur1	single	.	same	0	daf8ede787e08aae1445e4f2d1d5b96d6a20291207ab17333a34e354482e5b1b	804ae12748c49cba5c57954d5858bf1bf33b88a487914fb29c40bfce90e861ba	--r-unphased ref-based square0 bin4 --bfile {D}/eur1 --extract {D}/eur1.ext1
+r139_multi	single	.	same	0	1ff45b5a9321125074a467a126351a0c329beb4f906a7ae1b391857aac0da66e	42e7efea4ef55d769492a90c2edc4e86347ffb570fe89abb920d9a07bd651997	--r-unphased square0 bin4 ref-based --bfile {D}/multi --maf 0 --chr 2,1
+r140_simB	single	.	same	0	3ee60bb41997c6f3f5266e32a034ebb773c37d2510a1f29a87d7f2aa621b4c0b	0ca251826b1b649d5c82afe0082ef52864e405ddf560b3e85e572cc4d33ef680	--bfile {D}/simB --maf 0.01 --r-unphased bin ref-based square0
+r141_simB	single	.	same	0	27ad91a65b16859a737be954f9a8898a0ffe1a5080d1c6e8ade942fc652db5e5	0ca251826b1b649d5c82afe0082ef52864e405ddf560b3e85e572cc4d33ef680	--r-unphased ref-based triangle bin --bfile {D}/simB --maf 0.0101
+r142_ghostparents	single	.	same	0	1ca6c1ab9267fa11004f2cee8bfc299ec44cfbb03a815c9a64008baf10c4d1ca	4b76fce44c3c05671942cc08be5c7d477fedfc1650c3e064c1102ccf2a7a8ce4	--bfile {D}/ghostparents --maf 0.0101 --chr 5 --r-unphased square0 ref-based bin
+r143_chrnames	single	.	same	0	6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712	aa37f8af5f46e4f7d4b1a246d0284d20770aaec43c014021cc017c3f80d33fe2	--bfile {D}/chrnames --maf 0.5 --chr chr2,chr5 --r-unphased triangle bin ref-based
+r144_multi	single	.	same	0	94b682dc8b5cdd8abbf902812cf06d921305be989fa9ac50cef8f3c881f553bd	b62125fe187a7cd0fc6db87e62de323434c3dc407da00bc0b24e607e0217590a	--r-unphased bin4 ref-based square --bfile {D}/multi --maf 0.0101
+r145_eur6	single	.	same	0	2a02eb2b8c6883610c87db2e8b396bc4b641d3768cec3795e1466dbe7511494b	1c70f24b02e1dc0c092e66f360a4cbfac6c84ed703c345dd348cbc33f6648690	--bfile {D}/eur6 --maf 0.05 --r-unphased bin ref-based
+r146_chrnames	single	.	same	0	4b117cb71d46b4e4e163d91eb33dbe0403e5c0e78a445d1526b0acc1c83da411	4ad87a00c63124f323b8d87f5ffab6a7c33e5fd69095c0cbf3e0a17ab5a78dca	--bfile {D}/chrnames --maf 0.2 --r-unphased bin ref-based triangle
+r147_dupnames	single	.	same	0	c9cdef488452f7851ab3093cfdd8145c6a67aa931d6372e6d9689f64f58d0f1f	d134080c414f1d1432c6310006ce13723520330c5ab444e30a7f2064884310b5	--r-unphased ref-based bin4 --bfile {D}/dupnames --maf 0.05 --chr 1,2
+r148_simB	single	.	same	0	3d12f7ac4bfb42f86c819386b0427a9a3fcf50fe6918caeeff3a7bcfee7117dd	0ca251826b1b649d5c82afe0082ef52864e405ddf560b3e85e572cc4d33ef680	--bfile {D}/simB --maf 0.01 --r-unphased ref-based square bin4
+r149_eur6	single	.	same	0	f4aefe9f4061f12579cca5fbf53875a16606cd063ff854f05854d90c6b2ef72a	d7e80639345135a6f2c8b7aa1d2be4f522d08a5b08b88cd9861e97865a076437	--bfile {D}/eur6 --maf .1 --chr 6 --from-bp 33033703 --to-bp 33050118 --extract {D}/eur6.ext1 --force-intersect --r-unphased bin ref-based square
+special_square	single	.	same	0	7a5c793891d35ac7ff55aaba02b6b4b7602be180fac5ad5dadebad0d0e655833	3a1158596112b7760d2758b7cff59e6291f7eb930e25c6a05ac8eea1481583e7	--bfile {D}/multi --chr 1 --to-bp 15127 --r-unphased square bin4 ref-based
+special_bin	single	.	same	0	c1483a7c30f3817176728b3c46cb3e9a027f1cf82990bdc2e97f2b00c9f9f640	9bc76f4e957573c88bee0157bc083c2de1095f1832ddba3868a78f596556134f	--bfile {D}/multi --extract {D}/multi.special --r-unphased bin ref-based
+special_triangle_maf	single	.	same	0	aa558dd8e71188c3cea7af0dcf966590ae4647dcc9c88b0a95b1555758dd1458	9869ebaf991d886955137ff24bd9930e27851fdf021f49612704491a4ca2e3ce	--bfile {D}/multi --extract {D}/multi.special --maf 0.01 --r-unphased triangle bin ref-based
+special_maf0	single	.	same	0	271aa4441d2c404f3089e63c808effc32b6bd32efe886571ce81b4a28d24015f	9bc76f4e957573c88bee0157bc083c2de1095f1832ddba3868a78f596556134f	--bfile {D}/multi --extract {D}/multi.special --maf 0 --r-unphased square bin4 ref-based
+mafgrid_0.01	single	.	same	0	4a4eb3a04626575826dfe00560235750d071f6b0c7101bc2113e2fcf92a5a26d	7f1ec32a91f3d7e3850239c9773be85be27c80299eaf77499e1891afd44738bc	--bfile {D}/mafgrid --maf 0.01 --r-unphased bin square0 ref-based
+mafgrid_0.02	single	.	same	0	dd5fc030f7c0c7e4ab4ed83c89d866b0c042879bcc25d2f1f31336e3962e38f3	740b8ab58cd2e59dbc85f8f1adbb7d4e7bca5c602a94fa097272cbbca4b0cdbb	--bfile {D}/mafgrid --maf 0.02 --r-unphased bin square0 ref-based
+mafgrid_0.03	single	.	same	0	e0656c259a52c5ee6dbcca1e06b27535a58f3f84d6bf0a92cfad352803ec3f28	56f313ae4f553749dc578a73e68f1ed2cedccead60402672877bf387359c8964	--bfile {D}/mafgrid --maf 0.03 --r-unphased bin square0 ref-based
+mafgrid_0.05	single	.	same	0	2579a767705eed111d2c3c83428a29b1ed4fee485c6a8c766905e400cc70747e	228ebde400e80b020837d7be44d6b93f6358485d2652e9fa8457924260892d2f	--bfile {D}/mafgrid --maf 0.05 --r-unphased bin square0 ref-based
+mafgrid_0.0505	single	.	same	0	080472c57d488db97d64a2ad22d1f74ddcbbd30dbecd4b50b7c90ff297b50ec3	1630c3c056a2ccc44aa392af22d0a4bb2b799b48881869458bfe79ad0369939a	--bfile {D}/mafgrid --maf 0.0505 --r-unphased bin square0 ref-based
+mafgrid_0.1	single	.	same	0	26d99c683bcb17b0afe5d9701a2e045e9d1ce296aa5f48763e122f03898742ae	949961ec32434445b9eee4b1aeeea20e785910d630acd34d22fcd6c97db8414d	--bfile {D}/mafgrid --maf 0.1 --r-unphased bin square0 ref-based
+mafgrid_0.25	single	.	same	0	65ce96a567466dcd7071d972a19e06c30726c1199f9f69d54e24d2d9c21b69bd	e1a2f79ede24a8a7de38a36a01794de8622fa372702e651283613dfbbd559833	--bfile {D}/mafgrid --maf 0.25 --r-unphased bin square0 ref-based
+mafgrid_0.5	single	.	same	0	df1fd11e5c1972c8b9df525049f0d737f5c62cda4f663334b2468f0d3ce66a57	6ede143a2739d8a2036a4e6c176e0de095f5d66b793d6e0af67575621488e3ad	--bfile {D}/mafgrid --maf 0.5 --r-unphased bin square0 ref-based
+mafgrid_0.495	single	.	same	0	df1fd11e5c1972c8b9df525049f0d737f5c62cda4f663334b2468f0d3ce66a57	6ede143a2739d8a2036a4e6c176e0de095f5d66b793d6e0af67575621488e3ad	--bfile {D}/mafgrid --maf 0.495 --r-unphased bin square0 ref-based
+mafgrid_0.49	single	.	same	0	2e8ad7057614b01a27f2bec99bf075a931ba03642e3cecce8ba99c691551623e	a1fb98ba28297aa9b1857af1ddbd3a2095af65f12983fe6f2e0880d06a68c491	--bfile {D}/mafgrid --maf 0.49 --r-unphased bin square0 ref-based
+mafgrid_bare	single	.	same	0	cb1c8d8138f526b8b9a136a8bfbe21497fccfbf9da1282efbc3e8bec11c694a2	7f1ec32a91f3d7e3850239c9773be85be27c80299eaf77499e1891afd44738bc	--bfile {D}/mafgrid --maf --r-unphased square bin4 ref-based
+mafgrid_none	single	.	same	0	1b517f6c256f7620007d85bbb7c95c96634778b202c55fdb2727b8fbb16d7969	f413223797c800f5dce5b48a36b277719d20172a92a34a7f96dc3aacf8c851d2	--bfile {D}/mafgrid --r-unphased square bin4 ref-based
+maf_above_half	single	.	same	13	-	-	--bfile {D}/multi --maf 0.6 --r-unphased square bin4 ref-based
+maf_one	single	.	same	13	-	-	--bfile {D}/multi --maf 1 --r-unphased square bin4 ref-based
+maf_neg	single	.	same	8	-	-	--bfile {D}/multi --maf -0.1 --r-unphased square bin4 ref-based
+maf_text	single	.	same	8	-	-	--bfile {D}/multi --maf abc --r-unphased square bin4 ref-based
+maf_mode	single	.	refuse	0	3b05ab4ce7f7cff842f1e910aa3412c66269a7db91cfb85dba33c4be29b7701c	3876f0ea599f23a458706ca2834991f05ddf21f107096e40fd6496699573557e	--bfile {D}/multi --maf 0.05 minor --r-unphased square bin4 ref-based
+maf_twice	single	.	same	8	-	-	--bfile {D}/multi --maf 0.05 --maf 0.1 --r-unphased square bin4 ref-based
+maf_exp	single	.	same	0	e780619086f9ac157762d03bbc49c0d764c2caecf7982678b6270dae897f9ae6	f9228c824c317daa808fe871797d63ec2ca1cc9fe39b7fbaa2f24c6c6262089b	--bfile {D}/multi --chr 2 --maf 5e-2 --r-unphased square bin4 ref-based
+noout	single	.	same	0	f6248aec789dd7e6c78405a72374d433abbc9dc6ba153753a8484fe56ffcbff1	1c70f24b02e1dc0c092e66f360a4cbfac6c84ed703c345dd348cbc33f6648690	--bfile {D}/eur6 --maf 0.05 --r-unphased square bin4 ref-based NOOUT
+ext_bom	single	.	same	0	ff37ab8de71bb29cb4a5a1d2da010fd49af83c99d0f73af79318133645461c49	4b18f8bce40657777430bf9462c56915f00310d925d8cbaa0727df31bd4482cc	--bfile {D}/multi --extract {D}/multi.bom --r-unphased square bin4 ref-based
+ext_crlf	single	.	same	0	df3df142430b74970da326c9b85c512a01c7d5a430a34bb4f61fbd1213b53d95	a25436583638e47107863d5f25f540ef3f67fef82c023606968c589baead1cb9	--bfile {D}/multi --extract {D}/multi.crlf --r-unphased square bin4 ref-based
+ext_oneline	single	.	same	0	2d8d7a77f5805accad71f31a5dd85a7dec9d9ea208f68204bca7bfcc677f20b7	29309b6a1ac127742a1010ee6a519602f99977198702e4afc684e3211baa0362	--bfile {D}/multi --extract {D}/multi.oneline --r-unphased square bin4 ref-based
+ext_tabs	single	.	same	0	e3b6d14dd86e3b7ebed471cb05b0de02ebcd8e3fbc2245bdb6c8009e95cd99c5	ae3e7b6d3641c11ab4aaf4275536d41e41fd8e8b1637f390e7032141502327fa	--bfile {D}/multi --extract {D}/multi.tabs --r-unphased square bin4 ref-based
+ext_twice	single	.	same	0	79052f56641066213fe175bba1cc9d30e51feec19cb7365a9877be8a233a7b99	3d3f4af694a6a90885b4d4d82e48f86ec093f3ce3e94049f0e15b8a700882c2a	--bfile {D}/multi --extract {D}/multi.twice --r-unphased square bin4 ref-based
+ext_noend	single	.	same	0	2a97c881574ef7df06da32a819f0011678a122482fa6a0e5308d64242ea733f0	7e932e987b605dd014f6c4954308b9c9ae8f762d4ca86d32c07fce135ac53406	--bfile {D}/multi --extract {D}/multi.noend --r-unphased square bin4 ref-based
+ext_blank	single	.	same	0	1906190c30df2bed71d8d673bb433479a0636bff7fb10cff82982c61d510c72c	77dbb3de62963f1131d49b76af20e5dfb5f1de157c3ef1a6f0edd939494115f7	--bfile {D}/multi --extract {D}/multi.blank --r-unphased square bin4 ref-based
+ext_lead	single	.	same	0	61feda8a6bb902eda0f919587887dbc98e4437afb67ccf9db1eff94e0b862082	e8142b2209b9a8717c8e9cd9c25833a467059a85d99dd6232c1cb1222dc20b51	--bfile {D}/multi --extract {D}/multi.lead --r-unphased square bin4 ref-based
+ext_none	single	.	same	13	-	-	--bfile {D}/multi --extract {D}/multi.none --r-unphased square bin4 ref-based
+ext_empty	single	.	same	13	-	-	--bfile {D}/multi --extract {D}/multi.empty --r-unphased square bin4 ref-based
+ext_missingfile	single	.	same	3	-	-	--bfile {D}/multi --extract {D}/multi.nosuchfile --r-unphased square bin4 ref-based
+ext_dir	single	.	same	4	-	-	--bfile {D}/multi --extract {D}/adir --r-unphased square bin4 ref-based
+ext_same_twice	single	.	same	0	bc252bed071c6772ccf5e9398ae1bcda63fd4254f8dce8a5868014b330ed9d27	1b1aa09d2f5c10a0c80a3f9ac79be14456fd8be2c6741d2d1b36ef2955023a3f	--bfile {D}/multi --extract {D}/multi.ext1 {D}/multi.ext1 --r-unphased square bin4 ref-based
+ext_flag_twice	single	.	same	8	-	-	--bfile {D}/multi --extract {D}/multi.ext1 --extract {D}/multi.ext2 --r-unphased square bin4 ref-based
+ext_window_noforce	single	.	same	8	-	-	--bfile {D}/multi --extract {D}/multi.ext1 --chr 1 --from-bp 1 --to-bp 90000 --r-unphased square bin4 ref-based
+ext_chr_noforce	single	.	same	0	cb943630f8ff7b07e9e10e01f8916651b6cb27e4325eeab7de6365a1c1a08d1c	233909a5fb30fa69728c3bd5bac55600a466259420f26e120be73623bb8bf8d0	--bfile {D}/multi --extract {D}/multi.ext1 --chr 1 --r-unphased square bin4 ref-based
+ext_window_force	single	.	same	0	cb943630f8ff7b07e9e10e01f8916651b6cb27e4325eeab7de6365a1c1a08d1c	233909a5fb30fa69728c3bd5bac55600a466259420f26e120be73623bb8bf8d0	--bfile {D}/multi --extract {D}/multi.ext1 --chr 1 --from-bp 1 --to-bp 90000 --force-intersect --r-unphased square bin4 ref-based
+force_alone	single	.	same	0	a6aa4178242f21f63cb23401f3c5205ec7d5a00a116b4a48b1d0a9cc5da2a387	79759d160db011d9d6de958c620e457fc8ff9b71416ff260ec694c7b3b8026df	--bfile {D}/multi --force-intersect --chr 2 --r-unphased square bin4 ref-based
+ext_dup_panel	single	.	same	0	bc9287a893b6cb19d09ec5e1aba3a4fe96591c76bb19c244ed66bf1b3e06363a	661d50c272023d23b8d170a0ffee908ee8ffab2671ab4c8125a451cf10ddb692	--bfile {D}/dupnames --extract {D}/dupnames.dup --r-unphased square bin4 ref-based
+dup_panel_nofilter	single	.	same	0	f31c3df245a8c812215048f57a1bb5b57961af295b7b35186d8fa93fd4185ebc	0adb373ce2adca2fbc00d4209a2970a57705ae11433f9c18e1804d4e33003ca8	--bfile {D}/dupnames --chr 1 --to-bp 13000 --r-unphased square bin4 ref-based
+dup_panel_all	single	.	same	0	99f3e3942f4cc4062829ce67e8c130c9012afe32eeb0e744898a6ed122c5df17	97271f680c82cfe4de7608ab53217ec94b8a5de68dab57ef2039d0a91663d197	--bfile {D}/dupnames --r-unphased square bin4 ref-based
+sex_chr1	single	.	same	0	138fa100f014fdb45d6ce3e0f2fcef9834f7a1b50dd6cd524612e160f1da8190	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	--bfile {D}/withsex --chr 1 --r-unphased square bin4 ref-based
+sex_chr12	single	.	same	0	749b400c7a03469ada6e36354c238e0be61b99464d4fb607cd318ba77c195b60	b16e8ea69b4831863d9e7b38bd17e61175a8721c830bb2fb5dcd341a643cc323	--bfile {D}/withsex --chr 1-2 --maf 0.1 --r-unphased square bin4 ref-based
+sex_extract	single	.	same	0	bc252bed071c6772ccf5e9398ae1bcda63fd4254f8dce8a5868014b330ed9d27	1b1aa09d2f5c10a0c80a3f9ac79be14456fd8be2c6741d2d1b36ef2955023a3f	--bfile {D}/withsex --extract {D}/multi.ext1 --r-unphased square bin4 ref-based
+sex_extract_x	single	.	refuse	0	8bc8d04bafba6c0f6e65f4d3ae1fea95218497bba4c7270ced6afb952347b6b2	41036555095d4d6b0c1f36613cdc03c7a62cc8891159ad5743b534acaf6295fb	--bfile {D}/withsex --extract {D}/multi.sex --r-unphased square bin4 ref-based
+sex_extract_0	single	.	refuse	0	f7c4adfca0be5cb674acb75a3665d6b04ea0223b1bb644655046c1e8c19a2496	52f4437e6fce30b5996a5e9986a35a2f28d2cdabeeb50fd1774fbec37e94db64	--bfile {D}/withsex --extract {D}/multi.chr0 --r-unphased square bin4 ref-based
+sex_all	single	.	refuse	0	50c2313de35cdf46ed9dcd4bbab742548fb517e0dcd1befb4c0d5728cb457a38	c21cd1f6cb1809b6a12ecb64263497cc4c061c28b36c8c3d81428b9fe28ca666	--bfile {D}/withsex --r-unphased square bin4 ref-based
+sex_chrX	single	.	refuse	0	271058507bb4b5b83057cc4be51d0d61bfbaa185b521945b9e06395405259053	484d51272512f382c7f166a0a22cad7be481bd44e15fb0d2b9f887e268e124a6	--bfile {D}/withsex --chr X --r-unphased square bin4 ref-based
+sex_chr23	single	.	refuse	0	271058507bb4b5b83057cc4be51d0d61bfbaa185b521945b9e06395405259053	484d51272512f382c7f166a0a22cad7be481bd44e15fb0d2b9f887e268e124a6	--bfile {D}/withsex --chr 23 --r-unphased square bin4 ref-based
+sex_chr0	single	.	refuse	0	a4d6a89eabc709696beeb02ce599322086487c5f9dcd1ea9e881ef128270386f	239a8b20c8b55caa09404f028d4fdd2ab7553a48f033966de8f802e88bbef638	--bfile {D}/withsex --chr 0 --r-unphased square bin4 ref-based
+sex_chr_list	single	.	same	0	562a071a89abf0a97049e2443482ca86427438eef444647f8e047e710a982f0f	339799ebb0bb38f4f0ef893129d7517be77b12829f361bed905237953bd70ec5	--bfile {D}/withsex --chr 5, 2 --r-unphased square bin4 ref-based
+chr_absent	single	.	same	7	-	-	--bfile {D}/multi --chr 3 --r-unphased square bin4 ref-based
+chr_absent_list	single	.	same	7	-	-	--bfile {D}/multi --chr 3,4 --r-unphased square bin4 ref-based
+chr_mixed_absent	single	.	same	0	a6aa4178242f21f63cb23401f3c5205ec7d5a00a116b4a48b1d0a9cc5da2a387	79759d160db011d9d6de958c620e457fc8ff9b71416ff260ec694c7b3b8026df	--bfile {D}/multi --chr 2,3 --r-unphased square bin4 ref-based
+chr_prefixed_arg	single	.	same	0	a6aa4178242f21f63cb23401f3c5205ec7d5a00a116b4a48b1d0a9cc5da2a387	79759d160db011d9d6de958c620e457fc8ff9b71416ff260ec694c7b3b8026df	--bfile {D}/multi --chr chr2 --r-unphased square bin4 ref-based
+chr_names_panel	single	.	same	0	e780619086f9ac157762d03bbc49c0d764c2caecf7982678b6270dae897f9ae6	f9228c824c317daa808fe871797d63ec2ca1cc9fe39b7fbaa2f24c6c6262089b	--bfile {D}/chrnames --chr 2 --maf 0.05 --r-unphased square bin4 ref-based
+chr_names_window	single	.	same	0	a0b2bcee43af2fd9d4616a6a2a850f49f6baa25ecde374abfb784700467a29e3	b398e8d0c64ec8bc6924b1c4b64de49528246c95b1acf4757c2b11447db94c8c	--bfile {D}/chrnames --chr 1 --from-bp 12000 --to-bp 30000 --r-unphased square bin4 ref-based
+chr_range_rev	single	.	same	8	-	-	--bfile {D}/multi --chr 5-1 --r-unphased square bin4 ref-based
+chr_twice	single	.	same	8	-	-	--bfile {D}/multi --chr 1 --chr 2 --r-unphased square bin4 ref-based
+chr_bad	single	.	same	7	-	-	--bfile {D}/multi --chr foo --r-unphased square bin4 ref-based
+chr_30	single	.	same	7	-	-	--bfile {D}/multi --chr 30 --r-unphased square bin4 ref-based
+win_no_chr	single	.	same	8	-	-	--bfile {D}/multi --from-bp 14735 --to-bp 17698 --r-unphased square bin4 ref-based
+win_two_chr	single	.	same	8	-	-	--bfile {D}/multi --chr 1,2 --from-bp 14735 --to-bp 17698 --r-unphased square bin4 ref-based
+win_reversed	single	.	same	8	-	-	--bfile {D}/multi --chr 2 --from-bp 17698 --to-bp 14735 --r-unphased square bin4 ref-based
+win_equal	single	.	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	bd4251964e792684156ab548851554e15bc20fc668162302289314af0d4e430f	--bfile {D}/multi --chr 2 --from-bp 17698 --to-bp 17698 --r-unphased square bin4 ref-based
+win_one_variant	single	.	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	bd4251964e792684156ab548851554e15bc20fc668162302289314af0d4e430f	--bfile {D}/multi --chr 2 --from-bp 17698 --to-bp 17720 --r-unphased square bin4 ref-based
+win_empty	single	.	same	13	-	-	--bfile {D}/multi --chr 2 --from-bp 1 --to-bp 14734 --r-unphased square bin4 ref-based
+win_beyond	single	.	same	13	-	-	--bfile {D}/multi --chr 2 --from-bp 75176 --to-bp 175174 --r-unphased square bin4 ref-based
+win_zero	single	.	same	0	d44092a9f6e016590a9a94783823bd2fb42bd433321a5851167b3a772da0c82a	5957fbac12d410870019ecb3225088a5f867a8e1802b36dea916d0cedd9a0318	--bfile {D}/dummy --chr 1 --from-bp 0 --to-bp 40 --r-unphased square bin4 ref-based
+win_decimal	single	.	refuse	0	8545dd5b16eeb40764688f46abf0f579168f4af5a84bbe7e11cdc847a1171f16	b91f5fcfd1254d2cfb6675a128801162a0dbc48649f3a288be2f0fbe16ba5cd3	--bfile {D}/multi --chr 2 --from-bp 15000.5 --to-bp 30000 --r-unphased square bin4 ref-based
+win_negative	single	.	refuse	0	c631652f1d89253eef529fbffbfb018dc4055f0ee8277fbdc941576ee279f36e	222326e00374fb0970a4a00e2aa7512b3cbaae0e4231f7a2e68ce9dd9db31f46	--bfile {D}/multi --chr 2 --from-bp -1 --to-bp 30000 --r-unphased square bin4 ref-based
+win_huge	single	.	same	0	a6aa4178242f21f63cb23401f3c5205ec7d5a00a116b4a48b1d0a9cc5da2a387	79759d160db011d9d6de958c620e457fc8ff9b71416ff260ec694c7b3b8026df	--bfile {D}/multi --chr 2 --from-bp 1 --to-bp 4294967296 --r-unphased square bin4 ref-based
+win_tie	single	.	same	0	11ef2584005d816071d11338922cb4529ed7916c46067ae4a04f83f98ebc58c0	4cb5db066c0e344801a79f3c6e04e18a7860c4ca1a5aefe3c3ff6150c30f8d46	--bfile {D}/multi --chr 1 --from-bp 13150 --to-bp 13150 --r-unphased square bin4 ref-based
+win_tie2	single	.	same	0	cdfadacc7ef068a41cf40a22638ee198b7d100811e331ad2c2dd44fe0fa73347	3efc431dc31fb47eb9bb9f92c5b7f9d1fa38de1ec348c33f7e8464097a530853	--bfile {D}/multi --chr 1 --from-bp 37080 --to-bp 37130 --r-unphased square bin4 ref-based
+win_frombp_twice	single	.	same	8	-	-	--bfile {D}/multi --chr 2 --from-bp 1 --from-bp 2 --r-unphased square bin4 ref-based
+unsorted_all	single	.	same	7	-	-	--bfile {D}/unsorted --r-unphased square bin4 ref-based
+unsorted_chr2	single	.	same	7	-	-	--bfile {D}/unsorted --chr 2 --r-unphased square bin4 ref-based
+unsorted_chr1	single	.	same	0	fed88a42a745238e04415cfe282485694438d4bc43a32fdd62a5268ebb02269f	ab8fffab043739cdd136558f1db906d7543a3b53fed0c5157a6f7a39df445fff	--bfile {D}/unsorted --chr 1 --maf 0.2 --r-unphased square bin4 ref-based
+unsorted_extract	single	.	same	7	-	-	--bfile {D}/unsorted --extract {D}/multi.ext1 --r-unphased square bin4 ref-based
+unsorted_window	single	.	same	7	-	-	--bfile {D}/unsorted --chr 2 --from-bp 1 --to-bp 99999999 --r-unphased square bin4 ref-based
+split_all	single	.	same	6	-	-	--bfile {D}/split --maf 0.2 --r-unphased square bin4 ref-based
+split_chr2	single	.	same	6	-	-	--bfile {D}/split --chr 2 --maf 0.2 --r-unphased square bin4 ref-based
+split_chr5	single	.	same	6	-	-	--bfile {D}/split --chr 5 --r-unphased square bin4 ref-based
+onefounder	single	.	same	7	-	-	--bfile {D}/onefounder --chr 1 --to-bp 20000 --r-unphased square bin4 ref-based
+onefounder_maf	single	.	same	7	-	-	--bfile {D}/onefounder --chr 1 --maf 0.05 --r-unphased square bin4 ref-based
+onesample	single	.	same	7	-	-	--bfile {D}/onesample --r-unphased square bin4 ref-based
+twosample	single	.	same	0	0715e9260afcaa9e41d751985df9901378facb7a0e996f1a3b3223f2d50365ec	fb175c989aa8445d602ccead413da85bfdcda2b836fbda970fc6c87a5b8cde79	--bfile {D}/twosample --r-unphased square bin4 ref-based
+twosample_maf	single	.	same	0	3f5ccb94253331c23cbf564b010aeca83e6ec4383fb9f1848cf394b5a602d41d	e943225b475cd396d8a437d88ea137ca13a0fcaf8eb50231a743c1ca1fbd699d	--bfile {D}/twosample --maf 0.2 --r-unphased bin triangle ref-based
+ghost_maf	single	.	same	0	42e3c9ab03fa3f896084af18908122283d2f9afe462c875b9ca58a83e62b6cf9	e7cf5e21f1aa2b52f473299e86a755260c9bf92befee36085b95266329111d14	--bfile {D}/ghostparents --maf 0.1 --chr 5 --r-unphased square bin4 ref-based
+shuffled_all	single	.	same	0	e780619086f9ac157762d03bbc49c0d764c2caecf7982678b6270dae897f9ae6	f9228c824c317daa808fe871797d63ec2ca1cc9fe39b7fbaa2f24c6c6262089b	--bfile {D}/shuffled --chr 2 --maf 0.05 --r-unphased square bin4 ref-based
+bim5	single	.	refuse	0	138fa100f014fdb45d6ce3e0f2fcef9834f7a1b50dd6cd524612e160f1da8190	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	--bfile {D}/bim5 --chr 1 --r-unphased square bin4 ref-based
+badpos	single	.	same	0	138fa100f014fdb45d6ce3e0f2fcef9834f7a1b50dd6cd524612e160f1da8190	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	--bfile {D}/badpos --chr 1 --r-unphased square bin4 ref-based
+badpos_chr2	single	.	same	7	-	-	--bfile {D}/badpos --chr 2 --r-unphased square bin4 ref-based
+trunc	single	.	same	6	-	-	--bfile {D}/trunc --chr 1 --r-unphased square bin4 ref-based
+smajor	single	.	refuse	0	91a4692e5e15c8006c226765b8225a3829237e0b34b4b4b6101ce6d776c121d1	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	--bfile {D}/smajor --chr 1 --r-unphased square bin4 ref-based
+hdr	single	.	refuse	0	138fa100f014fdb45d6ce3e0f2fcef9834f7a1b50dd6cd524612e160f1da8190	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	--bfile {D}/hdr --chr 1 --r-unphased square bin4 ref-based
+nofam	single	.	same	3	-	-	--bfile {D}/nofam --r-unphased square bin4 ref-based
+badfam	single	.	same	6	-	-	--bfile {D}/badfam --r-unphased square bin4 ref-based
+nobfile	single	.	same	3	-	-	--bfile {D}/nosuchprefix --r-unphased square bin4 ref-based
+no_bfile_flag	single	.	same	8	-	-	--chr 1 --r-unphased square bin4 ref-based
+no_refbased	single	.	refuse	0	fb672d7aafccdab05985534a43f5f4a4fe94b6ebc4c559fa3f350d5b6deadd94	4b76fce44c3c05671942cc08be5c7d477fedfc1650c3e064c1102ccf2a7a8ce4	--bfile {D}/multi --chr 5 --r-unphased square bin4
+text_matrix	single	.	refuse	0	-	-	--bfile {D}/multi --chr 5 --r-unphased square ref-based
+zs_matrix	single	.	refuse	0	-	-	--bfile {D}/multi --chr 5 --r-unphased square zs ref-based
+two_shapes	single	.	same	8	-	-	--bfile {D}/multi --chr 5 --r-unphased square triangle bin4 ref-based
+two_encs	single	.	same	8	-	-	--bfile {D}/multi --chr 5 --r-unphased bin bin4 ref-based
+refbased_twice	single	.	same	0	1ade0a32fdb7ba866278f53e5fc49bac88a1421b04b961d7bec34920b5d41ea8	4b76fce44c3c05671942cc08be5c7d477fedfc1650c3e064c1102ccf2a7a8ce4	--bfile {D}/multi --chr 5 --r-unphased bin ref-based ref-based
+bad_modifier	single	.	same	8	-	-	--bfile {D}/multi --chr 5 --r-unphased bin4 ref-based foo
+yes_really	single	.	refuse	0	1e2c76b66662f904ac20a62f63a64b6ddc484d3e9cef561f326f5ae6d7c4a562	4b76fce44c3c05671942cc08be5c7d477fedfc1650c3e064c1102ccf2a7a8ce4	--bfile {D}/multi --chr 5 --r-unphased bin4 ref-based yes-really
+cmd_twice	single	.	same	8	-	-	--bfile {D}/multi --chr 5 --r-unphased square bin4 ref-based --r-unphased bin ref-based
+geno_unported	single	.	refuse	0	1e2c76b66662f904ac20a62f63a64b6ddc484d3e9cef561f326f5ae6d7c4a562	4b76fce44c3c05671942cc08be5c7d477fedfc1650c3e064c1102ccf2a7a8ce4	--bfile {D}/multi --chr 5 --geno 0.1 --r-unphased square bin4 ref-based
+keep_unported	single	.	refuse	0	1e2c76b66662f904ac20a62f63a64b6ddc484d3e9cef561f326f5ae6d7c4a562	4b76fce44c3c05671942cc08be5c7d477fedfc1650c3e064c1102ccf2a7a8ce4	--bfile {D}/multi --chr 5 --keep {D}/multi.fam --r-unphased square bin4 ref-based
+eur22_all_bin	single	.	same	0	abd1402181231b8779d867e55218446ee3146779100f132275135ccc84abe183	9d39c5df9caad07b034759d08872e3e644e53dd7903ecda617f723aae8a24eb8	--bfile {D}/eur22 --maf 0.01 --r-unphased bin ref-based
+eur22_nomaf	single	.	same	0	452f7197315cac81a77fb0ef132cffef1b18e7815a388a37b7b804032e23618c	131e13abeb4ce0b04ea1f13df8715110fb4e5acbf7fa123a1f64c24e59d2b13e	--bfile {D}/eur22 --chr 22 --from-bp 24000000 --to-bp 24030000 --r-unphased square bin4 ref-based
+eur6_tri	single	.	same	0	e0e9170130e4687d109544e65f68207cec901111c91d85f17fd6eba4ba9d352f	d6803e78f9fbc440172791bebdce08fc6b6a29ec85b7ed18f21c3025269aa852	--bfile {D}/eur6 --maf 0.001 --r-unphased triangle bin4 ref-based
+eur1_sq0	single	.	same	0	2e9759554edceabedc28af2e486c3566ba4f6f17b6c31b735a3ad6507d177fe9	1512ab5824cb834a7061981e57cc1f3de01f108940e784de88818bb5a9e5289d	--bfile {D}/eur1 --maf 0.05 --r-unphased square0 bin4 ref-based
+big_window	single	.	same	0	81e4ac23082f3aae2e1b2d3e496678c58d07824874d7587d1acd0bf555644373	b2245210461bbee4bad95caa42a26945dfc653590ebbc7c97a54f8f67e35ee54	--bfile {D}/big --maf 0.01 --chr 4 --from-bp 1000 --to-bp 60000 --r-unphased square bin4 ref-based
+full_eur_win	single	.	same	0	15d1e65f486af18b22e4930f75cfd799ed69036f14a481726ef8ef5320ca15e3	e0ac9925a6bdb449c633c4ee5fad918eee206dc3a28555c0f630ad0fd29bf371	--bfile {EUR} --chr 22 --from-bp 30000000 --to-bp 30040000 --maf 0.01 --r-unphased square bin4 ref-based
+full_eur_win_bin	single	.	same	0	3dc321c86e8453b47efe56a06860c0dce0475296f6f22ca12f6acbc1c50e2709	51aa56fe2c8e816b531bc5e77b32caf844d8b8c4246f90f7e2dfe9508700106d	--bfile {EUR} --chr 7 --from-bp 117500000 --to-bp 117530000 --r-unphased triangle bin ref-based
+full_eur_ext	single	.	same	0	3578a08cfe174d4610b92ccc4a389fb91ed9b048b7516e3fb1744e5b6cf0aea8	c7203c0e1afea36adcf04d87837706dbab1c4e2eb9f0c64477f1dc064c7be15c	--bfile {EUR} --extract {D}/eur6.ext2 --maf 0.05 --r-unphased square bin4 ref-based
+ldA	ld	a1	same	0	5d5351517a1031da98f94d9d8ae862d4a58f63195a5f75275c70ec91103f72e2	c0742cd95eae7f7f5e1778a94825453e6f47e6777f7e49e932d16d325e12ebc9	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a2	same	0	d621a3c0f9495d1f6e1a682e29957c1fee4c4c89dd18b9c0dea2ec8fb8b72355	9594f90fd90931887d0364b4d93f43c9aeb20d1fa4710e78de5b63e6f545d5f4	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a3	same	0	cca8dfe4b9ead798228b12040c2e5c3bf8e7a613417fa940b6baf0e64e0e5538	efea91a6651a20ec2caa59df359c896eb945cd50030569f5fbcbf6bada8d4f78	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a4_overlap	same	0	16e924b0bb002cec846f49ce56928de814ca445e6af703aacf5f07d89dce2e8a	e0ba06379f8e5282925cee978d17556d395ee9cebabdf970a872e64f4787ade7	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a5_empty	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a6_absent	same	7	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a7_one	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	31672c8133e2b1c006bccc277465b88f9c1f92c2813442f30b677e8802dfff25	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a8_tie	same	0	651d4b282ca1e1d43d13751bac112ac89c2cbb70f7b71c9800bba9b619f48556	55ab21713474f6a95ca76403e853c6840e83250790a5f4cfaaff2e8ab438e178	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a9_whole	same	0	138fa100f014fdb45d6ce3e0f2fcef9834f7a1b50dd6cd524612e160f1da8190	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a10_two	same	0	b8231870db78553dbc513eb731c71c06b74bb4be07b06dd0e69927c0491b4739	a475911f1fba2c99e0d5f0de203f61be952ddf88a672efdec30554de22aced55	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA	ld	a11_special	same	0	3df34ae5aebfc1e7801701f974d4c384be19dd6953182e6e118e97ba0f8ef5a2	cf9842f7ae89d853f53c5962f30d2acc40c5a3b8d3535d3776df76a8ba939924	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA_maf	ld	a1	same	0	efa6b71becc40cc6c8937dc3109e409efb9fa6c1c475cdced89fa7615dacbe95	7cbba16d27b863ec566a2ef4253a6df39c89eaf546152e0b75392475a3780331	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a2	same	0	93219f156ed063fc3ba6cd0103303511a18dd25b15427d2607e3a9bff18d898a	4acd319db4aed8291f1b57aac9822a3b7a13b91d61a3fe20fa5aea52357284f4	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a3	same	0	5d3aea0d04c600381f3e2a5d1cb236d52f34e5fec417ce06208a12037d001004	72998d41d3afbb8b22a2e1e74274d659d589d41e26e3952e6db8e0ecc876c47e	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a4_overlap	same	0	2bca8c3e7d7aa75bffede7a0b5563b5a70087006f70e488981203d64f0993aaa	51d1b08b8cf256e3109f9d2c2e41ec47cecb45366b7ec859b727190ffa8cdded	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a5_empty	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a6_absent	same	7	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a7_one	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	31672c8133e2b1c006bccc277465b88f9c1f92c2813442f30b677e8802dfff25	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a8_tie	same	0	651d4b282ca1e1d43d13751bac112ac89c2cbb70f7b71c9800bba9b619f48556	55ab21713474f6a95ca76403e853c6840e83250790a5f4cfaaff2e8ab438e178	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a9_whole	same	0	5f16de16ebbdddbff147bad1368b768202ef36897f24953938f8e232233c0e0d	f22488c514141be9ff2581dee63b754171537033b503dbd59ac3c74377bea090	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a10_two	same	0	b8231870db78553dbc513eb731c71c06b74bb4be07b06dd0e69927c0491b4739	a475911f1fba2c99e0d5f0de203f61be952ddf88a672efdec30554de22aced55	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_maf	ld	a11_special	same	0	571bce26fc0827b6416dd470da2cc1e91f3efa2bb14f85c0b8585cc0313240b4	893b1df5ed610a1d4c980b059dc0fc95b4bf5fb2e957d3b14c104bbe5d67e2c3	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_mafbare	ld	a1	same	0	76dd19c240de1dfba4010b2cdd7a357b1b60f2556f63d2fd80b4cab8b3c10a9c	b5a0783a1c2e34416595dfd826e3dc9c2d31ea91c8c73f4d257a24f0ec88e1d8	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a2	same	0	d621a3c0f9495d1f6e1a682e29957c1fee4c4c89dd18b9c0dea2ec8fb8b72355	9594f90fd90931887d0364b4d93f43c9aeb20d1fa4710e78de5b63e6f545d5f4	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a3	same	0	cca8dfe4b9ead798228b12040c2e5c3bf8e7a613417fa940b6baf0e64e0e5538	efea91a6651a20ec2caa59df359c896eb945cd50030569f5fbcbf6bada8d4f78	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a4_overlap	same	0	16e924b0bb002cec846f49ce56928de814ca445e6af703aacf5f07d89dce2e8a	e0ba06379f8e5282925cee978d17556d395ee9cebabdf970a872e64f4787ade7	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a5_empty	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a6_absent	same	7	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a7_one	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	31672c8133e2b1c006bccc277465b88f9c1f92c2813442f30b677e8802dfff25	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a8_tie	same	0	651d4b282ca1e1d43d13751bac112ac89c2cbb70f7b71c9800bba9b619f48556	55ab21713474f6a95ca76403e853c6840e83250790a5f4cfaaff2e8ab438e178	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a9_whole	same	0	fa416e64f9db4a3a22fa8f95b7f6552e020e86bbd80d01fa95a8c6e356509884	80b65455a8a82d64d47677dee0105ce0aab96562616ed36473c6cd9be6358ff1	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a10_two	same	0	b8231870db78553dbc513eb731c71c06b74bb4be07b06dd0e69927c0491b4739	a475911f1fba2c99e0d5f0de203f61be952ddf88a672efdec30554de22aced55	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_mafbare	ld	a11_special	same	0	571bce26fc0827b6416dd470da2cc1e91f3efa2bb14f85c0b8585cc0313240b4	893b1df5ed610a1d4c980b059dc0fc95b4bf5fb2e957d3b14c104bbe5d67e2c3	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_ext	ld	a1	same	0	afd3541142587ac281b914ad0207e657e72e45f6ec8bed807a134a2268d80180	f8cc86c76558c792cfca9070896c328ff4a121bc97fcec5b27534197b778b381	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a2	same	0	ac335ba78e5711e3ac5a37fc5caec26d8597b55c775d51ba4342f934b7b4d1fa	9c50415642059c6efa6344b328ccc14483108fe713e8d5fc85077e52bb2488f5	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a3	same	0	37ff40a297140d3268671f9545a53ce850ca05ef7217f9eb1285e2f01939d26e	a458ae3818dbc8eebb1b63adc9948356dcc815984379e06a0174dbfd0bc02b90	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a4_overlap	same	0	8a299743c698a59540636954221ab295a5033bc1b4e31b1fff4ae548929895ba	03967f6636fb11302ec659773ca853b4d8c1414b954ee02381573d5424151c12	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a5_empty	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a6_absent	same	7	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a7_one	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a8_tie	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a9_whole	same	0	cb943630f8ff7b07e9e10e01f8916651b6cb27e4325eeab7de6365a1c1a08d1c	233909a5fb30fa69728c3bd5bac55600a466259420f26e120be73623bb8bf8d0	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a10_two	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext	ld	a11_special	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext2	ld	a1	same	0	e5a3aa509c3cd18ff631e9d1f597d815dd066d253be2e8be6aa90afcfc6ca1be	d8e82cf66b7c4bda6adad144fe661e3ac868983989faf854382dd161ba348309	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a2	same	0	fe7519f6547304bfd71a367bab33826474b3ebf47a83eeb003c7016dc66cbf37	71ce7116f7f3d444ec2158fd254c4836cacfa7faddb092c39f8355273c75bf71	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a3	same	0	62f0bfd5e627f27f4f02d8373b96cd67f96c181195080f02d5c6eae5edfbaa98	dc634430804b2fdc35843b90a667626ff01714688fc10176f6c7a03cb19baa31	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a4_overlap	same	0	446c2ddff28ba3d057b4688a5f0ee01e5cca0f4ac583478d36eb01491ff5521c	b3528182e2f31c700b95b7206f10dbbe6ac76942f8ed00b100c83c9ce9b577ac	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a5_empty	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a6_absent	same	7	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a7_one	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a8_tie	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a9_whole	same	0	6600055e4894969cac4b6f490e531fd0a92b3ca628bd5a74ae17cbe24d9b4bbb	dd386a3fecb77d30a8e9ba61d608ce093e4dd717bed00ffcf815df8fa659a6e0	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a10_two	same	13	-	-	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ext2	ld	a11_special	same	0	220f6486a64647048e47148fa01e7c8c125225c63e70ef346449de02ffa4d0f5	8e8e8764f73b911d1f0f2ba9ea5a346d753ca0b62a84fe76f412c514d194039f	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ghost	ld	a1	same	0	632a379ea5664c215de5994a9a7e8f638a7ccadd4f8455d35d3ac7b61a742225	b5a0783a1c2e34416595dfd826e3dc9c2d31ea91c8c73f4d257a24f0ec88e1d8	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a2	same	0	37951f19a6340fc1d553fcffc86c1a79e03b08192a996bd2f80766b9168c2f3c	9594f90fd90931887d0364b4d93f43c9aeb20d1fa4710e78de5b63e6f545d5f4	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a3	same	0	14119cf38d756ae5732e93ea484027ff0f56eba4145fa53d623f18a3af9e2918	efea91a6651a20ec2caa59df359c896eb945cd50030569f5fbcbf6bada8d4f78	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a4_overlap	same	0	1c26dfb3a587856d6b2f52510a059725092ebace5f0ec9bab1550bb1638f3fa1	e0ba06379f8e5282925cee978d17556d395ee9cebabdf970a872e64f4787ade7	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a5_empty	same	13	-	-	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a6_absent	same	7	-	-	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a7_one	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	31672c8133e2b1c006bccc277465b88f9c1f92c2813442f30b677e8802dfff25	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a8_tie	same	0	2a5dbb5c475c7df9c8299123640658c0455258a803697345464a453578229ad2	55ab21713474f6a95ca76403e853c6840e83250790a5f4cfaaff2e8ab438e178	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a9_whole	same	0	4471b548777a594b1b9e205767c868ed8ac5ad2efbfb5c8909c57fe0389b16e4	80b65455a8a82d64d47677dee0105ce0aab96562616ed36473c6cd9be6358ff1	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a10_two	same	0	515b04f504f872e819ac63c6ec92cf93909116352b883ba43a2a6340e9365844	a475911f1fba2c99e0d5f0de203f61be952ddf88a672efdec30554de22aced55	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_ghost	ld	a11_special	same	0	e5f41f5b6d0d650176fa87e96ecaf816f5042413136082a49c1fc9c7763890ed	893b1df5ed610a1d4c980b059dc0fc95b4bf5fb2e957d3b14c104bbe5d67e2c3	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_unsorted	ld	a1	same	0	5d5351517a1031da98f94d9d8ae862d4a58f63195a5f75275c70ec91103f72e2	c0742cd95eae7f7f5e1778a94825453e6f47e6777f7e49e932d16d325e12ebc9	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a2	same	7	-	-	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a3	same	0	cca8dfe4b9ead798228b12040c2e5c3bf8e7a613417fa940b6baf0e64e0e5538	efea91a6651a20ec2caa59df359c896eb945cd50030569f5fbcbf6bada8d4f78	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a4_overlap	same	0	16e924b0bb002cec846f49ce56928de814ca445e6af703aacf5f07d89dce2e8a	e0ba06379f8e5282925cee978d17556d395ee9cebabdf970a872e64f4787ade7	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a5_empty	same	7	-	-	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a6_absent	same	7	-	-	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a7_one	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	31672c8133e2b1c006bccc277465b88f9c1f92c2813442f30b677e8802dfff25	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a8_tie	same	0	651d4b282ca1e1d43d13751bac112ac89c2cbb70f7b71c9800bba9b619f48556	55ab21713474f6a95ca76403e853c6840e83250790a5f4cfaaff2e8ab438e178	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a9_whole	same	0	138fa100f014fdb45d6ce3e0f2fcef9834f7a1b50dd6cd524612e160f1da8190	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a10_two	same	7	-	-	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_unsorted	ld	a11_special	same	0	3df34ae5aebfc1e7801701f974d4c384be19dd6953182e6e118e97ba0f8ef5a2	cf9842f7ae89d853f53c5962f30d2acc40c5a3b8d3535d3776df76a8ba939924	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_withsex	ld	a1	same	0	76dd19c240de1dfba4010b2cdd7a357b1b60f2556f63d2fd80b4cab8b3c10a9c	b5a0783a1c2e34416595dfd826e3dc9c2d31ea91c8c73f4d257a24f0ec88e1d8	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a2	same	0	d621a3c0f9495d1f6e1a682e29957c1fee4c4c89dd18b9c0dea2ec8fb8b72355	9594f90fd90931887d0364b4d93f43c9aeb20d1fa4710e78de5b63e6f545d5f4	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a3	same	0	cca8dfe4b9ead798228b12040c2e5c3bf8e7a613417fa940b6baf0e64e0e5538	efea91a6651a20ec2caa59df359c896eb945cd50030569f5fbcbf6bada8d4f78	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a4_overlap	same	0	16e924b0bb002cec846f49ce56928de814ca445e6af703aacf5f07d89dce2e8a	e0ba06379f8e5282925cee978d17556d395ee9cebabdf970a872e64f4787ade7	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a5_empty	same	13	-	-	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a6_absent	same	7	-	-	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a7_one	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	31672c8133e2b1c006bccc277465b88f9c1f92c2813442f30b677e8802dfff25	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a8_tie	same	0	651d4b282ca1e1d43d13751bac112ac89c2cbb70f7b71c9800bba9b619f48556	55ab21713474f6a95ca76403e853c6840e83250790a5f4cfaaff2e8ab438e178	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a9_whole	same	0	fa416e64f9db4a3a22fa8f95b7f6552e020e86bbd80d01fa95a8c6e356509884	80b65455a8a82d64d47677dee0105ce0aab96562616ed36473c6cd9be6358ff1	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a10_two	same	0	b8231870db78553dbc513eb731c71c06b74bb4be07b06dd0e69927c0491b4739	a475911f1fba2c99e0d5f0de203f61be952ddf88a672efdec30554de22aced55	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_withsex	ld	a11_special	same	0	571bce26fc0827b6416dd470da2cc1e91f3efa2bb14f85c0b8585cc0313240b4	893b1df5ed610a1d4c980b059dc0fc95b4bf5fb2e957d3b14c104bbe5d67e2c3	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_chrnames	ld	a1	same	0	5d5351517a1031da98f94d9d8ae862d4a58f63195a5f75275c70ec91103f72e2	c0742cd95eae7f7f5e1778a94825453e6f47e6777f7e49e932d16d325e12ebc9	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a2	same	0	d621a3c0f9495d1f6e1a682e29957c1fee4c4c89dd18b9c0dea2ec8fb8b72355	9594f90fd90931887d0364b4d93f43c9aeb20d1fa4710e78de5b63e6f545d5f4	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a3	same	0	cca8dfe4b9ead798228b12040c2e5c3bf8e7a613417fa940b6baf0e64e0e5538	efea91a6651a20ec2caa59df359c896eb945cd50030569f5fbcbf6bada8d4f78	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a4_overlap	same	0	16e924b0bb002cec846f49ce56928de814ca445e6af703aacf5f07d89dce2e8a	e0ba06379f8e5282925cee978d17556d395ee9cebabdf970a872e64f4787ade7	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a5_empty	same	13	-	-	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a6_absent	same	7	-	-	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a7_one	same	0	e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c	31672c8133e2b1c006bccc277465b88f9c1f92c2813442f30b677e8802dfff25	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a8_tie	same	0	651d4b282ca1e1d43d13751bac112ac89c2cbb70f7b71c9800bba9b619f48556	55ab21713474f6a95ca76403e853c6840e83250790a5f4cfaaff2e8ab438e178	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a9_whole	same	0	138fa100f014fdb45d6ce3e0f2fcef9834f7a1b50dd6cd524612e160f1da8190	ad9ccf746006c46ebc203da3b8c5682be160e32313935e6a2895566bdc06a869	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a10_two	same	0	b8231870db78553dbc513eb731c71c06b74bb4be07b06dd0e69927c0491b4739	a475911f1fba2c99e0d5f0de203f61be952ddf88a672efdec30554de22aced55	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldA_chrnames	ld	a11_special	same	0	3df34ae5aebfc1e7801701f974d4c384be19dd6953182e6e118e97ba0f8ef5a2	cf9842f7ae89d853f53c5962f30d2acc40c5a3b8d3535d3776df76a8ba939924	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldC_chr	ld	c19a	same	0	9aac2c3a93ff97f673a5968808f1cf4f97d9adee4944c2b687771de6514eaef8	7eedea921101dc0e72ca2593033af6b354ffc79a18e7ea33d54a10ec54a96ba6	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr	ld	c19b	same	0	e7388c2f6baad49db4711c206787fd4eab22f4a6f0cc3b23a56e07e42458adb1	a1a6976ce846376811fa51653b38788456b4a2fa1428c2b768e2752af036a74e	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr	ld	c21a	same	0	564c9007c793137fba69fdedddf0ece522910004a0abc52d3083cc37b81482a8	1a8abf92d4bb408a6fe60f7ddb8254066bea148e73460d2c53ea047fa2c9f7ef	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr	ld	c21b	same	0	f8af2e22e70ce924f8bd3822e279107037794abf7b871ba02690df0e04e509c6	ed0ff9167621559110441caf4f84bdbcd77fe289e8dae5657f6cdb8b0be2946e	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr	ld	c3a	same	0	787c229f6a2a90af7aedaba0aef045c956df4d4e471ff12301252c645196a63b	74f171371ebcefaa7035382bd8ad5dfcc5191272758c84975f7b565ac5cba547	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr	ld	c22none	same	3	-	-	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr	ld	c3empty	same	13	-	-	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr_nomaf	ld	c19a	same	0	9aac2c3a93ff97f673a5968808f1cf4f97d9adee4944c2b687771de6514eaef8	7eedea921101dc0e72ca2593033af6b354ffc79a18e7ea33d54a10ec54a96ba6	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldC_chr_nomaf	ld	c19b	same	0	e7388c2f6baad49db4711c206787fd4eab22f4a6f0cc3b23a56e07e42458adb1	a1a6976ce846376811fa51653b38788456b4a2fa1428c2b768e2752af036a74e	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldC_chr_nomaf	ld	c21a	same	0	564c9007c793137fba69fdedddf0ece522910004a0abc52d3083cc37b81482a8	1a8abf92d4bb408a6fe60f7ddb8254066bea148e73460d2c53ea047fa2c9f7ef	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldC_chr_nomaf	ld	c21b	same	0	f8af2e22e70ce924f8bd3822e279107037794abf7b871ba02690df0e04e509c6	ed0ff9167621559110441caf4f84bdbcd77fe289e8dae5657f6cdb8b0be2946e	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldC_chr_nomaf	ld	c3a	same	0	787c229f6a2a90af7aedaba0aef045c956df4d4e471ff12301252c645196a63b	74f171371ebcefaa7035382bd8ad5dfcc5191272758c84975f7b565ac5cba547	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldC_chr_nomaf	ld	c22none	same	3	-	-	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldC_chr_nomaf	ld	c3empty	same	13	-	-	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldBig	ld	big1	same	0	64c0b810a2b409d573d3b539fb4fd665d5e805851fd2e009873b6faffd919311	9a37dcfefc489897f7a303aaa1c482dab88ed5d8a6f805be265866e1093c62b1	ld --bfile {D}/big --regions {D}/regBig.tsv --maf 0.01
+ldBig	ld	big2	same	0	a634dd60c9022bf88132c65b6693bbc1f34a2e6f5c7d3bb6eae39639011e771a	a200a1171af53fcc34495b2ee24d82b508bd45bffa07df313656d3194913461c	ld --bfile {D}/big --regions {D}/regBig.tsv --maf 0.01
+ldBig	ld	big3	same	0	58ceac0abb0a39c6e1a77f4f885450d3a8fec207f0975ab700ece104a05e64c6	f9664000b7d31db52b2c7ba612445ec96912affeaefa0447a14cfa1f10fe0468	ld --bfile {D}/big --regions {D}/regBig.tsv --maf 0.01
+ldEur	ld	e22	same	0	15d1e65f486af18b22e4930f75cfd799ed69036f14a481726ef8ef5320ca15e3	e0ac9925a6bdb449c633c4ee5fad918eee206dc3a28555c0f630ad0fd29bf371	ld --bfile {EUR} --regions {D}/regEur.tsv --maf 0.01
+ldEur	ld	e7	same	0	2f6644e0e4d9503c1199febd018588b475304aad8d50ca09d5488412711d26b6	51aa56fe2c8e816b531bc5e77b32caf844d8b8c4246f90f7e2dfe9508700106d	ld --bfile {EUR} --regions {D}/regEur.tsv --maf 0.01
+ldEur	ld	e1	same	0	65c146ee6152af039a5a7cbf45532b32fd4d02333fa75f5f1540e975ee3afedc	2c72a269f0349b078ec2d9953f269721aa8001c6ae81d29b8a51f49c36b75e6e	ld --bfile {EUR} --regions {D}/regEur.tsv --maf 0.01
+ldEur	ld	e2_small	same	0	b84ed66938c8102af2f0cdcd89ed3b674761a502c608fed61495451ed26ab3de	86f116a50642fd115d334bc092762aa819f1807db0724b52d667136b19600ef9	ld --bfile {EUR} --regions {D}/regEur.tsv --maf 0.01
+ldMg	ld	m1	same	0	9efc42f1cb2113e2a9624b0da912078ff861f2b9bbc407dd0f097a85b164735d	228ebde400e80b020837d7be44d6b93f6358485d2652e9fa8457924260892d2f	ld --bfile {D}/mafgrid --regions {D}/regMg.tsv --maf 0.05
+ldMg	ld	m2	same	0	db0804db624632f6c81b369e6154d5f948f8214f585ec0e2012c12730b60683a	d11b9d1d9000acdb5ccd51fe812974819d41892f1dd2c379f4d24aee5868b0d6	ld --bfile {D}/mafgrid --regions {D}/regMg.tsv --maf 0.05
+ldBadEnd	ld	b1	refuse	8	-	-	ld --bfile {D}/multi --regions {D}/regBadEnd.tsv
+ldDupId	ld	d1	refuse	0	62ee9d16b975f643f923d5ec3e20710486aed1831f53617950af587a319b3e11	6d762decc2343fb11c55187ea6576e68fc0402068a1b66494f59e0c3fc138cb0	ld --bfile {D}/multi --regions {D}/regDupId.tsv
+ldDupId	ld	d1	refuse	0	f850299aed5f8df9fe302ed058cd08897833fd51274906251c3cc395f755575c	1ef475910474d32883f54b97c49d4dad59a078b84cd9b5725d17375cddb74108	ld --bfile {D}/multi --regions {D}/regDupId.tsv
+ldDecimal	ld	d1	refuse	0	62ee9d16b975f643f923d5ec3e20710486aed1831f53617950af587a319b3e11	6d762decc2343fb11c55187ea6576e68fc0402068a1b66494f59e0c3fc138cb0	ld --bfile {D}/multi --regions {D}/regDec.tsv
+ldSex	ld	s1	same	0	a0b2bcee43af2fd9d4616a6a2a850f49f6baa25ecde374abfb784700467a29e3	b398e8d0c64ec8bc6924b1c4b64de49528246c95b1acf4757c2b11447db94c8c	ld --bfile {D}/withsex --regions {D}/regSex.tsv
+ldSex	ld	sx	refuse	0	271058507bb4b5b83057cc4be51d0d61bfbaa185b521945b9e06395405259053	484d51272512f382c7f166a0a22cad7be481bd44e15fb0d2b9f887e268e124a6	ld --bfile {D}/withsex --regions {D}/regSex.tsv
+ldSex	ld	s23	refuse	0	271058507bb4b5b83057cc4be51d0d61bfbaa185b521945b9e06395405259053	484d51272512f382c7f166a0a22cad7be481bd44e15fb0d2b9f887e268e124a6	ld --bfile {D}/withsex --regions {D}/regSex.tsv
+ldNoCol	ld	.	refuse	-	-	-	ld --bfile {D}/multi --regions {D}/regNoCol.tsv
+ldColOrder	ld	swap	same	0	80458658ff0ba89a9cbf61c439e2d9313041b5f12d5eee58652488a461bf5a6b	1bfbf8127c2bd7037a6a8f03fc5f7951ac5dd000479db28ebb2c2cba0f603f5c	ld --bfile {D}/multi --regions {D}/regCols.tsv

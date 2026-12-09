@@ -22,9 +22,13 @@
 //!   p-value that reads as "nan" (PLINK itself reads past the end of a list there);
 //! * a parameter that PLINK's command line would take for a flag ("-Inf"), `--clump-kb nan`.
 pub mod clump;
+pub mod clump_opts;
 pub mod ldmat;
+pub mod ldrep;
 pub mod order;
 pub mod phase;
+pub mod prune;
+pub mod twolocus;
 
 pub use fast_plink::{numfmt, panel, par, wrap};
 

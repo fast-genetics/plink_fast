@@ -1,0 +1,16 @@
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+Before main variant filters, 120 founders and 0 nonfounders present.
+900 variants and 120 people pass filters and QC.
+Warning: 'other' is missing from the main dataset, and is a top variant.
+Warning: 'gone2' is missing from the main dataset, and is a top variant.
+Warning: 'gone8' is missing from the main dataset, and is a top variant.
+Warning: 'gone7' is missing from the main dataset, and is a top variant.
+Warning: 'gone0' is missing from the main dataset, and is a top variant.
+Warning: 'gone6' is missing from the main dataset, and is a top variant.
+Warning: 'gone1' is missing from the main dataset, and is a top variant.
+Warning: 'gone5' is missing from the main dataset, and is a top variant.
+Warning: 'gone4' is missing from the main dataset, and is a top variant.
+Warning: 'gone3' is missing from the main dataset, and is a top variant.
+--clump: 31 clumps formed from 45 top variants.
+Results written to out/co_absent_two_order.clumped .

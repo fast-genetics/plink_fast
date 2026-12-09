@@ -1,0 +1,2 @@
+Error: panels/split.bim has a split chromosome. Use --make-pgen + --sort-vars
+(without other simultaneous commands) to remedy this.

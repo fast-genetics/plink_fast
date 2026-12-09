@@ -1,0 +1,5 @@
+150 variants loaded from .bim file.
+83 people (28 males, 27 females, 28 ambiguous) loaded from .fam.
+Before main variant filters, 1 founder and 82 nonfounders present.
+150 variants and 83 people pass filters and QC.
+Error: v1_1 is monomorphic across all valid observations.

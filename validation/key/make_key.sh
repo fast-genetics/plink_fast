@@ -5,7 +5,7 @@
 # For every line of tests/key/cases.tsv, PLINK is run in tests/key with --out out/<name>, on
 # one thread: on the synthetic panel (--bfile panel/panel) followed by the line's options, or,
 # when the line starts with "!", with the rest of the line as its whole command line. Kept:
-# its exit status, its .clumped or .ld file, and its log without the lines the port does not
+# its exit status, every file it wrote (.clumped, .ld and so on; not the .nosex file), and its log without the lines the port does not
 # produce (see `keep` below); where PLINK stops before it opens a log, what it wrote to
 # standard error. Nothing in tests/key/expected is edited by hand.
 set -uo pipefail
@@ -33,6 +33,10 @@ tail -n +2 cases.tsv | while IFS=$'\t' read -r name args; do
   $P $line --out out/$name > /dev/null 2> out/$name.stderr; st=$?
   echo $st > expected/$name.status
   if [ -f out/$name.log ]; then keep out/$name.log > expected/$name.log; else cp out/$name.stderr expected/$name.stderr; fi
-  for e in clumped ld; do [ -f out/$name.$e ] && cp out/$name.$e expected/$name.$e; done
+  # every file PLINK wrote for the case, whatever its extension (.clumped, .ld, .prune.in ...)
+  for f in out/$name.*; do
+    case "$f" in *.log|*.stderr|*.nosex|"out/$name.*") continue;; esac
+    cp "$f" expected/
+  done
 done
 ls expected | wc -l

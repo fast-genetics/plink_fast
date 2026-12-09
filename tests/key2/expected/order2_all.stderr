@@ -1,0 +1,2 @@
+Error: --r[2]-[un]phased runs require a sorted .pvar/.bim.  Retry this command
+after using --make-pgen/--make-bed + --sort-vars to sort your data.
