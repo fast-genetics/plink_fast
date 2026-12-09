@@ -94,3 +94,100 @@ fileset("badmagic", bed=b"\xff\xff\xff" + bed[3:])
 # a name with a byte above 0x7f, and names that occur twice
 b2 = list(bim); b2[2] = b2[2].replace(ids[2], ids[2][:4] + "é" + ids[2][4:]); fileset("highbyte", bim=b2)
 b3 = list(bim); b3[700] = b3[700].replace(ids[700], ids[650]); b3[10] = b3[10].replace(ids[10], "."); b3[11] = b3[11].replace(ids[11], "."); fileset("dupids", bim=b3)
+
+# ---- pruning (--indep-pairwise, --indep-pairphase): filesets of their own, tests/key/prune ----
+# Made with a generator of their own, so that nothing above depends on what is added here.
+def prune_filesets():
+    pr = "tests/key/prune"; os.makedirs(pr, exist_ok=True)
+    st = [0x2545F4914F6CDD1D]
+    def r64():
+        x = st[0]; x ^= (x << 13) & 0xFFFFFFFFFFFFFFFF; x ^= x >> 7; x ^= (x << 17) & 0xFFFFFFFFFFFFFFFF; st[0] = x; return x
+    def u(): return (r64() >> 11) / 2.0**53
+    def put(name, fam, bim, cols, cut=0):
+        # cols: per variant, per sample a genotype 0, 1, 2 (copies of the second allele) or None
+        n = len(fam); code = {0: 0, 1: 2, 2: 3, None: 1}
+        bed = bytearray(b"\x6c\x1b\x01")
+        for col in cols:
+            row = bytearray((n + 3) // 4)
+            for s, g in enumerate(col): row[s // 4] |= code[g] << (2 * (s % 4))
+            bed += row
+        open("%s/%s.bed" % (pr, name), "wb").write(bytes(bed[:len(bed) - cut]))
+        open("%s/%s.bim" % (pr, name), "w").write("".join("%s\t%s\t0\t%d\t%s\t%s\n" % b for b in bim))
+        open("%s/%s.fam" % (pr, name), "w").write("".join(" ".join(f) + "\n" for f in fam))
+    def haps(n, m, keep=0.8, miss=0.03):
+        # m variants in linkage: a haplotype copies the allele of the variant before it with
+        # probability `keep`, else it draws one with the variant's own frequency
+        h = [[0] * (2 * n) for _ in range(m)]
+        for k in range(m):
+            p = 0.05 + 0.9 * u()
+            for j in range(2 * n):
+                h[k][j] = h[k - 1][j] if k and u() < keep else int(u() < p)
+        return [[None if u() < miss else h[k][2 * s] + h[k][2 * s + 1] for s in range(n)] for k in range(m)]
+    def people(n, children=(), orphans=()):
+        fam = [["f%d" % (s + 1), "i%d" % (s + 1), "0", "0", "0", "-9"] for s in range(n)]
+        for s in children: fam[s][0] = "f1"; fam[s][2], fam[s][3] = "i1", "i2"
+        for s in (0, 1): fam[s][0] = "f1"
+        for s in orphans: fam[s][2], fam[s][3] = "gone1", "gone2"
+        return fam
+    def names(prefix, chrom, positions): return [(chrom, "%s%d" % (prefix, k + 1), p, "AC"[k % 2], "GT"[k % 2]) for k, p in enumerate(positions)]
+    def spaced(m, start, step):
+        pos = []; p = start
+        for _ in range(m): p += 1 + int(u() * step); pos.append(p)
+        return pos
+
+    # a: 131 people, 97 of them founders; chromosomes in the file's order 2, 1, 0, 5, 3, 7
+    n = 131
+    fam = people(n, children=range(40, 70), orphans=range(100, 104))
+    cols = []; bim = []
+    c2 = haps(n, 90); bim += names("b", "2", spaced(90, 1000, 9000)); cols += c2
+    c1 = haps(n, 70, keep=0.9, miss=0.0)
+    # special columns of chromosome 1: copies, a copy with the alleles exchanged, one genotype
+    # only, no call at all, heterozygotes only, one genotype and missing calls, many missing
+    c1[5] = list(c1[4]); c1[6] = list(c1[4]); c1[9] = [None if g is None else 2 - g for g in c1[8]]
+    c1[12] = [0] * n; c1[13] = [None] * n; c1[14] = [1] * n; c1[15] = [None if s % 3 == 0 else 2 for s in range(n)]
+    c1[16] = [None if s % 2 == 0 else g for s, g in enumerate(c1[17])]; c1[18] = [None if s % 2 == 1 else g for s, g in enumerate(c1[17])]
+    c1[20] = [None if u() < 0.4 else g for g in c1[19]]; c1[21] = [None if u() < 0.4 else g for g in c1[19]]
+    c1[0] = [2] * n; c1[69] = [0] * n
+    # the same founders' genotypes, other genotypes in the children: only the founders count
+    c1[31] = [(g if s not in range(40, 70) else 2) for s, g in enumerate(c1[30])]
+    p1 = spaced(70, 5000, 3000); p1[41] = p1[40]; p1[42] = p1[40]; p1[50] = p1[49] + 1000; p1[51] = p1[49] + 1001
+    bim += names("a", "1", p1); cols += c1
+    c0 = haps(n, 4); bim += names("z", "0", spaced(4, 100, 500)); cols += c0
+    c5 = haps(n, 40, keep=0.95, miss=0.1); bim += names("e", "5", spaced(40, 200000, 60000)); cols += c5
+    c3 = haps(n, 1); bim += names("c", "3", [777]); cols += c3
+    c7 = haps(n, 2, keep=1.0, miss=0.0); bim += names("g", "7", [10, 20]); cols += c7
+    put("a", fam, bim, cols)
+    ida = [b[1] for b in bim]
+    write("../prune/x_mixed.txt", ida[0:20] + ida[90:130] + ida[160:164] + ida[204:207])
+    write("../prune/x_two_chr.txt", [ida[3], ida[204]])
+    write("../prune/x_zero.txt", ida[160:164] + ida[204:205])
+    write("../prune/x_pair.txt", ida[94:96])
+
+    # b: 128 people, all founders, one chromosome; wide: 2000 people, 1930 founders (more
+    # than the 1920 PLINK counts in one batch)
+    put("b", people(128), names("s", "4", spaced(60, 10, 2000)), haps(128, 60, keep=0.9))
+    put("wide", people(2000, children=range(1930, 2000)), names("w", "9", spaced(120, 10, 2000)) + names("v", "10", spaced(30, 10, 2000)),
+        haps(2000, 120, keep=0.9, miss=0.01) + haps(2000, 30, keep=0.9, miss=0.0))
+    # few people: one founder, two founders, three people
+    small = haps(5, 12, keep=0.5, miss=0.1)
+    put("founder1", people(5, children=range(2, 5), orphans=[1]), names("q", "1", spaced(12, 10, 100)), small)
+    put("founder2", people(5, children=range(2, 5)), names("q", "1", spaced(12, 10, 100)), small)
+    put("three", people(3), names("q", "1", spaced(12, 10, 100)), [c[:3] for c in small])
+    # few variants: one, two, one beside variants of chromosome 0, none but chromosome 0
+    few = haps(20, 6, keep=0.9, miss=0.0)
+    put("var1", people(20), names("q", "1", [100]), few[:1])
+    put("var2", people(20), names("q", "1", [100, 200]), few[:2])
+    put("zero_and_one", people(20), names("z", "0", [100, 200, 300]) + names("q", "6", [100]), few[:4])
+    put("zero_only", people(20), names("z", "0", [100, 200, 300]), few[:3])
+    # positions that decrease, a chromosome in two pieces, a .bed file cut short
+    put("unsorted", people(20), names("q", "1", [100, 300, 200, 400, 500, 600]), few)
+    put("split", people(20), names("q", "1", [100, 200]) + names("r", "2", [100, 200]) + names("t", "1", [300, 400]), few)
+    put("short", people(20), names("q", "1", [100, 200, 300, 400, 500, 600]), few, cut=3)
+    # a variant on the X chromosome: the program refuses the fileset (crates/cli/tests/prune.rs)
+    sx = people(20)
+    for s, f in enumerate(sx): f[4] = "12"[s % 2]
+    put("sexchr", sx, names("q", "1", [100, 200, 300]) + names("x", "23", [100, 200, 300]), few)
+    # negative positions (PLINK leaves such a variant out as it loads): one within a chromosome,
+    # and the only variant of chromosome 0
+    put("negative", people(20), names("z", "0", [-5]) + names("q", "1", [100, -7, 200, 300, 400]), few)
+prune_filesets()

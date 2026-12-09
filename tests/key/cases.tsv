@@ -85,3 +85,240 @@ usage_single_dash	! -bfile panel/panel -clump inputs/subset.txt -clump-p1 1
 usage_threads_plus	--clump inputs/subset.txt --clump-p1 1 --threads +1
 usage_extract_only	--extract inputs/x_block.txt
 usage_extract_only_no_files	! --bfile panel/absent --extract inputs/absent.txt
+prune_default	--indep-pairwise 50 5 0.2
+prune_r05	--indep-pairwise 50 5 0.5
+prune_r08_step1	--indep-pairwise 30 1 0.8
+prune_window2	--indep-pairwise 2 1 0.5
+prune_window3_step2	--indep-pairwise 3 2 0.3
+prune_step_equals_window	--indep-pairwise 10 10 0.3
+prune_window_all	--indep-pairwise 300 1 0.1
+prune_window_over_all	--indep-pairwise 5000 7 0.1
+prune_window_100000	--indep-pairwise 100000 3 0.2
+prune_r0	--indep-pairwise 50 5 0
+prune_r_tiny	--indep-pairwise 50 5 1e-400
+prune_r_almost_1	--indep-pairwise 50 5 0.999999999
+prune_r_hex	--indep-pairwise 50 5 0x1p-2
+prune_r_nan	--indep-pairwise 50 5 nan
+prune_kb	--indep-pairwise 200kb 1 0.2
+prune_kb_upper	--indep-pairwise 200KB 1 0.2
+prune_kb_mixed	--indep-pairwise 200Kb 1 0.2
+prune_kb_word	--indep-pairwise 200 kb 1 0.2
+prune_kb_word_upper	--indep-pairwise 200 KB 1 0.5
+prune_kb_step5	--indep-pairwise 200kb 5 0.2
+prune_kb_word_step5	--indep-pairwise 200 kb 5 0.2
+prune_kb_1	--indep-pairwise 1kb 1 0.2
+prune_kb_1_word	--indep-pairwise 1 kb 1 0.2
+prune_kb_10	--indep-pairwise 10kb 1 0.5
+prune_kb_large	--indep-pairwise 100000kb 1 0.2
+prune_kb_wraps	--indep-pairwise 5000000kb 1 0.2
+prune_kb_wraps_small	--indep-pairwise 4294968kb 1 0.2
+prune_kb_step_over	--indep-pairwise 50kb 40 0.4
+prune_keep_allele_order	--indep-pairwise 50 5 0.2 --keep-allele-order
+prune_threads4	--indep-pairwise 50 5 0.2 --threads 4
+prune_extract_block	--extract inputs/x_block.txt --indep-pairwise 50 5 0.2
+prune_extract_scattered	--extract inputs/x_scattered.txt --indep-pairwise 5 1 0.01
+prune_extract_scattered_kb	--extract inputs/x_scattered.txt --indep-pairwise 3000kb 1 0.01
+prune_extract_shuffled	--extract inputs/x_shuffled.txt --indep-pairwise 50 5 0.1
+prune_extract_duplicated	--extract inputs/x_duplicated.txt --indep-pairwise 50 5 0.2
+prune_extract_some_absent	--extract inputs/x_some_absent.txt --indep-pairwise 50 5 0.2
+prune_extract_one	--extract inputs/x_one.txt --indep-pairwise 50 5 0.2
+prune_extract_two	--extract inputs/x_two.txt --indep-pairwise 50 5 0.2
+prune_extract_none	--extract inputs/x_none.txt --indep-pairwise 50 5 0.2
+prune_extract_missing_file	--extract inputs/absent.txt --indep-pairwise 50 5 0.2
+prune_extract_directory	--extract inputs --indep-pairwise 50 5 0.2
+prune_phase_default	--indep-pairphase 50 5 0.2
+prune_phase_r05	--indep-pairphase 50 5 0.5
+prune_phase_r08_step1	--indep-pairphase 30 1 0.8
+prune_phase_window2	--indep-pairphase 2 1 0.5
+prune_phase_r0	--indep-pairphase 50 5 0
+prune_phase_r_nan	--indep-pairphase 50 5 nan
+prune_phase_kb	--indep-pairphase 200kb 1 0.2
+prune_phase_kb_word_step5	--indep-pairphase 200 kb 5 0.2
+prune_phase_keep_allele_order	--indep-pairphase 50 5 0.2 --keep-allele-order
+prune_phase_extract	--extract inputs/x_scattered.txt --indep-pairphase 5 1 0.01
+prune_phase_threads4	--indep-pairphase 50 5 0.2 --threads 4
+prune_pheno	! --bfile panel/pheno --indep-pairwise 50 5 0.2
+prune_phase_pheno	! --bfile panel/pheno --indep-pairphase 50 5 0.2
+prune_case_control	! --bfile panel/casecontrol --indep-pairwise 50 5 0.3
+prune_dup_ids	! --bfile panel/dupids --indep-pairwise 50 5 0.2
+prune_dup_ids_extract	! --bfile panel/dupids --extract inputs/x_block.txt --indep-pairwise 50 5 0.2
+prune_high_byte	! --bfile panel/highbyte --indep-pairwise 50 5 0.2
+prune_bad_magic	! --bfile panel/badmagic --indep-pairwise 50 5 0.2
+prune_absent_fileset	! --bfile panel/absent --indep-pairwise 50 5 0.2
+prune_a_r0	! --bfile prune/a --indep-pairwise 50 5 0
+prune_a_phase_r0	! --bfile prune/a --indep-pairphase 50 5 0
+prune_a_r005	! --bfile prune/a --indep-pairwise 50 5 0.05
+prune_a_phase_r005	! --bfile prune/a --indep-pairphase 50 5 0.05
+prune_a_r02	! --bfile prune/a --indep-pairwise 50 5 0.2
+prune_a_phase_r02	! --bfile prune/a --indep-pairphase 50 5 0.2
+prune_a_r05	! --bfile prune/a --indep-pairwise 50 5 0.5
+prune_a_phase_r05	! --bfile prune/a --indep-pairphase 50 5 0.5
+prune_a_r08	! --bfile prune/a --indep-pairwise 50 5 0.8
+prune_a_phase_r08	! --bfile prune/a --indep-pairphase 50 5 0.8
+prune_a_r095	! --bfile prune/a --indep-pairwise 50 5 0.95
+prune_a_phase_r095	! --bfile prune/a --indep-pairphase 50 5 0.95
+prune_a_r09999	! --bfile prune/a --indep-pairwise 50 5 0.9999
+prune_a_phase_r09999	! --bfile prune/a --indep-pairphase 50 5 0.9999
+prune_a_w2_s1	! --bfile prune/a --indep-pairwise 2 1 0.6
+prune_a_phase_w2_s1	! --bfile prune/a --indep-pairphase 2 1 0.6
+prune_a_w3_s1	! --bfile prune/a --indep-pairwise 3 1 0.6
+prune_a_phase_w3_s1	! --bfile prune/a --indep-pairphase 3 1 0.6
+prune_a_w4_s3	! --bfile prune/a --indep-pairwise 4 3 0.6
+prune_a_phase_w4_s3	! --bfile prune/a --indep-pairphase 4 3 0.6
+prune_a_w7_s2	! --bfile prune/a --indep-pairwise 7 2 0.6
+prune_a_phase_w7_s2	! --bfile prune/a --indep-pairphase 7 2 0.6
+prune_a_w20_s20	! --bfile prune/a --indep-pairwise 20 20 0.6
+prune_a_phase_w20_s20	! --bfile prune/a --indep-pairphase 20 20 0.6
+prune_a_w1000_s1	! --bfile prune/a --indep-pairwise 1000 1 0.6
+prune_a_phase_w1000_s1	! --bfile prune/a --indep-pairphase 1000 1 0.6
+prune_a_1kb_s1	! --bfile prune/a --indep-pairwise 1kb 1 0.6
+prune_a_phase_1kb_s1	! --bfile prune/a --indep-pairphase 1kb 1 0.6
+prune_a_2kb_s1	! --bfile prune/a --indep-pairwise 2kb 1 0.6
+prune_a_phase_2kb_s1	! --bfile prune/a --indep-pairphase 2kb 1 0.6
+prune_a_5kb_s1	! --bfile prune/a --indep-pairwise 5kb 1 0.6
+prune_a_phase_5kb_s1	! --bfile prune/a --indep-pairphase 5kb 1 0.6
+prune_a_20kb_s1	! --bfile prune/a --indep-pairwise 20kb 1 0.6
+prune_a_phase_20kb_s1	! --bfile prune/a --indep-pairphase 20kb 1 0.6
+prune_a_20kb_s3	! --bfile prune/a --indep-pairwise 20kb 3 0.6
+prune_a_phase_20kb_s3	! --bfile prune/a --indep-pairphase 20kb 3 0.6
+prune_a_100kb_s1	! --bfile prune/a --indep-pairwise 100kb 1 0.6
+prune_a_phase_100kb_s1	! --bfile prune/a --indep-pairphase 100kb 1 0.6
+prune_a_1000kb_s1	! --bfile prune/a --indep-pairwise 1000kb 1 0.6
+prune_a_phase_1000kb_s1	! --bfile prune/a --indep-pairphase 1000kb 1 0.6
+prune_a_1000kb_s7	! --bfile prune/a --indep-pairwise 1000kb 7 0.6
+prune_a_phase_1000kb_s7	! --bfile prune/a --indep-pairphase 1000kb 7 0.6
+prune_a_4294967kb_s1	! --bfile prune/a --indep-pairwise 4294967kb 1 0.6
+prune_a_phase_4294967kb_s1	! --bfile prune/a --indep-pairphase 4294967kb 1 0.6
+prune_a_4294968kb_s1	! --bfile prune/a --indep-pairwise 4294968kb 1 0.6
+prune_a_phase_4294968kb_s1	! --bfile prune/a --indep-pairphase 4294968kb 1 0.6
+prune_a_2147483646kb_s1	! --bfile prune/a --indep-pairwise 2147483646kb 1 0.6
+prune_a_phase_2147483646kb_s1	! --bfile prune/a --indep-pairphase 2147483646kb 1 0.6
+prune_a_keep_allele_order	! --bfile prune/a --indep-pairwise 50 5 0.5 --keep-allele-order
+prune_a_phase_keep_allele_order	! --bfile prune/a --indep-pairphase 50 5 0.5 --keep-allele-order
+prune_a_keep_allele_order_kb	! --bfile prune/a --indep-pairwise 30kb 1 0.9 --keep-allele-order
+prune_a_r_nan	! --bfile prune/a --indep-pairwise 50 5 nan
+prune_a_phase_r_nan	! --bfile prune/a --indep-pairphase 50 5 nan
+prune_a_threads2	! --bfile prune/a --indep-pairwise 50 5 0.5 --threads 2
+prune_a_threads4	! --bfile prune/a --indep-pairwise 50 5 0.5 --threads 4
+prune_a_phase_threads4	! --bfile prune/a --indep-pairphase 50 5 0.5 --threads 4
+prune_a_extract_mixed	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairwise 50 5 0.5
+prune_a_extract_mixed_kb	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairwise 40kb 1 0.5
+prune_a_phase_extract_mixed	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairphase 50 5 0.5
+prune_a_extract_two_chr	! --bfile prune/a --extract prune/x_two_chr.txt --indep-pairwise 50 5 0.5
+prune_a_extract_zero	! --bfile prune/a --extract prune/x_zero.txt --indep-pairwise 50 5 0.5
+prune_a_phase_extract_zero	! --bfile prune/a --extract prune/x_zero.txt --indep-pairphase 50 5 0.5
+prune_a_extract_pair	! --bfile prune/a --extract prune/x_pair.txt --indep-pairwise 50 5 0.5
+prune_a_phase_extract_pair	! --bfile prune/a --extract prune/x_pair.txt --indep-pairphase 50 5 0.5
+prune_b_50_5_03	! --bfile prune/b --indep-pairwise 50 5 0.3
+prune_b_phase_50_5_03	! --bfile prune/b --indep-pairphase 50 5 0.3
+prune_b_8_3_07	! --bfile prune/b --indep-pairwise 8 3 0.7
+prune_b_phase_8_3_07	! --bfile prune/b --indep-pairphase 8 3 0.7
+prune_b_25kb_1_05	! --bfile prune/b --indep-pairwise 25kb 1 0.5
+prune_b_phase_25kb_1_05	! --bfile prune/b --indep-pairphase 25kb 1 0.5
+prune_wide_50_5_03	! --bfile prune/wide --indep-pairwise 50 5 0.3
+prune_wide_phase_50_5_03	! --bfile prune/wide --indep-pairphase 50 5 0.3
+prune_wide_6_2_08	! --bfile prune/wide --indep-pairwise 6 2 0.8
+prune_wide_phase_6_2_08	! --bfile prune/wide --indep-pairphase 6 2 0.8
+prune_wide_30kb_1_05	! --bfile prune/wide --indep-pairwise 30kb 1 0.5
+prune_wide_phase_30kb_1_05	! --bfile prune/wide --indep-pairphase 30kb 1 0.5
+prune_founder1_50_5_02	! --bfile prune/founder1 --indep-pairwise 50 5 0.2
+prune_founder1_phase_50_5_02	! --bfile prune/founder1 --indep-pairphase 50 5 0.2
+prune_founder2_50_5_02	! --bfile prune/founder2 --indep-pairwise 50 5 0.2
+prune_founder2_phase_50_5_02	! --bfile prune/founder2 --indep-pairphase 50 5 0.2
+prune_founder2_50_5_09	! --bfile prune/founder2 --indep-pairwise 50 5 0.9
+prune_founder2_phase_50_5_09	! --bfile prune/founder2 --indep-pairphase 50 5 0.9
+prune_three_50_5_02	! --bfile prune/three --indep-pairwise 50 5 0.2
+prune_three_phase_50_5_02	! --bfile prune/three --indep-pairphase 50 5 0.2
+prune_three_4_1_07	! --bfile prune/three --indep-pairwise 4 1 0.7
+prune_three_phase_4_1_07	! --bfile prune/three --indep-pairphase 4 1 0.7
+prune_var1_50_5_02	! --bfile prune/var1 --indep-pairwise 50 5 0.2
+prune_var1_phase_50_5_02	! --bfile prune/var1 --indep-pairphase 50 5 0.2
+prune_var2_50_5_02	! --bfile prune/var2 --indep-pairwise 50 5 0.2
+prune_var2_phase_50_5_02	! --bfile prune/var2 --indep-pairphase 50 5 0.2
+prune_var2_1kb_1_02	! --bfile prune/var2 --indep-pairwise 1kb 1 0.2
+prune_var2_phase_1kb_1_02	! --bfile prune/var2 --indep-pairphase 1kb 1 0.2
+prune_zero_and_one_50_5_02	! --bfile prune/zero_and_one --indep-pairwise 50 5 0.2
+prune_zero_and_one_phase_50_5_02	! --bfile prune/zero_and_one --indep-pairphase 50 5 0.2
+prune_zero_only_50_5_02	! --bfile prune/zero_only --indep-pairwise 50 5 0.2
+prune_zero_only_phase_50_5_02	! --bfile prune/zero_only --indep-pairphase 50 5 0.2
+prune_unsorted_50_5_02	! --bfile prune/unsorted --indep-pairwise 50 5 0.2
+prune_unsorted_phase_50_5_02	! --bfile prune/unsorted --indep-pairphase 50 5 0.2
+prune_split_50_5_02	! --bfile prune/split --indep-pairwise 50 5 0.2
+prune_split_phase_50_5_02	! --bfile prune/split --indep-pairphase 50 5 0.2
+prune_short_50_5_02	! --bfile prune/short --indep-pairwise 50 5 0.2
+prune_short_phase_50_5_02	! --bfile prune/short --indep-pairphase 50 5 0.2
+prune_usage_window_1	--indep-pairwise 1 5 0.2
+prune_usage_window_0	--indep-pairwise 0 5 0.2
+prune_usage_window_0kb	--indep-pairwise 0kb 1 0.2
+prune_usage_window_negative	--indep-pairwise -5 5 0.2
+prune_usage_window_text	--indep-pairwise abc 5 0.2
+prune_usage_window_fraction	--indep-pairwise 2.5 1 0.5
+prune_usage_window_junk	--indep-pairwise 50abc 5 0.2
+prune_usage_window_k	--indep-pairwise 50k 5 0.2
+prune_usage_window_kbx	--indep-pairwise 50kbx 5 0.2
+prune_usage_window_plus	--indep-pairwise +50 5 0.2
+prune_usage_window_zeros	--indep-pairwise 0050 5 0.2
+prune_usage_window_kb_only	--indep-pairwise kb 5 0.2
+prune_usage_window_too_large	--indep-pairwise 2147483647 5 0.2
+prune_usage_window_exponent	--indep-pairwise 5e1 5 0.2
+prune_usage_step_0	--indep-pairwise 50 0 0.2
+prune_usage_step_fraction	--indep-pairwise 50 2.5 0.2
+prune_usage_step_float	--indep-pairwise 50 5.0 0.2
+prune_usage_step_exponent	--indep-pairwise 50 5e0 0.2
+prune_usage_step_text	--indep-pairwise 50 x 0.2
+prune_usage_step_junk	--indep-pairwise 50 5x 0.2
+prune_usage_step_negative	--indep-pairwise 50 -1 0.2
+prune_usage_step_too_large	--indep-pairwise 50 2147483647 0.2
+prune_usage_r_1	--indep-pairwise 50 5 1
+prune_usage_r_over	--indep-pairwise 50 5 1.5
+prune_usage_r_negative	--indep-pairwise 50 5 -0.1
+prune_usage_r_minus_zero	--indep-pairwise 50 5 -0
+prune_usage_r_text	--indep-pairwise 50 5 abc
+prune_usage_r_junk	--indep-pairwise 50 5 0.2x
+prune_usage_r_inf	--indep-pairwise 50 5 inf
+prune_usage_r_comma	--indep-pairwise 50 5 0,2
+prune_usage_two_params	--indep-pairwise 50 0.2
+prune_usage_one_param	--indep-pairwise 50
+prune_usage_no_param	--indep-pairwise
+prune_usage_five_params	--indep-pairwise 50 kb 5 0.2 1
+prune_usage_four_not_kb	--indep-pairwise 50 5 1 0.2
+prune_usage_four_kbx	--indep-pairwise 50 kbx 1 0.2
+prune_usage_kb_twice	--indep-pairwise 50kb kb 1 0.2
+prune_usage_window_1_kb_word	--indep-pairwise 1 kb 5 0.9
+prune_usage_twice	--indep-pairwise 50 5 0.2 --indep-pairwise 50 5 0.2
+prune_usage_both	--indep-pairwise 50 5 0.2 --indep-pairphase 50 5 0.2
+prune_usage_both_first_bad	--indep-pairwise 50 5 0.2 --indep-pairphase 1 5 0.2
+prune_usage_both_second_bad	--indep-pairwise 1 5 0.2 --indep-pairphase 50 5 0.2
+prune_usage_kb_step_then_bad_r	--indep-pairwise 50kb 5 2
+prune_usage_no_dataset	! --indep-pairwise 50 5 0.2
+prune_usage_single_dash	! -bfile panel/panel -indep-pairwise 50 5 0.2
+prune_usage_bad_and_missing_extract	--indep-pairwise 1 5 0.2 --extract
+prune_usage_bad_and_keep_value	--indep-pairwise 1 5 0.2 --keep-allele-order 1
+prune_usage_bad_and_threads	--indep-pairwise 50 5 2 --threads 0
+prune_usage_phase_window_1	--indep-pairphase 1 5 0.2
+prune_usage_phase_step_0	--indep-pairphase 50 0 0.2
+prune_usage_phase_r_1	--indep-pairphase 50 5 1
+prune_usage_phase_two_params	--indep-pairphase 50 0.2
+prune_usage_phase_four_not_kb	--indep-pairphase 50 5 1 0.2
+prune_usage_phase_five_params	--indep-pairphase 50 kb 5 0.2 1
+prune_usage_phase_twice	--indep-pairphase 50 5 0.2 --indep-pairphase 50 5 0.2
+prune_usage_phase_kb_step	--indep-pairphase 200kb 3 0.4
+prune_step_over_window_all	--indep-pairwise 300 2147483646 0.1
+prune_phase_step_over_window_all	--indep-pairphase 300 2147483646 0.1
+prune_step_over_kb	--indep-pairwise 300 kb 2147483646 0.1
+prune_a_w100_s150	! --bfile prune/a --indep-pairwise 100 150 0.6
+prune_a_phase_w100_s150	! --bfile prune/a --indep-pairphase 100 150 0.6
+prune_a_w90_s91	! --bfile prune/a --indep-pairwise 90 91 0.6
+prune_a_1_kb_s1	! --bfile prune/a --indep-pairwise 1 kb 1 0.6
+prune_a_phase_1_kb_s1	! --bfile prune/a --indep-pairphase 1 kb 1 0.6
+prune_a_3_kb_s2	! --bfile prune/a --indep-pairwise 3 kb 2 0.6
+prune_a_phase_3_kb_s2	! --bfile prune/a --indep-pairphase 3 kb 2 0.6
+prune_a_extract_step_over	! --bfile prune/a --extract prune/x_mixed.txt --indep-pairwise 40 41 0.5
+prune_usage_kb_step_then_keep_order	--indep-pairwise 50kb 5 0.2 --keep-allele-order 1
+prune_usage_kb_step_then_threads	--indep-pairwise 50kb 5 0.2 --threads 0
+prune_usage_kb_step_then_no_dataset	! --indep-pairwise 50kb 5 0.2
+prune_usage_kb_no_fileset	! --bfile prune/absent --indep-pairphase 50kb 5 0.2
+prune_usage_kb_no_extract_file	! --bfile prune/a --extract prune/absent.txt --indep-pairwise 50kb 5 0.2
+prune_negative_50_5_02	! --bfile prune/negative --indep-pairwise 50 5 0.2
+prune_negative_phase_50_5_02	! --bfile prune/negative --indep-pairphase 50 5 0.2
+prune_negative_kb	! --bfile prune/negative --indep-pairwise 1 kb 1 0.2

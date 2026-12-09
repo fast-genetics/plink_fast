@@ -1,0 +1,3 @@
+Warning: --indep-pairphase step size should be 1 when window size is in kb
+units.
+Error: Failed to open prune/absent.bed.

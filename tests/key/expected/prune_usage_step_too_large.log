@@ -1,0 +1,2 @@
+Error: Invalid increment '2147483647' for --indep-pairwise.
+For more information, try "plink --help <flag name>" or "plink --help | more".

@@ -28,7 +28,7 @@ fn answer_key() {
             let mut args: Vec<&str> = match args.strip_prefix("! ") { Some(whole) => whole.split(' ').collect(), None => ["--bfile", "panel/panel"].into_iter().chain(args.split(' ')).collect() };
             if args.contains(&"--threads") { if mode == "plain" { args.push("--plain"); } } else { args.extend(&extra); }
             // run in a directory that holds the key's inputs under the names PLINK saw
-            for d in ["inputs", "panel"] { let l = dir.join(d); if !l.exists() { link(&key.join(d), &l); } }
+            for d in ["inputs", "panel", "prune"] { let l = dir.join(d); if !l.exists() { link(&key.join(d), &l); } }
             let out = Command::new(env!("CARGO_BIN_EXE_plink_fast")).current_dir(&dir)
                 .args(&args).args(["--out", &format!("out/{name}")]).output().unwrap();
             let status = out.status.code().unwrap_or(-1);

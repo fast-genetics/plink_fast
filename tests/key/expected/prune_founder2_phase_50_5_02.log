@@ -1,0 +1,8 @@
+12 variants loaded from .bim file.
+5 people (0 males, 0 females, 5 ambiguous) loaded from .fam.
+Before main variant filters, 2 founders and 3 nonfounders present.
+12 variants and 5 people pass filters and QC.
+Pruned 10 variants from chromosome 1, leaving 2.
+Pruning complete.  10 of 12 variants removed.
+Marker lists written to out/prune_founder2_phase_50_5_02.prune.in and
+out/prune_founder2_phase_50_5_02.prune.out .

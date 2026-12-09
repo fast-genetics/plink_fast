@@ -1,0 +1,10 @@
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+--extract: 10 variants remaining.
+Warning: At least 4 duplicate IDs in --extract file.
+Before main variant filters, 120 founders and 0 nonfounders present.
+10 variants and 120 people pass filters and QC.
+Pruned 8 variants from chromosome 1, leaving 2.
+Pruning complete.  8 of 10 variants removed.
+Marker lists written to out/prune_extract_duplicated.prune.in and
+out/prune_extract_duplicated.prune.out .

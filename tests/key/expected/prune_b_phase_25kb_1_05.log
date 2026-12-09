@@ -1,0 +1,8 @@
+60 variants loaded from .bim file.
+128 people (0 males, 0 females, 128 ambiguous) loaded from .fam.
+Before main variant filters, 128 founders and 0 nonfounders present.
+60 variants and 128 people pass filters and QC.
+Pruned 48 variants from chromosome 4, leaving 12.
+Pruning complete.  48 of 60 variants removed.
+Marker lists written to out/prune_b_phase_25kb_1_05.prune.in and
+out/prune_b_phase_25kb_1_05.prune.out .
