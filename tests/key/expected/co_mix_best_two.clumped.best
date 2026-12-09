@@ -1,0 +1,345 @@
+                       INDEX                         PSNP    RSQ       KB        P  ALLELES        F
+                      m5_333                       m5_332  0.326    -1.49  0.00775    GG/AA        2 xxxxxxxxxxxx, G
+                      m3_146                       m3_146      *        0 7.96e-21  ATAT/AA        2 xxx, C
+                      m5_339                           NA     NA       NA       NA       NA       NA 
+                      m3_228                       m3_228      *        0 7.62e-38    GG/AA        2 xx, G
+                       m1_99                           NA     NA       NA       NA       NA       NA 
+                      m5_353                       m5_354  0.153     2.01 7.89e-08    0A/TG        2 xxxxxxxxx, C
+                      m3_238                       m3_238      *        0 2.95e-32 CAGGTCAGGT/CC        2 xxxxxxx, T
+variant_with_a_long_name_325                       m5_328  0.155     7.38 6.53e-32 GCAGGT/AC        2 xxxxxxxxxx, A
+                      m5_311                       m5_314  0.511     8.27 1.94e-10    GG/AA        2 xxx, C
+                       m1_98                        m1_98      *        0 7.57e-18    AA/GG        2 xxxxxxx, C
+                      m5_294                       m5_294      *        0 4.43e-27 GG/GATTACAGATTACA        2 xxxxxxx, T
+                        m1_3                         m1_6   0.23     8.89 6.59e-36 ACGTACGTACGTG/ACGTACGTACGATTACA        2 xxx, T
+                      m3_145                       m3_148 0.0954     9.19 1.92e-39 GCAGGT/AC        2 xxxx, G
+                      m3_124                       m3_124      *        0  3.7e-11    AA/GG        2 xxxxxx, G
+                      m5_355                           NA     NA       NA       NA       NA       NA 
+                      m5_342                       m5_342      *        0 1.67e-31    AA/GG        2 xxx, T
+                       m1_54                        m1_54      *        0 1.55e-39    GG/AA        2 xxxxxxxxxxxxx, T
+                      m3_192                       m3_192      *        0 4.74e-25    GG/AA        2 xxxxxxxxxxxx, A
+variant_with_a_long_name_299                           NA     NA       NA       NA       NA       NA 
+                      m5_329                           NA     NA       NA       NA       NA       NA 
+                      m5_359                           NA     NA       NA       NA       NA       NA 
+                      m3_161                       m3_166 0.0637     14.7 7.44e-23 GCAGGT/AC        2 xxxxxxxxxxxxx, T
+variant_with_a_long_name_247                       m5_248  0.159     3.36    0.094 CAGGTG/CA        2 xxxxxxxxxxxx, A
+                      m1_112                       m1_116  0.299     11.3 6.46e-17 CAGGTG/CA        2 xx, G
+                      m5_301                       m5_302  0.173     2.09 6.51e-21 CA/CAGGTG        2 xxxxxxxxxxx, T
+                      m3_123                           NA     NA       NA       NA       NA       NA 
+ variant_with_a_long_name_65                        m1_60   0.12    -15.7  6.8e-40 ACGTACGTACGTG/ACGTACGTACGATTACA        2 xx, G
+                      m5_259                       m5_256 0.0921    -9.87 8.63e-35 AC/GCAGGT        2 xx, A
+                       m1_79                        m1_76 0.0691    -9.43 7.35e-31 GCAGGT/AC        2 xxxxxxxxxx, G
+                      m3_179                       m3_170  0.192      -26 6.53e-20    GG/AA        2 x, C
+                      m3_163                       m3_162 0.0313    -4.11 8.18e-31    GG/AA        2 xxxxxxxxxxx, C
+                       m1_70                        m1_70      *        0 2.71e-11    GG/AA        2 xxxxxxx, T
+                       m1_87                        m1_88  0.157     1.72 3.53e-33 GATTACAA/GG        2 xx, A
+                      m3_206                       m3_206      *        0 8.55e-15    GG/AA        2 xxxxx, T
+                       m1_46                        m1_46      *        0 8.67e-39    AA/GG        2 xxxxxxxxx, T
+                      m5_298                           NA     NA       NA       NA       NA       NA 
+                      m5_242                           NA     NA       NA       NA       NA       NA 
+                      m5_321                           NA     NA       NA       NA       NA       NA 
+                       m1_63                           NA     NA       NA       NA       NA       NA 
+                       m1_42                        m1_40  0.241    -6.62 6.17e-21 GATTACAC/GCAGGT        2 xxxxxx, A
+                      m5_352                           NA     NA       NA       NA       NA       NA 
+                        m1_7                           NA     NA       NA       NA       NA       NA 
+ variant_with_a_long_name_91                           NA     NA       NA       NA       NA       NA 
+                      m5_356                           NA     NA       NA       NA       NA       NA 
+                      m3_127                           NA     NA       NA       NA       NA       NA 
+                      m5_271                       m5_272  0.352     2.86 0.000102   GA/AAT        2 xxxxxxxxxx, A
+                      m5_270                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_104 variant_with_a_long_name_104      *        0  8.1e-33    GG/AA        2 xxxxxxxxxx, A
+                      m5_258                           NA     NA       NA       NA       NA       NA 
+                      m3_153                       m3_152  0.346    -2.75 2.73e-35    AA/GG        2 xxxxxx, A
+                      m5_297                           NA     NA       NA       NA       NA       NA 
+                      m3_152                           NA     NA       NA       NA       NA       NA 
+                      m3_232                           NA     NA       NA       NA       NA       NA 
+                        m1_4                           NA     NA       NA       NA       NA       NA 
+                       m1_33                        m1_32   0.65    -1.88 6.89e-05 GATTACAA/GG        2 xx, A
+                       m1_29  variant_with_a_long_name_26 0.0571    -9.29 5.59e-19   ATA/AG        2 xxxxxxxxxxxxx, C
+                       m1_93                           NA     NA       NA       NA       NA       NA 
+                      m3_215                       m3_212  0.374    -9.38 1.15e-25    AA/GG        2 xxxxxxxx, G
+                      m3_168                       m3_164 0.0302    -13.1 6.21e-19 GA/GATTACAAT        2 xxxxxxxxxxxx, G
+                       m1_20                        m1_24  0.165     11.5  4.5e-13 ATGATTACA/AG        2 xxxxxxxxxxxx, A
+                      m5_322                           NA     NA       NA       NA       NA       NA 
+                       m1_71                           NA     NA       NA       NA       NA       NA 
+                      m5_267                       m5_266 0.0674    -1.87 6.19e-09    0A/TG        2 xxxxxxx, C
+                       m1_51                           NA     NA       NA       NA       NA       NA 
+                        m1_5                           NA     NA       NA       NA       NA       NA 
+                       m1_62                           NA     NA       NA       NA       NA       NA 
+                       m1_60                           NA     NA       NA       NA       NA       NA 
+                      m5_265                           NA     NA       NA       NA       NA       NA 
+                      m3_183                       m3_180  0.112    -8.28 1.57e-40    AA/GG        2 xxxxxx, G
+                       m1_61                           NA     NA       NA       NA       NA       NA 
+                      m5_276                           NA     NA       NA       NA       NA       NA 
+                       m1_15                        m1_16  0.276     3.55 2.72e-16 GATTACAA/GG        2 xxxxxxxx, A
+                      m1_109                           NA     NA       NA       NA       NA       NA 
+                      m5_266                       m5_262  0.049    -13.4    3e-33    AA/GG        2 xxxxx, T
+                      m1_114                           NA     NA       NA       NA       NA       NA 
+                      m5_346                           NA     NA       NA       NA       NA       NA 
+                      m5_309                           NA     NA       NA       NA       NA       NA 
+                       m1_55                           NA     NA       NA       NA       NA       NA 
+                      m3_220                           NA     NA       NA       NA       NA       NA 
+                      m3_171                           NA     NA       NA       NA       NA       NA 
+                       m1_74  variant_with_a_long_name_78 0.0157     11.8  9.5e-30 AG/ATGATTACA        2 xxxxxxxxxxx, T
+                      m5_280 variant_with_a_long_name_286  0.486     16.7   0.0429    GG/AA        2 xxx, T
+                      m5_308                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_208                           NA     NA       NA       NA       NA       NA 
+                      m5_350                           NA     NA       NA       NA       NA       NA 
+                      m3_217                           NA     NA       NA       NA       NA       NA 
+                       m1_37                           NA     NA       NA       NA       NA       NA 
+                      m3_203                           NA     NA       NA       NA       NA       NA 
+                      m5_269                           NA     NA       NA       NA       NA       NA 
+                       m1_53                           NA     NA       NA       NA       NA       NA 
+                      m3_190                       m3_190      *        0 7.03e-30    GG/AA        2 xxxxxxxxxxx, T
+                      m3_211                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_195                           NA     NA       NA       NA       NA       NA 
+                      m3_222                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_260 variant_with_a_long_name_260      *        0 7.19e-32    AA/GG        2 xxxx, G
+                       m1_75                           NA     NA       NA       NA       NA       NA 
+                      m3_191                           NA     NA       NA       NA       NA       NA 
+                      m3_200                           NA     NA       NA       NA       NA       NA 
+                      m3_189                           NA     NA       NA       NA       NA       NA 
+                      m3_147                           NA     NA       NA       NA       NA       NA 
+                      m1_107                       m1_108  0.155      3.7   0.0108    GG/AA        2 xxxxxxxxxxxx, G
+                      m3_237                           NA     NA       NA       NA       NA       NA 
+                      m5_288                           NA     NA       NA       NA       NA       NA 
+                      m5_314                           NA     NA       NA       NA       NA       NA 
+                      m5_347                           NA     NA       NA       NA       NA       NA 
+                      m5_290                           NA     NA       NA       NA       NA       NA 
+                       m1_25                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_156                           NA     NA       NA       NA       NA       NA 
+                      m3_177                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_273                           NA     NA       NA       NA       NA       NA 
+                      m5_337                           NA     NA       NA       NA       NA       NA 
+                       m1_64                           NA     NA       NA       NA       NA       NA 
+                      m5_243                           NA     NA       NA       NA       NA       NA 
+ variant_with_a_long_name_78                           NA     NA       NA       NA       NA       NA 
+                       m1_32                           NA     NA       NA       NA       NA       NA 
+                       m1_86                           NA     NA       NA       NA       NA       NA 
+                      m3_239                           NA     NA       NA       NA       NA       NA 
+                      m5_336                           NA     NA       NA       NA       NA       NA 
+                       m1_82                           NA     NA       NA       NA       NA       NA 
+                      m3_166                           NA     NA       NA       NA       NA       NA 
+                      m3_181                           NA     NA       NA       NA       NA       NA 
+                      m3_148                           NA     NA       NA       NA       NA       NA 
+                      m5_284                           NA     NA       NA       NA       NA       NA 
+                      m3_160                           NA     NA       NA       NA       NA       NA 
+                      m5_313                           NA     NA       NA       NA       NA       NA 
+                      m3_236                           NA     NA       NA       NA       NA       NA 
+                       m1_34                           NA     NA       NA       NA       NA       NA 
+                      m3_129                           NA     NA       NA       NA       NA       NA 
+                      m5_257                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_351                           NA     NA       NA       NA       NA       NA 
+                      m3_157                           NA     NA       NA       NA       NA       NA 
+                       m1_45                           NA     NA       NA       NA       NA       NA 
+                      m3_134                       m3_134      *        0 7.65e-25    GG/AA        2 xxxxxxxxxxx, T
+                      m5_296                           NA     NA       NA       NA       NA       NA 
+                       m1_16                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_312 variant_with_a_long_name_312      *        0 6.89e-37 GG/GATTACAGATTACA        2 xx, A
+                       m1_27                           NA     NA       NA       NA       NA       NA 
+                      m5_302                           NA     NA       NA       NA       NA       NA 
+                       m1_69                           NA     NA       NA       NA       NA       NA 
+                      m3_137                           NA     NA       NA       NA       NA       NA 
+                      m3_164                           NA     NA       NA       NA       NA       NA 
+                      m5_341                           NA     NA       NA       NA       NA       NA 
+                      m5_282                           NA     NA       NA       NA       NA       NA 
+                       m1_19                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_143                           NA     NA       NA       NA       NA       NA 
+                      m3_202                           NA     NA       NA       NA       NA       NA 
+                       m1_18                           NA     NA       NA       NA       NA       NA 
+                      m5_264                           NA     NA       NA       NA       NA       NA 
+                      m3_196                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_130                           NA     NA       NA       NA       NA       NA 
+                      m3_159                           NA     NA       NA       NA       NA       NA 
+                       m1_95                           NA     NA       NA       NA       NA       NA 
+                      m3_194                           NA     NA       NA       NA       NA       NA 
+                      m5_256                           NA     NA       NA       NA       NA       NA 
+                       m1_77                           NA     NA       NA       NA       NA       NA 
+                      m3_132                           NA     NA       NA       NA       NA       NA 
+                      m3_151                           NA     NA       NA       NA       NA       NA 
+                      m1_101                           NA     NA       NA       NA       NA       NA 
+                      m5_331                           NA     NA       NA       NA       NA       NA 
+                        m1_9                           NA     NA       NA       NA       NA       NA 
+                      m5_268                           NA     NA       NA       NA       NA       NA 
+                      m5_344                           NA     NA       NA       NA       NA       NA 
+                       m1_85                           NA     NA       NA       NA       NA       NA 
+                      m5_358                           NA     NA       NA       NA       NA       NA 
+                      m5_304                           NA     NA       NA       NA       NA       NA 
+                      m5_326                           NA     NA       NA       NA       NA       NA 
+                      m5_244                           NA     NA       NA       NA       NA       NA 
+                      m5_335                           NA     NA       NA       NA       NA       NA 
+                      m3_216                           NA     NA       NA       NA       NA       NA 
+                      m3_209                           NA     NA       NA       NA       NA       NA 
+                      m3_226                           NA     NA       NA       NA       NA       NA 
+                      m5_255                           NA     NA       NA       NA       NA       NA 
+                      m3_154                           NA     NA       NA       NA       NA       NA 
+                      m3_205                           NA     NA       NA       NA       NA       NA 
+                      m3_231                           NA     NA       NA       NA       NA       NA 
+                      m3_172                           NA     NA       NA       NA       NA       NA 
+                       m1_22                           NA     NA       NA       NA       NA       NA 
+                       m1_10                           NA     NA       NA       NA       NA       NA 
+                      m3_227                           NA     NA       NA       NA       NA       NA 
+                      m5_287                           NA     NA       NA       NA       NA       NA 
+                      m5_327                           NA     NA       NA       NA       NA       NA 
+                      m3_187                           NA     NA       NA       NA       NA       NA 
+                       m1_24                           NA     NA       NA       NA       NA       NA 
+                      m3_128                           NA     NA       NA       NA       NA       NA 
+                       m1_49                           NA     NA       NA       NA       NA       NA 
+                      m5_285                           NA     NA       NA       NA       NA       NA 
+                      m3_174                           NA     NA       NA       NA       NA       NA 
+                       m1_94                        m1_94      *        0 4.52e-10 CC/CAGGTCAGGT        2 xxxxx, T
+                       m1_92                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_182                           NA     NA       NA       NA       NA       NA 
+                      m1_108                           NA     NA       NA       NA       NA       NA 
+                      m3_210                           NA     NA       NA       NA       NA       NA 
+                      m1_103                           NA     NA       NA       NA       NA       NA 
+                      m5_291                           NA     NA       NA       NA       NA       NA 
+                      m3_155                           NA     NA       NA       NA       NA       NA 
+ variant_with_a_long_name_39                           NA     NA       NA       NA       NA       NA 
+                      m1_100                           NA     NA       NA       NA       NA       NA 
+                      m5_272                           NA     NA       NA       NA       NA       NA 
+                      m5_349                           NA     NA       NA       NA       NA       NA 
+                      m5_250                           NA     NA       NA       NA       NA       NA 
+                      m3_133                           NA     NA       NA       NA       NA       NA 
+                      m5_300                           NA     NA       NA       NA       NA       NA 
+                      m3_233                           NA     NA       NA       NA       NA       NA 
+                      m3_235                           NA     NA       NA       NA       NA       NA 
+                      m5_343                           NA     NA       NA       NA       NA       NA 
+                      m5_323                           NA     NA       NA       NA       NA       NA 
+                       m1_72                           NA     NA       NA       NA       NA       NA 
+                      m5_330                           NA     NA       NA       NA       NA       NA 
+                      m3_135                           NA     NA       NA       NA       NA       NA 
+                       m1_28                           NA     NA       NA       NA       NA       NA 
+                      m5_283                           NA     NA       NA       NA       NA       NA 
+                      m1_106                           NA     NA       NA       NA       NA       NA 
+                       m1_80                           NA     NA       NA       NA       NA       NA 
+                       m1_68                        m1_68      *        0 8.45e-18    GG/AA        2 xxxxxx, G
+                      m1_105                           NA     NA       NA       NA       NA       NA 
+                      m5_332                           NA     NA       NA       NA       NA       NA 
+                      m3_175                           NA     NA       NA       NA       NA       NA 
+                      m3_122                           NA     NA       NA       NA       NA       NA 
+                      m5_245                           NA     NA       NA       NA       NA       NA 
+                      m3_131                           NA     NA       NA       NA       NA       NA 
+                      m1_116                           NA     NA       NA       NA       NA       NA 
+                       m1_30                           NA     NA       NA       NA       NA       NA 
+                      m3_207                           NA     NA       NA       NA       NA       NA 
+                      m3_204                           NA     NA       NA       NA       NA       NA 
+                      m3_212                           NA     NA       NA       NA       NA       NA 
+                        m1_2                           NA     NA       NA       NA       NA       NA 
+                      m5_319                           NA     NA       NA       NA       NA       NA 
+                      m3_139                           NA     NA       NA       NA       NA       NA 
+                      m5_316                           NA     NA       NA       NA       NA       NA 
+                      m3_167                           NA     NA       NA       NA       NA       NA 
+                      m5_357                           NA     NA       NA       NA       NA       NA 
+                      m5_289                           NA     NA       NA       NA       NA       NA 
+                      m3_121                           NA     NA       NA       NA       NA       NA 
+                      m3_186                           NA     NA       NA       NA       NA       NA 
+ variant_with_a_long_name_26                           NA     NA       NA       NA       NA       NA 
+                       m1_66                           NA     NA       NA       NA       NA       NA 
+                      m3_142                           NA     NA       NA       NA       NA       NA 
+                       m1_50                           NA     NA       NA       NA       NA       NA 
+                      m3_193                           NA     NA       NA       NA       NA       NA 
+                       m1_38                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_286                           NA     NA       NA       NA       NA       NA 
+                       m1_97                           NA     NA       NA       NA       NA       NA 
+                      m5_274                           NA     NA       NA       NA       NA       NA 
+                       m1_36                           NA     NA       NA       NA       NA       NA 
+                      m3_136                           NA     NA       NA       NA       NA       NA 
+                       m1_40                           NA     NA       NA       NA       NA       NA 
+                       m1_59                           NA     NA       NA       NA       NA       NA 
+                      m3_197                           NA     NA       NA       NA       NA       NA 
+ variant_with_a_long_name_52  variant_with_a_long_name_52      *        0 9.77e-28    00/TT        2 xxxxxxxxxxxx, G
+                      m3_198                           NA     NA       NA       NA       NA       NA 
+                      m3_214                           NA     NA       NA       NA       NA       NA 
+                      m3_201                           NA     NA       NA       NA       NA       NA 
+                      m5_307                           NA     NA       NA       NA       NA       NA 
+                      m5_279                           NA     NA       NA       NA       NA       NA 
+                      m5_240                       m5_240      *        0 8.28e-15 GATTACAGATTACA/GG        2 xxxxxxxx, A
+                       m1_11                           NA     NA       NA       NA       NA       NA 
+                       m1_14                           NA     NA       NA       NA       NA       NA 
+                      m5_310                           NA     NA       NA       NA       NA       NA 
+                      m5_277                           NA     NA       NA       NA       NA       NA 
+                      m5_293                           NA     NA       NA       NA       NA       NA 
+                      m5_261                           NA     NA       NA       NA       NA       NA 
+                      m3_170                           NA     NA       NA       NA       NA       NA 
+                      m3_165                           NA     NA       NA       NA       NA       NA 
+                       m1_41                           NA     NA       NA       NA       NA       NA 
+                       m1_67                           NA     NA       NA       NA       NA       NA 
+                      m3_125                           NA     NA       NA       NA       NA       NA 
+                       m1_56                           NA     NA       NA       NA       NA       NA 
+                      m3_144                           NA     NA       NA       NA       NA       NA 
+                      m5_334                       m5_334      *        0 6.85e-22    AA/GG        2 xxxxxxxxxxxxx, T
+                        m1_6                           NA     NA       NA       NA       NA       NA 
+                      m5_348                           NA     NA       NA       NA       NA       NA 
+                      m5_249                           NA     NA       NA       NA       NA       NA 
+                       m1_96                           NA     NA       NA       NA       NA       NA 
+                      m5_251                           NA     NA       NA       NA       NA       NA 
+                      m3_188                           NA     NA       NA       NA       NA       NA 
+                       m1_73                           NA     NA       NA       NA       NA       NA 
+                      m5_241                           NA     NA       NA       NA       NA       NA 
+                      m5_354                           NA     NA       NA       NA       NA       NA 
+                      m5_292                           NA     NA       NA       NA       NA       NA 
+                       m1_48                           NA     NA       NA       NA       NA       NA 
+                      m3_158                           NA     NA       NA       NA       NA       NA 
+ variant_with_a_long_name_13                           NA     NA       NA       NA       NA       NA 
+                      m3_141                           NA     NA       NA       NA       NA       NA 
+                      m3_224                           NA     NA       NA       NA       NA       NA 
+                      m5_305                           NA     NA       NA       NA       NA       NA 
+                       m1_31                           NA     NA       NA       NA       NA       NA 
+                      m3_218                           NA     NA       NA       NA       NA       NA 
+                      m1_115                           NA     NA       NA       NA       NA       NA 
+                      m3_150                           NA     NA       NA       NA       NA       NA 
+                       m1_35                           NA     NA       NA       NA       NA       NA 
+                       m1_89                           NA     NA       NA       NA       NA       NA 
+                        m1_8                           NA     NA       NA       NA       NA       NA 
+                      m3_229                           NA     NA       NA       NA       NA       NA 
+                       m1_43                           NA     NA       NA       NA       NA       NA 
+                      m5_281                           NA     NA       NA       NA       NA       NA 
+                      m5_254                           NA     NA       NA       NA       NA       NA 
+                      m1_110                           NA     NA       NA       NA       NA       NA 
+                       m1_23                           NA     NA       NA       NA       NA       NA 
+                      m3_184                           NA     NA       NA       NA       NA       NA 
+                      m5_248                           NA     NA       NA       NA       NA       NA 
+                      m3_223                           NA     NA       NA       NA       NA       NA 
+                      m5_252                           NA     NA       NA       NA       NA       NA 
+                       m1_44                           NA     NA       NA       NA       NA       NA 
+                      m5_275                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_234                           NA     NA       NA       NA       NA       NA 
+                      m3_162                           NA     NA       NA       NA       NA       NA 
+                      m1_111                           NA     NA       NA       NA       NA       NA 
+                      m3_230                           NA     NA       NA       NA       NA       NA 
+                      m5_303                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_221                           NA     NA       NA       NA       NA       NA 
+                      m3_173                           NA     NA       NA       NA       NA       NA 
+                      m1_102                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_117                           NA     NA       NA       NA       NA       NA 
+                        m1_1                           NA     NA       NA       NA       NA       NA 
+                      m5_306                           NA     NA       NA       NA       NA       NA 
+                      m3_180                           NA     NA       NA       NA       NA       NA 
+                       m1_90                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_169                           NA     NA       NA       NA       NA       NA 
+                      m3_126                           NA     NA       NA       NA       NA       NA 
+                      m5_320                           NA     NA       NA       NA       NA       NA 
+                      m5_345                           NA     NA       NA       NA       NA       NA 
+                       m1_88                           NA     NA       NA       NA       NA       NA 
+                      m5_324                           NA     NA       NA       NA       NA       NA 
+                      m5_295                           NA     NA       NA       NA       NA       NA 
+                      m5_315                           NA     NA       NA       NA       NA       NA 
+                       m1_76                           NA     NA       NA       NA       NA       NA 
+                      m5_318                           NA     NA       NA       NA       NA       NA 
+                      m5_317                           NA     NA       NA       NA       NA       NA 
+                      m5_263                           NA     NA       NA       NA       NA       NA 
+                      m3_225                           NA     NA       NA       NA       NA       NA 
+                      m3_185                           NA     NA       NA       NA       NA       NA 
+                      m3_120                           NA     NA       NA       NA       NA       NA 
+                      m3_138                           NA     NA       NA       NA       NA       NA 
+                       m1_58                           NA     NA       NA       NA       NA       NA 
+                      m5_262                           NA     NA       NA       NA       NA       NA 
+                      m5_246                           NA     NA       NA       NA       NA       NA 
+                      m3_178                           NA     NA       NA       NA       NA       NA 
+                      m3_219                           NA     NA       NA       NA       NA       NA 
+                      m3_140                           NA     NA       NA       NA       NA       NA 
+                       m1_17                           NA     NA       NA       NA       NA       NA 
+                       m1_21                           NA     NA       NA       NA       NA       NA 
+                      m5_328                           NA     NA       NA       NA       NA       NA 
+variant_with_a_long_name_338                           NA     NA       NA       NA       NA       NA 
+                      m1_119                           NA     NA       NA       NA       NA       NA 

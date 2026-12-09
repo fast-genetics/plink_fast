@@ -85,3 +85,235 @@ usage_single_dash	! -bfile panel/panel -clump inputs/subset.txt -clump-p1 1
 usage_threads_plus	--clump inputs/subset.txt --clump-p1 1 --threads +1
 usage_extract_only	--extract inputs/x_block.txt
 usage_extract_only_no_files	! --bfile panel/absent --extract inputs/absent.txt
+co_two_comma	--clump inputs/co_a.txt,inputs/co_b.txt --clump-p1 1e-5 --clump-r2 0.2
+co_two_space	--clump inputs/co_a.txt inputs/co_b.txt --clump-p1 1e-5 --clump-r2 0.2
+co_two_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-p1 1e-5 --clump-r2 0.2
+co_three_mixed	--clump inputs/co_a.txt,inputs/co_b.txt inputs/co_rep.txt --clump-p1 1e-3 --clump-r2 0.1 --clump-kb 1000
+co_commas_odd	--clump ,inputs/co_a.txt,,inputs/co_b.txt, --clump-p1 1e-5 --clump-r2 0.2
+co_only_commas	--clump ,,
+co_same_twice	--clump inputs/co_a.txt,inputs/co_a.txt --clump-p1 1e-5 --clump-r2 0.2
+co_two_defaults	--clump inputs/co_a.txt,inputs/co_b.txt
+co_two_wide	--clump inputs/co_a.txt,inputs/co_b.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_three_fields	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-p1 1e-4 --clump-r2 0.1
+co_three_fields_order	--clump inputs/co_c.txt,inputs/co_a.txt,inputs/co_b.txt --clump-snp-field MARKER SNP --clump-field PVAL P --clump-p1 1e-4 --clump-r2 0.1
+co_c_no_snp_field	--clump inputs/co_a.txt,inputs/co_c.txt --clump-field P PVAL
+co_c_no_p_field	--clump inputs/co_a.txt,inputs/co_c.txt --clump-snp-field SNP MARKER
+co_c_first_no_field	--clump inputs/co_c.txt,inputs/co_a.txt
+co_c_alone	--clump inputs/co_c.txt --clump-snp-field MARKER --clump-field PVAL --clump-p1 1 --clump-r2 0.1
+co_fields_id_first	--clump inputs/co_fields.txt --clump-snp-field ID SNP --clump-field PVAL P --clump-p1 1e-3
+co_fields_snp_first	--clump inputs/co_fields.txt --clump-snp-field SNP ID --clump-field P PVAL --clump-p1 1e-3
+co_fields_default	--clump inputs/co_fields.txt --clump-p1 1e-3
+co_field_only	--clump inputs/co_fields.txt --clump-field PVAL --clump-p1 1e-3
+co_snp_field_only	--clump inputs/co_fields.txt --clump-snp-field ID --clump-p1 1e-3
+co_field_absent_name	--clump inputs/co_fields.txt --clump-field NOPE P --clump-snp-field NOPE2 --clump-p1 1e-3
+co_field_three_names	--clump inputs/co_fields.txt --clump-field X Y PVAL Z P --clump-snp-field Q ID --clump-p1 1e-3
+co_field_same_name	--clump inputs/co_fields.txt --clump-snp-field SNP --clump-field SNP
+co_field_twice	--clump inputs/co_fields.txt --clump-field P P
+co_snp_field_twice	--clump inputs/co_fields.txt --clump-snp-field ID SNP ID
+co_field_comma	--clump inputs/co_fields.txt --clump-field P,PVAL
+co_field_p_as_snp	--clump inputs/co_fields.txt --clump-snp-field P
+co_field_lowercase	--clump inputs/co_fields.txt --clump-field p
+co_dup_snp	--clump inputs/co_dup_snp.txt
+co_dup_low	--clump inputs/co_dup_low.txt --clump-snp-field SNP ID --clump-p1 1
+co_dup_low_id	--clump inputs/co_dup_low.txt --clump-snp-field ID SNP --clump-p1 1
+co_dup_high	--clump inputs/co_dup_high.txt --clump-snp-field SNP ID --clump-p1 1
+co_dup_high_id	--clump inputs/co_dup_high.txt --clump-snp-field ID SNP --clump-p1 1
+co_dup_second_file	--clump inputs/co_a.txt,inputs/co_dup_snp.txt
+co_p2_default	--clump inputs/co_a.txt --clump-p2 0.01
+co_p2_one	--clump inputs/all.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-kb 10000
+co_p2_one_wide	--clump inputs/all.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_p2_small	--clump inputs/all.txt --clump-p1 1e-8 --clump-p2 1e-6 --clump-r2 0.1
+co_p2_eq_p1	--clump inputs/all.txt --clump-p1 0.001 --clump-p2 0.001 --clump-r2 0.1
+co_p2_005	--clump inputs/all.txt --clump-p2 0.05 --clump-r2 0.1
+co_p2_02	--clump inputs/all.txt --clump-p2 0.2 --clump-r2 0.1
+co_p2_p1_large	--clump inputs/all.txt --clump-p1 0.5 --clump-p2 0.6 --clump-r2 0.1
+co_p2_p1_one	--clump inputs/all.txt --clump-p1 1 --clump-p2 1
+co_p2_exp	--clump inputs/all.txt --clump-p2 1E-3 --clump-p1 1e-3
+co_p2_below_p1	--clump inputs/all.txt --clump-p1 0.01 --clump-p2 0.001
+co_p2_below_default_p1	--clump inputs/all.txt --clump-p2 0.00001
+co_p2_above_one	--clump inputs/all.txt --clump-p2 1.5
+co_p2_text	--clump inputs/all.txt --clump-p2 abc
+co_p2_nan	--clump inputs/all.txt --clump-p2 nan
+co_p2_junk	--clump inputs/all.txt --clump-p2 0.5x
+co_p2_missing	--clump inputs/all.txt --clump-p2
+co_p2_two	--clump inputs/all.txt --clump-p2 0.1 0.2
+co_p2_without_clump	--clump-p2 0.1
+co_thresh	--clump inputs/co_thresh.txt --clump-p1 1 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p2_005	--clump inputs/co_thresh.txt --clump-p1 1 --clump-p2 0.05 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p2_edge	--clump inputs/co_thresh.txt --clump-p1 0.01 --clump-p2 0.010000000000000002 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p1_edge	--clump inputs/co_thresh.txt --clump-p1 0.05 --clump-p2 0.05 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p1_small	--clump inputs/co_thresh.txt --clump-p1 1e-8 --clump-p2 1e-8 --clump-r2 0.001 --clump-kb 10000
+co_thresh_p1_tiny	--clump inputs/co_thresh.txt --clump-p1 1e-300 --clump-p2 1e-300 --clump-r2 0.001 --clump-kb 10000
+co_thresh_narrow	--clump inputs/co_thresh.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.99 --clump-kb 1
+co_thresh_two	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_thresh_two_narrow	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-p1 1 --clump-p2 0.05 --clump-r2 0.99 --clump-kb 1
+co_thresh_two_first	--clump inputs/co_thresh2.txt,inputs/co_thresh.txt --clump-p1 1e-4 --clump-r2 0.5 --clump-index-first
+co_rep	--clump inputs/co_rep.txt --clump-p1 1 --clump-r2 0.1
+co_rep_default	--clump inputs/co_rep.txt
+co_rep_p2	--clump inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.9 --clump-kb 1
+co_rep_two	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.9 --clump-kb 1
+co_rep_two_order	--clump inputs/co_rep2.txt,inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.9 --clump-kb 1
+co_rep_two_wide	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 1 --clump-p2 0.5 --clump-r2 0.05 --clump-kb 5000
+co_rep_two_first	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-index-first
+co_rep_two_first_order	--clump inputs/co_rep2.txt,inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-index-first
+co_rep_two_replicate	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-replicate
+co_rep_two_overlap	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-allow-overlap
+co_rep_two_verbose	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-verbose
+co_rep_verbose	--clump inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-verbose
+co_rep_best	--clump inputs/co_rep.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-best
+co_rep_two_best	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3 --clump-best --clump-index-first
+co_first_one_file	--clump inputs/co_a.txt --clump-index-first --clump-r2 0.2
+co_first_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-index-first --clump-r2 0.2
+co_first_two_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-index-first --clump-r2 0.2
+co_first_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-index-first --clump-p1 1e-3 --clump-p2 1 --clump-r2 0.1 --clump-kb 1000
+co_first_none	--clump inputs/co_one_p.txt,inputs/co_a.txt --clump-index-first
+co_first_value	--clump inputs/co_a.txt,inputs/co_b.txt --clump-index-first 1
+co_first_without_clump	--clump-index-first
+co_replicate	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-r2 0.2
+co_replicate_wide	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_replicate_strict	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-p1 1e-6 --clump-p2 1e-6 --clump-r2 0.8
+co_replicate_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-replicate --clump-r2 0.2
+co_replicate_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-index-first --clump-r2 0.2
+co_replicate_same	--clump inputs/co_a.txt,inputs/co_a.txt --clump-replicate --clump-r2 0.2
+co_replicate_one_file	--clump inputs/co_a.txt --clump-replicate
+co_replicate_without_clump	--clump-replicate
+co_replicate_value	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate yes
+co_replicate_verbose	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-verbose --clump-r2 0.2
+co_overlap	--clump inputs/all.txt --clump-allow-overlap --clump-p1 1 --clump-r2 0.1
+co_overlap_default	--clump inputs/all.txt --clump-allow-overlap
+co_overlap_wide	--clump inputs/subset.txt --clump-allow-overlap --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_overlap_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-allow-overlap --clump-p1 1e-3 --clump-p2 0.5 --clump-r2 0.1
+co_overlap_rep	--clump inputs/co_rep.txt --clump-allow-overlap --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_overlap_replicate	--clump inputs/co_a.txt,inputs/co_b.txt --clump-allow-overlap --clump-replicate --clump-r2 0.2
+co_overlap_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-allow-overlap --clump-index-first --clump-r2 0.2
+co_overlap_value	--clump inputs/all.txt --clump-allow-overlap 1
+co_overlap_without_clump	--clump-allow-overlap
+co_verbose	--clump inputs/all.txt --clump-verbose
+co_verbose_wide	--clump inputs/subset.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_verbose_p1	--clump inputs/all.txt --clump-verbose --clump-p1 1 --clump-r2 0.1
+co_verbose_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-r2 0.2
+co_verbose_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_c.txt --clump-snp-field SNP MARKER --clump-field P PVAL --clump-verbose --clump-p1 1e-3 --clump-p2 1 --clump-r2 0.1
+co_verbose_overlap	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-allow-overlap --clump-r2 0.2
+co_verbose_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-index-first --clump-r2 0.2
+co_verbose_thresh	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_verbose_none	--clump inputs/none_significant.txt --clump-verbose
+co_verbose_one	--clump inputs/one.txt --clump-p1 1 --clump-verbose
+co_verbose_value	--clump inputs/all.txt --clump-verbose 1
+co_verbose_without_clump	--clump-verbose
+co_annotate	--clump inputs/co_b.txt --clump-verbose --clump-annotate A1,OR --clump-r2 0.2
+co_annotate_space	--clump inputs/co_b.txt --clump-verbose --clump-annotate OR A1 CHR --clump-r2 0.2
+co_annotate_one	--clump inputs/co_b.txt --clump-verbose --clump-annotate BP --clump-r2 0.2 --clump-p2 1
+co_annotate_two_files	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-annotate A1,OR --clump-r2 0.2
+co_annotate_two_files_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-verbose --clump-annotate OR,A1 --clump-r2 0.2 --clump-p2 0.5
+co_annotate_absent	--clump inputs/co_b.txt --clump-verbose --clump-annotate NOPE --clump-r2 0.2
+co_annotate_snp	--clump inputs/co_b.txt --clump-verbose --clump-annotate SNP
+co_annotate_p	--clump inputs/co_b.txt --clump-verbose --clump-annotate A1,P
+co_annotate_twice	--clump inputs/co_b.txt --clump-verbose --clump-annotate A1,A1
+co_annotate_dup_col	--clump inputs/co_dup_annot.txt --clump-verbose --clump-annotate A1
+co_annotate_dup_col_unused	--clump inputs/co_dup_annot.txt --clump-verbose --clump-p1 1
+co_annotate_plain	--clump inputs/co_b.txt --clump-annotate A1
+co_annotate_missing	--clump inputs/co_b.txt --clump-verbose --clump-annotate
+co_annotate_without_clump	--clump-annotate A1
+co_annotate_short	--clump inputs/co_short.txt --clump-verbose --clump-annotate X --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_annotate_rep	--clump inputs/co_rep.txt,inputs/co_b.txt --clump-verbose --clump-annotate A1,OR --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_short	--clump inputs/co_short.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_best	--clump inputs/all.txt --clump-best
+co_best_p1	--clump inputs/all.txt --clump-best --clump-p1 1 --clump-r2 0.1
+co_best_p2	--clump inputs/all.txt --clump-best --clump-p1 1e-6 --clump-p2 1 --clump-r2 0.3 --clump-kb 1000
+co_best_subset	--clump inputs/subset.txt --clump-best --clump-p1 1 --clump-r2 0.001 --clump-kb 10000
+co_best_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best
+co_best_two_first	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best --clump-index-first --clump-r2 0.2
+co_best_two_first_order	--clump inputs/co_b.txt,inputs/co_a.txt --clump-best --clump-index-first --clump-r2 0.2 --clump-p2 1
+co_best_three	--clump inputs/co_a.txt,inputs/co_b.txt,inputs/co_a.txt --clump-best --clump-index-first
+co_best_verbose	--clump inputs/all.txt --clump-best --clump-verbose --clump-r2 0.3
+co_best_annotate	--clump inputs/co_b.txt --clump-best --clump-annotate A1,OR --clump-r2 0.2
+co_best_annotate_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best --clump-index-first --clump-annotate A1,OR --clump-r2 0.2 --clump-p2 1
+co_best_overlap	--clump inputs/all.txt --clump-best --clump-allow-overlap --clump-r2 0.2
+co_best_replicate	--clump inputs/co_a.txt,inputs/co_b.txt --clump-best --clump-index-first --clump-replicate --clump-r2 0.2
+co_best_thresh	--clump inputs/co_thresh.txt --clump-best --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_best_value	--clump inputs/all.txt --clump-best 1
+co_best_without_clump	--clump-best
+co_absent	--clump inputs/co_absent_a.txt --clump-p1 1e-3
+co_absent_two	--clump inputs/co_absent_a.txt,inputs/co_absent_b.txt --clump-p1 1e-3
+co_absent_two_order	--clump inputs/co_absent_b.txt,inputs/co_absent_a.txt --clump-p1 1e-6
+co_absent_first	--clump inputs/co_absent_a.txt,inputs/co_absent_b.txt --clump-p1 1e-3 --clump-index-first
+co_absent_verbose	--clump inputs/co_absent_a.txt,inputs/co_absent_b.txt --clump-p1 1e-3 --clump-verbose
+co_absent_verbose_one	--clump inputs/not_in_panel.txt --clump-p1 1e-12 --clump-verbose
+co_absent_best	--clump inputs/co_absent_a.txt --clump-p1 1e-3 --clump-best
+co_neg_second	--clump inputs/co_a.txt,inputs/co_neg.txt
+co_neg_first	--clump inputs/co_neg.txt,inputs/co_a.txt
+co_big_p_second	--clump inputs/co_a.txt,inputs/co_big_p.txt
+co_big_p_best	--clump inputs/co_big_p.txt --clump-best
+co_big_p_p2	--clump inputs/co_big_p.txt --clump-p1 1 --clump-p2 1
+co_missing_second	--clump inputs/co_a.txt,inputs/absent.txt
+co_missing_first	--clump inputs/absent.txt,inputs/co_a.txt
+co_missing_both	--clump inputs/absent1.txt,inputs/absent2.txt
+co_empty_second	--clump inputs/co_a.txt,inputs/empty.txt
+co_empty_first	--clump inputs/empty.txt,inputs/co_a.txt
+co_header_only_second	--clump inputs/co_a.txt,inputs/header_only.txt --clump-r2 0.2
+co_directory_second	--clump inputs/co_a.txt,inputs
+co_no_p_second	--clump inputs/co_a.txt,inputs/no_p.txt
+co_one_p	--clump inputs/co_one_p.txt,inputs/co_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.2
+co_bom_second	--clump inputs/co_a.txt,inputs/bom.txt
+co_crlf_two	--clump inputs/crlf.txt,inputs/cr_only.txt,inputs/tabs.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_odd_p_two	--clump inputs/co_a.txt,inputs/p_junk.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1
+co_zero_p_two	--clump inputs/zero_p.txt,inputs/ties.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.001 --clump-kb 10000
+co_zero_p_p2	--clump inputs/zero_p.txt --clump-p1 1e-300 --clump-p2 1e-300 --clump-r2 0.001 --clump-kb 10000
+co_ties_p2	--clump inputs/ties.txt --clump-p1 1e-8 --clump-p2 1e-8 --clump-r2 0.1 --clump-kb 10000
+co_ties_verbose	--clump inputs/ties.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-kb 10000 --clump-verbose
+co_dup_ids_two	! --bfile panel/dupids --clump inputs/co_a.txt,inputs/co_b.txt
+co_pheno_two	! --bfile panel/pheno --clump inputs/co_a.txt,inputs/co_b.txt --clump-r2 0.2 --clump-verbose
+co_mix	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-r2 0.1
+co_mix_default	! --bfile panel/co_mix --clump inputs/co_m_a.txt
+co_mix_p2	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.05 --clump-kb 1000
+co_mix_two	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-p1 1e-3 --clump-p2 0.5 --clump-r2 0.1
+co_mix_verbose	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.05 --clump-kb 1000
+co_mix_verbose_two	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-verbose --clump-p1 1e-2 --clump-p2 1 --clump-r2 0.01 --clump-annotate A1,INFO
+co_mix_verbose_annot	! --bfile panel/co_mix --clump inputs/co_m_b.txt --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-annotate INFO
+co_mix_best	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-best --clump-p1 1 --clump-p2 1 --clump-r2 0.01 --clump-kb 1000
+co_mix_best_two	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-best --clump-index-first --clump-p1 1e-2 --clump-p2 1 --clump-r2 0.01 --clump-annotate INFO,A1
+co_mix_best_overlap	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-best --clump-allow-overlap --clump-verbose --clump-p1 1 --clump-p2 1 --clump-r2 0.3
+co_mix_overlap	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-allow-overlap --clump-p1 1 --clump-p2 1 --clump-r2 0.3
+co_mix_replicate	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-replicate --clump-p1 1 --clump-p2 0.05 --clump-r2 0.5
+co_mix_first	! --bfile panel/co_mix --clump inputs/co_m_b.txt,inputs/co_m_a.txt --clump-index-first --clump-p1 1 --clump-p2 0.05 --clump-r2 0.5
+co_mix_negative_r2	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 -1 --clump-kb 1000 --clump-verbose
+co_mix_zero_r2	! --bfile panel/co_mix --clump inputs/co_m_a.txt --clump-p1 1 --clump-p2 1 --clump-r2 0 --clump-kb 1000 --clump-best
+co_mix_threads	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-p1 1 --clump-p2 1 --clump-r2 0.1 --clump-verbose --threads 4
+co_two_threads	--clump inputs/co_a.txt,inputs/co_b.txt --clump-p1 1e-5 --clump-p2 0.5 --clump-r2 0.2 --threads 4
+co_range_border	--clump inputs/co_a.txt --clump-range-border 5
+co_range_without_clump	--clump-range inputs/co_b.txt
+co_usage_field_without_clump	--clump-field P
+co_usage_snp_field_without_clump	--clump-snp-field SNP
+co_usage_field_missing	--clump inputs/co_a.txt --clump-field
+co_usage_snp_field_missing	--clump inputs/co_a.txt --clump-snp-field
+co_usage_order	--clump inputs/co_a.txt --clump-verbose 1 --clump-p2 7 --clump-best 2
+co_usage_replicate_best	--clump inputs/co_a.txt,inputs/co_b.txt --clump-replicate --clump-best 3
+co_mix_first_ok	! --bfile panel/co_mix --clump inputs/co_m_b.txt,inputs/co_m_a.txt --clump-index-first --clump-p1 0.01 --clump-p2 0.05 --clump-r2 0.5
+co_mix_replicate_ok	! --bfile panel/co_mix --clump inputs/co_m_a.txt,inputs/co_m_b.txt --clump-replicate --clump-p1 0.01 --clump-p2 0.05 --clump-r2 0.5
+co_rep_two_wide_ok	--clump inputs/co_rep.txt,inputs/co_rep2.txt --clump-p1 0.5 --clump-p2 0.5 --clump-r2 0.05 --clump-kb 5000
+co_thresh_p2_005_ok	--clump inputs/co_thresh.txt --clump-p1 0.01 --clump-p2 0.05 --clump-r2 0.001 --clump-kb 10000
+co_thresh_two_narrow_ok	--clump inputs/co_thresh.txt,inputs/co_thresh2.txt --clump-p1 0.05 --clump-p2 0.05 --clump-r2 0.99 --clump-kb 1
+co_trailing_comma_first	--clump inputs/co_rep.txt, --clump-index-first --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_trailing_comma_replicate	--clump inputs/co_rep.txt, --clump-replicate --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_trailing_comma_best	--clump ,inputs/co_rep.txt --clump-best --clump-index-first --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_trailing_comma_verbose	--clump inputs/co_rep.txt, --clump-index-first --clump-verbose --clump-p1 0.05 --clump-p2 1 --clump-r2 0.3
+co_comma_then_space	--clump inputs/co_a.txt, inputs/co_b.txt --clump-replicate --clump-r2 0.2
+co_space_comma_space	--clump inputs/co_a.txt inputs/co_b.txt, inputs/co_c.txt --clump-r2 0.2
+co_usage_p1_alone	--clump-p1
+co_usage_kb_two_alone	--clump-kb 1 2
+co_annotate_or_two	--clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose --clump-annotate OR --clump-r2 0.2
+co_best_annotate_or	--clump inputs/co_b.txt,inputs/co_a.txt --clump-best --clump-index-first --clump-annotate OR --clump-r2 0.2 --clump-p2 1
+co_p2_p1_nan	--clump inputs/all.txt --clump-p1 nan --clump-p2 0.5 --clump-r2 0.2
+co_p2_hex	--clump inputs/all.txt --clump-p1 0.1 --clump-p2 0x1p-3 --clump-r2 0.2
+co_p2_plus	--clump inputs/all.txt --clump-p2 +.5 --clump-r2 0.2
+co_p2_dup_flag	--clump inputs/all.txt --clump-p2 0.1 --clump-p2 0.2
+co_same_twice_first_verbose	--clump inputs/co_a.txt,inputs/co_a.txt --clump-index-first --clump-verbose --clump-r2 0.2
+co_header_only_first	--clump inputs/header_only.txt,inputs/co_a.txt --clump-index-first
+co_nofounders_two	! --bfile panel/co_nofounders --clump inputs/co_a.txt,inputs/co_b.txt --clump-verbose
+co_nofounders_annotate	! --bfile panel/co_nofounders --clump inputs/co_a.txt,inputs/co_b.txt --clump-annotate A1
+co_nofounders_dup_field	! --bfile panel/co_nofounders --clump inputs/co_a.txt,inputs/co_b.txt --clump-field P P
+co_unsorted_two	! --bfile panel/co_unsorted --clump inputs/co_a.txt,inputs/co_b.txt
+co_unsorted_annotate	! --bfile panel/co_unsorted --clump inputs/co_a.txt --clump-annotate A1
+co_unsorted_missing	! --bfile panel/co_unsorted --clump inputs/absent.txt --clump-p2 0.5
+co_no_bed	! --bfile panel/absent --clump inputs/co_a.txt,inputs/co_b.txt --clump-index-first
+co_bad_magic_two	! --bfile panel/badmagic --clump inputs/co_a.txt --clump-index-first --clump-p2 0.5

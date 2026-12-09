@@ -2,7 +2,8 @@
 // Part of plink_fast (https://github.com/fast-genetics/plink_fast). See LICENSE.
 //! The program: PLINK 1.9's command line for `--clump` and `--r square`, and `clump`, one
 //! clumping per trait of a table with the panel read once.
-use fast_plink_ld::clump::{founders_line, load_log, parse_params, pass_line, plink_clump_fast, plink_clump_ordered, ClumpResult};
+use fast_plink_ld::clump::{founders_line, load_log, pass_line, plink_clump_fast, plink_clump_ordered, ClumpResult};
+use fast_plink_ld::clump_opts::{file_names, parse_flags, plink_clump_opts, ClumpFile, ClumpOptions};
 use fast_plink_ld::{par, plink_r_square_with_v2, Panel, Run, Stop};
 use std::collections::HashMap;
 use std::process::ExitCode;
@@ -13,11 +14,22 @@ plink_fast: LD work on a reference panel as PLINK 1.9 (v1.90b7.2) does it
 One run, PLINK's command line (the same files, byte for byte):
   plink_fast --bfile PANEL --clump FILE [--clump-p1 0.0001] [--clump-r2 0.5] [--clump-kb 250] --out PREFIX
       writes PREFIX.clumped and PREFIX.log
+      FILE may be several files (a.txt,b.txt or a.txt b.txt): one clumping of all their lines
+      --clump-p2 0.01                 the threshold of the SP2 column
+      --clump-field P [NAME ...]      the names of the p-value column, the first found wins
+      --clump-snp-field SNP [NAME ...]  the same for the column of variant names
+      --clump-index-first             index variants from the first file only
+      --clump-replicate               only clumps with members from two files
+      --clump-allow-overlap           a variant may be in several clumps
+      --clump-verbose                 the long report, one block per clump
+      --clump-best                    also PREFIX.clumped.best, the best proxy of each index variant
+      --clump-annotate A,B            columns copied into the verbose report and the .best file
+      (--clump-range and --clump-range-border are not available)
   plink_fast --bfile PANEL --extract FILE --r square --keep-allele-order --out PREFIX
       writes PREFIX.ld and PREFIX.log
 
 Many traits in one run, the panel read once:
-  plink_fast clump --bfile PANEL --in TABLE --out PREFIX [--clump-p1 X] [--clump-r2 X] [--clump-kb X]
+  plink_fast clump --bfile PANEL --in TABLE --out PREFIX [--clump-p1 X] [--clump-p2 X] [--clump-r2 X] [--clump-kb X]
       TABLE: tab-separated with a header; one clumping per value of the column id.
       --id-col id  --snp-col rsid  --p-col pval     the names of its columns
       --plink-files DIR     also DIR/<id>.clumped, PLINK's own file for every trait
@@ -94,7 +106,7 @@ fn finish(out: &str, log: &[String], status: i32) -> Result<ExitCode, String> {
 }
 
 const COMMON: [(&str, usize, usize); 4] = [("bfile", 1, 1), ("out", 1, 1), ("threads", 1, 1), ("plain", 0, 0)];
-const CLUMP_OPTS: [(&str, usize, usize); 3] = [("clump-p1", 1, 1), ("clump-r2", 1, 1), ("clump-kb", 1, 1)];
+const CLUMP_OPTS: [(&str, usize, usize); 4] = [("clump-p1", 1, 1), ("clump-r2", 1, 1), ("clump-kb", 1, 1), ("clump-p2", 1, 1)];
 
 const MORE: &str = "For more information, try \"plink --help <flag name>\" or \"plink --help | more\".";
 
@@ -110,7 +122,8 @@ fn usage_stop(out: Option<&str>, lines: &[String]) -> Result<ExitCode, String> {
 /// flag, what follows up to the next flag are its parameters. PLINK looks for a flag given
 /// twice first, then reads `--out`, opens its log, and reads the flags in alphabetical order.
 fn plink_flags(argv: &[String]) -> Result<Result<HashMap<String, Vec<String>>, ExitCode>, String> {
-    const KNOWN: [&str; 11] = ["bfile", "clump", "clump-kb", "clump-p1", "clump-r2", "extract", "keep-allele-order", "out", "plain", "r", "threads"];
+    const KNOWN: [&str; 22] = ["bfile", "clump", "clump-kb", "clump-p1", "clump-r2", "extract", "keep-allele-order", "out", "plain", "r", "threads",
+        "clump-allow-overlap", "clump-annotate", "clump-best", "clump-field", "clump-index-first", "clump-p2", "clump-range", "clump-range-border", "clump-replicate", "clump-snp-field", "clump-verbose"];
     if !is_flag(&argv[0]) { return usage_stop(None, &["Error: First parameter must be a flag.".into(), MORE.into()]).map(Err); }
     let mut flags: Vec<(String, Vec<String>)> = Vec::new();
     let mut i = 0;
@@ -143,16 +156,8 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     let count = |k: &str| a.map.get(k).map(|v| v.len());
     // the flags in PLINK's order, the alphabetical one
     if count("bfile") > Some(1) { return stop5("Error: --bfile accepts at most 1 parameter.".into()); }
-    if count("clump") == Some(0) { return stop5("Error: Missing --clump parameter.".into()); }
-    for (k, which) in [("clump-kb", 0), ("clump-p1", 1), ("clump-r2", 2)] {
-        let Some(n) = count(k) else { continue };
-        if n == 0 { return stop5(format!("Error: Missing --{k} parameter.")); }
-        if n > 1 { return stop5(format!("Error: --{k} only accepts 1 parameter.")); }
-        if !a.has("clump") { return usage_stop(Some(out), &[format!("Error: --{k} must be used with --clump.")]); }
-        let mut v = ["250", "0.0001", "0.5"];
-        v[which] = a.one(k).unwrap();
-        if let Err(stop) = parse_params(v[0], v[1], v[2]) { return finish(out, &stop.log, stop.status); }
-    }
+    // the --clump... flags, with PLINK's messages in its order
+    let clump_opts = match parse_flags(&a.map) { Ok(o) => o, Err(stop) => return finish(out, &stop.log, stop.status) };
     if count("extract") == Some(0) { return stop5("Error: Missing --extract parameter.".into()); }
     if count("keep-allele-order") > Some(0) { return stop5("Error: --keep-allele-order doesn't accept parameters.".into()); }
     if count("plain") > Some(0) { return Err("plink_fast: --plain takes no parameter.".into()); }
@@ -166,7 +171,6 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     let run = Run::new(threads, a.has("plain"));
     if !a.has("bfile") { return stop5("Error: No input dataset.".into()); }
     // what PLINK takes and this program does not
-    if a.map.get("clump").is_some_and(|v| v.len() > 1 || v[0].contains(',')) { return Err("plink_fast: several --clump files in one clumping are not available here.".into()); }
     if count("extract") > Some(1) { return Err("plink_fast: of --extract only '--extract FILE' is available here.".into()); }
     if a.has("r") && a.map["r"] != ["square"] { return Err("plink_fast: of --r only '--r square' is available here.".into()); }
     let bfile = a.or("bfile", "plink");
@@ -186,6 +190,12 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
     match (a.one("clump"), a.has("r")) {
         (Some(file), false) => {
             if a.has("extract") { return Err("plink_fast: --extract together with --clump is not available here.".into()); }
+            // several files or an option beyond the first three: the routines of clump_opts
+            let plain_clump = a.map["clump"].len() == 1 && !file.contains(',') && a.map.keys().all(|k| !k.starts_with("clump-") || matches!(k.as_str(), "clump-kb" | "clump-p1" | "clump-r2"));
+            if !plain_clump {
+                let (opts, notes) = clump_opts.ok_or("plink_fast: --clump without its options")?;
+                return clump_with_options(&a.map["clump"], &opts, &notes, panel.as_ref(), out, run);
+            }
             let (kb, p1, r2) = (a.or("clump-kb", "250"), a.or("clump-p1", "0.0001"), a.or("clump-r2", "0.5"));
             let Ok(input) = std::fs::read(file) else {
                 let stop = unreadable(file, &|p| { let mut log = load_log(p); log.extend(founders_line(p)); log.extend(pass_line(p.len(), p)); log });
@@ -215,6 +225,24 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
         (None, false) if a.has("extract") => finish(out, &["Warning: No output requested.  (Did you forget --make-bed?)  Exiting.".to_string()], 10),
         (None, false) => finish(out, &["Warning: No output requested.  Exiting.".to_string()], 10),
     }
+}
+
+/// `plink --clump` with several files or with an option beyond `--clump-p1`, `--clump-r2` and
+/// `--clump-kb`.
+fn clump_with_options(params: &[String], opts: &ClumpOptions, notes: &[String], panel: Result<&Panel, &Stop>, out: &str, run: Run) -> Result<ExitCode, String> {
+    let names = file_names(params);
+    // PLINK opens a directory and fails at its first read
+    let read: Vec<Result<Vec<u8>, i32>> = names.iter().map(|n| std::fs::read(n).map_err(|_| if std::path::Path::new(n).is_dir() { 7 } else { 2 })).collect();
+    if let Some(k) = read.iter().position(|r| r.as_ref().is_ok_and(|b| b.starts_with(&[0x1f, 0x8b]))) {
+        return Err(format!("plink_fast: {} is compressed with gzip, which is not read here; decompress it first.", names[k]));
+    }
+    let files: Vec<ClumpFile> = names.iter().zip(&read).map(|(n, r)| ClumpFile { name: n, bytes: r.as_ref().map(|b| b.as_slice()).map_err(|e| *e) }).collect();
+    let r = plink_clump_opts(panel, &files, out, opts, notes, run);
+    for l in &r.log { eprintln!("{l}"); }
+    write(&format!("{out}.log"), &log_bytes(&r.log))?;
+    if let Some(c) = &r.clumped { write(&format!("{out}.clumped"), c)?; }
+    if let Some(c) = &r.best { write(&format!("{out}.clumped.best"), c)?; }
+    Ok(status_code(r.status))
 }
 
 /// One trait of the table: its rows as the file PLINK would be given.
@@ -265,9 +293,22 @@ fn clump_many(argv: &[String]) -> Result<ExitCode, String> {
     let panel = Panel::open_with(bfile, run);
     let pref: Result<&Panel, &Stop> = panel.as_ref();
     // the traits side by side, each on one thread; the order of what is written is the table's
+    // --clump-p2: PLINK's reading of the four parameters, then the routine that has p2
+    let with_p2 = a.one("clump-p2").map(|p2| {
+        let flags: HashMap<String, Vec<String>> = [("clump", "x"), ("clump-kb", kb), ("clump-p1", p1), ("clump-p2", p2), ("clump-r2", r2)].iter().map(|(k, v)| (k.to_string(), vec![v.to_string()])).collect();
+        parse_flags(&flags).map(|o| o.expect("--clump is among the flags").0)
+    });
     let results: Vec<ClumpResult> = par::map(traits.len(), run.threads, &|j| {
         let t = &traits[j];
         let name = format!("{}.txt", t.id);
+        match &with_p2 {
+            Some(Err(stop)) => return ClumpResult { status: stop.status, log: stop.log.clone(), clumped: None, kept: Vec::new() },
+            Some(Ok(opts)) => {
+                let r = plink_clump_opts(pref, &[ClumpFile { name: &name, bytes: Ok(&t.input) }], &t.id, opts, &[], Run::new(1, run.plain));
+                return ClumpResult { status: r.status, log: r.log, clumped: r.clumped, kept: r.kept };
+            }
+            None => {}
+        }
         if run.plain { plink_clump_ordered(pref, &t.input, &name, &t.id, kb, p1, r2, None) }
         else { plink_clump_fast(pref, &t.input, &name, &t.id, kb, p1, r2, 1, None, true, None) }
     });

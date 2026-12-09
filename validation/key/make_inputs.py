@@ -94,3 +94,88 @@ fileset("badmagic", bed=b"\xff\xff\xff" + bed[3:])
 # a name with a byte above 0x7f, and names that occur twice
 b2 = list(bim); b2[2] = b2[2].replace(ids[2], ids[2][:4] + "é" + ids[2][4:]); fileset("highbyte", bim=b2)
 b3 = list(bim); b3[700] = b3[700].replace(ids[700], ids[650]); b3[10] = b3[10].replace(ids[10], "."); b3[11] = b3[11].replace(ids[11], "."); fileset("dupids", bim=b3)
+
+# ---- the options of --clump (cases co_*): several files, other headers, repeated variants ----
+def ptab(n): return [pval() for _ in range(n)]
+A = ids[::2]; write("co_a.txt", table(list(zip(A, ptab(len(A))))))
+B = ids[::3]; write("co_b.txt", ["CHR SNP BP A1 P OR"] + ["1 %s %d %s %s %.2f" % (i, 100 + k, "ACGT"[k % 4], pval(), 0.5 + unif()) for k, i in enumerate(B)])
+C = ids[1::4]; write("co_c.txt", ["MARKER\tPVAL\tINFO"] + ["%s\t%s\tinfo%d" % (i, pval(), k) for k, i in enumerate(C)])
+# two candidates for each field, which name different variants and other p-values
+F = ids[:120]; write("co_fields.txt", ["ID SNP P PVAL A1"] + ["%s %s %s %s %s" % (F[(k + 7) % 120], i, pval(), pval(), "ACGT"[k % 4]) for k, i in enumerate(F)])
+write("co_dup_snp.txt", ["SNP SNP P"] + ["%s %s 1e-5" % (i, i) for i in ids[:5]])
+write("co_dup_low.txt", ["SNP ID ID P"] + ["%s %s %s %s" % (i, ids[k + 20], ids[k + 40], pval()) for k, i in enumerate(ids[:20])])
+write("co_dup_high.txt", ["ID ID SNP P"] + ["%s %s %s %s" % (i, ids[k + 20], ids[k + 40], pval()) for k, i in enumerate(ids[:20])])
+write("co_dup_annot.txt", ["SNP P A1 A1"] + ["%s %s A C" % (i, pval()) for i in ids[:20]])
+# a variant on several lines, with p-values on every side of the thresholds
+R = ids[300:340]
+rep = []
+for k, i in enumerate(R):
+    rep.append((i, pval()))
+    if k % 2 == 0: rep.append((i, ["0.5", "0.04", "0.03", "0.009", "0.0009", "1e-9", "0.06", "1"][(k // 2) % 8]))
+    if k % 5 == 0: rep.append((i, ["0.02", "1e-12", "0.2"][(k // 5) % 3]))
+write("co_rep.txt", table(rep))
+write("co_rep2.txt", table([(i, pval()) for i in R[::3]] + [(i, "0.5") for i in R[1::3]] + [(R[0], "1e-30"), (R[3], "0.03")]))
+# p-values at the thresholds of the histogram and of p1 and p2, zeros and ties
+T = ids[600:640]
+tp = ["0.05", "0.01", "0.001", "0.0001", "0.049999999999999996", "0.050000000000000003", "0.0099999999999999985", "0.010000000000000002",
+      "0", "1e-400", "0.0", "1e-8", "1e-8", "1e-8", "1", "0.99", "0.06", "0.02", "0.005", "0.0005"]
+write("co_thresh.txt", table([(i, tp[k % len(tp)]) for k, i in enumerate(T)]))
+write("co_thresh2.txt", table([(i, tp[(k * 7 + 3) % len(tp)]) for k, i in enumerate(T[::2])]))
+# top variants that the panel does not have, in two files
+write("co_absent_a.txt", table(list(zip(A[:30], ptab(30))) + [("gone%d" % k, "1e-%d" % (9 - k)) for k in range(6)] + [("gone2", "1e-20"), ("weak1", "0.5")]))
+write("co_absent_b.txt", table(list(zip(B[:30], ptab(30))) + [("gone%d" % k, "1e-%d" % (3 + k)) for k in range(4, 9)] + [("other", "0")]))
+write("co_short.txt", ["SNP X P"] + ["%s x %s" % (i, pval()) if k % 4 else "%s %s" % (i, pval()) for k, i in enumerate(ids[100:140])])
+write("co_neg.txt", table(list(zip(B[:10], ptab(10))) + [(B[10], "-1e-3")] + list(zip(B[11:20], ptab(9)))))
+write("co_big_p.txt", table(list(zip(B[:10], ptab(10))) + [(B[10], "1.5")] + list(zip(B[11:20], ptab(9)))))
+write("co_one_p.txt", table([(i, "1") for i in ids[:30]]))
+
+# a second synthetic fileset (tests/key/panel/co_mix.*): 123 people of whom 9 are children of
+# two others, 360 variants on chromosomes 1, 3 and 5 in blocks of correlated variants, alleles
+# of several letters, missing calls, variants with one genotype only and variants without a call
+NS, NV = 123, 360
+mbim, calls = [], []
+names = []
+for v in range(NV):
+    c = (1, 3, 5)[v // 120]; b = v % 120 // 10
+    if v % 10 == 0:
+        freq = 0.08 + 0.84 * unif()
+        base = [[1 if unif() < freq else 0 for _ in range(NS)] for _ in range(2)]
+        bp0 = (v % 120 // 10) * 400000 + int(unif() * 1000) + 1
+    flip = 0.02 + 0.3 * unif()
+    g = []
+    for s in range(NS):
+        h = [x ^ (1 if unif() < flip else 0) for x in (base[0][s], base[1][s])]
+        g.append(3 if unif() < 0.04 else h[0] + h[1])      # 3: no call
+    if v % 47 == 5: g = [0] * NS
+    if v % 61 == 7: g = [2] * NS
+    if v % 83 == 11: g = [3] * NS
+    if v % 97 == 13: g = [3 if s % 3 else g[s] for s in range(NS)]
+    a = ("A", "G")
+    if v % 9 == 2: a = ("AT", "A")
+    if v % 9 == 4: a = ("C", "CAGGT")
+    if v % 9 == 6: a = ("GATTACA", "G")
+    if v % 31 == 3: a = ("ACGTACGTAC", "ACGTACGTACGT")
+    if v % 43 == 9: a = ("0", "T")
+    nm = "m%d_%d" % (c, v) if v % 13 else "variant_with_a_long_name_%d" % v
+    names.append(nm)
+    mbim.append("%d\t%s\t0\t%d\t%s\t%s" % (c, nm, bp0 + (v % 10) * 3000 + int(unif() * 2000), a[0], a[1]))
+    calls.append(g)
+mbed = bytearray(b"\x6c\x1b\x01")
+code = {0: 3, 1: 2, 2: 0, 3: 1}     # copies of the second allele of the .bim line -> the two bits
+for g in calls:
+    for s in range(0, NS, 4):
+        byte = 0
+        for k, x in enumerate(g[s:s + 4]): byte |= code[x] << (2 * k)
+        mbed.append(byte)
+mfam = [["g%d" % (s // 3), "p%d" % s, "0", "0", "12"[s % 2], "-9"] for s in range(NS)]
+for s in range(114, NS): mfam[s][0] = "g0"; mfam[s][2], mfam[s][3] = "p1", "p0"
+mfam[0][0] = mfam[1][0] = "g0"
+open(pan + "/co_mix.bed", "wb").write(bytes(mbed))
+open(pan + "/co_mix.bim", "w").write("".join(l + "\n" for l in mbim))
+open(pan + "/co_mix.fam", "w").write("".join(" ".join(r) + "\n" for r in mfam))
+write("co_m_a.txt", table(list(zip(names, ptab(NV)))))
+write("co_m_b.txt", ["SNP P A1 INFO"] + ["%s %s %s %s" % (i, pval(), "ACGT"[k % 4], "x" * (k % 14)) if k % 14 else "%s %s %s" % (i, pval(), "ACGT"[k % 4]) for k, i in enumerate(names[::2])])
+# the main panel with nobody a founder, and with two variants out of order
+fileset("co_nofounders", fam=[[r[0], r[1], "pa", "ma", r[4], r[5]] for r in fam])
+b4 = [l.split("\t") for l in bim]; b4[5][3], b4[6][3] = b4[6][3], b4[5][3]
+fileset("co_unsorted", bim=["\t".join(l) for l in b4])
