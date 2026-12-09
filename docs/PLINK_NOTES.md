@@ -224,9 +224,10 @@ Lines are of `plink_ld.c` of PLINK 1.9 v1.90b7.2 unless `plink.c` is named; the 
   proxy, with RSQ `*`. An index variant without a proxy has `NA` after its name.
 * **`--clump-annotate` without `--clump-verbose` or `--clump-best`** is an error said inside
   `clump_reports` (12818), so after the fileset is loaded [`co_annotate_plain`].
-* **One annotation column that is absent from the file of the entry.** PLINK prints the field
-  from one byte before its buffer's content, which in every run made was a space, so the
-  column is 11 spaces wide where one would expect it empty. Reproduced as observed; this is a
+* **One annotation column that is absent from the file of the entry.** The annotation of the
+  entry is then an empty string, and to pad the column PLINK looks at the byte after its
+  terminator (13830, 13914: `*(++bufptr2)`), which it never set. That byte was 0 in every
+  run made (the entry lies in memory not used before), and PLINK then writes 11 spaces. Reproduced as observed; this is a
   byte PLINK does not set for the purpose, and the least certain point of this part
   [`co_annotate_absent`, `co_annotate_two_files`].
 
@@ -315,9 +316,10 @@ Lines are of `plink_ld.c` unless another file is named; the cases are the `ldt_*
   [`ldt_t_snps_reversed`, `ldt_t_snps_absent`]. **`--ld-snp-list`** skips absent names
   without a word; none valid, or a name twice in the file, is an error (status 5)
   [`ldt_t_list_some_absent`, `ldt_t_list_none`, `ldt_t_list_twice`].
-* **The three list flags need unique names among the kept variants**: PLINK sorts the names
-  to look them up and stops with "Duplicate ID" (status 3) when two share a name, even if
-  the name is not asked for. The plain table and the matrix take such a panel
+* **`--ld-snps` and `--ld-snp-list` need unique names among the kept variants**: PLINK sorts
+  the names to look them up and stops with "Duplicate ID" (status 3) when two share a name,
+  even if the name is not asked for. `--ld-snp`, the plain table and the matrix take such a
+  panel
   [`ldt_t_snp_dup_panel`, `ldt_t_list_dup_panel`, `ldt_t_dup`, `ldt_m_dup`].
 * **`--ld` with a name carried by two variants.** `twolocus` makes one pass and takes each
   name at its first hit. `--ld X X` is "variant name not found" unless two variants are

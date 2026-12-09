@@ -1,0 +1,302 @@
+id	expect	args
+r001_S1	ok	--bfile ../../data/S1 --indep-pairwise 2 1 0
+r002_S1	ok	--bfile ../../data/S1 --indep-pairwise 200 39 0
+r003_S1	ok	--bfile ../../data/S1 --indep-pairwise 200 5 0.2 --extract ../../data/x_S1_half.txt
+r004_S1	ok	--bfile ../../data/S1 --indep-pairwise 5 2 2e-1 --extract ../../data/x_S1_half.txt
+r005_S1	ok	--bfile ../../data/S1 --indep-pairphase 5 1 0.999 --keep-allele-order --extract ../../data/x_S1_shuffled.txt
+r006_S1	ok	--bfile ../../data/S1 --indep-pairwise 500 kb 9 0.5
+r007_S1	ok	--bfile ../../data/S1 --indep-pairwise 100KB 1 0.99 --keep-allele-order
+r008_S1	ok	--bfile ../../data/S1 --indep-pairwise 50 25 0.99 --extract ../../data/x_S1_shuffled.txt
+r009_S1	ok	--bfile ../../data/S1 --indep-pairphase 200 1 0.2 --extract ../../data/x_S1_half.txt
+r010_S1	ok	--bfile ../../data/S1 --indep-pairphase 250 Kb 1 0
+r011_S1	ok	--bfile ../../data/S1 --indep-pairphase 1000 kb 6 0.1
+r012_S1	ok	--bfile ../../data/S1 --indep-pairphase 3 2 0.001
+r013_S1	ok	--bfile ../../data/S1 --indep-pairphase 5 1 0.8
+r014_S1	ok	--bfile ../../data/S1 --indep-pairwise 5 5 0.009
+r015_S2	ok	--bfile ../../data/S2 --indep-pairphase 50kb 1 0.897
+r016_S2	ok	--bfile ../../data/S2 --indep-pairphase 250 Kb 1 0.99
+r017_S2	ok	--bfile ../../data/S2 --indep-pairphase 100 1 0.001
+r018_S2	ok	--bfile ../../data/S2 --indep-pairwise 20 kb 1 0.999 --extract ../../data/x_S2_shuffled.txt
+r019_S2	ok	--bfile ../../data/S2 --indep-pairwise 20KB 1 0 --extract ../../data/x_S2_half.txt
+r020_S2	ok	--bfile ../../data/S2 --indep-pairphase 5 1 0.9
+r021_S2	ok	--bfile ../../data/S2 --indep-pairphase 213 Kb 3 0.05 --extract ../../data/x_S2_shuffled.txt
+r022_S2	ok	--bfile ../../data/S2 --indep-pairwise 20 1 0.8 --extract ../../data/x_S2_half.txt
+r023_S2	ok	--bfile ../../data/S2 --indep-pairphase 366 366 0.8
+r024_S2	ok	--bfile ../../data/S2 --indep-pairwise 20 5 2e-1
+r025_S2	ok	--bfile ../../data/S2 --indep-pairphase 2 2 0.99
+r026_S2	ok	--bfile ../../data/S2 --indep-pairphase 5 kb 1 2e-1 --extract ../../data/x_S2_half.txt
+r027_S2	ok	--bfile ../../data/S2 --indep-pairphase 2 kb 6 0.2 --extract ../../data/x_S2_shuffled.txt
+r028_S2	ok	--bfile ../../data/S2 --indep-pairwise 5kb 1 0.1 --extract ../../data/x_S2_shuffled.txt
+r029_S3	ok	--bfile ../../data/S3 --indep-pairwise 100 1 0.001 --extract ../../data/x_S3_half.txt
+r030_S3	ok	--bfile ../../data/S3 --indep-pairphase 157 Kb 1 0.99 --extract ../../data/x_S3_shuffled.txt
+r031_S3	ok	--bfile ../../data/S3 --indep-pairphase 42kb 1 0.1 --keep-allele-order
+r032_S3	ok	--bfile ../../data/S3 --indep-pairphase 1000 kb 1 0.05 --keep-allele-order
+r033_S3	ok	--bfile ../../data/S3 --indep-pairphase 100 50 0 --keep-allele-order
+r034_S3	ok	--bfile ../../data/S3 --indep-pairphase 250 kb 1 0.9
+r035_S3	ok	--bfile ../../data/S3 --indep-pairwise 5 2 0 --keep-allele-order --extract ../../data/x_S3_half.txt
+r036_S3	ok	--bfile ../../data/S3 --indep-pairphase 10 5 0.001
+r037_S3	ok	--bfile ../../data/S3 --indep-pairwise 200 2 0.1 --keep-allele-order
+r038_S3	ok	--bfile ../../data/S3 --indep-pairphase 178 2 0.001 --extract ../../data/x_S3_half.txt
+r039_S3	ok	--bfile ../../data/S3 --indep-pairwise 200 200 0.5 --extract ../../data/x_S3_shuffled.txt
+r040_S3	ok	--bfile ../../data/S3 --indep-pairphase 2 1 0.8 --keep-allele-order --extract ../../data/x_S3_half.txt
+r041_S3	ok	--bfile ../../data/S3 --indep-pairphase 58 1 2e-1
+r042_S3	ok	--bfile ../../data/S3 --indep-pairphase 5KB 1 0.8 --keep-allele-order
+r043_S4	ok	--bfile ../../data/S4 --indep-pairphase 20 10 0.5
+r044_S4	ok	--bfile ../../data/S4 --indep-pairwise 50 1 0.999
+r045_S4	ok	--bfile ../../data/S4 --indep-pairwise 100 kb 1 0
+r046_S4	ok	--bfile ../../data/S4 --indep-pairwise 2 2 0.5
+r047_S4	ok	--bfile ../../data/S4 --indep-pairwise 10 1 0.99
+r048_S4	ok	--bfile ../../data/S4 --indep-pairphase 3 1 0.99 --keep-allele-order
+r049_S4	ok	--bfile ../../data/S4 --indep-pairphase 10 Kb 7 0.196 --keep-allele-order
+r050_S4	ok	--bfile ../../data/S4 --indep-pairphase 20KB 6 0
+r051_S4	ok	--bfile ../../data/S4 --indep-pairphase 50 50 0.019
+r052_S4	ok	--bfile ../../data/S4 --indep-pairphase 2 1 0.5 --keep-allele-order
+r053_S4	ok	--bfile ../../data/S4 --indep-pairphase 5 5 2e-1
+r054_S4	ok	--bfile ../../data/S4 --indep-pairwise 50 Kb 1 0 --keep-allele-order
+r055_S4	ok	--bfile ../../data/S4 --indep-pairphase 10 Kb 1 0.99
+r056_S4	ok	--bfile ../../data/S4 --indep-pairwise 50 50 0.05 --keep-allele-order
+r057_S6	ok	--bfile ../../data/S6 --indep-pairphase 5 1 0.9
+r058_S6	ok	--bfile ../../data/S6 --indep-pairwise 20 1 0.8
+r059_S6	ok	--bfile ../../data/S6 --indep-pairwise 76 kb 1 0.001 --keep-allele-order
+r060_S6	ok	--bfile ../../data/S6 --indep-pairphase 100 1 0.999 --extract ../../data/x_S6_half.txt
+r061_S6	ok	--bfile ../../data/S6 --indep-pairwise 10 Kb 1 2e-1 --extract ../../data/x_S6_shuffled.txt
+r062_S6	ok	--bfile ../../data/S6 --indep-pairwise 2 Kb 1 0.5 --keep-allele-order
+r063_S6	ok	--bfile ../../data/S6 --indep-pairphase 3 1 0.8
+r064_S6	ok	--bfile ../../data/S6 --indep-pairphase 103 1 0.8
+r065_S6	ok	--bfile ../../data/S6 --indep-pairwise 10 1 0.369 --extract ../../data/x_S6_half.txt
+r066_S6	ok	--bfile ../../data/S6 --indep-pairphase 100 1 0.9
+r067_S6	ok	--bfile ../../data/S6 --indep-pairwise 200 1 0.1
+r068_S6	ok	--bfile ../../data/S6 --indep-pairphase 20 2 0.9
+r069_S6	ok	--bfile ../../data/S6 --indep-pairphase 288kb 1 0.99 --keep-allele-order --extract ../../data/x_S6_shuffled.txt
+r070_S6	ok	--bfile ../../data/S6 --indep-pairwise 233 5 0.05 --extract ../../data/x_S6_shuffled.txt
+r071_E21	ok	--bfile ../../data/E21 --indep-pairphase 3 2 0.9 --keep-allele-order
+r072_E21	ok	--bfile ../../data/E21 --indep-pairwise 2kb 5 0.2 --extract ../../data/x_E21_half.txt
+r073_E21	ok	--bfile ../../data/E21 --indep-pairwise 50 2 0.9
+r074_E21	ok	--bfile ../../data/E21 --indep-pairphase 5 Kb 7 0.056
+r075_E21	ok	--bfile ../../data/E21 --indep-pairwise 250 Kb 1 2e-1 --extract ../../data/x_E21_half.txt
+r076_E21	ok	--bfile ../../data/E21 --indep-pairwise 5 Kb 7 0
+r077_E21	ok	--bfile ../../data/E21 --indep-pairphase 164 82 0.05 --extract ../../data/x_E21_half.txt
+r078_E21	ok	--bfile ../../data/E21 --indep-pairphase 250 kb 1 0.05 --keep-allele-order
+r079_E6	ok	--bfile ../../data/E6 --indep-pairwise 47 2 0.05 --keep-allele-order
+r080_E6	ok	--bfile ../../data/E6 --indep-pairphase 20 1 0.8
+r081_E6	ok	--bfile ../../data/E6 --indep-pairphase 1KB 7 0.1
+r082_E6	ok	--bfile ../../data/E6 --indep-pairwise 100 5 0.99 --keep-allele-order
+r083_E6	ok	--bfile ../../data/E6 --indep-pairphase 100 1 0.1
+r084_E6	ok	--bfile ../../data/E6 --indep-pairwise 50 25 0
+r085_E6	ok	--bfile ../../data/E6 --indep-pairwise 10 1 0.8 --keep-allele-order
+r086_E6	ok	--bfile ../../data/E6 --indep-pairphase 250KB 1 0.883 --keep-allele-order
+r087_E2	ok	--bfile ../../data/E2 --indep-pairphase 200 200 0.05 --keep-allele-order
+r088_E2	ok	--bfile ../../data/E2 --indep-pairphase 1 Kb 1 0.999
+r089_E2	ok	--bfile ../../data/E2 --indep-pairphase 5 5 0.999
+r090_E2	ok	--bfile ../../data/E2 --indep-pairwise 5 1 0.2
+r091_E2	ok	--bfile ../../data/E2 --indep-pairphase 2 1 0.999 --keep-allele-order
+r092_E2	ok	--bfile ../../data/E2 --indep-pairwise 50 kb 1 0.2
+r093_E2	ok	--bfile ../../data/E2 --indep-pairwise 5 1 0.8
+r094_E2	ok	--bfile ../../data/E2 --indep-pairwise 5 Kb 1 0.05 --keep-allele-order
+r095_E17	ok	--bfile ../../data/E17 --indep-pairphase 50 1 0.380 --keep-allele-order --extract ../../data/x_E17_shuffled.txt
+r096_E17	ok	--bfile ../../data/E17 --indep-pairwise 3 1 0.99 --keep-allele-order
+r097_E17	ok	--bfile ../../data/E17 --indep-pairphase 250KB 1 0.796 --keep-allele-order
+r098_E17	ok	--bfile ../../data/E17 --indep-pairphase 100 50 0.999 --extract ../../data/x_E17_half.txt
+r099_E17	ok	--bfile ../../data/E17 --indep-pairphase 50KB 5 0.001
+r100_E17	ok	--bfile ../../data/E17 --indep-pairwise 5 kb 1 0
+r101_E17	ok	--bfile ../../data/E17 --indep-pairwise 250kb 1 0 --extract ../../data/x_E17_half.txt
+r102_E17	ok	--bfile ../../data/E17 --indep-pairphase 1000KB 1 0.1 --extract ../../data/x_E17_half.txt
+r103_Emulti	ok	--bfile ../../data/Emulti --indep-pairphase 2 2 0.05 --extract ../../data/x_Emulti_shuffled.txt
+r104_Emulti	ok	--bfile ../../data/Emulti --indep-pairwise 20KB 7 0.001 --keep-allele-order
+r105_Emulti	ok	--bfile ../../data/Emulti --indep-pairwise 5 5 0.2
+r106_Emulti	ok	--bfile ../../data/Emulti --indep-pairwise 200 100 0.474 --extract ../../data/x_Emulti_shuffled.txt
+r107_Emulti	ok	--bfile ../../data/Emulti --indep-pairwise 5 5 0.2
+r108_Emulti	ok	--bfile ../../data/Emulti --indep-pairphase 361 117 0
+r109_Emulti	ok	--bfile ../../data/Emulti --indep-pairphase 2 2 0.001 --keep-allele-order
+r110_Emulti	ok	--bfile ../../data/Emulti --indep-pairwise 5 5 0.8
+d_S1_pairwise	ok	--bfile ../../data/S1 --indep-pairwise 50 5 0.2
+d_S1_pairwise_kb	ok	--bfile ../../data/S1 --indep-pairwise 200kb 1 0.1
+d_S1_pairphase	ok	--bfile ../../data/S1 --indep-pairphase 50 5 0.2
+d_S1_pairphase_kb	ok	--bfile ../../data/S1 --indep-pairphase 200kb 1 0.1
+d_S1_kao	ok	--bfile ../../data/S1 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S2_pairwise	ok	--bfile ../../data/S2 --indep-pairwise 50 5 0.2
+d_S2_pairwise_kb	ok	--bfile ../../data/S2 --indep-pairwise 200kb 1 0.1
+d_S2_pairphase	ok	--bfile ../../data/S2 --indep-pairphase 50 5 0.2
+d_S2_pairphase_kb	ok	--bfile ../../data/S2 --indep-pairphase 200kb 1 0.1
+d_S2_kao	ok	--bfile ../../data/S2 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S3_pairwise	ok	--bfile ../../data/S3 --indep-pairwise 50 5 0.2
+d_S3_pairwise_kb	ok	--bfile ../../data/S3 --indep-pairwise 200kb 1 0.1
+d_S3_pairphase	ok	--bfile ../../data/S3 --indep-pairphase 50 5 0.2
+d_S3_pairphase_kb	ok	--bfile ../../data/S3 --indep-pairphase 200kb 1 0.1
+d_S3_kao	ok	--bfile ../../data/S3 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S4_pairwise	ok	--bfile ../../data/S4 --indep-pairwise 50 5 0.2
+d_S4_pairwise_kb	ok	--bfile ../../data/S4 --indep-pairwise 200kb 1 0.1
+d_S4_pairphase	ok	--bfile ../../data/S4 --indep-pairphase 50 5 0.2
+d_S4_pairphase_kb	ok	--bfile ../../data/S4 --indep-pairphase 200kb 1 0.1
+d_S4_kao	ok	--bfile ../../data/S4 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S6_pairwise	ok	--bfile ../../data/S6 --indep-pairwise 50 5 0.2
+d_S6_pairwise_kb	ok	--bfile ../../data/S6 --indep-pairwise 200kb 1 0.1
+d_S6_pairphase	ok	--bfile ../../data/S6 --indep-pairphase 50 5 0.2
+d_S6_pairphase_kb	ok	--bfile ../../data/S6 --indep-pairphase 200kb 1 0.1
+d_S6_kao	ok	--bfile ../../data/S6 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_E21_pairwise	ok	--bfile ../../data/E21 --indep-pairwise 50 5 0.2
+d_E21_pairwise_kb	ok	--bfile ../../data/E21 --indep-pairwise 200kb 1 0.1
+d_E21_pairphase	ok	--bfile ../../data/E21 --indep-pairphase 50 5 0.2
+d_E21_pairphase_kb	ok	--bfile ../../data/E21 --indep-pairphase 200kb 1 0.1
+d_E21_kao	ok	--bfile ../../data/E21 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_E6_pairwise	ok	--bfile ../../data/E6 --indep-pairwise 50 5 0.2
+d_E6_pairwise_kb	ok	--bfile ../../data/E6 --indep-pairwise 200kb 1 0.1
+d_E6_pairphase	ok	--bfile ../../data/E6 --indep-pairphase 50 5 0.2
+d_E6_pairphase_kb	ok	--bfile ../../data/E6 --indep-pairphase 200kb 1 0.1
+d_E6_kao	ok	--bfile ../../data/E6 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_E2_pairwise	ok	--bfile ../../data/E2 --indep-pairwise 50 5 0.2
+d_E2_pairwise_kb	ok	--bfile ../../data/E2 --indep-pairwise 200kb 1 0.1
+d_E2_pairphase	ok	--bfile ../../data/E2 --indep-pairphase 50 5 0.2
+d_E2_pairphase_kb	ok	--bfile ../../data/E2 --indep-pairphase 200kb 1 0.1
+d_E2_kao	ok	--bfile ../../data/E2 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_E17_pairwise	ok	--bfile ../../data/E17 --indep-pairwise 50 5 0.2
+d_E17_pairwise_kb	ok	--bfile ../../data/E17 --indep-pairwise 200kb 1 0.1
+d_E17_pairphase	ok	--bfile ../../data/E17 --indep-pairphase 50 5 0.2
+d_E17_pairphase_kb	ok	--bfile ../../data/E17 --indep-pairphase 200kb 1 0.1
+d_E17_kao	ok	--bfile ../../data/E17 --indep-pairwise 100 10 0.3 --keep-allele-order
+d_Emulti_pairwise	ok	--bfile ../../data/Emulti --indep-pairwise 50 5 0.2
+d_Emulti_pairwise_kb	ok	--bfile ../../data/Emulti --indep-pairwise 200kb 1 0.1
+d_Emulti_pairphase	ok	--bfile ../../data/Emulti --indep-pairphase 50 5 0.2
+d_Emulti_pairphase_kb	ok	--bfile ../../data/Emulti --indep-pairphase 200kb 1 0.1
+d_Emulti_kao	ok	--bfile ../../data/Emulti --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1dup_pairwise	ok	--bfile ../../data/S1dup --indep-pairwise 50 5 0.2
+d_S1dup_pairwise_kb	ok	--bfile ../../data/S1dup --indep-pairwise 200kb 1 0.1
+d_S1dup_pairphase	ok	--bfile ../../data/S1dup --indep-pairphase 50 5 0.2
+d_S1dup_pairphase_kb	ok	--bfile ../../data/S1dup --indep-pairphase 200kb 1 0.1
+d_S1dup_kao	ok	--bfile ../../data/S1dup --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1neg_pairwise	ok	--bfile ../../data/S1neg --indep-pairwise 50 5 0.2
+d_S1neg_pairwise_kb	ok	--bfile ../../data/S1neg --indep-pairwise 200kb 1 0.1
+d_S1neg_pairphase	ok	--bfile ../../data/S1neg --indep-pairphase 50 5 0.2
+d_S1neg_pairphase_kb	ok	--bfile ../../data/S1neg --indep-pairphase 200kb 1 0.1
+d_S1neg_kao	ok	--bfile ../../data/S1neg --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1chr_pairwise	ok	--bfile ../../data/S1chr --indep-pairwise 50 5 0.2
+d_S1chr_pairwise_kb	ok	--bfile ../../data/S1chr --indep-pairwise 200kb 1 0.1
+d_S1chr_pairphase	ok	--bfile ../../data/S1chr --indep-pairphase 50 5 0.2
+d_S1chr_pairphase_kb	ok	--bfile ../../data/S1chr --indep-pairphase 200kb 1 0.1
+d_S1chr_kao	ok	--bfile ../../data/S1chr --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1cm_pairwise	ok	--bfile ../../data/S1cm --indep-pairwise 50 5 0.2
+d_S1cm_pairwise_kb	ok	--bfile ../../data/S1cm --indep-pairwise 200kb 1 0.1
+d_S1cm_pairphase	ok	--bfile ../../data/S1cm --indep-pairphase 50 5 0.2
+d_S1cm_pairphase_kb	ok	--bfile ../../data/S1cm --indep-pairphase 200kb 1 0.1
+d_S1cm_kao	ok	--bfile ../../data/S1cm --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1ties_pairwise	ok	--bfile ../../data/S1ties --indep-pairwise 50 5 0.2
+d_S1ties_pairwise_kb	ok	--bfile ../../data/S1ties --indep-pairwise 200kb 1 0.1
+d_S1ties_pairphase	ok	--bfile ../../data/S1ties --indep-pairphase 50 5 0.2
+d_S1ties_pairphase_kb	ok	--bfile ../../data/S1ties --indep-pairphase 200kb 1 0.1
+d_S1ties_kao	ok	--bfile ../../data/S1ties --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1orph_pairwise	ok	--bfile ../../data/S1orph --indep-pairwise 50 5 0.2
+d_S1orph_pairwise_kb	ok	--bfile ../../data/S1orph --indep-pairwise 200kb 1 0.1
+d_S1orph_pairphase	ok	--bfile ../../data/S1orph --indep-pairphase 50 5 0.2
+d_S1orph_pairphase_kb	ok	--bfile ../../data/S1orph --indep-pairphase 200kb 1 0.1
+d_S1orph_kao	ok	--bfile ../../data/S1orph --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1pheno_pairwise	ok	--bfile ../../data/S1pheno --indep-pairwise 50 5 0.2
+d_S1pheno_pairwise_kb	ok	--bfile ../../data/S1pheno --indep-pairwise 200kb 1 0.1
+d_S1pheno_pairphase	ok	--bfile ../../data/S1pheno --indep-pairphase 50 5 0.2
+d_S1pheno_pairphase_kb	ok	--bfile ../../data/S1pheno --indep-pairphase 200kb 1 0.1
+d_S1pheno_kao	ok	--bfile ../../data/S1pheno --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S4twofounders_pairwise	ok	--bfile ../../data/S4twofounders --indep-pairwise 50 5 0.2
+d_S4twofounders_pairwise_kb	ok	--bfile ../../data/S4twofounders --indep-pairwise 200kb 1 0.1
+d_S4twofounders_pairphase	ok	--bfile ../../data/S4twofounders --indep-pairphase 50 5 0.2
+d_S4twofounders_pairphase_kb	ok	--bfile ../../data/S4twofounders --indep-pairphase 200kb 1 0.1
+d_S4twofounders_kao	ok	--bfile ../../data/S4twofounders --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S4zero_pairwise	ok	--bfile ../../data/S4zero --indep-pairwise 50 5 0.2
+d_S4zero_pairwise_kb	ok	--bfile ../../data/S4zero --indep-pairwise 200kb 1 0.1
+d_S4zero_pairphase	ok	--bfile ../../data/S4zero --indep-pairphase 50 5 0.2
+d_S4zero_pairphase_kb	ok	--bfile ../../data/S4zero --indep-pairphase 200kb 1 0.1
+d_S4zero_kao	ok	--bfile ../../data/S4zero --indep-pairwise 100 10 0.3 --keep-allele-order
+d_E21fam_pairwise	ok	--bfile ../../data/E21fam --indep-pairwise 50 5 0.2
+d_E21fam_pairwise_kb	ok	--bfile ../../data/E21fam --indep-pairwise 200kb 1 0.1
+d_E21fam_pairphase	ok	--bfile ../../data/E21fam --indep-pairphase 50 5 0.2
+d_E21fam_pairphase_kb	ok	--bfile ../../data/E21fam --indep-pairphase 200kb 1 0.1
+d_E21fam_kao	ok	--bfile ../../data/E21fam --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1split_pairwise	ok	--bfile ../../data/S1split --indep-pairwise 50 5 0.2
+d_S1split_pairwise_kb	ok	--bfile ../../data/S1split --indep-pairwise 200kb 1 0.1
+d_S1split_pairphase	ok	--bfile ../../data/S1split --indep-pairphase 50 5 0.2
+d_S1split_pairphase_kb	ok	--bfile ../../data/S1split --indep-pairphase 200kb 1 0.1
+d_S1split_kao	ok	--bfile ../../data/S1split --indep-pairwise 100 10 0.3 --keep-allele-order
+d_S1unsorted_pairwise	ok	--bfile ../../data/S1unsorted --indep-pairwise 50 5 0.2
+d_S1unsorted_pairwise_kb	ok	--bfile ../../data/S1unsorted --indep-pairwise 200kb 1 0.1
+d_S1unsorted_pairphase	ok	--bfile ../../data/S1unsorted --indep-pairphase 50 5 0.2
+d_S1unsorted_pairphase_kb	ok	--bfile ../../data/S1unsorted --indep-pairphase 200kb 1 0.1
+d_S1unsorted_kao	ok	--bfile ../../data/S1unsorted --indep-pairwise 100 10 0.3 --keep-allele-order
+f_order	ok	--out out --keep-allele-order --indep-pairphase 30 3 0.4 --bfile ../../data/S1
+f_k_suffix	ok	--bfile ../../data/S1 --indep-pairwise 50k 5 0.2
+f_decimal_window	ok	--bfile ../../data/S1 --indep-pairwise 50.5 5 0.2
+f_plus_window	ok	--bfile ../../data/S1 --indep-pairwise +50 5 0.2
+f_1_kb	ok	--bfile ../../data/S1 --indep-pairwise 1 kb 1 0.2
+f_KB_sep	ok	--bfile ../../data/S1 --indep-pairphase 20 KB 1 0.2
+f_thresh_exp	ok	--bfile ../../data/S1 --indep-pairwise 50 5 1e-1
+f_thresh_zero_kb	ok	--bfile ../../data/S1 --indep-pairphase 10kb 1 0
+f_thresh_near1	ok	--bfile ../../data/S1 --indep-pairwise 50 5 0.9999999
+f_window2_step1	ok	--bfile ../../data/S1 --indep-pairwise 2 1 0.2
+f_window2_step2	ok	--bfile ../../data/S1 --indep-pairphase 2 2 0.2
+f_step_eq_window	ok	--bfile ../../data/S1 --indep-pairwise 37 37 0.3
+f_kb_step5	ok	--bfile ../../data/S1 --indep-pairwise 100kb 5 0.2
+f_kb_step_big	ok	--bfile ../../data/S1 --indep-pairphase 50kb 60 0.2
+f_kb_huge	ok	--bfile ../../data/S3 --indep-pairwise 100000kb 1 0.5
+f_window_whole_chrom	ok	--bfile ../../data/S4 --indep-pairwise 500 1 0.5
+f_ties_kb0	ok	--bfile ../../data/S1ties --indep-pairwise 1 kb 1 0.2
+f_ties_pp	ok	--bfile ../../data/S1ties --indep-pairphase 5kb 1 0.2
+f_threads	ok	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --threads 2
+s_step_gt_window_small	ok	--bfile ../../data/S4 --indep-pairwise 150 200 0.2
+s_step_gt_window_small_pp	ok	--bfile ../../data/S6 --indep-pairphase 80 100 0.3
+s_step_gt_window_large	refuse	--bfile ../../data/S1 --indep-pairwise 50 60 0.2
+s_step_gt_window_large_pp	refuse	--bfile ../../data/S1 --indep-pairphase 10 11 0.2
+x_crlf	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_S1_crlf.txt
+x_bom	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_S1_bom.txt
+x_oneline	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_S1_oneline.txt
+x_twice	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_S1_twice.txt
+x_one	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_S1_one.txt
+x_none	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_none.txt
+x_empty	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_empty.txt
+x_missing_file	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_absent.txt
+x_dup_panel	ok	--bfile ../../data/S1dup --indep-pairwise 40 4 0.25 --extract ../../data/x_S1dup.txt
+x_two_files	ok	--bfile ../../data/S1 --indep-pairwise 40 4 0.25 --extract ../../data/x_S1_half.txt ../../data/x_S1_one.txt
+x_flag_twice	ok	--bfile ../../data/S1 --extract ../../data/x_S1_half.txt --indep-pairwise 40 4 0.25 --extract ../../data/x_S1_one.txt
+n_S4nofounder_pairwise	ok	--bfile ../../data/S4nofounder --indep-pairwise 20 2 0.2
+n_S4nofounder_pairphase	ok	--bfile ../../data/S4nofounder --indep-pairphase 20 2 0.2
+n_S4onefounder_pairwise	ok	--bfile ../../data/S4onefounder --indep-pairwise 20 2 0.2
+n_S4onefounder_pairphase	ok	--bfile ../../data/S4onefounder --indep-pairphase 20 2 0.2
+n_S4twofounders_pairwise	ok	--bfile ../../data/S4twofounders --indep-pairwise 20 2 0.2
+n_S4twofounders_pairphase	ok	--bfile ../../data/S4twofounders --indep-pairphase 20 2 0.2
+v_one	ok	--bfile ../../data/S4one --indep-pairwise 20 2 0.2
+v_one_pp	ok	--bfile ../../data/S4one --indep-pairphase 20 2 0.2
+v_zero_plus_one	ok	--bfile ../../data/S4zero --indep-pairwise 20 2 0.2
+v_zero_plus_one_pp	ok	--bfile ../../data/S4zero --indep-pairphase 20 2 0.2
+v_extract_one	ok	--bfile ../../data/S1 --indep-pairwise 20 2 0.2 --extract ../../data/x_S1_one.txt
+m_S1five	ok	--bfile ../../data/S1five --indep-pairwise 50 5 0.2
+m_S1badcm	ok	--bfile ../../data/S1badcm --indep-pairwise 50 5 0.2
+m_S1trunc	ok	--bfile ../../data/S1trunc --indep-pairwise 50 5 0.2
+m_S1magic	ok	--bfile ../../data/S1magic --indep-pairwise 50 5 0.2
+m_S1unsorted	ok	--bfile ../../data/S1unsorted --indep-pairwise 50 5 0.2
+m_S1split	ok	--bfile ../../data/S1split --indep-pairwise 50 5 0.2
+m_missing_fileset	ok	--bfile ../../data/nothere --indep-pairwise 50 5 0.2
+c_S1mt	refuse	--bfile ../../data/S1mt --indep-pairwise 50 5 0.2
+c_S1xy	refuse	--bfile ../../data/S1xy --indep-pairwise 50 5 0.2
+c_S1x	refuse	--bfile ../../data/S1x --indep-pairwise 50 5 0.2
+c_S1y	refuse	--bfile ../../data/S1y --indep-pairwise 50 5 0.2
+e_window1	ok	--bfile ../../data/S1 --indep-pairwise 1 1 0.2
+e_1kb	ok	--bfile ../../data/S1 --indep-pairwise 1kb 1 0.2
+e_0kb	ok	--bfile ../../data/S1 --indep-pairwise 0kb 1 0.2
+e_step0	ok	--bfile ../../data/S1 --indep-pairwise 50 0 0.2
+e_r2_1	ok	--bfile ../../data/S1 --indep-pairwise 50 5 1
+e_r2_neg	ok	--bfile ../../data/S1 --indep-pairwise 50 5 -0.1
+e_r2_text	ok	--bfile ../../data/S1 --indep-pairwise 50 5 0.2x
+e_two_params	ok	--bfile ../../data/S1 --indep-pairwise 50 5
+e_five_params	ok	--bfile ../../data/S1 --indep-pairwise 50 kb 5 0.2 1
+e_bad_seq	ok	--bfile ../../data/S1 --indep-pairwise 50 kbx 5 0.2
+e_window_text	ok	--bfile ../../data/S1 --indep-pairwise abc 5 0.2
+e_window0	ok	--bfile ../../data/S1 --indep-pairwise 0 5 0.2
+e_neg_step	ok	--bfile ../../data/S1 --indep-pairwise 50 -5 0.2
+e_both	ok	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --indep-pairphase 50 5 0.2
+e_twice	ok	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --indep-pairwise 40 5 0.2
+e_no_bfile	ok	--indep-pairwise 50 5 0.2
+u_maf	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --maf 0.05
+u_geno	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --geno 0.1
+u_chr	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --chr 2
+u_exclude	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --exclude ../../data/x_S1_one.txt
+u_make_founders	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --make-founders
+u_indep	refuse	--bfile ../../data/S1 --indep 50 5 2
+u_ld_xchr	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --ld-xchr 2
+u_with_r2	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --r2
+u_allow_extra_chr	refuse	--bfile ../../data/S1 --indep-pairwise 50 5 0.2 --allow-extra-chr

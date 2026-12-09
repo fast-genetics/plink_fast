@@ -18,11 +18,18 @@ have their own sections further down, each with what is in and what is still to 
 
 ## The bundled answer key
 
-`tests/key` holds 952 runs of PLINK 1.9 v1.90b7.2 (`cases.tsv`), all made by PLINK itself
+`tests/key` holds 956 runs of PLINK 1.9 v1.90b7.2 (`cases.tsv`), all made by PLINK itself
 (`validation/key/make_key.sh`) on synthetic filesets: the 86 of 0.3.0 described here, and
-235, 394 and 237 of the parts added since (their sections below). `cargo test --release`
-runs every one on the plain path, on one thread and on four (2,856 runs). `tests/key2` holds
-297 runs of plink2 (below).
+235, 394 and 237 of the parts added since (their sections below), and 4 added after their
+held-out reviews (`usage_extract_two*`, `usage_extract_three`). `cargo test --release`
+runs every one on the plain path, on one thread and on four (2,868 runs). `tests/key2` holds
+301 runs of plink2 (below).
+
+**PLINK against itself.** Every case of `tests/key` was also run by PLINK with `--threads 2`
+and with `--threads 4` (the key is made with one): 0 of the 2,646 files of the key differ,
+`--clump` with its three thresholds and `--r square` included. PLINK's results here do not
+depend on its threads.
+
 
 The 86 of 0.3.0, on a synthetic
 panel of 900 variants and 120 people: 47 of `--clump`, 18 of
@@ -168,7 +175,13 @@ PLINK's log that the program does not write.
   `--clump-annotate` and `--clump-allow-overlap`: the same bytes.
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
 * **Public campaign:** to come.
-* **Held-out review:** to come.
+* **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-clumpopt`; manifest
+  SHA-256 `6599159889e880a3b8a87f18809460f2363fc8023d1e88bd7755f1e1a1482c66`): an independent
+  reviewer on another model made 389 calls before reading the port's tests (a simulated
+  panel of 400 people and 6,000 variants, two windows of the 1000 Genomes European panel
+  with indels; 300 option sets drawn at random, 77 chosen, 12 of `plink_fast clump`) and
+  ran the port once, three ways. 385 calls identical to PLINK, 3 refused as documented, 1 on
+  input where PLINK's result is not defined (it matched too). No difference.
 
 ## The LD reports (`--r`, `--r2`, `--ld`)
 
@@ -196,7 +209,16 @@ PLINK's log that the program does not write.
   source to give the same numbers; PLINK was not forced into small blocks).
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
 * **Public campaign:** to come.
-* **Held-out review:** to come.
+* **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-ldtab`; manifest
+  SHA-256 `e546410bae61b3e2345cc89a44451eb3799ae6b68e247f39a2c1fd084ea20cba`): 529 calls
+  (simulated filesets with families, missing calls and odd variants, three windows of the
+  1000 Genomes European panel; the whole grid of matrices, 194 tables, 146 calls of `--ld`,
+  66 errors and refusals), each run three ways. Every file and every exit status was
+  PLINK's, but for two calls refused where a result was expected (`--ld-window-cm 0` on a
+  chromosome that starts at 0 centimorgans, now named in `AGENTS.md`). In the 116 calls of
+  `--ld` that report, the log lacked PLINK's empty lines and nothing else: the program
+  writes none of them in any command, which the documents now say. One statement of the
+  documents was wrong (`--ld-snp` does not need unique names) and is corrected.
 
 ## Pruning (`--indep-pairwise`, `--indep-pairphase`)
 
@@ -223,7 +245,13 @@ PLINK's log that the program does not write.
   every run made.
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
 * **Public campaign:** to come.
-* **Held-out review:** to come.
+* **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-prune`; manifest
+  SHA-256 `9575c9c97d0dcad61376e41d6bf28f6dda81b02ad978d4713884c24dcddad6ca`): 301 calls
+  (four simulated cohorts, a hand-made fileset of special variants, six cuts of the 1000
+  Genomes European panel), each run four ways. 284 identical to PLINK, 15 refused as
+  documented, 2 refused where the documents did not say so, no result that differs. Of
+  the two, `--extract A B` now gives PLINK's own error (four cases of the key), and a
+  sample-major `.bed` file is now named among what is refused.
 
 ## The LD matrix of plink2 as a command (`--r-unphased`, `ld`)
 
@@ -231,7 +259,7 @@ PLINK's log that the program does not write.
   `container/original/plink2_original.def`, with its checksums. Before the key was made, it
   wrote the matrices of the crate's own key (`crates/plink2/tests/fixtures`) again, byte for
   byte (three panels, both `--maf` values).
-* **The key:** `tests/key2`, 297 runs of plink2: 259 lines of `cases.tsv` and 38 of
+* **The key:** `tests/key2`, 301 runs of plink2: 263 lines of `cases.tsv` and 38 of
   `cases_regions.tsv` (the regions of the tables as single runs), made by
   `validation/plink2/make_cmd_inputs.py` (the synthetic filesets and lists) and
   `make_cmd_key.sh` (plink2 on every line: its exit status, its files but the log, its
@@ -245,7 +273,7 @@ PLINK's log that the program does not write.
   2,147,483,646; chromosome names with `chr`; filesets that are not sorted; damaged filesets
   and files with odd lines (56 cases); and every stop of the command line that was found.
 * **The tests:** `crates/cli/tests/key2.rs` runs every case on the plain path, on one thread
-  and on four (891 runs): plink2's exit status and every byte of the matrix and of the
+  and on four (903 runs): plink2's exit status and every byte of the matrix and of the
   `.vars` file. `many_regions_are_single_runs` runs `plink_fast ld` seven ways in each of the
   three modes and compares every region with plink2's single run for it, also from one
   fileset per chromosome.
@@ -262,19 +290,25 @@ PLINK's log that the program does not write.
   the three points at the end of docs/PLINK_NOTES.md.
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
 * **Public campaign:** to come.
-* **Held-out review:** to come.
+* **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-plink2cmd`; manifest
+  SHA-256 `39fde09de5d3bf2fe31a76decb9b2313148ca70a22ebaf12289a776c9fb7b13b`): 293 calls
+  (273 single runs, 20 runs of `ld` over 126 regions; simulated cohorts, `plink2 --dummy`,
+  windows of the 1000 Genomes European panel, the whole panel, a region of 4,400
+  variants), each run four ways. 253 single runs and 124 regions identical to plink2, 16
+  and 2 refused as documented, no number that differs. Two calls with a valid mode of
+  `--maf` were answered with plink2's message for an invalid one: now refused as not
+  ported (four cases of the key). Two calls with `--chr` outside the autosomes are refused
+  where plink2 gives status 7: kept, and named in `AGENTS.md`. The reviewer made the key
+  of `tests/key2` again with plink2: identical.
 
 ## What is not validated
 
-* **The parts added after 0.3.0** on public data and by a reviewer that did not write them:
+* **The parts added after 0.3.0** on public data:
   see "to come" in the four sections above. No part of them has run on macOS, Windows or
   Linux arm64.
 
-* **PLINK against itself**, beyond 17 calls of the held-out set run twice (the same files).
-  For `--clump` with its three thresholds and `--r square`, PLINK was not run with other
-  thread counts; one thread was used throughout. For the parts added since, it was (the four
-  sections above).
-* **The lines of PLINK's log that plink_fast does not write** (see the top of this page).
+* **The lines of PLINK's log that plink_fast does not write** (see the top of this page),
+  and PLINK's empty lines, which the key drops and the program does not write.
 
 * **Larger LD matrices** than 4,000 variants.
 * **The other 4,056 traits of the table** against PLINK (about four CPU hours of PLINK;

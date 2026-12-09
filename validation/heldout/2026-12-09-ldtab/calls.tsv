@@ -1,0 +1,530 @@
+name	expect	args
+mat_s193_r_square_tab_minor	ported	--bfile ../../../data/s193 --r square --out out
+mat_s120x_r_square_tab_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r square --out out
+mat_s193_r_square_tab_kao	ported	--bfile ../../../data/s193 --r square --keep-allele-order --out out
+mat_s120x_r_square_tab_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r square --keep-allele-order --out out
+mat_s193_r_square_spaces_minor	ported	--bfile ../../../data/s193 --r square spaces --out out
+mat_s120x_r_square_spaces_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r spaces square --out out
+mat_s193_r_square_spaces_kao	ported	--bfile ../../../data/s193 --r square spaces --keep-allele-order --out out
+mat_s120x_r_square_spaces_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r spaces square --keep-allele-order --out out
+mat_s193_r_square_bin_minor	ported	--bfile ../../../data/s193 --r square bin --out out
+mat_s120x_r_square_bin_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin square --out out
+mat_s193_r_square_bin_kao	ported	--bfile ../../../data/s193 --r square bin --keep-allele-order --out out
+mat_s120x_r_square_bin_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin square --keep-allele-order --out out
+mat_s193_r_square_bin4_minor	ported	--bfile ../../../data/s193 --r square bin4 --out out
+mat_s120x_r_square_bin4_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin4 square --out out
+mat_s193_r_square_bin4_kao	ported	--bfile ../../../data/s193 --r square bin4 --keep-allele-order --out out
+mat_s120x_r_square_bin4_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin4 square --keep-allele-order --out out
+mat_s193_r_square0_tab_minor	ported	--bfile ../../../data/s193 --r square0 --out out
+mat_s120x_r_square0_tab_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r square0 --out out
+mat_s193_r_square0_tab_kao	ported	--bfile ../../../data/s193 --r square0 --keep-allele-order --out out
+mat_s120x_r_square0_tab_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r square0 --keep-allele-order --out out
+mat_s193_r_square0_spaces_minor	ported	--bfile ../../../data/s193 --r square0 spaces --out out
+mat_s120x_r_square0_spaces_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r spaces square0 --out out
+mat_s193_r_square0_spaces_kao	ported	--bfile ../../../data/s193 --r square0 spaces --keep-allele-order --out out
+mat_s120x_r_square0_spaces_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r spaces square0 --keep-allele-order --out out
+mat_s193_r_square0_bin_minor	ported	--bfile ../../../data/s193 --r square0 bin --out out
+mat_s120x_r_square0_bin_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin square0 --out out
+mat_s193_r_square0_bin_kao	ported	--bfile ../../../data/s193 --r square0 bin --keep-allele-order --out out
+mat_s120x_r_square0_bin_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin square0 --keep-allele-order --out out
+mat_s193_r_square0_bin4_minor	ported	--bfile ../../../data/s193 --r square0 bin4 --out out
+mat_s120x_r_square0_bin4_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin4 square0 --out out
+mat_s193_r_square0_bin4_kao	ported	--bfile ../../../data/s193 --r square0 bin4 --keep-allele-order --out out
+mat_s120x_r_square0_bin4_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin4 square0 --keep-allele-order --out out
+mat_s193_r_triangle_tab_minor	ported	--bfile ../../../data/s193 --r triangle --out out
+mat_s120x_r_triangle_tab_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r triangle --out out
+mat_s193_r_triangle_tab_kao	ported	--bfile ../../../data/s193 --r triangle --keep-allele-order --out out
+mat_s120x_r_triangle_tab_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r triangle --keep-allele-order --out out
+mat_s193_r_triangle_spaces_minor	ported	--bfile ../../../data/s193 --r triangle spaces --out out
+mat_s120x_r_triangle_spaces_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r spaces triangle --out out
+mat_s193_r_triangle_spaces_kao	ported	--bfile ../../../data/s193 --r triangle spaces --keep-allele-order --out out
+mat_s120x_r_triangle_spaces_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r spaces triangle --keep-allele-order --out out
+mat_s193_r_triangle_bin_minor	ported	--bfile ../../../data/s193 --r triangle bin --out out
+mat_s120x_r_triangle_bin_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin triangle --out out
+mat_s193_r_triangle_bin_kao	ported	--bfile ../../../data/s193 --r triangle bin --keep-allele-order --out out
+mat_s120x_r_triangle_bin_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin triangle --keep-allele-order --out out
+mat_s193_r_triangle_bin4_minor	ported	--bfile ../../../data/s193 --r triangle bin4 --out out
+mat_s120x_r_triangle_bin4_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin4 triangle --out out
+mat_s193_r_triangle_bin4_kao	ported	--bfile ../../../data/s193 --r triangle bin4 --keep-allele-order --out out
+mat_s120x_r_triangle_bin4_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r bin4 triangle --keep-allele-order --out out
+mat_s193_r2_square_tab_minor	ported	--bfile ../../../data/s193 --r2 square --out out
+mat_s120x_r2_square_tab_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 square --out out
+mat_s193_r2_square_tab_kao	ported	--bfile ../../../data/s193 --r2 square --keep-allele-order --out out
+mat_s120x_r2_square_tab_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 square --keep-allele-order --out out
+mat_s193_r2_square_spaces_minor	ported	--bfile ../../../data/s193 --r2 square spaces --out out
+mat_s120x_r2_square_spaces_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 spaces square --out out
+mat_s193_r2_square_spaces_kao	ported	--bfile ../../../data/s193 --r2 square spaces --keep-allele-order --out out
+mat_s120x_r2_square_spaces_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 spaces square --keep-allele-order --out out
+mat_s193_r2_square_bin_minor	ported	--bfile ../../../data/s193 --r2 square bin --out out
+mat_s120x_r2_square_bin_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin square --out out
+mat_s193_r2_square_bin_kao	ported	--bfile ../../../data/s193 --r2 square bin --keep-allele-order --out out
+mat_s120x_r2_square_bin_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin square --keep-allele-order --out out
+mat_s193_r2_square_bin4_minor	ported	--bfile ../../../data/s193 --r2 square bin4 --out out
+mat_s120x_r2_square_bin4_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin4 square --out out
+mat_s193_r2_square_bin4_kao	ported	--bfile ../../../data/s193 --r2 square bin4 --keep-allele-order --out out
+mat_s120x_r2_square_bin4_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin4 square --keep-allele-order --out out
+mat_s193_r2_square0_tab_minor	ported	--bfile ../../../data/s193 --r2 square0 --out out
+mat_s120x_r2_square0_tab_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 square0 --out out
+mat_s193_r2_square0_tab_kao	ported	--bfile ../../../data/s193 --r2 square0 --keep-allele-order --out out
+mat_s120x_r2_square0_tab_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 square0 --keep-allele-order --out out
+mat_s193_r2_square0_spaces_minor	ported	--bfile ../../../data/s193 --r2 square0 spaces --out out
+mat_s120x_r2_square0_spaces_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 spaces square0 --out out
+mat_s193_r2_square0_spaces_kao	ported	--bfile ../../../data/s193 --r2 square0 spaces --keep-allele-order --out out
+mat_s120x_r2_square0_spaces_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 spaces square0 --keep-allele-order --out out
+mat_s193_r2_square0_bin_minor	ported	--bfile ../../../data/s193 --r2 square0 bin --out out
+mat_s120x_r2_square0_bin_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin square0 --out out
+mat_s193_r2_square0_bin_kao	ported	--bfile ../../../data/s193 --r2 square0 bin --keep-allele-order --out out
+mat_s120x_r2_square0_bin_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin square0 --keep-allele-order --out out
+mat_s193_r2_square0_bin4_minor	ported	--bfile ../../../data/s193 --r2 square0 bin4 --out out
+mat_s120x_r2_square0_bin4_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin4 square0 --out out
+mat_s193_r2_square0_bin4_kao	ported	--bfile ../../../data/s193 --r2 square0 bin4 --keep-allele-order --out out
+mat_s120x_r2_square0_bin4_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin4 square0 --keep-allele-order --out out
+mat_s193_r2_triangle_tab_minor	ported	--bfile ../../../data/s193 --r2 triangle --out out
+mat_s120x_r2_triangle_tab_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 triangle --out out
+mat_s193_r2_triangle_tab_kao	ported	--bfile ../../../data/s193 --r2 triangle --keep-allele-order --out out
+mat_s120x_r2_triangle_tab_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 triangle --keep-allele-order --out out
+mat_s193_r2_triangle_spaces_minor	ported	--bfile ../../../data/s193 --r2 triangle spaces --out out
+mat_s120x_r2_triangle_spaces_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 spaces triangle --out out
+mat_s193_r2_triangle_spaces_kao	ported	--bfile ../../../data/s193 --r2 triangle spaces --keep-allele-order --out out
+mat_s120x_r2_triangle_spaces_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 spaces triangle --keep-allele-order --out out
+mat_s193_r2_triangle_bin_minor	ported	--bfile ../../../data/s193 --r2 triangle bin --out out
+mat_s120x_r2_triangle_bin_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin triangle --out out
+mat_s193_r2_triangle_bin_kao	ported	--bfile ../../../data/s193 --r2 triangle bin --keep-allele-order --out out
+mat_s120x_r2_triangle_bin_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin triangle --keep-allele-order --out out
+mat_s193_r2_triangle_bin4_minor	ported	--bfile ../../../data/s193 --r2 triangle bin4 --out out
+mat_s120x_r2_triangle_bin4_minor	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin4 triangle --out out
+mat_s193_r2_triangle_bin4_kao	ported	--bfile ../../../data/s193 --r2 triangle bin4 --keep-allele-order --out out
+mat_s120x_r2_triangle_bin4_kao	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 bin4 triangle --keep-allele-order --out out
+mat_s64_r_bin_alone	ported	--bfile ../../../data/s64 --r bin --out out
+mat_s7_r_bin_alone	ported	--bfile ../../../data/s7 --r bin --keep-allele-order --out out
+mat_s64_r_bin4_alone	ported	--bfile ../../../data/s64 --r bin4 --out out
+mat_s7_r_bin4_alone	ported	--bfile ../../../data/s7 --r bin4 --keep-allele-order --out out
+mat_s64_r2_bin_alone	ported	--bfile ../../../data/s64 --r2 bin --out out
+mat_s7_r2_bin_alone	ported	--bfile ../../../data/s7 --r2 bin --keep-allele-order --out out
+mat_s64_r2_bin4_alone	ported	--bfile ../../../data/s64 --r2 bin4 --out out
+mat_s7_r2_bin4_alone	ported	--bfile ../../../data/s7 --r2 bin4 --keep-allele-order --out out
+mat_p22_0	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r square spaces --keep-allele-order --out out
+mat_p22_1	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r square bin4 --keep-allele-order --out out
+mat_p22_2	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r2 square0 bin4 --keep-allele-order --out out
+mat_p22_3	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r square0 bin4 --keep-allele-order --out out
+mat_p6_0	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 triangle spaces --keep-allele-order --out out
+mat_p6_1	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 square0 spaces --keep-allele-order --out out
+mat_p6_2	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r square0 --out out
+mat_p6_3	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r square0 bin --out out
+mat_pmulti_0	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r square0 bin4 --out out
+mat_pmulti_1	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r square --out out
+mat_pmulti_2	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r square --out out
+mat_pmulti_3	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r2 square0 --keep-allele-order --out out
+mat_sdup_0	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r triangle bin --out out
+mat_sdup_1	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r triangle spaces --out out
+mat_sdup_2	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r2 square bin4 --out out
+mat_sdup_3	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r square bin --keep-allele-order --out out
+mat_s120_full_r_square	ported	--bfile ../../../data/s120 --r square --out out
+mat_s120_full_r2_bin4_kao	ported	--bfile ../../../data/s120 --r2 bin4 --keep-allele-order --out out
+mat_s120_bom_extract	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120_bom.txt --r triangle --out out
+mat_s7_r_square0	ported	--bfile ../../../data/s7 --r square0 spaces --out out
+mat_sbig_extract_yesreally	ported	--bfile ../../../data/sbig --extract ../../../data/ex_sbig.txt --r2 square yes-really --out out
+mat_s193_yesreally	ported	--bfile ../../../data/s193 --r yes-really triangle bin --out out
+tab_000_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 inter-chr --ld-window-r2 0 --ld-snp-list ../../../data/snps_p6.txt --out out
+tab_001_s193	ported	--bfile ../../../data/s193 --r inter-chr --ld-window-r2 1 --out out
+tab_002_s193	ported	--bfile ../../../data/s193 --r with-freqs d --keep-allele-order --ld-window-r2 0.05 --ld-window-kb 2 --out out
+tab_003_s120	ported	--bfile ../../../data/s120 --r inter-chr dprime-signed --ld-window-r2 1 --ld-snps v109,v1226 --out out
+tab_004_p22	ported	--bfile ../../../data/p22 --r in-phase d --ld-window-r2 0 --ld-snps rs192085733-rs149897893,rs147405430 --ld-window 10 --out out
+tab_005_s120	ported	--bfile ../../../data/s120 --r dprime --ld-window-cm 0 --out out
+tab_006_s193	ported	--bfile ../../../data/s193 --r2 --ld-window-r2 0 --ld-window-kb 0.5 --ld-window-cm 0.01 --out out
+tab_007_s64	ported	--bfile ../../../data/s64 --r dprime-signed with-freqs yes-really --ld-window-r2 0 --ld-window 3 --ld-window-kb 99999 --ld-snps v205,v141 --out out
+tab_008_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r dprime-signed with-freqs --ld-window-r2 0.123456 --ld-window 10 --out out
+tab_009_s120	ported	--bfile ../../../data/s120 --r2 yes-really --ld-window-r2 0.123456 --ld-snps v653,v1179 --ld-window 100000 --ld-window-cm 0.001 --out out
+tab_010_s193	ported	--bfile ../../../data/s193 --r dprime-signed with-freqs --ld-window-r2 0 --out out
+tab_011_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r inter-chr --ld-window-r2 0.123456 --out out
+tab_012_s120	ported	--bfile ../../../data/s120 --r2 yes-really in-phase dprime-signed --keep-allele-order --ld-window 2 --ld-window-r2 0.8 --ld-window-cm 0.001 --ld-window-kb 2 --out out
+tab_013_s7	ported	--bfile ../../../data/s7 --r dprime --keep-allele-order --ld-window 3 --out out
+tab_014_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r with-freqs inter-chr d --keep-allele-order --out out
+tab_015_s120	ported	--bfile ../../../data/s120 --r in-phase dprime --ld-window-kb 0 --out out
+tab_016_s120	ported	--bfile ../../../data/s120 --r2 in-phase --ld-window-r2 0.2 --ld-window 200 --out out
+tab_017_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r inter-chr --out out
+tab_018_p22	ported	--bfile ../../../data/p22 --r with-freqs --ld-window-r2 0.123456 --out out
+tab_019_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r with-freqs --ld-window-kb 0.5 --ld-window 200 --ld-window-r2 0.5 --out out
+tab_020_pmulti	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r with-freqs --keep-allele-order --ld-window-kb 0.5 --out out
+tab_021_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r in-phase --keep-allele-order --out out
+tab_022_pmulti	ported	--bfile ../../../data/pmulti --r2 --keep-allele-order --ld-window 100000 --ld-window-r2 0.5 --out out
+tab_023_pmulti	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r2 inter-chr dprime in-phase --out out
+tab_024_s193	ported	--bfile ../../../data/s193 --r2 with-freqs dprime --ld-window-r2 1 --out out
+tab_025_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 inter-chr --keep-allele-order --ld-snp-list ../../../data/snps_p6.txt --ld-window-r2 0.5 --out out
+tab_026_s120	ported	--bfile ../../../data/s120 --r with-freqs yes-really --keep-allele-order --ld-window-cm 1 --ld-window-kb 5 --ld-window 37 --out out
+tab_027_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 dprime --ld-window-r2 0.123456 --ld-window-kb 5 --out out
+tab_028_s120	ported	--bfile ../../../data/s120 --r2 d in-phase --keep-allele-order --ld-snps v561,v1089 --ld-window-cm 50 --out out
+tab_029_pmulti	ported	--bfile ../../../data/pmulti --r2 in-phase yes-really dprime --ld-window-r2 0.5 --ld-window-kb 1000 --out out
+tab_030_p22	ported	--bfile ../../../data/p22 --r2 --ld-window-r2 0 --ld-window 37 --out out
+tab_031_s120	ported	--bfile ../../../data/s120 --r inter-chr --keep-allele-order --ld-window-r2 1 --ld-snps v407,v513 --out out
+tab_032_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r d in-phase --keep-allele-order --ld-window 200 --out out
+tab_033_s64	ported	--bfile ../../../data/s64 --r2 in-phase --ld-window-r2 0 --ld-snp-list ../../../data/snps_s64.txt --ld-window 37 --ld-window-cm 0 --out out
+tab_034_s193	ported	--bfile ../../../data/s193 --r in-phase with-freqs dprime --ld-window 200 --out out
+tab_035_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r2 inter-chr --keep-allele-order --out out
+tab_036_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 --keep-allele-order --ld-window-r2 0 --out out
+tab_037_s64	ported	--bfile ../../../data/s64 --r2 d --ld-window-r2 0.2 --ld-window-kb 99999 --ld-window 5 --ld-snps v111-v112 --out out
+tab_038_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r in-phase with-freqs inter-chr --keep-allele-order --ld-window-r2 0.123456 --out out
+tab_039_s64	ported	--bfile ../../../data/s64 --r2 in-phase d --ld-window-cm 1 --ld-window-r2 1 --ld-window 200 --ld-snps v51,v166 --out out
+tab_040_s193	ported	--bfile ../../../data/s193 --r d inter-chr --keep-allele-order --ld-window-r2 0 --out out
+tab_041_s120	ported	--bfile ../../../data/s120 --r2 with-freqs yes-really dprime-signed --keep-allele-order --ld-window-r2 0.2 --ld-window-kb 0.5 --out out
+tab_042_s193	ported	--bfile ../../../data/s193 --r2 d --keep-allele-order --ld-snp v235 --ld-window-kb 5 --out out
+tab_043_s7	ported	--bfile ../../../data/s7 --r with-freqs in-phase --keep-allele-order --ld-window-r2 0.5 --ld-window 37 --out out
+tab_044_p6	ported	--bfile ../../../data/p6 --r2 inter-chr --ld-window-r2 1 --out out
+tab_045_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r2 inter-chr d --out out
+tab_046_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 with-freqs --ld-window-cm 0.01 --out out
+tab_047_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r inter-chr in-phase dprime --out out
+tab_048_s120	ported	--bfile ../../../data/s120 --r2 in-phase --keep-allele-order --ld-window 3 --ld-window-r2 0.5 --ld-snp-list ../../../data/snps_s120.txt --out out
+tab_049_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r d inter-chr in-phase --out out
+tab_050_s120	ported	--bfile ../../../data/s120 --r2 with-freqs in-phase --keep-allele-order --out out
+tab_051_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r with-freqs in-phase --keep-allele-order --ld-window-r2 0.05 --out out
+tab_052_p6	ported	--bfile ../../../data/p6 --r2 dprime-signed with-freqs --ld-window-r2 0 --ld-window-kb 50 --out out
+tab_053_s64	ported	--bfile ../../../data/s64 --r inter-chr with-freqs d in-phase --ld-window-r2 0.8 --out out
+tab_054_s193	ported	--bfile ../../../data/s193 --r in-phase with-freqs --ld-window 100000 --ld-window-cm 50 --out out
+tab_055_p22	ported	--bfile ../../../data/p22 --r2 inter-chr with-freqs --ld-window-r2 0.5 --out out
+tab_056_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 inter-chr with-freqs --ld-window-r2 0.123456 --out out
+tab_057_s120	ported	--bfile ../../../data/s120 --r with-freqs --ld-window-cm 1 --out out
+tab_058_pmulti	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r dprime-signed with-freqs inter-chr --keep-allele-order --ld-window-r2 0.8 --ld-snps rs7586200-rs116046604 --out out
+tab_059_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r inter-chr --ld-window-r2 0.5 --out out
+tab_060_p6	ported	--bfile ../../../data/p6 --r with-freqs dprime-signed --keep-allele-order --ld-window-kb 50 --ld-window-r2 0.05 --out out
+tab_061_s193	ported	--bfile ../../../data/s193 --r2 with-freqs d --ld-window 37 --ld-window-kb 1000 --ld-window-cm 1 --out out
+tab_062_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r2 --ld-window-r2 1 --ld-snp-list ../../../data/snps_s193.txt --ld-window 3 --out out
+tab_063_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r2 in-phase dprime-signed with-freqs --keep-allele-order --ld-snps v312-v328 --ld-window-kb 5 --out out
+tab_064_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r in-phase dprime --out out
+tab_065_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 inter-chr with-freqs --keep-allele-order --ld-window-r2 0 --out out
+tab_066_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 with-freqs inter-chr in-phase --keep-allele-order --ld-snp v26 --ld-window-r2 0.8 --out out
+tab_067_s193	ported	--bfile ../../../data/s193 --r2 with-freqs d inter-chr --keep-allele-order --ld-window-r2 0 --out out
+tab_068_p22	ported	--bfile ../../../data/p22 --r2 dprime --keep-allele-order --ld-window 5 --out out
+tab_069_s193	ported	--bfile ../../../data/s193 --r in-phase with-freqs --ld-window-r2 0.05 --ld-window 5 --ld-window-kb 0.5 --out out
+tab_070_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r2 yes-really dprime --keep-allele-order --out out
+tab_071_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 inter-chr with-freqs dprime --keep-allele-order --out out
+tab_072_p22	ported	--bfile ../../../data/p22 --r2 d --keep-allele-order --ld-window 10 --ld-window-r2 1 --out out
+tab_073_pmulti	ported	--bfile ../../../data/pmulti --r2 --out out
+tab_074_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r2 dprime --keep-allele-order --ld-window 5 --ld-window-r2 0.8 --out out
+tab_075_p6	ported	--bfile ../../../data/p6 --r2 in-phase dprime-signed --keep-allele-order --ld-window-r2 0.8 --out out
+tab_076_p22	ported	--bfile ../../../data/p22 --r2 dprime-signed inter-chr --ld-window-r2 0.2 --out out
+tab_077_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r dprime-signed with-freqs --keep-allele-order --ld-window-r2 0.123456 --out out
+tab_078_p22	ported	--bfile ../../../data/p22 --r2 in-phase --keep-allele-order --ld-window-r2 0.123456 --ld-window 3 --out out
+tab_079_pmulti	ported	--bfile ../../../data/pmulti --r dprime --keep-allele-order --out out
+tab_080_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r2 yes-really --ld-window-kb 50 --ld-window-cm 0 --out out
+tab_081_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r yes-really --keep-allele-order --ld-snps rs2535293-rs2394419,rs62401697 --ld-window-r2 0.2 --out out
+tab_082_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r inter-chr in-phase --keep-allele-order --ld-window-r2 0.123456 --ld-snps v1150-v1161 --out out
+tab_083_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r in-phase dprime with-freqs --keep-allele-order --ld-window 37 --out out
+tab_084_s120	ported	--bfile ../../../data/s120 --r2 yes-really dprime --keep-allele-order --ld-window-r2 0.123456 --ld-window-kb 50 --out out
+tab_085_s120	ported	--bfile ../../../data/s120 --r2 dprime in-phase inter-chr --ld-window-r2 1 --out out
+tab_086_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r2 inter-chr dprime-signed with-freqs --keep-allele-order --ld-window-r2 0 --ld-snp-list ../../../data/snps_s64.txt --out out
+tab_087_s193	ported	--bfile ../../../data/s193 --r2 in-phase --keep-allele-order --ld-window-r2 0.05 --ld-window 37 --out out
+tab_088_s64	ported	--bfile ../../../data/s64 --r with-freqs d --ld-window-r2 0.05 --ld-snp v37 --ld-window-kb 0.5 --out out
+tab_089_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 with-freqs in-phase --keep-allele-order --ld-snp-list ../../../data/snps_s120.txt --out out
+tab_090_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r inter-chr --keep-allele-order --ld-window-r2 0 --out out
+tab_091_p22	ported	--bfile ../../../data/p22 --r2 with-freqs d --keep-allele-order --ld-window-r2 0.8 --out out
+tab_092_s120	ported	--bfile ../../../data/s120 --r2 with-freqs dprime-signed --keep-allele-order --ld-window-r2 0.123456 --ld-window-cm 1 --out out
+tab_093_p6	ported	--bfile ../../../data/p6 --r2 d yes-really in-phase --keep-allele-order --ld-window-kb 0.001 --out out
+tab_094_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r2 dprime inter-chr --out out
+tab_095_s193	ported	--bfile ../../../data/s193 --r dprime --keep-allele-order --ld-window-r2 0 --ld-window-kb 99999 --ld-window-cm 0.001 --out out
+tab_096_sdup	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r2 in-phase inter-chr --out out
+tab_097_p22	ported	--bfile ../../../data/p22 --r2 with-freqs yes-really --keep-allele-order --ld-snp-list ../../../data/snps_p22.txt --ld-window-kb 0.5 --out out
+tab_098_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 inter-chr with-freqs --ld-window-r2 0.2 --out out
+tab_099_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r in-phase --ld-window-r2 0.5 --ld-window 2 --out out
+tab_100_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r dprime-signed with-freqs --ld-window-r2 0.123456 --ld-window-kb 5 --out out
+tab_101_s193	ported	--bfile ../../../data/s193 --r2 dprime inter-chr with-freqs --ld-window-r2 0.2 --out out
+tab_102_p22	ported	--bfile ../../../data/p22 --r dprime-signed --ld-window-r2 0.8 --ld-window-kb 0.5 --out out
+tab_103_s120	ported	--bfile ../../../data/s120 --r2 in-phase --ld-window-kb 50 --ld-window-r2 0.8 --ld-window-cm 0.01 --out out
+tab_104_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r inter-chr --ld-window-r2 1 --out out
+tab_105_sdup	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r2 dprime-signed --keep-allele-order --ld-window-r2 0 --out out
+tab_106_s64	ported	--bfile ../../../data/s64 --r2 dprime-signed with-freqs in-phase --ld-window 10 --out out
+tab_107_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r2 yes-really --ld-window-r2 0 --ld-snp v157 --ld-window-kb 1000 --ld-window-cm 0.1 --out out
+tab_108_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r2 with-freqs d in-phase --keep-allele-order --ld-window-kb 0.5 --ld-window-r2 1 --out out
+tab_109_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 inter-chr dprime yes-really --keep-allele-order --ld-window-r2 1 --out out
+tab_110_s120	ported	--bfile ../../../data/s120 --r2 yes-really in-phase --out out
+tab_111_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r2 d --ld-snps v254,v363 --out out
+tab_112_s193	ported	--bfile ../../../data/s193 --r dprime-signed inter-chr --keep-allele-order --ld-window-r2 0.8 --out out
+tab_113_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r dprime-signed --keep-allele-order --ld-snp v131 --ld-window-r2 0.123456 --out out
+tab_114_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r --keep-allele-order --ld-window-r2 0 --ld-window 5 --out out
+tab_115_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r --ld-window-r2 0.5 --ld-snp v174 --ld-window-kb 50 --out out
+tab_116_s7	ported	--bfile ../../../data/s7 --r2 inter-chr dprime-signed --ld-snp v44 --out out
+tab_117_s64	ported	--bfile ../../../data/s64 --r2 dprime --ld-window-kb 5 --ld-window-cm 50 --ld-window-r2 0 --ld-window 5 --out out
+tab_118_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r2 d with-freqs inter-chr --ld-window-r2 0.2 --out out
+tab_119_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 --ld-window-r2 0.05 --ld-window 5 --ld-window-kb 1000 --ld-window-cm 0.001 --out out
+tab_120_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r in-phase with-freqs dprime-signed --keep-allele-order --ld-window-r2 0.5 --ld-snps v1157-v1164 --out out
+tab_121_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 --ld-window-r2 0.123456 --out out
+tab_122_s193	ported	--bfile ../../../data/s193 --r2 in-phase dprime --keep-allele-order --ld-window 2 --ld-window-kb 0.001 --out out
+tab_123_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r in-phase dprime-signed inter-chr --keep-allele-order --out out
+tab_124_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 with-freqs dprime-signed yes-really --keep-allele-order --ld-window 2 --ld-window-kb 0.001 --out out
+tab_125_s120	ported	--bfile ../../../data/s120 --r2 with-freqs dprime-signed inter-chr --ld-window-r2 1 --out out
+tab_126_s64	ported	--bfile ../../../data/s64 --r d --out out
+tab_127_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r yes-really inter-chr --out out
+tab_128_p22	ported	--bfile ../../../data/p22 --r in-phase with-freqs dprime-signed --keep-allele-order --ld-window-kb 50 --ld-window-r2 0.8 --ld-snp-list ../../../data/snps_p22.txt --out out
+tab_129_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 dprime-signed --keep-allele-order --ld-window-r2 0 --ld-window-kb 99999 --out out
+tab_130_s64	ported	--bfile ../../../data/s64 --r in-phase inter-chr dprime-signed --out out
+tab_131_p22	ported	--bfile ../../../data/p22 --r with-freqs dprime --ld-window-kb 0 --out out
+tab_132_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r2 dprime in-phase --ld-snp rs9614037 --ld-window 200 --out out
+tab_133_p6	ported	--bfile ../../../data/p6 --r d --keep-allele-order --ld-window-kb 0 --ld-snps rs9263487,rs2844681 --out out
+tab_134_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r in-phase with-freqs --ld-window-r2 0.8 --out out
+tab_135_s7	ported	--bfile ../../../data/s7 --r dprime --keep-allele-order --ld-snp v39 --ld-window-kb 0 --ld-window-cm 50 --out out
+tab_136_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 in-phase yes-really inter-chr --out out
+tab_137_sdup	ported	--bfile ../../../data/sdup --r2 dprime-signed --keep-allele-order --ld-window-r2 0.123456 --out out
+tab_138_p22	ported	--bfile ../../../data/p22 --extract ../../../data/ex_p22.txt --r2 inter-chr yes-really dprime-signed with-freqs --keep-allele-order --ld-window-r2 0 --out out
+tab_139_pmulti	ported	--bfile ../../../data/pmulti --r2 with-freqs in-phase --ld-window 100000 --ld-window-kb 0.5 --ld-window-r2 1 --ld-snps rs116047974-rs56167403 --out out
+tab_140_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 inter-chr --out out
+tab_141_s64	ported	--bfile ../../../data/s64 --r2 with-freqs inter-chr --keep-allele-order --ld-snps v55-v56 --out out
+tab_142_s120	ported	--bfile ../../../data/s120 --r2 dprime-signed --keep-allele-order --ld-window-r2 0 --out out
+tab_143_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r2 with-freqs in-phase --ld-snp v268 --out out
+tab_144_s7	ported	--bfile ../../../data/s7 --r d yes-really --keep-allele-order --ld-window-r2 0 --ld-window 5 --ld-window-kb 0.5 --ld-window-cm 0.1 --out out
+tab_145_s193	ported	--bfile ../../../data/s193 --r2 in-phase dprime-signed --keep-allele-order --ld-window-kb 0.001 --out out
+tab_146_s120	ported	--bfile ../../../data/s120 --r2 d with-freqs --ld-window 2 --ld-window-kb 2 --out out
+tab_147_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 dprime with-freqs --keep-allele-order --ld-window-r2 0.5 --ld-snps v251,v808 --ld-window 200 --ld-window-cm 50 --out out
+tab_148_sdup	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r in-phase with-freqs inter-chr --keep-allele-order --ld-window-r2 1 --out out
+tab_149_p22	ported	--bfile ../../../data/p22 --r2 d --keep-allele-order --ld-window-r2 0.2 --ld-window 2 --ld-window-kb 1000 --out out
+tab_150_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r2 dprime-signed --ld-window-r2 0 --out out
+tab_151_p22	ported	--bfile ../../../data/p22 --r2 with-freqs --ld-window-kb 0 --out out
+tab_152_s120	ported	--bfile ../../../data/s120 --r --out out
+tab_153_p6	ported	--bfile ../../../data/p6 --r2 in-phase dprime-signed --keep-allele-order --ld-window 100000 --out out
+tab_154_p22	ported	--bfile ../../../data/p22 --r d --keep-allele-order --ld-window-kb 0.001 --ld-window-r2 0.2 --out out
+tab_155_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r with-freqs inter-chr dprime --keep-allele-order --ld-window-r2 0.123456 --out out
+tab_156_p6	ported	--bfile ../../../data/p6 --r --ld-window-r2 1 --out out
+tab_157_s193	ported	--bfile ../../../data/s193 --extract ../../../data/ex_s193.txt --r in-phase inter-chr d yes-really --ld-window-r2 0.123456 --out out
+tab_158_s7	ported	--bfile ../../../data/s7 --extract ../../../data/ex_s7.txt --r2 inter-chr with-freqs --ld-window-r2 0.8 --out out
+tab_159_p6	ported	--bfile ../../../data/p6 --extract ../../../data/ex_p6.txt --r with-freqs d --keep-allele-order --ld-window-r2 1 --ld-window-kb 2 --out out
+tab_160_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 d inter-chr --keep-allele-order --ld-window-r2 0.05 --ld-snps v1183-v1230,v701 --out out
+tab_161_s64	ported	--bfile ../../../data/s64 --r dprime-signed --keep-allele-order --ld-window-r2 0.8 --ld-window-kb 99999 --out out
+tab_162_s64	ported	--bfile ../../../data/s64 --extract ../../../data/ex_s64.txt --r yes-really in-phase d --ld-window-r2 0.5 --ld-window 3 --out out
+tab_163_p6	ported	--bfile ../../../data/p6 --r yes-really in-phase with-freqs --ld-window-kb 0 --ld-window-r2 1 --ld-window 37 --ld-snps rs386579266-rs569246897 --out out
+tab_164_s7	ported	--bfile ../../../data/s7 --r2 dprime with-freqs --ld-window-r2 0.8 --ld-window-kb 1000 --ld-window-cm 0 --out out
+tab_165_s193	ported	--bfile ../../../data/s193 --r d with-freqs --keep-allele-order --ld-window-r2 0.5 --ld-window 200 --ld-window-kb 0.001 --out out
+tab_166_p6	ported	--bfile ../../../data/p6 --r dprime-signed with-freqs --keep-allele-order --ld-window-kb 1000 --out out
+tab_167_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120.txt --r2 dprime-signed with-freqs --ld-window-r2 0.05 --ld-window 37 --ld-window-kb 1000 --ld-window-cm 0.001 --out out
+tab_168_pmulti	ported	--bfile ../../../data/pmulti --extract ../../../data/ex_pmulti.txt --r with-freqs d inter-chr --keep-allele-order --out out
+tab_169_s193	ported	--bfile ../../../data/s193 --r with-freqs yes-really --ld-window-r2 0.123456 --ld-window 10 --ld-window-kb 0 --out out
+tab_default_s120	ported	--bfile ../../../data/s120 --r2 --out out
+tab_default_r_s120	ported	--bfile ../../../data/s120 --r --out out
+tab_all_mods_s193	ported	--bfile ../../../data/s193 --r2 with-freqs in-phase dprime-signed yes-really --ld-window-r2 0 --out out
+tab_d_r_s7	ported	--bfile ../../../data/s7 --r d in-phase with-freqs --ld-window-r2 0 --out out
+tab_inter_s7	ported	--bfile ../../../data/s7 --r inter-chr dprime --ld-window-r2 0 --out out
+tab_inter_ldsnp_s120	ported	--bfile ../../../data/s120 --r2 inter-chr --ld-snp v650 --ld-window-r2 0 --out out
+tab_inter_ldsnps_p22	ported	--bfile ../../../data/pmulti --r inter-chr with-freqs --ld-snps rs11675775-rs75793410 --ld-window-r2 0 --out out
+tab_cm_only_s120	ported	--bfile ../../../data/s120 --r2 --ld-window-cm 0.05 --ld-window 100000 --ld-window-kb 100000 --ld-window-r2 0 --out out
+tab_cm_zero_p22	ported	--bfile ../../../data/p22 --r2 --ld-window-cm 0 --ld-window-r2 0 --out out
+tab_cm_zero_s120	ported	--bfile ../../../data/s120 --r2 --ld-window-cm 0 --ld-window-r2 0 --ld-window 50 --out out
+tab_kb_frac_s120	ported	--bfile ../../../data/s120 --r --ld-window-kb 0.0015 --ld-window-r2 0 --out out
+tab_window_big_s193	ported	--bfile ../../../data/s193 --r2 --ld-window 100000 --ld-window-kb 100000 --ld-window-r2 0.5 --out out
+tab_snplist_dupnames_s120	ported	--bfile ../../../data/s120 --r2 --ld-snp-list ../../../data/snps_s120.txt --ld-window-r2 0 --out out
+tab_snps_crosschr_s120	ported	--bfile ../../../data/s120 --r2 --ld-snps v590-v610 --ld-window-r2 0 --out out
+tab_snps_reverse_s120	ported	--bfile ../../../data/s120 --r2 --ld-snps v610-v590 --out out
+tab_snps_spaces_s120	ported	--bfile ../../../data/s120 --r2 --ld-snps v5 v9-v12 v900 --ld-window-r2 0 --out out
+tab_extract_chr2_s120	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120_chr2.txt --r2 dprime --ld-window-r2 0 --out out
+tab_s1f_warn	ported	--bfile ../../../data/s1f --r2 --out out
+tab_sbig_ldsnp	ported	--bfile ../../../data/sbig --r2 inter-chr --ld-snp s200000 --ld-window-r2 0.9 --out out
+tab_sbig_window	ported	--bfile ../../../data/sbig --extract ../../../data/ex_sbig.txt --r inter-chr yes-really --ld-window-r2 0 --out out
+tab_s0	either	--bfile ../../../data/s0 --r2 --out out
+tab_sx	refused	--bfile ../../../data/sx --r2 --out out
+mat_sx	refused	--bfile ../../../data/sx --r2 square --out out
+ld_s120_basic	ported	--bfile ../../../data/s120 --ld v100 v101 --out out
+ld_s120_kao	ported	--bfile ../../../data/s120 --ld v100 v101 --keep-allele-order --out out
+ld_s120_reverse	ported	--bfile ../../../data/s120 --ld v101 v100 --out out
+ld_s120_crosschr	ported	--bfile ../../../data/s120 --ld v300 v900 --out out
+ld_s120_mono	ported	--bfile ../../../data/s120 --ld v11 v12 --out out
+ld_s120_mono2	ported	--bfile ../../../data/s120 --ld v12 v601 --out out
+ld_s120_allmissing	ported	--bfile ../../../data/s120 --ld v26 v27 --out out
+ld_s120_allele0	ported	--bfile ../../../data/s120 --ld v41 v42 --out out
+ld_s120_allhet	ported	--bfile ../../../data/s120 --ld v56 v57 --out out
+ld_s120_onecall	ported	--bfile ../../../data/s120 --ld v71 v72 --out out
+ld_s120_rare	ported	--bfile ../../../data/s120 --ld v81 v83 hwe-midp --out out
+ld_s120_manymissing	ported	--bfile ../../../data/s120 --ld v1201 v1202 --out out
+ld_s120_notfound	ported	--bfile ../../../data/s120 --ld v100 nosuch --out out
+ld_s120_same	ported	--bfile ../../../data/s120 --ld v100 v100 --out out
+ld_sdup_same	ported	--bfile ../../../data/sdup --ld v20 v20 --out out
+ld_sdup_dup	ported	--bfile ../../../data/sdup --ld v650 v651 --out out
+ld_s120_extracted_out	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120_chr2.txt --ld v100 v101 --out out
+ld_s120_with_r2	ported	--bfile ../../../data/s120 --r2 dprime --ld v100 v105 --out out
+ld_s120_with_matrix	ported	--bfile ../../../data/s120 --extract ../../../data/ex_s120_chr2.txt --r square --ld v610 v611 hwe-midp --out out
+ld_s7	ported	--bfile ../../../data/s7 --ld v2 v3 --out out
+ld_s7_kao_midp	ported	--bfile ../../../data/s7 --ld v31 v40 hwe-midp --keep-allele-order --out out
+ld_s1f	ported	--bfile ../../../data/s1f --ld v2 v3 --out out
+ld_bad_param	ported	--bfile ../../../data/s120 --ld v100 v101 midp --out out
+ld_one_param	ported	--bfile ../../../data/s120 --ld v100 --out out
+ld_p6	ported	--bfile ../../../data/p6 --ld rs2508015 rs12211068 --out out
+ld_p22_kao	ported	--bfile ../../../data/p22 --ld rs146848311 rs36577 --keep-allele-order --out out
+ld_shwe_000	ported	--bfile ../../../data/shwe --ld v1 v2 --out out
+ld_shwe_000_midp	ported	--bfile ../../../data/shwe --ld v1 v2 hwe-midp --out out
+ld_shwe_002	ported	--bfile ../../../data/shwe --ld v3 v4 --out out
+ld_shwe_002_midp	ported	--bfile ../../../data/shwe --ld v3 v4 hwe-midp --out out
+ld_shwe_004	ported	--bfile ../../../data/shwe --ld v5 v6 --out out
+ld_shwe_004_midp	ported	--bfile ../../../data/shwe --ld v5 v6 hwe-midp --out out
+ld_shwe_006	ported	--bfile ../../../data/shwe --ld v7 v8 --out out
+ld_shwe_006_midp	ported	--bfile ../../../data/shwe --ld v7 v8 hwe-midp --out out
+ld_shwe_008	ported	--bfile ../../../data/shwe --ld v9 v10 --out out
+ld_shwe_008_midp	ported	--bfile ../../../data/shwe --ld v9 v10 hwe-midp --out out
+ld_shwe_010	ported	--bfile ../../../data/shwe --ld v11 v12 --out out
+ld_shwe_010_midp	ported	--bfile ../../../data/shwe --ld v11 v12 hwe-midp --out out
+ld_shwe_012	ported	--bfile ../../../data/shwe --ld v13 v14 --out out
+ld_shwe_012_midp	ported	--bfile ../../../data/shwe --ld v13 v14 hwe-midp --out out
+ld_shwe_014	ported	--bfile ../../../data/shwe --ld v15 v16 --out out
+ld_shwe_014_midp	ported	--bfile ../../../data/shwe --ld v15 v16 hwe-midp --out out
+ld_shwe_016	ported	--bfile ../../../data/shwe --ld v17 v18 --out out
+ld_shwe_016_midp	ported	--bfile ../../../data/shwe --ld v17 v18 hwe-midp --out out
+ld_shwe_018	ported	--bfile ../../../data/shwe --ld v19 v20 --out out
+ld_shwe_018_midp	ported	--bfile ../../../data/shwe --ld v19 v20 hwe-midp --out out
+ld_shwe_020	ported	--bfile ../../../data/shwe --ld v21 v22 --out out
+ld_shwe_020_midp	ported	--bfile ../../../data/shwe --ld v21 v22 hwe-midp --out out
+ld_shwe_022	ported	--bfile ../../../data/shwe --ld v23 v24 --out out
+ld_shwe_022_midp	ported	--bfile ../../../data/shwe --ld v23 v24 hwe-midp --out out
+ld_shwe_024	ported	--bfile ../../../data/shwe --ld v25 v26 --out out
+ld_shwe_024_midp	ported	--bfile ../../../data/shwe --ld v25 v26 hwe-midp --out out
+ld_shwe_026	ported	--bfile ../../../data/shwe --ld v27 v28 --out out
+ld_shwe_026_midp	ported	--bfile ../../../data/shwe --ld v27 v28 hwe-midp --out out
+ld_shwe_028	ported	--bfile ../../../data/shwe --ld v29 v30 --out out
+ld_shwe_028_midp	ported	--bfile ../../../data/shwe --ld v29 v30 hwe-midp --out out
+ld_shwe_030	ported	--bfile ../../../data/shwe --ld v31 v32 --out out
+ld_shwe_030_midp	ported	--bfile ../../../data/shwe --ld v31 v32 hwe-midp --out out
+ld_shwe_032	ported	--bfile ../../../data/shwe --ld v33 v34 --out out
+ld_shwe_032_midp	ported	--bfile ../../../data/shwe --ld v33 v34 hwe-midp --out out
+ld_shwe_034	ported	--bfile ../../../data/shwe --ld v35 v36 --out out
+ld_shwe_034_midp	ported	--bfile ../../../data/shwe --ld v35 v36 hwe-midp --out out
+ld_shwe_036	ported	--bfile ../../../data/shwe --ld v37 v38 --out out
+ld_shwe_036_midp	ported	--bfile ../../../data/shwe --ld v37 v38 hwe-midp --out out
+ld_shwe_038	ported	--bfile ../../../data/shwe --ld v39 v40 --out out
+ld_shwe_038_midp	ported	--bfile ../../../data/shwe --ld v39 v40 hwe-midp --out out
+ld_shwe_040	ported	--bfile ../../../data/shwe --ld v41 v42 --out out
+ld_shwe_040_midp	ported	--bfile ../../../data/shwe --ld v41 v42 hwe-midp --out out
+ld_shwe_042	ported	--bfile ../../../data/shwe --ld v43 v44 --out out
+ld_shwe_042_midp	ported	--bfile ../../../data/shwe --ld v43 v44 hwe-midp --out out
+ld_shwe_044	ported	--bfile ../../../data/shwe --ld v45 v46 --out out
+ld_shwe_044_midp	ported	--bfile ../../../data/shwe --ld v45 v46 hwe-midp --out out
+ld_shwe_046	ported	--bfile ../../../data/shwe --ld v47 v48 --out out
+ld_shwe_046_midp	ported	--bfile ../../../data/shwe --ld v47 v48 hwe-midp --out out
+ld_shwe_048	ported	--bfile ../../../data/shwe --ld v49 v50 --out out
+ld_shwe_048_midp	ported	--bfile ../../../data/shwe --ld v49 v50 hwe-midp --out out
+ld_shwe_050	ported	--bfile ../../../data/shwe --ld v51 v52 --out out
+ld_shwe_050_midp	ported	--bfile ../../../data/shwe --ld v51 v52 hwe-midp --out out
+ld_shwe_052	ported	--bfile ../../../data/shwe --ld v53 v54 --out out
+ld_shwe_052_midp	ported	--bfile ../../../data/shwe --ld v53 v54 hwe-midp --out out
+ld_shwe_054	ported	--bfile ../../../data/shwe --ld v55 v56 --out out
+ld_shwe_054_midp	ported	--bfile ../../../data/shwe --ld v55 v56 hwe-midp --out out
+ld_shwe_056	ported	--bfile ../../../data/shwe --ld v57 v58 --out out
+ld_shwe_056_midp	ported	--bfile ../../../data/shwe --ld v57 v58 hwe-midp --out out
+ld_shwe_058	ported	--bfile ../../../data/shwe --ld v59 v60 --out out
+ld_shwe_058_midp	ported	--bfile ../../../data/shwe --ld v59 v60 hwe-midp --out out
+ld_shwe_060	ported	--bfile ../../../data/shwe --ld v61 v62 --out out
+ld_shwe_060_midp	ported	--bfile ../../../data/shwe --ld v61 v62 hwe-midp --out out
+ld_shwe_062	ported	--bfile ../../../data/shwe --ld v63 v64 --out out
+ld_shwe_062_midp	ported	--bfile ../../../data/shwe --ld v63 v64 hwe-midp --out out
+ld_shwe_064	ported	--bfile ../../../data/shwe --ld v65 v66 --out out
+ld_shwe_064_midp	ported	--bfile ../../../data/shwe --ld v65 v66 hwe-midp --out out
+ld_shwe_066	ported	--bfile ../../../data/shwe --ld v67 v68 --out out
+ld_shwe_066_midp	ported	--bfile ../../../data/shwe --ld v67 v68 hwe-midp --out out
+ld_shwe_068	ported	--bfile ../../../data/shwe --ld v69 v70 --out out
+ld_shwe_068_midp	ported	--bfile ../../../data/shwe --ld v69 v70 hwe-midp --out out
+ld_shwe_070	ported	--bfile ../../../data/shwe --ld v71 v72 --out out
+ld_shwe_070_midp	ported	--bfile ../../../data/shwe --ld v71 v72 hwe-midp --out out
+ld_shwe_072	ported	--bfile ../../../data/shwe --ld v73 v74 --out out
+ld_shwe_072_midp	ported	--bfile ../../../data/shwe --ld v73 v74 hwe-midp --out out
+ld_shwe_074	ported	--bfile ../../../data/shwe --ld v75 v76 --out out
+ld_shwe_074_midp	ported	--bfile ../../../data/shwe --ld v75 v76 hwe-midp --out out
+ld_shwe_076	ported	--bfile ../../../data/shwe --ld v77 v78 --out out
+ld_shwe_076_midp	ported	--bfile ../../../data/shwe --ld v77 v78 hwe-midp --out out
+ld_shwe_078	ported	--bfile ../../../data/shwe --ld v79 v80 --out out
+ld_shwe_078_midp	ported	--bfile ../../../data/shwe --ld v79 v80 hwe-midp --out out
+ld_shwe_080	ported	--bfile ../../../data/shwe --ld v81 v82 --out out
+ld_shwe_080_midp	ported	--bfile ../../../data/shwe --ld v81 v82 hwe-midp --out out
+ld_shwe_082	ported	--bfile ../../../data/shwe --ld v83 v84 --out out
+ld_shwe_082_midp	ported	--bfile ../../../data/shwe --ld v83 v84 hwe-midp --out out
+ld_shwe_084	ported	--bfile ../../../data/shwe --ld v85 v86 --out out
+ld_shwe_084_midp	ported	--bfile ../../../data/shwe --ld v85 v86 hwe-midp --out out
+ld_shwe_086	ported	--bfile ../../../data/shwe --ld v87 v88 --out out
+ld_shwe_086_midp	ported	--bfile ../../../data/shwe --ld v87 v88 hwe-midp --out out
+ld_shwe_088	ported	--bfile ../../../data/shwe --ld v89 v90 --out out
+ld_shwe_088_midp	ported	--bfile ../../../data/shwe --ld v89 v90 hwe-midp --out out
+ld_shwe_090	ported	--bfile ../../../data/shwe --ld v91 v92 --out out
+ld_shwe_090_midp	ported	--bfile ../../../data/shwe --ld v91 v92 hwe-midp --out out
+ld_shwe_092	ported	--bfile ../../../data/shwe --ld v93 v94 --out out
+ld_shwe_092_midp	ported	--bfile ../../../data/shwe --ld v93 v94 hwe-midp --out out
+ld_shwe_094	ported	--bfile ../../../data/shwe --ld v95 v96 --out out
+ld_shwe_094_midp	ported	--bfile ../../../data/shwe --ld v95 v96 hwe-midp --out out
+ld_shwe_096	ported	--bfile ../../../data/shwe --ld v97 v98 --out out
+ld_shwe_096_midp	ported	--bfile ../../../data/shwe --ld v97 v98 hwe-midp --out out
+ld_shwe_098	ported	--bfile ../../../data/shwe --ld v99 v100 --out out
+ld_shwe_098_midp	ported	--bfile ../../../data/shwe --ld v99 v100 hwe-midp --out out
+ld_shwe_100	ported	--bfile ../../../data/shwe --ld v101 v102 --out out
+ld_shwe_100_midp	ported	--bfile ../../../data/shwe --ld v101 v102 hwe-midp --out out
+ld_shwe_102	ported	--bfile ../../../data/shwe --ld v103 v104 --out out
+ld_shwe_102_midp	ported	--bfile ../../../data/shwe --ld v103 v104 hwe-midp --out out
+ld_shwe_104	ported	--bfile ../../../data/shwe --ld v105 v106 --out out
+ld_shwe_104_midp	ported	--bfile ../../../data/shwe --ld v105 v106 hwe-midp --out out
+ld_shwe_106	ported	--bfile ../../../data/shwe --ld v107 v108 --out out
+ld_shwe_106_midp	ported	--bfile ../../../data/shwe --ld v107 v108 hwe-midp --out out
+ld_shwe_108	ported	--bfile ../../../data/shwe --ld v109 v110 --out out
+ld_shwe_108_midp	ported	--bfile ../../../data/shwe --ld v109 v110 hwe-midp --out out
+ld_shwe_110	ported	--bfile ../../../data/shwe --ld v111 v112 --out out
+ld_shwe_110_midp	ported	--bfile ../../../data/shwe --ld v111 v112 hwe-midp --out out
+ld_shwe_112	ported	--bfile ../../../data/shwe --ld v113 v114 --out out
+ld_shwe_112_midp	ported	--bfile ../../../data/shwe --ld v113 v114 hwe-midp --out out
+ld_shwe_114	ported	--bfile ../../../data/shwe --ld v115 v116 --out out
+ld_shwe_114_midp	ported	--bfile ../../../data/shwe --ld v115 v116 hwe-midp --out out
+ld_shwe_116	ported	--bfile ../../../data/shwe --ld v117 v118 --out out
+ld_shwe_116_midp	ported	--bfile ../../../data/shwe --ld v117 v118 hwe-midp --out out
+ld_shwe_118	ported	--bfile ../../../data/shwe --ld v119 v120 --out out
+ld_shwe_118_midp	ported	--bfile ../../../data/shwe --ld v119 v120 hwe-midp --out out
+err_r_and_r2	ported	--bfile ../../../data/s120 --r --r2 --out out
+err_square_d	ported	--bfile ../../../data/s120 --r2 square d --out out
+err_d_square	ported	--bfile ../../../data/s120 --r2 dprime square --out out
+err_two_shapes	ported	--bfile ../../../data/s120 --r2 square triangle --out out
+err_bin_bin4	ported	--bfile ../../../data/s120 --r2 bin bin4 --out out
+err_spaces_bin	ported	--bfile ../../../data/s120 --r square spaces bin --out out
+err_spaces_alone	ported	--bfile ../../../data/s120 --r spaces --out out
+err_d_dprime	ported	--bfile ../../../data/s120 --r2 d dprime --out out
+err_inter_square	ported	--bfile ../../../data/s120 --r2 inter-chr square --out out
+err_withfreqs_bin	ported	--bfile ../../../data/s120 --r2 bin with-freqs --out out
+err_bad_mod	ported	--bfile ../../../data/s120 --r2 squared --out out
+err_single_prec	ported	--bfile ../../../data/s120 --r2 square single-prec --out out
+err_seven_mods	ported	--bfile ../../../data/s120 --r2 with-freqs in-phase d yes-really inter-chr with-freqs in-phase --out out
+err_window_matrix	ported	--bfile ../../../data/s120 --r2 square --ld-window 5 --out out
+err_windowkb_inter	ported	--bfile ../../../data/s120 --r2 inter-chr --ld-window-kb 5 --out out
+err_windowr2_matrix	ported	--bfile ../../../data/s120 --r triangle --ld-window-r2 0 --out out
+err_ldsnp_matrix	ported	--bfile ../../../data/s120 --r square --ld-snp v5 --out out
+err_window_1	ported	--bfile ../../../data/s120 --r2 --ld-window 1 --out out
+err_window_0	ported	--bfile ../../../data/s120 --r2 --ld-window 0 --out out
+err_window_neg	ported	--bfile ../../../data/s120 --r2 --ld-window-kb -1 --out out
+err_window_r2_big	ported	--bfile ../../../data/s120 --r2 --ld-window-r2 1.5 --out out
+err_window_cm_text	ported	--bfile ../../../data/s120 --r2 --ld-window-cm abc --out out
+err_window_no_value	ported	--bfile ../../../data/s120 --r2 --ld-window --out out
+err_window_without_r	ported	--bfile ../../../data/s120 --ld-window 5 --ld v1 v2 --out out
+err_ldsnp_without_r	ported	--bfile ../../../data/s120 --ld-snp v5 --ld v1 v2 --out out
+err_mod_after_flag	ported	--bfile ../../../data/s120 --r2 --ld-window-r2 0 dprime --out out
+err_ldsnp_notfound	ported	--bfile ../../../data/s120 --r2 --ld-snp nosuch --out out
+err_ldsnps_notfound	ported	--bfile ../../../data/s120 --r2 --ld-snps v5-nosuch --out out
+err_ldsnplist_empty	ported	--bfile ../../../data/s120 --r2 --ld-snp-list ../../../data/snps_empty.txt --out out
+err_ldsnplist_absent	ported	--bfile ../../../data/s120 --r2 --ld-snp-list ../../../data/snps_absent.txt --out out
+err_ldsnplist_nofile	ported	--bfile ../../../data/s120 --r2 --ld-snp-list ../../../data/no_such_file.txt --out out
+err_ldsnp_and_list	ported	--bfile ../../../data/s120 --r2 --ld-snp v5 --ld-snp-list ../../../data/snps_s120.txt --out out
+err_ldsnps_and_snp	ported	--bfile ../../../data/s120 --r2 --ld-snp v5 --ld-snps v7 --out out
+err_ldsnp_twice	ported	--bfile ../../../data/s120 --r2 --ld-snp v5 --ld-snp v7 --out out
+dup_ldsnp_dupname	ported	--bfile ../../../data/sdup --r2 --ld-snp v20 --out out
+dup_ldsnp_dupname_other	ported	--bfile ../../../data/sdup --r2 --ld-snp v100 --out out
+dup_ldsnps_dupname	ported	--bfile ../../../data/sdup --r2 --ld-snps v18-v22 --out out
+dup_ldsnplist_dupname	ported	--bfile ../../../data/sdup --r2 --ld-snp-list ../../../data/snps_sdup.txt --out out
+dup_ldsnps_other	ported	--bfile ../../../data/sdup --r --ld-snps v100-v104 --out out
+ok_cm_zero_inside	ported	--bfile ../../../data/scm0 --r2 --ld-window-cm 0.05 --ld-window 30 --ld-window-r2 0 --out out
+err_cm_unreadable	ported	--bfile ../../../data/scmbad --r2 --ld-window-cm 1 --out out
+ok_cm_unreadable_nocm	ported	--bfile ../../../data/scmbad --r2 --out out
+ok_cm_unreadable_matrix	ported	--bfile ../../../data/scmbad --extract ../../../data/ex_s120.txt --r square --out out
+ok_dupname_table	ported	--bfile ../../../data/sdup --r2 dprime --ld-window-r2 0 --out out
+ok_dupname_matrix	ported	--bfile ../../../data/sdup --extract ../../../data/ex_sdup.txt --r square --out out
+err_cm_decreasing	ported	--bfile ../../../data/scmdec --r2 --ld-window-cm 1 --out out
+ok_cm_decreasing_nocm	ported	--bfile ../../../data/scmdec --r2 --out out
+err_unsorted_table	ported	--bfile ../../../data/sunsorted --r2 --out out
+ok_unsorted_matrix	ported	--bfile ../../../data/sunsorted --extract ../../../data/ex_s120.txt --r2 square --out out
+ok_unsorted_inter	ported	--bfile ../../../data/sunsorted --r2 inter-chr --ld-window-r2 0.6 --out out
+err_gigantic_matrix	ported	--bfile ../../../data/sbig --r2 square --out out
+err_gigantic_inter	ported	--bfile ../../../data/sbig --r inter-chr --out out
+err_gigantic_inter_r2_0	ported	--bfile ../../../data/sbig --r2 inter-chr --ld-window-r2 0 --out out
+err_extract_none	ported	--bfile ../../../data/s120 --extract ../../../data/ex_none.txt --r2 --out out
+err_extract_nofile	ported	--bfile ../../../data/s120 --extract ../../../data/nofile.txt --r2 --out out
+err_bfile_missing	ported	--bfile ../../../data/nosuchpanel --r2 --out out
+err_out_twice	ported	--bfile ../../../data/s120 --r2 --out out --out out2
+ref_gz	refused	--bfile ../../../data/s120 --r2 gz --out out
+ref_gz_matrix	refused	--bfile ../../../data/s120 --r2 square gz --out out
+ref_dprime_flag	refused	--bfile ../../../data/s120 --r2 --dprime --out out
+ref_matrix_flag	refused	--bfile ../../../data/s120 --r2 --matrix --out out
+ref_filter_maf	refused	--bfile ../../../data/s120 --r2 --maf 0.05 --out out
+err_nothing	ported	--bfile ../../../data/s120 --keep-allele-order --out out
+err_ld_with_clump_window	ported	--bfile ../../../data/s120 --ld v1 v2 --ld-window-r2 0 --out out

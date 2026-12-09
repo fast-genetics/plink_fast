@@ -84,8 +84,10 @@ plink_fast ld --bfile 'panel/chr{chr}' --regions regions.tsv --maf 0.01 --out ru
   exit status; the files are PLINK 1.9's byte for byte. The log is PLINK's log from the line
   after its list of options on, without the lines that depend on the machine or the clock and
   without the lines of steps plink_fast does not make (the `.nosex` file, the pass over all
-  genotypes for allele frequencies and the genotyping rate, the reading of phenotypes); what
-  is left is PLINK's, byte for byte. A `.nosex` file is not written.
+  genotypes for allele frequencies and the genotyping rate, the reading of phenotypes) and
+  without PLINK's empty lines; what is left is PLINK's, byte for byte. This also holds for the
+  report of `--ld`, which is in the log: its lines and numbers are PLINK's, the empty lines
+  between them are not written. A `.nosex` file is not written.
 * **`--clump FILE`** (columns `SNP` and `P`) with `--clump-p1`, `--clump-r2`, `--clump-kb`
   (PLINK's defaults: 0.0001, 0.5, 250) writes `PREFIX.clumped`. Further: several files
   (`a.txt,b.txt` or `a.txt b.txt`: one clumping of all their lines, with the F column and
@@ -179,8 +181,8 @@ trait with one row) are in mr_fast, not here.
   significant clump, fewer than two founders for a report or for pruning. Where PLINK stops
   before it opens its log (an option given twice, a wrong `--out`), no log is written here
   either. 2 also for what PLINK takes and this program does not (see "Not here"; also a
-  `.bed` file in one of the layouts older than PLINK 1.00, and the few inputs on which
-  PLINK's own result is not defined); the message then starts with `plink_fast:`.
+  `.bed` file that is sample-major or in one of the layouts older than PLINK 1.00, which
+  PLINK converts first, and the few inputs on which PLINK's own result is not defined); the message then starts with `plink_fast:`.
 * With plink2's command line (`--r-unphased`): plink2's exit status (0 done; 3 a file of the
   fileset or an `--extract` file is not there; 4 an `--extract` file cannot be read; 6 a
   malformed file; 7 input that does not fit: every variant excluded by `--chr`, fewer than
@@ -240,8 +242,14 @@ trait with one row) are in mr_fast, not here.
   of r, `in-phase`, the haplotypes of `--ld` and the frequencies of `with-freqs`.
 * **A modifier after another flag** (`--r2 --ld-window-r2 0 dprime`) belongs to that flag
   and is PLINK's error for it.
-* **`--ld-snp`, `--ld-snps`, `--ld-snp-list` need unique variant names** in the panel
-  ("Duplicate ID", status 3); the plain table and the matrix do not.
+* **`--ld-snps` and `--ld-snp-list` need unique variant names** in the panel
+  ("Duplicate ID", status 3); `--ld-snp`, the plain table and the matrix do not.
+* **`--ld-window-cm 0`** is refused (status 2) on a fileset where a chromosome starts with a
+  centimorgan of 0 followed by a larger one: PLINK's search for the window then runs on a
+  column it takes as unsorted, and stops with "File read failure" or finishes depending on
+  the variants kept. Give a window above 0, or leave the option out.
+* **`--chr` of the plink2 command line takes the autosomes 1 to 22.** Another name is refused
+  (status 2), where plink2 would say that no variant is left (status 7).
 * **A pruning step above the window** (counted in variants) is refused on a chromosome with
   more variants than the window: PLINK overruns its buffers there (it crashed or wrote lists
   that follow from what lay behind them). A step above 1 with a kb window is allowed and
@@ -302,7 +310,7 @@ that one version and put back after it); its crates are those of 0.2.0, which ra
 |---|---|---|
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
 | `crates/ld` (`fast_plink_ld`) | PLINK 1.9 `--clump` (`clump`, `phase`) and `--r square` (`ldmat`; the routines named `_v2` read the `--extract` list as PLINK does, the ones without it are those released up to 0.2.1 and differ for bytes outside ASCII), each with a plain path and a fast one; `order`, an order a caller may impose on the index candidates; `clump_opts`, the options of `--clump` and several files, beside the released `clump`, which is unchanged (one path, the clumps formed on one thread); `ldrep`, the matrices in every shape and encoding and the LD table; `twolocus`, `--ld`; `prune`, `--indep-pairwise` and `--indep-pairphase` (`Plain` and `Fast`) | the program's key, and mr_fast's key, which runs the released routines |
-| `crates/cli` (`plink_fast`) | the program: PLINK's command line (`main.rs`; `ldtab.rs`, the command line of the LD reports with PLINK's checks and messages), `clump` for many traits, and plink2's command line with `ld` for many regions (`ld2.rs`: the fileset as plink2 loads it, plink2's filters and stops in its order, the shapes and encodings) | `tests/key`: 952 runs of PLINK 1.9 (`cases.tsv`: 86 of `--clump` and `--r square`, 235 `co_*` of the options of `--clump`, 394 `ldt_*` of the LD reports, 237 `prune_*`), made by `validation/key/make_inputs.py` and `make_key.sh`; `crates/cli/tests/key.rs` runs each on the plain path, on one thread and on four; `tests/clump_opts.rs` and `tests/prune.rs` hold the new routines to the released one, the refusals, and the counts without the population-count instruction. `tests/key2`: 297 runs of plink2 2.0.0-b.1.4 (`cases.tsv`, `cases_regions.tsv`), made by `validation/plink2/make_cmd_inputs.py` and `make_cmd_key.sh`; `crates/cli/tests/key2.rs` runs each three ways and `ld` against the single runs |
+| `crates/cli` (`plink_fast`) | the program: PLINK's command line (`main.rs`; `ldtab.rs`, the command line of the LD reports with PLINK's checks and messages), `clump` for many traits, and plink2's command line with `ld` for many regions (`ld2.rs`: the fileset as plink2 loads it, plink2's filters and stops in its order, the shapes and encodings) | `tests/key`: 956 runs of PLINK 1.9 (`cases.tsv`: 86 of `--clump` and `--r square`, 235 `co_*` of the options of `--clump`, 394 `ldt_*` of the LD reports, 237 `prune_*`), made by `validation/key/make_inputs.py` and `make_key.sh`; `crates/cli/tests/key.rs` runs each on the plain path, on one thread and on four; `tests/clump_opts.rs` and `tests/prune.rs` hold the new routines to the released one, the refusals, and the counts without the population-count instruction. `tests/key2`: 301 runs of plink2 2.0.0-b.1.4 (`cases.tsv`, `cases_regions.tsv`), made by `validation/plink2/make_cmd_inputs.py` and `make_cmd_key.sh`; `crates/cli/tests/key2.rs` runs each three ways and `ld` against the single runs |
 | `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
 
 ## Rules for a change

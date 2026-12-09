@@ -1,0 +1,294 @@
+id	kind	args
+r000_eur6	single	--r-unphased ref-based square bin --bfile {D}/eur6 --extract {D}/eur6.ext1
+r001_shuffled	single	--bfile {D}/shuffled --maf 0.5 --extract {D}/shuffled.ext1 {D}/shuffled.ext2 --r-unphased square0 ref-based bin4
+r002_simB	single	--r-unphased ref-based triangle bin --bfile {D}/simB --chr 1 --from-bp 7575 --to-bp 9367 --extract {D}/simB.ext1 {D}/simB.ext2 --force-intersect
+r003_simA	single	--r-unphased ref-based bin square0 --bfile {D}/simA --maf
+r004_simA	single	--bfile {D}/simA --maf 0.2 --chr 1 --to-bp 114401 --r-unphased triangle ref-based bin
+r005_dummy	single	--bfile {D}/dummy --maf 0.0101 --chr 1 --from-bp 340 --to-bp 512 --r-unphased triangle bin4 ref-based
+r006_eur22	single	--bfile {D}/eur22 --maf 0 --r-unphased bin4 ref-based square
+r007_simB	single	--bfile {D}/simB --maf 0.33 --r-unphased bin4 ref-based square0
+r008_shuffled	single	--bfile {D}/shuffled --maf 0.0101 --chr 5 --from-bp 36545 --to-bp 48730 --r-unphased ref-based square0 bin4
+r009_mafgrid	single	--r-unphased bin square ref-based --bfile {D}/mafgrid --maf 0.05
+r010_dupnames	single	--r-unphased square bin4 ref-based --bfile {D}/dupnames --maf 0.5 --chr 1 5
+r011_shuffled	single	--r-unphased bin4 ref-based triangle --bfile {D}/shuffled --chr 1 --from-bp 55175
+r012_dupnames	single	--bfile {D}/dupnames --chr 1 5 --extract {D}/dupnames.ext1 {D}/dupnames.ext2 --r-unphased square bin4 ref-based
+r013_mafgrid	single	--bfile {D}/mafgrid --maf .1 --r-unphased square0 bin ref-based
+r014_simA	single	--r-unphased triangle ref-based bin4 --bfile {D}/simA --maf 0.05
+r015_ghostparents	single	--bfile {D}/ghostparents --maf 1e-3 --chr 1-2 --r-unphased square ref-based bin
+r016_dummy	single	--bfile {D}/dummy --maf .1 --r-unphased bin square ref-based
+r017_chrnames	single	--bfile {D}/chrnames --maf 0.0101 --chr chr1 --from-bp 56359 --to-bp 68204 --r-unphased square bin ref-based
+r018_dupnames	single	--r-unphased ref-based bin triangle --bfile {D}/dupnames --maf 0.5 --chr 5 --from-bp 14863
+r019_simA	single	--bfile {D}/simA --maf --chr 1 --from-bp 63651 --to-bp 79901 --r-unphased bin4 ref-based triangle
+r020_dupnames	single	--bfile {D}/dupnames --maf 0.33 --extract {D}/dupnames.ext1 --r-unphased ref-based bin4
+r021_eur1	single	--r-unphased ref-based bin triangle --bfile {D}/eur1 --maf 0 --chr 1 --from-bp 155046602 --to-bp 155068750
+r022_simA	single	--r-unphased ref-based bin square --bfile {D}/simA --maf .1 --chr 1 --from-bp 110901 --to-bp 115504
+r023_dupnames	single	--r-unphased bin ref-based triangle --bfile {D}/dupnames --maf 1e-3 --chr 5,2
+r024_dummy	single	--bfile {D}/dummy --maf 0.5 --r-unphased square0 bin4 ref-based
+r025_ghostparents	single	--bfile {D}/ghostparents --maf 0.5 --chr 2 --from-bp 64159 --to-bp 75175 --r-unphased bin square ref-based
+r026_simB	single	--bfile {D}/simB --maf .1 --r-unphased ref-based bin
+r027_dummy	single	--bfile {D}/dummy --chr 1 --to-bp 712 --r-unphased triangle bin ref-based
+r028_dupnames	single	--r-unphased ref-based bin4 triangle --bfile {D}/dupnames --maf 0.5 --extract {D}/dupnames.ext2
+r029_simB	single	--r-unphased bin ref-based --bfile {D}/simB --maf 0.5 --chr 1 --from-bp 12097 --to-bp 12329
+r030_eur22	single	--r-unphased bin ref-based --bfile {D}/eur22 --chr 22 --from-bp 24028412 --to-bp 24100265 --extract {D}/eur22.ext1 {D}/eur22.ext2 --force-intersect
+r031_eur6	single	--bfile {D}/eur6 --maf 0.33 --chr 6 --from-bp 33024823 --to-bp 33034076 --r-unphased triangle bin4 ref-based
+r032_multi	single	--r-unphased bin4 ref-based square0 --bfile {D}/multi --maf 0.05 --chr 5,2 --extract {D}/multi.ext2
+r033_eur1	single	--bfile {D}/eur1 --maf 0.33 --r-unphased ref-based bin square
+r034_eur22	single	--r-unphased triangle ref-based bin4 --bfile {D}/eur22 --maf 0.0101
+r035_dupnames	single	--bfile {D}/dupnames --maf 0.2 --r-unphased square ref-based bin4
+r036_dupnames	single	--bfile {D}/dupnames --maf 0.05 --chr 1 --from-bp 36483 --to-bp 55308 --extract {D}/dupnames.ext2 --force-intersect --r-unphased bin ref-based triangle
+r037_eur6	single	--bfile {D}/eur6 --maf 0 --r-unphased ref-based bin4 square
+r038_simB	single	--bfile {D}/simB --r-unphased ref-based square bin
+r039_ghostparents	single	--bfile {D}/ghostparents --chr 2 --from-bp 51072 --to-bp 56849 --r-unphased ref-based bin4
+r040_ghostparents	single	--bfile {D}/ghostparents --r-unphased square ref-based bin4
+r041_chrnames	single	--bfile {D}/chrnames --maf 0.05 --chr chr5,chr1 --r-unphased bin square0 ref-based
+r042_simA	single	--bfile {D}/simA --maf 0.0101 --r-unphased ref-based bin
+r043_eur1	single	--bfile {D}/eur1 --maf 0.2 --r-unphased bin4 ref-based triangle
+r044_chrnames	single	--bfile {D}/chrnames --chr chr5,chr1 --r-unphased square0 ref-based bin
+r045_multi	single	--r-unphased triangle ref-based bin --bfile {D}/multi --maf 0
+r046_shuffled	single	--bfile {D}/shuffled --maf 1e-3 --r-unphased square bin4 ref-based
+r047_shuffled	single	--r-unphased ref-based square0 bin4 --bfile {D}/shuffled --maf 0.05 --chr 1 --from-bp 77733 --to-bp 78986
+r048_eur1	single	--r-unphased bin4 ref-based --bfile {D}/eur1 --maf .1 --extract {D}/eur1.ext2
+r049_dupnames	single	--bfile {D}/dupnames --maf --chr 1 --from-bp 16264 --extract {D}/dupnames.ext2 --force-intersect --r-unphased ref-based triangle bin4
+r050_ghostparents	single	--bfile {D}/ghostparents --maf 0.2 --r-unphased square0 ref-based bin4
+r051_simB	single	--bfile {D}/simB --maf 0.01 --extract {D}/simB.ext1 {D}/simB.ext2 --r-unphased bin4 ref-based
+r052_simB	single	--r-unphased triangle ref-based bin --bfile {D}/simB --maf 0.0101
+r053_chrnames	single	--r-unphased ref-based bin square0 --bfile {D}/chrnames
+r054_ghostparents	single	--r-unphased ref-based square bin --bfile {D}/ghostparents --maf 0.01 --chr 2 --from-bp 18705 --to-bp 27179
+r055_simB	single	--bfile {D}/simB --maf 1e-3 --r-unphased ref-based bin
+r056_simB	single	--r-unphased bin triangle ref-based --bfile {D}/simB --maf 0.5 --chr 1 --from-bp 11488 --to-bp 12188 --extract {D}/simB.ext2 --force-intersect
+r057_multi	single	--r-unphased bin4 ref-based --bfile {D}/multi --maf --chr 1 --to-bp 22376
+r058_chrnames	single	--r-unphased triangle ref-based bin --bfile {D}/chrnames --maf 0.5
+r059_dummy	single	--r-unphased ref-based square bin4 --bfile {D}/dummy
+r060_ghostparents	single	--bfile {D}/ghostparents --chr 1,5 --r-unphased square0 bin4 ref-based
+r061_eur6	single	--bfile {D}/eur6 --maf 0.05 --r-unphased ref-based bin4
+r062_eur6	single	--bfile {D}/eur6 --maf --chr 6 --from-bp 33032865 --r-unphased square0 ref-based bin
+r063_dupnames	single	--bfile {D}/dupnames --maf 0.05 --chr 2,5 --r-unphased bin4 ref-based square0
+r064_chrnames	single	--bfile {D}/chrnames --maf 0.5 --chr chr1,chr2 --r-unphased ref-based bin triangle
+r065_dupnames	single	--bfile {D}/dupnames --r-unphased ref-based bin4 square0
+r066_shuffled	single	--r-unphased bin triangle ref-based --bfile {D}/shuffled --maf 0.0101 --extract {D}/shuffled.ext2
+r067_multi	single	--r-unphased ref-based bin --bfile {D}/multi --maf --chr 5 --from-bp 23125 --to-bp 51981
+r068_shuffled	single	--r-unphased ref-based bin --bfile {D}/shuffled
+r069_ghostparents	single	--r-unphased ref-based bin4 triangle --bfile {D}/ghostparents --maf --chr 2 --from-bp 34676 --to-bp 38507
+r070_shuffled	single	--r-unphased ref-based triangle bin4 --bfile {D}/shuffled --maf .1 --extract {D}/shuffled.ext1 {D}/shuffled.ext2
+r071_dupnames	single	--r-unphased ref-based bin4 square0 --bfile {D}/dupnames --maf 0 --extract {D}/dupnames.ext2
+r072_ghostparents	single	--r-unphased bin triangle ref-based --bfile {D}/ghostparents --maf 0.2
+r073_shuffled	single	--r-unphased ref-based bin --bfile {D}/shuffled --maf 0.33
+r074_simA	single	--bfile {D}/simA --chr 1 --from-bp 112701 --to-bp 136254 --r-unphased ref-based square0 bin4
+r075_simB	single	--bfile {D}/simB --maf 0.2 --chr 1 --from-bp 155 --to-bp 3767 --extract {D}/simB.ext1 --force-intersect --r-unphased triangle ref-based bin4
+r076_dupnames	single	--r-unphased bin4 ref-based square0 --bfile {D}/dupnames --maf 0.33 --chr 2 --from-bp 28867 --to-bp 35006
+r077_eur6	single	--bfile {D}/eur6 --maf --extract {D}/eur6.ext1 --r-unphased bin4 ref-based
+r078_eur6	single	--r-unphased ref-based bin triangle --bfile {D}/eur6 --maf 0.0101 --extract {D}/eur6.ext1
+r079_simB	single	--bfile {D}/simB --maf 1e-3 --r-unphased square0 ref-based bin
+r080_dupnames	single	--bfile {D}/dupnames --maf 0.2 --chr 1 --from-bp 60563 --to-bp 67804 --r-unphased bin ref-based
+r081_simB	single	--bfile {D}/simB --maf 0.5 --chr 1 --from-bp 9759 --to-bp 10018 --r-unphased bin ref-based
+r082_ghostparents	single	--r-unphased ref-based square0 bin4 --bfile {D}/ghostparents --maf 1e-3
+r083_eur22	single	--bfile {D}/eur22 --maf 0.01 --r-unphased bin4 square ref-based
+r084_eur6	single	--r-unphased ref-based bin4 --bfile {D}/eur6 --maf 0.5 --chr 6 --from-bp 33036401 --to-bp 33049568 --extract {D}/eur6.ext1 {D}/eur6.ext2 --force-intersect
+r085_simA	single	--r-unphased bin ref-based --bfile {D}/simA --maf 1e-3 --chr 1 --from-bp 93649 --to-bp 118751
+r086_multi	single	--r-unphased square0 bin ref-based --bfile {D}/multi --maf 1e-3 --chr 5 --from-bp 55273 --to-bp 62175
+r087_simB	single	--bfile {D}/simB --maf 0 --r-unphased ref-based bin
+r088_eur1	single	--r-unphased bin4 square ref-based --bfile {D}/eur1 --maf 0.0101 --extract {D}/eur1.ext1 {D}/eur1.ext2
+r089_eur6	single	--bfile {D}/eur6 --maf 0.5 --extract {D}/eur6.ext1 --r-unphased square bin ref-based
+r090_mafgrid	single	--bfile {D}/mafgrid --chr 3 --from-bp 1010 --to-bp 3530 --extract {D}/mafgrid.ext1 --force-intersect --r-unphased bin4 ref-based square0
+r091_eur1	single	--bfile {D}/eur1 --maf 0.5 --extract {D}/eur1.ext1 --r-unphased bin ref-based square
+r092_eur22	single	--bfile {D}/eur22 --maf 0.2 --chr 22 --from-bp 24014180 --to-bp 24098437 --r-unphased ref-based bin4 triangle
+r093_dupnames	single	--bfile {D}/dupnames --chr 5,2 --r-unphased bin ref-based square
+r094_eur6	single	--bfile {D}/eur6 --maf 0.2 --extract {D}/eur6.ext2 --r-unphased ref-based bin
+r095_mafgrid	single	--bfile {D}/mafgrid --maf 0.5 --chr 3 --from-bp 3100 --to-bp 3530 --r-unphased square ref-based bin
+r096_chrnames	single	--r-unphased ref-based bin4 --bfile {D}/chrnames --maf 0.5
+r097_simA	single	--bfile {D}/simA --maf 1e-3 --r-unphased ref-based square bin
+r098_shuffled	single	--bfile {D}/shuffled --maf 0.05 --chr 5 --to-bp 62176 --r-unphased square0 bin ref-based
+r099_eur1	single	--r-unphased triangle ref-based bin --bfile {D}/eur1 --maf 0.33
+r100_eur22	single	--r-unphased ref-based square bin4 --bfile {D}/eur22 --maf 1e-3
+r101_simA	single	--bfile {D}/simA --maf 0.01 --r-unphased ref-based bin4
+r102_simA	single	--r-unphased ref-based bin --bfile {D}/simA --maf 0.2
+r103_eur22	single	--bfile {D}/eur22 --maf 0.05 --chr 22 --from-bp 24062520 --r-unphased bin4 square ref-based
+r104_eur22	single	--bfile {D}/eur22 --extract {D}/eur22.ext1 {D}/eur22.ext2 --r-unphased bin ref-based square0
+r105_multi	single	--bfile {D}/multi --chr 5,1 --r-unphased ref-based square0 bin
+r106_multi	single	--bfile {D}/multi --maf --r-unphased triangle bin4 ref-based
+r107_ghostparents	single	--bfile {D}/ghostparents --maf 0 --chr 2 --to-bp 43109 --r-unphased square0 bin4 ref-based
+r108_simA	single	--bfile {D}/simA --maf 0.0101 --chr 1 --to-bp 149954 --r-unphased ref-based bin4
+r109_eur1	single	--r-unphased square0 ref-based bin4 --bfile {D}/eur1 --maf 0.05
+r110_shuffled	single	--bfile {D}/shuffled --maf 1e-3 --chr 5 --from-bp 32395 --to-bp 40997 --r-unphased ref-based square0 bin4
+r111_ghostparents	single	--r-unphased ref-based triangle bin --bfile {D}/ghostparents --maf
+r112_eur6	single	--r-unphased bin ref-based triangle --bfile {D}/eur6
+r113_simA	single	--bfile {D}/simA --maf 0 --chr 1 --from-bp 89798 --to-bp 111001 --r-unphased ref-based bin4 square
+r114_ghostparents	single	--bfile {D}/ghostparents --r-unphased ref-based bin
+r115_dummy	single	--bfile {D}/dummy --maf 1e-3 --chr 1 --to-bp 812 --extract {D}/dummy.ext2 --force-intersect --r-unphased ref-based triangle bin
+r116_multi	single	--r-unphased triangle bin ref-based --bfile {D}/multi --maf
+r117_dupnames	single	--bfile {D}/dupnames --chr 1 --from-bp 50596 --to-bp 85085 --extract {D}/dupnames.ext2 --force-intersect --r-unphased square ref-based bin4
+r118_chrnames	single	--bfile {D}/chrnames --maf 0.05 --chr chr5,chr1 --r-unphased bin4 ref-based square
+r119_eur22	single	--bfile {D}/eur22 --maf 0.0101 --r-unphased square0 ref-based bin4
+r120_eur22	single	--bfile {D}/eur22 --chr 22 --from-bp 24028008 --to-bp 24081708 --r-unphased triangle ref-based bin
+r121_chrnames	single	--r-unphased triangle bin ref-based --bfile {D}/chrnames --maf 0
+r122_simB	single	--bfile {D}/simB --maf 0.33 --chr 1 --from-bp 10816 --extract {D}/simB.ext2 --force-intersect --r-unphased bin4 ref-based
+r123_ghostparents	single	--bfile {D}/ghostparents --maf 0.33 --chr 1 --from-bp 48982 --to-bp 51842 --r-unphased triangle ref-based bin4
+r124_eur6	single	--r-unphased ref-based bin4 --bfile {D}/eur6 --chr 6 --from-bp 33062016 --to-bp 33084018
+r125_multi	single	--r-unphased bin ref-based --bfile {D}/multi --maf --chr 1,5
+r126_simA	single	--r-unphased ref-based square0 bin --bfile {D}/simA --maf 1e-3 --chr 1 --from-bp 76801 --to-bp 89501
+r127_eur6	single	--bfile {D}/eur6 --maf 0.01 --r-unphased ref-based square bin4
+r128_shuffled	single	--bfile {D}/shuffled --maf 0.2 --chr 2,1 --extract {D}/shuffled.ext1 {D}/shuffled.ext2 --r-unphased square bin ref-based
+r129_eur6	single	--bfile {D}/eur6 --maf 0.33 --extract {D}/eur6.ext1 {D}/eur6.ext2 --r-unphased triangle bin4 ref-based
+r130_multi	single	--r-unphased ref-based bin4 --bfile {D}/multi --maf .1 --chr 1 5
+r131_multi	single	--r-unphased bin ref-based --bfile {D}/multi --maf --chr 1 --from-bp 83469 --to-bp 85082 --extract {D}/multi.ext1 --force-intersect
+r132_chrnames	single	--bfile {D}/chrnames --maf 1e-3 --r-unphased triangle bin ref-based
+r133_ghostparents	single	--bfile {D}/ghostparents --maf 0.0101 --chr 5 --from-bp 17945 --to-bp 19210 --r-unphased square0 ref-based bin
+r134_ghostparents	single	--bfile {D}/ghostparents --maf 0 --chr 2 --from-bp 19410 --to-bp 39922 --r-unphased ref-based square bin4
+r135_dupnames	single	--r-unphased ref-based bin4 --bfile {D}/dupnames --maf 0.0101 --chr 5 --from-bp 23269 --to-bp 27276 --extract {D}/dupnames.ext1 {D}/dupnames.ext2 --force-intersect
+r136_ghostparents	single	--r-unphased bin4 ref-based square0 --bfile {D}/ghostparents --maf 0.0101 --chr 2 --from-bp 74084 --to-bp 75175
+r137_shuffled	single	--bfile {D}/shuffled --maf 0.5 --chr 2 --from-bp 53907 --extract {D}/shuffled.ext1 {D}/shuffled.ext2 --force-intersect --r-unphased bin4 ref-based
+r138_eur1	single	--r-unphased ref-based square0 bin4 --bfile {D}/eur1 --extract {D}/eur1.ext1
+r139_multi	single	--r-unphased square0 bin4 ref-based --bfile {D}/multi --maf 0 --chr 2,1
+r140_simB	single	--bfile {D}/simB --maf 0.01 --r-unphased bin ref-based square0
+r141_simB	single	--r-unphased ref-based triangle bin --bfile {D}/simB --maf 0.0101
+r142_ghostparents	single	--bfile {D}/ghostparents --maf 0.0101 --chr 5 --r-unphased square0 ref-based bin
+r143_chrnames	single	--bfile {D}/chrnames --maf 0.5 --chr chr2,chr5 --r-unphased triangle bin ref-based
+r144_multi	single	--r-unphased bin4 ref-based square --bfile {D}/multi --maf 0.0101
+r145_eur6	single	--bfile {D}/eur6 --maf 0.05 --r-unphased bin ref-based
+r146_chrnames	single	--bfile {D}/chrnames --maf 0.2 --r-unphased bin ref-based triangle
+r147_dupnames	single	--r-unphased ref-based bin4 --bfile {D}/dupnames --maf 0.05 --chr 1,2
+r148_simB	single	--bfile {D}/simB --maf 0.01 --r-unphased ref-based square bin4
+r149_eur6	single	--bfile {D}/eur6 --maf .1 --chr 6 --from-bp 33033703 --to-bp 33050118 --extract {D}/eur6.ext1 --force-intersect --r-unphased bin ref-based square
+special_square	single	--bfile {D}/multi --chr 1 --to-bp 15127 --r-unphased square bin4 ref-based
+special_bin	single	--bfile {D}/multi --extract {D}/multi.special --r-unphased bin ref-based
+special_triangle_maf	single	--bfile {D}/multi --extract {D}/multi.special --maf 0.01 --r-unphased triangle bin ref-based
+special_maf0	single	--bfile {D}/multi --extract {D}/multi.special --maf 0 --r-unphased square bin4 ref-based
+mafgrid_0.01	single	--bfile {D}/mafgrid --maf 0.01 --r-unphased bin square0 ref-based
+mafgrid_0.02	single	--bfile {D}/mafgrid --maf 0.02 --r-unphased bin square0 ref-based
+mafgrid_0.03	single	--bfile {D}/mafgrid --maf 0.03 --r-unphased bin square0 ref-based
+mafgrid_0.05	single	--bfile {D}/mafgrid --maf 0.05 --r-unphased bin square0 ref-based
+mafgrid_0.0505	single	--bfile {D}/mafgrid --maf 0.0505 --r-unphased bin square0 ref-based
+mafgrid_0.1	single	--bfile {D}/mafgrid --maf 0.1 --r-unphased bin square0 ref-based
+mafgrid_0.25	single	--bfile {D}/mafgrid --maf 0.25 --r-unphased bin square0 ref-based
+mafgrid_0.5	single	--bfile {D}/mafgrid --maf 0.5 --r-unphased bin square0 ref-based
+mafgrid_0.495	single	--bfile {D}/mafgrid --maf 0.495 --r-unphased bin square0 ref-based
+mafgrid_0.49	single	--bfile {D}/mafgrid --maf 0.49 --r-unphased bin square0 ref-based
+mafgrid_bare	single	--bfile {D}/mafgrid --maf --r-unphased square bin4 ref-based
+mafgrid_none	single	--bfile {D}/mafgrid --r-unphased square bin4 ref-based
+maf_above_half	single	--bfile {D}/multi --maf 0.6 --r-unphased square bin4 ref-based
+maf_one	single	--bfile {D}/multi --maf 1 --r-unphased square bin4 ref-based
+maf_neg	single	--bfile {D}/multi --maf -0.1 --r-unphased square bin4 ref-based
+maf_text	single	--bfile {D}/multi --maf abc --r-unphased square bin4 ref-based
+maf_mode	single	--bfile {D}/multi --maf 0.05 minor --r-unphased square bin4 ref-based
+maf_twice	single	--bfile {D}/multi --maf 0.05 --maf 0.1 --r-unphased square bin4 ref-based
+maf_exp	single	--bfile {D}/multi --chr 2 --maf 5e-2 --r-unphased square bin4 ref-based
+noout	single	--bfile {D}/eur6 --maf 0.05 --r-unphased square bin4 ref-based NOOUT
+ext_bom	single	--bfile {D}/multi --extract {D}/multi.bom --r-unphased square bin4 ref-based
+ext_crlf	single	--bfile {D}/multi --extract {D}/multi.crlf --r-unphased square bin4 ref-based
+ext_oneline	single	--bfile {D}/multi --extract {D}/multi.oneline --r-unphased square bin4 ref-based
+ext_tabs	single	--bfile {D}/multi --extract {D}/multi.tabs --r-unphased square bin4 ref-based
+ext_twice	single	--bfile {D}/multi --extract {D}/multi.twice --r-unphased square bin4 ref-based
+ext_noend	single	--bfile {D}/multi --extract {D}/multi.noend --r-unphased square bin4 ref-based
+ext_blank	single	--bfile {D}/multi --extract {D}/multi.blank --r-unphased square bin4 ref-based
+ext_lead	single	--bfile {D}/multi --extract {D}/multi.lead --r-unphased square bin4 ref-based
+ext_none	single	--bfile {D}/multi --extract {D}/multi.none --r-unphased square bin4 ref-based
+ext_empty	single	--bfile {D}/multi --extract {D}/multi.empty --r-unphased square bin4 ref-based
+ext_missingfile	single	--bfile {D}/multi --extract {D}/multi.nosuchfile --r-unphased square bin4 ref-based
+ext_dir	single	--bfile {D}/multi --extract {D}/adir --r-unphased square bin4 ref-based
+ext_same_twice	single	--bfile {D}/multi --extract {D}/multi.ext1 {D}/multi.ext1 --r-unphased square bin4 ref-based
+ext_flag_twice	single	--bfile {D}/multi --extract {D}/multi.ext1 --extract {D}/multi.ext2 --r-unphased square bin4 ref-based
+ext_window_noforce	single	--bfile {D}/multi --extract {D}/multi.ext1 --chr 1 --from-bp 1 --to-bp 90000 --r-unphased square bin4 ref-based
+ext_chr_noforce	single	--bfile {D}/multi --extract {D}/multi.ext1 --chr 1 --r-unphased square bin4 ref-based
+ext_window_force	single	--bfile {D}/multi --extract {D}/multi.ext1 --chr 1 --from-bp 1 --to-bp 90000 --force-intersect --r-unphased square bin4 ref-based
+force_alone	single	--bfile {D}/multi --force-intersect --chr 2 --r-unphased square bin4 ref-based
+ext_dup_panel	single	--bfile {D}/dupnames --extract {D}/dupnames.dup --r-unphased square bin4 ref-based
+dup_panel_nofilter	single	--bfile {D}/dupnames --chr 1 --to-bp 13000 --r-unphased square bin4 ref-based
+dup_panel_all	single	--bfile {D}/dupnames --r-unphased square bin4 ref-based
+sex_chr1	single	--bfile {D}/withsex --chr 1 --r-unphased square bin4 ref-based
+sex_chr12	single	--bfile {D}/withsex --chr 1-2 --maf 0.1 --r-unphased square bin4 ref-based
+sex_extract	single	--bfile {D}/withsex --extract {D}/multi.ext1 --r-unphased square bin4 ref-based
+sex_extract_x	single	--bfile {D}/withsex --extract {D}/multi.sex --r-unphased square bin4 ref-based
+sex_extract_0	single	--bfile {D}/withsex --extract {D}/multi.chr0 --r-unphased square bin4 ref-based
+sex_all	single	--bfile {D}/withsex --r-unphased square bin4 ref-based
+sex_chrX	single	--bfile {D}/withsex --chr X --r-unphased square bin4 ref-based
+sex_chr23	single	--bfile {D}/withsex --chr 23 --r-unphased square bin4 ref-based
+sex_chr0	single	--bfile {D}/withsex --chr 0 --r-unphased square bin4 ref-based
+sex_chr_list	single	--bfile {D}/withsex --chr 5, 2 --r-unphased square bin4 ref-based
+chr_absent	single	--bfile {D}/multi --chr 3 --r-unphased square bin4 ref-based
+chr_absent_list	single	--bfile {D}/multi --chr 3,4 --r-unphased square bin4 ref-based
+chr_mixed_absent	single	--bfile {D}/multi --chr 2,3 --r-unphased square bin4 ref-based
+chr_prefixed_arg	single	--bfile {D}/multi --chr chr2 --r-unphased square bin4 ref-based
+chr_names_panel	single	--bfile {D}/chrnames --chr 2 --maf 0.05 --r-unphased square bin4 ref-based
+chr_names_window	single	--bfile {D}/chrnames --chr 1 --from-bp 12000 --to-bp 30000 --r-unphased square bin4 ref-based
+chr_range_rev	single	--bfile {D}/multi --chr 5-1 --r-unphased square bin4 ref-based
+chr_twice	single	--bfile {D}/multi --chr 1 --chr 2 --r-unphased square bin4 ref-based
+chr_bad	single	--bfile {D}/multi --chr foo --r-unphased square bin4 ref-based
+chr_30	single	--bfile {D}/multi --chr 30 --r-unphased square bin4 ref-based
+win_no_chr	single	--bfile {D}/multi --from-bp 14735 --to-bp 17698 --r-unphased square bin4 ref-based
+win_two_chr	single	--bfile {D}/multi --chr 1,2 --from-bp 14735 --to-bp 17698 --r-unphased square bin4 ref-based
+win_reversed	single	--bfile {D}/multi --chr 2 --from-bp 17698 --to-bp 14735 --r-unphased square bin4 ref-based
+win_equal	single	--bfile {D}/multi --chr 2 --from-bp 17698 --to-bp 17698 --r-unphased square bin4 ref-based
+win_one_variant	single	--bfile {D}/multi --chr 2 --from-bp 17698 --to-bp 17720 --r-unphased square bin4 ref-based
+win_empty	single	--bfile {D}/multi --chr 2 --from-bp 1 --to-bp 14734 --r-unphased square bin4 ref-based
+win_beyond	single	--bfile {D}/multi --chr 2 --from-bp 75176 --to-bp 175174 --r-unphased square bin4 ref-based
+win_zero	single	--bfile {D}/dummy --chr 1 --from-bp 0 --to-bp 40 --r-unphased square bin4 ref-based
+win_decimal	single	--bfile {D}/multi --chr 2 --from-bp 15000.5 --to-bp 30000 --r-unphased square bin4 ref-based
+win_negative	single	--bfile {D}/multi --chr 2 --from-bp -1 --to-bp 30000 --r-unphased square bin4 ref-based
+win_huge	single	--bfile {D}/multi --chr 2 --from-bp 1 --to-bp 4294967296 --r-unphased square bin4 ref-based
+win_tie	single	--bfile {D}/multi --chr 1 --from-bp 13150 --to-bp 13150 --r-unphased square bin4 ref-based
+win_tie2	single	--bfile {D}/multi --chr 1 --from-bp 37080 --to-bp 37130 --r-unphased square bin4 ref-based
+win_frombp_twice	single	--bfile {D}/multi --chr 2 --from-bp 1 --from-bp 2 --r-unphased square bin4 ref-based
+unsorted_all	single	--bfile {D}/unsorted --r-unphased square bin4 ref-based
+unsorted_chr2	single	--bfile {D}/unsorted --chr 2 --r-unphased square bin4 ref-based
+unsorted_chr1	single	--bfile {D}/unsorted --chr 1 --maf 0.2 --r-unphased square bin4 ref-based
+unsorted_extract	single	--bfile {D}/unsorted --extract {D}/multi.ext1 --r-unphased square bin4 ref-based
+unsorted_window	single	--bfile {D}/unsorted --chr 2 --from-bp 1 --to-bp 99999999 --r-unphased square bin4 ref-based
+split_all	single	--bfile {D}/split --maf 0.2 --r-unphased square bin4 ref-based
+split_chr2	single	--bfile {D}/split --chr 2 --maf 0.2 --r-unphased square bin4 ref-based
+split_chr5	single	--bfile {D}/split --chr 5 --r-unphased square bin4 ref-based
+onefounder	single	--bfile {D}/onefounder --chr 1 --to-bp 20000 --r-unphased square bin4 ref-based
+onefounder_maf	single	--bfile {D}/onefounder --chr 1 --maf 0.05 --r-unphased square bin4 ref-based
+onesample	single	--bfile {D}/onesample --r-unphased square bin4 ref-based
+twosample	single	--bfile {D}/twosample --r-unphased square bin4 ref-based
+twosample_maf	single	--bfile {D}/twosample --maf 0.2 --r-unphased bin triangle ref-based
+ghost_maf	single	--bfile {D}/ghostparents --maf 0.1 --chr 5 --r-unphased square bin4 ref-based
+shuffled_all	single	--bfile {D}/shuffled --chr 2 --maf 0.05 --r-unphased square bin4 ref-based
+bim5	single	--bfile {D}/bim5 --chr 1 --r-unphased square bin4 ref-based
+badpos	single	--bfile {D}/badpos --chr 1 --r-unphased square bin4 ref-based
+badpos_chr2	single	--bfile {D}/badpos --chr 2 --r-unphased square bin4 ref-based
+trunc	single	--bfile {D}/trunc --chr 1 --r-unphased square bin4 ref-based
+smajor	single	--bfile {D}/smajor --chr 1 --r-unphased square bin4 ref-based
+hdr	single	--bfile {D}/hdr --chr 1 --r-unphased square bin4 ref-based
+nofam	single	--bfile {D}/nofam --r-unphased square bin4 ref-based
+badfam	single	--bfile {D}/badfam --r-unphased square bin4 ref-based
+nobfile	single	--bfile {D}/nosuchprefix --r-unphased square bin4 ref-based
+no_bfile_flag	single	--chr 1 --r-unphased square bin4 ref-based
+no_refbased	single	--bfile {D}/multi --chr 5 --r-unphased square bin4
+text_matrix	single	--bfile {D}/multi --chr 5 --r-unphased square ref-based
+zs_matrix	single	--bfile {D}/multi --chr 5 --r-unphased square zs ref-based
+two_shapes	single	--bfile {D}/multi --chr 5 --r-unphased square triangle bin4 ref-based
+two_encs	single	--bfile {D}/multi --chr 5 --r-unphased bin bin4 ref-based
+refbased_twice	single	--bfile {D}/multi --chr 5 --r-unphased bin ref-based ref-based
+bad_modifier	single	--bfile {D}/multi --chr 5 --r-unphased bin4 ref-based foo
+yes_really	single	--bfile {D}/multi --chr 5 --r-unphased bin4 ref-based yes-really
+cmd_twice	single	--bfile {D}/multi --chr 5 --r-unphased square bin4 ref-based --r-unphased bin ref-based
+geno_unported	single	--bfile {D}/multi --chr 5 --geno 0.1 --r-unphased square bin4 ref-based
+keep_unported	single	--bfile {D}/multi --chr 5 --keep {D}/multi.fam --r-unphased square bin4 ref-based
+eur22_all_bin	single	--bfile {D}/eur22 --maf 0.01 --r-unphased bin ref-based
+eur22_nomaf	single	--bfile {D}/eur22 --chr 22 --from-bp 24000000 --to-bp 24030000 --r-unphased square bin4 ref-based
+eur6_tri	single	--bfile {D}/eur6 --maf 0.001 --r-unphased triangle bin4 ref-based
+eur1_sq0	single	--bfile {D}/eur1 --maf 0.05 --r-unphased square0 bin4 ref-based
+big_window	single	--bfile {D}/big --maf 0.01 --chr 4 --from-bp 1000 --to-bp 60000 --r-unphased square bin4 ref-based
+full_eur_win	single	--bfile {EUR} --chr 22 --from-bp 30000000 --to-bp 30040000 --maf 0.01 --r-unphased square bin4 ref-based
+full_eur_win_bin	single	--bfile {EUR} --chr 7 --from-bp 117500000 --to-bp 117530000 --r-unphased triangle bin ref-based
+full_eur_ext	single	--bfile {EUR} --extract {D}/eur6.ext2 --maf 0.05 --r-unphased square bin4 ref-based
+ldA	ld	ld --bfile {D}/multi --regions {D}/regA.tsv
+ldA_maf	ld	ld --bfile {D}/multi --regions {D}/regA.tsv --maf 0.05
+ldA_mafbare	ld	ld --bfile {D}/multi --regions {D}/regA.tsv --maf
+ldA_ext	ld	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1
+ldA_ext2	ld	ld --bfile {D}/multi --regions {D}/regA.tsv --extract {D}/multi.ext1 {D}/multi.ext2 --maf 0.2
+ldA_ghost	ld	ld --bfile {D}/ghostparents --regions {D}/regA.tsv --maf 0.01
+ldA_unsorted	ld	ld --bfile {D}/unsorted --regions {D}/regA.tsv
+ldA_withsex	ld	ld --bfile {D}/withsex --regions {D}/regA.tsv --maf 0.01
+ldA_chrnames	ld	ld --bfile {D}/chrnames --regions {D}/regA.tsv
+ldC_chr	ld	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv --maf 0.01
+ldC_chr_nomaf	ld	ld --bfile {D}/eurchr/chr{chr} --regions {D}/regC.tsv
+ldBig	ld	ld --bfile {D}/big --regions {D}/regBig.tsv --maf 0.01
+ldEur	ld	ld --bfile {EUR} --regions {D}/regEur.tsv --maf 0.01
+ldMg	ld	ld --bfile {D}/mafgrid --regions {D}/regMg.tsv --maf 0.05
+ldBadEnd	ld	ld --bfile {D}/multi --regions {D}/regBadEnd.tsv
+ldDupId	ld	ld --bfile {D}/multi --regions {D}/regDupId.tsv
+ldDecimal	ld	ld --bfile {D}/multi --regions {D}/regDec.tsv
+ldSex	ld	ld --bfile {D}/withsex --regions {D}/regSex.tsv
+ldNoCol	ld	ld --bfile {D}/multi --regions {D}/regNoCol.tsv
+ldColOrder	ld	ld --bfile {D}/multi --regions {D}/regCols.tsv

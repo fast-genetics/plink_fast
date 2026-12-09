@@ -97,7 +97,7 @@ There is one mode: PLINK's result. No error of PLINK is corrected here, so there
 | The options of `--clump` (several files, `--clump-p2`, the field names, `--clump-index-first`, `--clump-replicate`, `--clump-allow-overlap`, `--clump-verbose`, `--clump-best`, `--clump-annotate`) on synthetic panels: exit status, `.clumped` and `.clumped.best` files, log; three ways as above | 235 runs | **0** |
 | The LD reports (`--r`/`--r2` matrices in every shape and encoding, the table with its modifiers and windows, `--ld`) on synthetic panels: exit status, `.ld` or `.ld.bin` file, log; three ways | 394 runs | **0** |
 | `--indep-pairwise` and `--indep-pairphase` on synthetic panels: exit status, `.prune.in`, `.prune.out`, log; three ways | 237 runs | **0** |
-| plink2 2.0.0-b.1.4, `--r-unphased ... ref-based` with its filters on synthetic panels: exit status, the matrix and its `.vars` file; three ways (33 of the runs are command lines the program refuses, and are checked to be refused) | 297 runs | **0** |
+| plink2 2.0.0-b.1.4, `--r-unphased ... ref-based` with its filters on synthetic panels: exit status, the matrix and its `.vars` file; three ways (33 of the runs are command lines the program refuses, and are checked to be refused) | 301 runs | **0** |
 | A held-out set made by a reviewer that had not seen the tests (cuts of the public panel, a simulated cohort, damaged filesets, bad command lines): exit status, `.clumped` or `.ld` file; 0.3.0, after the fixes its first run on 0.2.1 asked for | 382 runs and 626 traits | **0** |
 | `--clump` on the 1000 Genomes European panel (8.55 million variants), traits from the eQTL Catalogue: exit status, `.clumped` file, log; plain path, one thread, four | 508 traits | **0** |
 | `plink_fast clump` on those traits in one run: each trait's `.clumped` file | 508 traits | **0** |
@@ -168,7 +168,7 @@ which clumps through ieugwasr, passes on the same code.
 
 The parts added after 0.3.0 each have a bundled key made by the original itself, run three
 ways (plain path, one thread, four): 235 runs of the options of `--clump`, 394 of the LD
-reports, 237 of pruning (952 runs of PLINK 1.9 in all with the first 86), and 297 runs of
+reports, 237 of pruning (956 runs of PLINK 1.9 in all with the first 86), and 301 runs of
 plink2 2.0.0-b.1.4 for its LD matrix. During the port each part was also compared with the
 original on random inputs (numbers in [docs/VALIDATION.md](docs/VALIDATION.md)). The public
 campaign and the held-out review do not cover these parts yet.
@@ -230,7 +230,7 @@ a bit.
 | Crate | Holds | Its answer key |
 |---|---|---|
 | `fast_plink` (`crates/plink`) | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 synthetic filesets as PLINK 1.9 v1.90b7.2 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`) |
-| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one; beside them the options of `--clump`, the LD reports (`--r`, `--r2`, `--ld`) and pruning | through the program: 952 runs of PLINK 1.9 v1.90b7.2 on synthetic panels, status, files and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the routines released before |
+| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one; beside them the options of `--clump`, the LD reports (`--r`, `--r2`, `--ld`) and pruning | through the program: 956 runs of PLINK 1.9 v1.90b7.2 on synthetic panels, status, files and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the routines released before |
 | `fast_plink2` (`crates/plink2`) | the LD matrix of `plink2 --r-unphased square bin4 ref-based` and plink2's `--maf` filter, from the 2-bit genotype rows of a PLINK 1 fileset; AVX-512, AVX2 or plain loops with the same bytes | 11 synthetic filesets with the matrices and kept variants of plink2 2.0.0-b.1.4 at `--maf 0.01` and `0` (`validation/plink2/make_key.sh`) |
 
 Use from a tool, pinned by tag:
