@@ -170,8 +170,33 @@ The parts added after 0.3.0 each have a bundled key made by the original itself,
 ways (plain path, one thread, four): 235 runs of the options of `--clump`, 394 of the LD
 reports, 237 of pruning (956 runs of PLINK 1.9 in all with the first 86), and 301 runs of
 plink2 2.0.0-b.1.4 for its LD matrix. During the port each part was also compared with the
-original on random inputs (numbers in [docs/VALIDATION.md](docs/VALIDATION.md)). The public
-campaign and the held-out review do not cover these parts yet.
+original on random inputs (numbers in [docs/VALIDATION.md](docs/VALIDATION.md)), and each
+has a held-out review, stored in `validation/heldout/` and reported there.
+
+The public campaign of these parts (9 December 2026, the 1000 Genomes European panel,
+`python3 validation/public/parts_campaign.py PART` repeats it): every case run by the
+original and by plink_fast three ways (plain path, one thread, four), exit status, every
+file and the log compared.
+
+| Part | Cases | Runs of plink_fast | Files compared | Cases that differ |
+|---|---:|---:|---:|---:|
+| The options of `--clump` (102 traits, six sets of options) | 612 | 1,836 | 2,193 | 0 |
+| The LD reports (96 matrices, 114 tables, 220 runs of `--ld`) | 430 | 1,290 | 630 | 0 |
+| Pruning (six settings, 22 chromosomes and the whole panel) | 138 | 414 | 828 | **13** |
+| The LD matrix of plink2 (69 windows, 300 regions), and `plink_fast ld` on the 300 regions | 369 | 1,107 | 2,160 | 0 |
+
+**Pruning did not pass.** With `--indep-pairphase 200 kb 1 0.5` the lists differ from
+PLINK's on 12 chromosomes and on the whole panel, by 2 to 26 variant names each; the five other settings, `--indep-pairphase 50 5 0.2` among them, give
+PLINK's lists on every chromosome. The smallest case found: the first 331 variants of
+chromosome 21 with `--indep-pairphase 318 1 0.5`, where PLINK keeps 203 variants and
+plink_fast 204; with `500 1 0.2` on the first 3,000 variants PLINK keeps 82 and plink_fast
+507. It needs `--indep-pairphase` and a window of 318 variants or more; the cause
+is not known and nothing was changed. Until it is, use PLINK for `--indep-pairphase` with
+large windows ([docs/VALIDATION.md](docs/VALIDATION.md)).
+
+On simulated cohorts (500 to 30,000 samples, 20,000 to 500,000 variants) six commands were
+run by the original and by plink_fast, twice each: 224 files of plink_fast compared, 0
+differ.
 
 A held-out review (8 December 2026): a reviewer that had not seen the tests made 439 calls
 with PLINK 1.9 and ran 0.2.1 on them once. It did not pass. All 626 traits of the tables
@@ -187,12 +212,38 @@ on it every run of the set has PLINK's file and status
 <details>
 <summary><b>Time and memory as the problem grows</b></summary>
 
-Not measured yet beyond one table: a clumping costs about as much as loading the panel, so
+On the public panel a clumping costs about as much as loading the panel, so
 the gain of `plink_fast clump` grows with the number of traits, and the single run's gain
 (4.4 times) with the size of the panel's variant table. Memory is PLINK's (0.4 to 0.5 GB on
 8.55 million variants). The LD matrix of up to 1,000 variants costs the loading of the panel (2.2 to 2.5 times less
-CPU time than PLINK), and 1.7 times less at 4,000 variants. See
-[docs/BENCHMARKS.md](docs/BENCHMARKS.md), "Where it is not faster, and what was not measured".
+CPU time than PLINK), and 1.7 times less at 4,000 variants.
+
+The parts added after 0.3.0, on the same panel, CPU seconds on one thread summed over the
+cases of the public campaign (9 December 2026, a machine with 4 cores and 15 GB; each case
+run once):
+
+| Part | Original | plink_fast | Original / plink_fast | Where the original is as fast or faster |
+|---|---:|---:|---:|---|
+| The options of `--clump`, 612 runs | 1,479 | 383 | 3.9 | none on this panel |
+| The LD reports, 430 runs | 230 | 164 | 1.4 | table with `with-freqs` and every pair (14.2 against 21.1), `d in-phase`; the same cost for the default table and matrices of 4,000 |
+| Pruning, 138 runs | 548 | 439 | 1.25 | window of 500 kb (65 against 70) |
+| The LD matrix of plink2, 369 runs | 366 | 284 | 1.3 | wall time of single runs (183 s against 205 s for 300 regions), large matrices on four threads, `bin` at 4,000 variants |
+| `plink_fast ld`, 300 regions in one run | 284 | 19.2 | 15 | |
+
+PLINK prunes the whole panel with `--indep-pairwise 50 5 0.2` in 5.1 CPU seconds, so
+pruning is not a cost worth porting for its speed; plink_fast on four threads does it in
+1.3 s on the clock against 5.4 s.
+
+As the number of samples grows (simulated cohorts, 100,000 variants, every point run
+twice): **clumping in plink_fast becomes slower than PLINK from 8,000 samples (2.46 CPU
+seconds against 1.74 at 30,000) and needs 1.09 GB there against PLINK's 20 MB**, because it
+holds the whole `.bed` file; `--r square` of 2,000 variants goes from 1.4 to 3.8 times less
+CPU time than PLINK between 500 and 30,000 samples; the LD table costs the same up to 2,000
+samples and 1.8 times less at 30,000; pruning costs the same throughout; plink2's matrix of
+4,000 variants costs 11 times less CPU time at 30,000 samples (1.30 s against 15.0 s).
+Tables and charts: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+![CPU seconds on one thread against samples and variants, simulated cohorts](docs/img/scaling_cpu.png)
 
 </details>
 
@@ -214,11 +265,13 @@ PLINK 1 binary filesets only, sorted by position, autosomes only. Of PLINK's fil
 `--extract` (and for the plink2 command `--maf`, `--chr`, `--from-bp`, `--to-bp`,
 `--extract`). No `--clump-range`, no gzip input or output, no `--indep`; of plink2 the binary
 matrix with `ref-based` only. `plink_fast clump` takes the four thresholds, not the other
-options of `--clump`. The options of `--clump` beyond the three thresholds, the LD reports and
-pruning on one thread cost about what PLINK costs; they are here for the same bytes in one
-program and for the threads, and none of them has a benchmark yet. `plink_fast ld` has no
-memory budget. A released binary for Linux x86-64 only. On public data, LD matrices were
-compared up to 4,000 variants, and the parts added after 0.3.0 not yet.
+options of `--clump`. The LD reports and pruning on one thread cost about what PLINK costs
+(1.4 and 1.25 times less CPU time over the public campaign, more in some cases and less
+in others); they are here for the same bytes in one program and for the threads.
+`--indep-pairphase` with a window of 318 variants or more does not give PLINK's list on
+real data (the public campaign). Clumping holds the whole `.bed` file in memory. `plink_fast ld` has no
+memory budget. A released binary for Linux x86-64 only. On public data, LD matrices of
+PLINK 1.9 were compared up to 4,000 variants and those of plink2 up to 16,000.
 
 </details>
 

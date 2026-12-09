@@ -1,0 +1,139 @@
+case	group	size	original	command	exit	files	bytes
+pairwise_50_5_0.2_chr1	pairwise_50_5_0.2	661214	plink	--bfile chr/chr1 --indep-pairwise 50 5 0.2	0	2	7093297
+pairwise_50_5_0.2_chr2	pairwise_50_5_0.2	714076	plink	--bfile chr/chr2 --indep-pairwise 50 5 0.2	0	2	7710121
+pairwise_50_5_0.2_chr3	pairwise_50_5_0.2	602454	plink	--bfile chr/chr3 --indep-pairwise 50 5 0.2	0	2	6437405
+pairwise_50_5_0.2_chr4	pairwise_50_5_0.2	624694	plink	--bfile chr/chr4 --indep-pairwise 50 5 0.2	0	2	6743205
+pairwise_50_5_0.2_chr5	pairwise_50_5_0.2	537015	plink	--bfile chr/chr5 --indep-pairwise 50 5 0.2	0	2	5730353
+pairwise_50_5_0.2_chr6	pairwise_50_5_0.2	580057	plink	--bfile chr/chr6 --indep-pairwise 50 5 0.2	0	2	6145342
+pairwise_50_5_0.2_chr7	pairwise_50_5_0.2	506637	plink	--bfile chr/chr7 --indep-pairwise 50 5 0.2	0	2	5456208
+pairwise_50_5_0.2_chr8	pairwise_50_5_0.2	470737	plink	--bfile chr/chr8 --indep-pairwise 50 5 0.2	0	2	5069887
+pairwise_50_5_0.2_chr9	pairwise_50_5_0.2	372145	plink	--bfile chr/chr9 --indep-pairwise 50 5 0.2	0	2	4008851
+pairwise_50_5_0.2_chr10	pairwise_50_5_0.2	436648	plink	--bfile chr/chr10 --indep-pairwise 50 5 0.2	0	2	4699141
+pairwise_50_5_0.2_chr11	pairwise_50_5_0.2	424230	plink	--bfile chr/chr11 --indep-pairwise 50 5 0.2	0	2	4543526
+pairwise_50_5_0.2_chr12	pairwise_50_5_0.2	410200	plink	--bfile chr/chr12 --indep-pairwise 50 5 0.2	0	2	4443987
+pairwise_50_5_0.2_chr13	pairwise_50_5_0.2	313003	plink	--bfile chr/chr13 --indep-pairwise 50 5 0.2	0	2	3301186
+pairwise_50_5_0.2_chr14	pairwise_50_5_0.2	281157	plink	--bfile chr/chr14 --indep-pairwise 50 5 0.2	0	2	3034065
+pairwise_50_5_0.2_chr15	pairwise_50_5_0.2	244681	plink	--bfile chr/chr15 --indep-pairwise 50 5 0.2	0	2	2638483
+pairwise_50_5_0.2_chr16	pairwise_50_5_0.2	266568	plink	--bfile chr/chr16 --indep-pairwise 50 5 0.2	0	2	2862784
+pairwise_50_5_0.2_chr17	pairwise_50_5_0.2	229019	plink	--bfile chr/chr17 --indep-pairwise 50 5 0.2	0	2	2458834
+pairwise_50_5_0.2_chr18	pairwise_50_5_0.2	243711	plink	--bfile chr/chr18 --indep-pairwise 50 5 0.2	0	2	2603923
+pairwise_50_5_0.2_chr19	pairwise_50_5_0.2	201342	plink	--bfile chr/chr19 --indep-pairwise 50 5 0.2	0	2	2174757
+pairwise_50_5_0.2_chr20	pairwise_50_5_0.2	188605	plink	--bfile chr/chr20 --indep-pairwise 50 5 0.2	0	2	1981905
+pairwise_50_5_0.2_chr21	pairwise_50_5_0.2	120528	plink	--bfile chr/chr21 --indep-pairwise 50 5 0.2	0	2	1273011
+pairwise_50_5_0.2_chr22	pairwise_50_5_0.2	121435	plink	--bfile chr/chr22 --indep-pairwise 50 5 0.2	0	2	1274244
+pairwise_50_5_0.2_panel	pairwise_50_5_0.2_panel	8550156	plink	--bfile panel/EUR --indep-pairwise 50 5 0.2	0	2	91684515
+pairwise_500kb_1_0.2_chr1	pairwise_500kb_1_0.2	661214	plink	--bfile chr/chr1 --indep-pairwise 500kb 1 0.2	0	2	7093297
+pairwise_500kb_1_0.2_chr2	pairwise_500kb_1_0.2	714076	plink	--bfile chr/chr2 --indep-pairwise 500kb 1 0.2	0	2	7710121
+pairwise_500kb_1_0.2_chr3	pairwise_500kb_1_0.2	602454	plink	--bfile chr/chr3 --indep-pairwise 500kb 1 0.2	0	2	6437405
+pairwise_500kb_1_0.2_chr4	pairwise_500kb_1_0.2	624694	plink	--bfile chr/chr4 --indep-pairwise 500kb 1 0.2	0	2	6743205
+pairwise_500kb_1_0.2_chr5	pairwise_500kb_1_0.2	537015	plink	--bfile chr/chr5 --indep-pairwise 500kb 1 0.2	0	2	5730353
+pairwise_500kb_1_0.2_chr6	pairwise_500kb_1_0.2	580057	plink	--bfile chr/chr6 --indep-pairwise 500kb 1 0.2	0	2	6145342
+pairwise_500kb_1_0.2_chr7	pairwise_500kb_1_0.2	506637	plink	--bfile chr/chr7 --indep-pairwise 500kb 1 0.2	0	2	5456208
+pairwise_500kb_1_0.2_chr8	pairwise_500kb_1_0.2	470737	plink	--bfile chr/chr8 --indep-pairwise 500kb 1 0.2	0	2	5069887
+pairwise_500kb_1_0.2_chr9	pairwise_500kb_1_0.2	372145	plink	--bfile chr/chr9 --indep-pairwise 500kb 1 0.2	0	2	4008851
+pairwise_500kb_1_0.2_chr10	pairwise_500kb_1_0.2	436648	plink	--bfile chr/chr10 --indep-pairwise 500kb 1 0.2	0	2	4699141
+pairwise_500kb_1_0.2_chr11	pairwise_500kb_1_0.2	424230	plink	--bfile chr/chr11 --indep-pairwise 500kb 1 0.2	0	2	4543526
+pairwise_500kb_1_0.2_chr12	pairwise_500kb_1_0.2	410200	plink	--bfile chr/chr12 --indep-pairwise 500kb 1 0.2	0	2	4443987
+pairwise_500kb_1_0.2_chr13	pairwise_500kb_1_0.2	313003	plink	--bfile chr/chr13 --indep-pairwise 500kb 1 0.2	0	2	3301186
+pairwise_500kb_1_0.2_chr14	pairwise_500kb_1_0.2	281157	plink	--bfile chr/chr14 --indep-pairwise 500kb 1 0.2	0	2	3034065
+pairwise_500kb_1_0.2_chr15	pairwise_500kb_1_0.2	244681	plink	--bfile chr/chr15 --indep-pairwise 500kb 1 0.2	0	2	2638483
+pairwise_500kb_1_0.2_chr16	pairwise_500kb_1_0.2	266568	plink	--bfile chr/chr16 --indep-pairwise 500kb 1 0.2	0	2	2862784
+pairwise_500kb_1_0.2_chr17	pairwise_500kb_1_0.2	229019	plink	--bfile chr/chr17 --indep-pairwise 500kb 1 0.2	0	2	2458834
+pairwise_500kb_1_0.2_chr18	pairwise_500kb_1_0.2	243711	plink	--bfile chr/chr18 --indep-pairwise 500kb 1 0.2	0	2	2603923
+pairwise_500kb_1_0.2_chr19	pairwise_500kb_1_0.2	201342	plink	--bfile chr/chr19 --indep-pairwise 500kb 1 0.2	0	2	2174757
+pairwise_500kb_1_0.2_chr20	pairwise_500kb_1_0.2	188605	plink	--bfile chr/chr20 --indep-pairwise 500kb 1 0.2	0	2	1981905
+pairwise_500kb_1_0.2_chr21	pairwise_500kb_1_0.2	120528	plink	--bfile chr/chr21 --indep-pairwise 500kb 1 0.2	0	2	1273011
+pairwise_500kb_1_0.2_chr22	pairwise_500kb_1_0.2	121435	plink	--bfile chr/chr22 --indep-pairwise 500kb 1 0.2	0	2	1274244
+pairwise_500kb_1_0.2_panel	pairwise_500kb_1_0.2_panel	8550156	plink	--bfile panel/EUR --indep-pairwise 500kb 1 0.2	0	2	91684515
+pairwise_1000_100_0.1_chr1	pairwise_1000_100_0.1	661214	plink	--bfile chr/chr1 --indep-pairwise 1000 100 0.1	0	2	7093297
+pairwise_1000_100_0.1_chr2	pairwise_1000_100_0.1	714076	plink	--bfile chr/chr2 --indep-pairwise 1000 100 0.1	0	2	7710121
+pairwise_1000_100_0.1_chr3	pairwise_1000_100_0.1	602454	plink	--bfile chr/chr3 --indep-pairwise 1000 100 0.1	0	2	6437405
+pairwise_1000_100_0.1_chr4	pairwise_1000_100_0.1	624694	plink	--bfile chr/chr4 --indep-pairwise 1000 100 0.1	0	2	6743205
+pairwise_1000_100_0.1_chr5	pairwise_1000_100_0.1	537015	plink	--bfile chr/chr5 --indep-pairwise 1000 100 0.1	0	2	5730353
+pairwise_1000_100_0.1_chr6	pairwise_1000_100_0.1	580057	plink	--bfile chr/chr6 --indep-pairwise 1000 100 0.1	0	2	6145342
+pairwise_1000_100_0.1_chr7	pairwise_1000_100_0.1	506637	plink	--bfile chr/chr7 --indep-pairwise 1000 100 0.1	0	2	5456208
+pairwise_1000_100_0.1_chr8	pairwise_1000_100_0.1	470737	plink	--bfile chr/chr8 --indep-pairwise 1000 100 0.1	0	2	5069887
+pairwise_1000_100_0.1_chr9	pairwise_1000_100_0.1	372145	plink	--bfile chr/chr9 --indep-pairwise 1000 100 0.1	0	2	4008851
+pairwise_1000_100_0.1_chr10	pairwise_1000_100_0.1	436648	plink	--bfile chr/chr10 --indep-pairwise 1000 100 0.1	0	2	4699141
+pairwise_1000_100_0.1_chr11	pairwise_1000_100_0.1	424230	plink	--bfile chr/chr11 --indep-pairwise 1000 100 0.1	0	2	4543526
+pairwise_1000_100_0.1_chr12	pairwise_1000_100_0.1	410200	plink	--bfile chr/chr12 --indep-pairwise 1000 100 0.1	0	2	4443987
+pairwise_1000_100_0.1_chr13	pairwise_1000_100_0.1	313003	plink	--bfile chr/chr13 --indep-pairwise 1000 100 0.1	0	2	3301186
+pairwise_1000_100_0.1_chr14	pairwise_1000_100_0.1	281157	plink	--bfile chr/chr14 --indep-pairwise 1000 100 0.1	0	2	3034065
+pairwise_1000_100_0.1_chr15	pairwise_1000_100_0.1	244681	plink	--bfile chr/chr15 --indep-pairwise 1000 100 0.1	0	2	2638483
+pairwise_1000_100_0.1_chr16	pairwise_1000_100_0.1	266568	plink	--bfile chr/chr16 --indep-pairwise 1000 100 0.1	0	2	2862784
+pairwise_1000_100_0.1_chr17	pairwise_1000_100_0.1	229019	plink	--bfile chr/chr17 --indep-pairwise 1000 100 0.1	0	2	2458834
+pairwise_1000_100_0.1_chr18	pairwise_1000_100_0.1	243711	plink	--bfile chr/chr18 --indep-pairwise 1000 100 0.1	0	2	2603923
+pairwise_1000_100_0.1_chr19	pairwise_1000_100_0.1	201342	plink	--bfile chr/chr19 --indep-pairwise 1000 100 0.1	0	2	2174757
+pairwise_1000_100_0.1_chr20	pairwise_1000_100_0.1	188605	plink	--bfile chr/chr20 --indep-pairwise 1000 100 0.1	0	2	1981905
+pairwise_1000_100_0.1_chr21	pairwise_1000_100_0.1	120528	plink	--bfile chr/chr21 --indep-pairwise 1000 100 0.1	0	2	1273011
+pairwise_1000_100_0.1_chr22	pairwise_1000_100_0.1	121435	plink	--bfile chr/chr22 --indep-pairwise 1000 100 0.1	0	2	1274244
+pairwise_1000_100_0.1_panel	pairwise_1000_100_0.1_panel	8550156	plink	--bfile panel/EUR --indep-pairwise 1000 100 0.1	0	2	91684515
+pairphase_50_5_0.2_chr1	pairphase_50_5_0.2	661214	plink	--bfile chr/chr1 --indep-pairphase 50 5 0.2	0	2	7093297
+pairphase_50_5_0.2_chr2	pairphase_50_5_0.2	714076	plink	--bfile chr/chr2 --indep-pairphase 50 5 0.2	0	2	7710121
+pairphase_50_5_0.2_chr3	pairphase_50_5_0.2	602454	plink	--bfile chr/chr3 --indep-pairphase 50 5 0.2	0	2	6437405
+pairphase_50_5_0.2_chr4	pairphase_50_5_0.2	624694	plink	--bfile chr/chr4 --indep-pairphase 50 5 0.2	0	2	6743205
+pairphase_50_5_0.2_chr5	pairphase_50_5_0.2	537015	plink	--bfile chr/chr5 --indep-pairphase 50 5 0.2	0	2	5730353
+pairphase_50_5_0.2_chr6	pairphase_50_5_0.2	580057	plink	--bfile chr/chr6 --indep-pairphase 50 5 0.2	0	2	6145342
+pairphase_50_5_0.2_chr7	pairphase_50_5_0.2	506637	plink	--bfile chr/chr7 --indep-pairphase 50 5 0.2	0	2	5456208
+pairphase_50_5_0.2_chr8	pairphase_50_5_0.2	470737	plink	--bfile chr/chr8 --indep-pairphase 50 5 0.2	0	2	5069887
+pairphase_50_5_0.2_chr9	pairphase_50_5_0.2	372145	plink	--bfile chr/chr9 --indep-pairphase 50 5 0.2	0	2	4008851
+pairphase_50_5_0.2_chr10	pairphase_50_5_0.2	436648	plink	--bfile chr/chr10 --indep-pairphase 50 5 0.2	0	2	4699141
+pairphase_50_5_0.2_chr11	pairphase_50_5_0.2	424230	plink	--bfile chr/chr11 --indep-pairphase 50 5 0.2	0	2	4543526
+pairphase_50_5_0.2_chr12	pairphase_50_5_0.2	410200	plink	--bfile chr/chr12 --indep-pairphase 50 5 0.2	0	2	4443987
+pairphase_50_5_0.2_chr13	pairphase_50_5_0.2	313003	plink	--bfile chr/chr13 --indep-pairphase 50 5 0.2	0	2	3301186
+pairphase_50_5_0.2_chr14	pairphase_50_5_0.2	281157	plink	--bfile chr/chr14 --indep-pairphase 50 5 0.2	0	2	3034065
+pairphase_50_5_0.2_chr15	pairphase_50_5_0.2	244681	plink	--bfile chr/chr15 --indep-pairphase 50 5 0.2	0	2	2638483
+pairphase_50_5_0.2_chr16	pairphase_50_5_0.2	266568	plink	--bfile chr/chr16 --indep-pairphase 50 5 0.2	0	2	2862784
+pairphase_50_5_0.2_chr17	pairphase_50_5_0.2	229019	plink	--bfile chr/chr17 --indep-pairphase 50 5 0.2	0	2	2458834
+pairphase_50_5_0.2_chr18	pairphase_50_5_0.2	243711	plink	--bfile chr/chr18 --indep-pairphase 50 5 0.2	0	2	2603923
+pairphase_50_5_0.2_chr19	pairphase_50_5_0.2	201342	plink	--bfile chr/chr19 --indep-pairphase 50 5 0.2	0	2	2174757
+pairphase_50_5_0.2_chr20	pairphase_50_5_0.2	188605	plink	--bfile chr/chr20 --indep-pairphase 50 5 0.2	0	2	1981905
+pairphase_50_5_0.2_chr21	pairphase_50_5_0.2	120528	plink	--bfile chr/chr21 --indep-pairphase 50 5 0.2	0	2	1273011
+pairphase_50_5_0.2_chr22	pairphase_50_5_0.2	121435	plink	--bfile chr/chr22 --indep-pairphase 50 5 0.2	0	2	1274244
+pairphase_50_5_0.2_panel	pairphase_50_5_0.2_panel	8550156	plink	--bfile panel/EUR --indep-pairphase 50 5 0.2	0	2	91684515
+pairphase_200kb_1_0.5_chr1	pairphase_200kb_1_0.5	661214	plink	--bfile chr/chr1 --indep-pairphase 200 kb 1 0.5	0	2	7093297
+pairphase_200kb_1_0.5_chr2	pairphase_200kb_1_0.5	714076	plink	--bfile chr/chr2 --indep-pairphase 200 kb 1 0.5	0	2	7710121
+pairphase_200kb_1_0.5_chr3	pairphase_200kb_1_0.5	602454	plink	--bfile chr/chr3 --indep-pairphase 200 kb 1 0.5	0	2	6437405
+pairphase_200kb_1_0.5_chr4	pairphase_200kb_1_0.5	624694	plink	--bfile chr/chr4 --indep-pairphase 200 kb 1 0.5	0	2	6743205
+pairphase_200kb_1_0.5_chr5	pairphase_200kb_1_0.5	537015	plink	--bfile chr/chr5 --indep-pairphase 200 kb 1 0.5	0	2	5730353
+pairphase_200kb_1_0.5_chr6	pairphase_200kb_1_0.5	580057	plink	--bfile chr/chr6 --indep-pairphase 200 kb 1 0.5	0	2	6145342
+pairphase_200kb_1_0.5_chr7	pairphase_200kb_1_0.5	506637	plink	--bfile chr/chr7 --indep-pairphase 200 kb 1 0.5	0	2	5456208
+pairphase_200kb_1_0.5_chr8	pairphase_200kb_1_0.5	470737	plink	--bfile chr/chr8 --indep-pairphase 200 kb 1 0.5	0	2	5069887
+pairphase_200kb_1_0.5_chr9	pairphase_200kb_1_0.5	372145	plink	--bfile chr/chr9 --indep-pairphase 200 kb 1 0.5	0	2	4008851
+pairphase_200kb_1_0.5_chr10	pairphase_200kb_1_0.5	436648	plink	--bfile chr/chr10 --indep-pairphase 200 kb 1 0.5	0	2	4699141
+pairphase_200kb_1_0.5_chr11	pairphase_200kb_1_0.5	424230	plink	--bfile chr/chr11 --indep-pairphase 200 kb 1 0.5	0	2	4543526
+pairphase_200kb_1_0.5_chr12	pairphase_200kb_1_0.5	410200	plink	--bfile chr/chr12 --indep-pairphase 200 kb 1 0.5	0	2	4443987
+pairphase_200kb_1_0.5_chr13	pairphase_200kb_1_0.5	313003	plink	--bfile chr/chr13 --indep-pairphase 200 kb 1 0.5	0	2	3301186
+pairphase_200kb_1_0.5_chr14	pairphase_200kb_1_0.5	281157	plink	--bfile chr/chr14 --indep-pairphase 200 kb 1 0.5	0	2	3034065
+pairphase_200kb_1_0.5_chr15	pairphase_200kb_1_0.5	244681	plink	--bfile chr/chr15 --indep-pairphase 200 kb 1 0.5	0	2	2638483
+pairphase_200kb_1_0.5_chr16	pairphase_200kb_1_0.5	266568	plink	--bfile chr/chr16 --indep-pairphase 200 kb 1 0.5	0	2	2862784
+pairphase_200kb_1_0.5_chr17	pairphase_200kb_1_0.5	229019	plink	--bfile chr/chr17 --indep-pairphase 200 kb 1 0.5	0	2	2458834
+pairphase_200kb_1_0.5_chr18	pairphase_200kb_1_0.5	243711	plink	--bfile chr/chr18 --indep-pairphase 200 kb 1 0.5	0	2	2603923
+pairphase_200kb_1_0.5_chr19	pairphase_200kb_1_0.5	201342	plink	--bfile chr/chr19 --indep-pairphase 200 kb 1 0.5	0	2	2174757
+pairphase_200kb_1_0.5_chr20	pairphase_200kb_1_0.5	188605	plink	--bfile chr/chr20 --indep-pairphase 200 kb 1 0.5	0	2	1981905
+pairphase_200kb_1_0.5_chr21	pairphase_200kb_1_0.5	120528	plink	--bfile chr/chr21 --indep-pairphase 200 kb 1 0.5	0	2	1273011
+pairphase_200kb_1_0.5_chr22	pairphase_200kb_1_0.5	121435	plink	--bfile chr/chr22 --indep-pairphase 200 kb 1 0.5	0	2	1274244
+pairphase_200kb_1_0.5_panel	pairphase_200kb_1_0.5_panel	8550156	plink	--bfile panel/EUR --indep-pairphase 200 kb 1 0.5	0	2	91684515
+pairwise_100kb_1_0.8_extract_chr1	pairwise_100kb_1_0.8_extract	661214	plink	--bfile chr/chr1 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	293119
+pairwise_100kb_1_0.8_extract_chr2	pairwise_100kb_1_0.8_extract	714076	plink	--bfile chr/chr2 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	234257
+pairwise_100kb_1_0.8_extract_chr3	pairwise_100kb_1_0.8_extract	602454	plink	--bfile chr/chr3 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	171375
+pairwise_100kb_1_0.8_extract_chr4	pairwise_100kb_1_0.8_extract	624694	plink	--bfile chr/chr4 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	183642
+pairwise_100kb_1_0.8_extract_chr5	pairwise_100kb_1_0.8_extract	537015	plink	--bfile chr/chr5 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	164834
+pairwise_100kb_1_0.8_extract_chr6	pairwise_100kb_1_0.8_extract	580057	plink	--bfile chr/chr6 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	403118
+pairwise_100kb_1_0.8_extract_chr7	pairwise_100kb_1_0.8_extract	506637	plink	--bfile chr/chr7 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	233702
+pairwise_100kb_1_0.8_extract_chr8	pairwise_100kb_1_0.8_extract	470737	plink	--bfile chr/chr8 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	142207
+pairwise_100kb_1_0.8_extract_chr9	pairwise_100kb_1_0.8_extract	372145	plink	--bfile chr/chr9 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	96720
+pairwise_100kb_1_0.8_extract_chr10	pairwise_100kb_1_0.8_extract	436648	plink	--bfile chr/chr10 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	161007
+pairwise_100kb_1_0.8_extract_chr11	pairwise_100kb_1_0.8_extract	424230	plink	--bfile chr/chr11 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	178755
+pairwise_100kb_1_0.8_extract_chr12	pairwise_100kb_1_0.8_extract	410200	plink	--bfile chr/chr12 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	147663
+pairwise_100kb_1_0.8_extract_chr13	pairwise_100kb_1_0.8_extract	313003	plink	--bfile chr/chr13 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	66072
+pairwise_100kb_1_0.8_extract_chr14	pairwise_100kb_1_0.8_extract	281157	plink	--bfile chr/chr14 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	103973
+pairwise_100kb_1_0.8_extract_chr15	pairwise_100kb_1_0.8_extract	244681	plink	--bfile chr/chr15 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	128033
+pairwise_100kb_1_0.8_extract_chr16	pairwise_100kb_1_0.8_extract	266568	plink	--bfile chr/chr16 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	139307
+pairwise_100kb_1_0.8_extract_chr17	pairwise_100kb_1_0.8_extract	229019	plink	--bfile chr/chr17 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	202576
+pairwise_100kb_1_0.8_extract_chr18	pairwise_100kb_1_0.8_extract	243711	plink	--bfile chr/chr18 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	56507
+pairwise_100kb_1_0.8_extract_chr19	pairwise_100kb_1_0.8_extract	201342	plink	--bfile chr/chr19 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	188767
+pairwise_100kb_1_0.8_extract_chr20	pairwise_100kb_1_0.8_extract	188605	plink	--bfile chr/chr20 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	56694
+pairwise_100kb_1_0.8_extract_chr21	pairwise_100kb_1_0.8_extract	120528	plink	--bfile chr/chr21 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	47959
+pairwise_100kb_1_0.8_extract_chr22	pairwise_100kb_1_0.8_extract	121435	plink	--bfile chr/chr22 --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	80229
+pairwise_100kb_1_0.8_extract_panel	pairwise_100kb_1_0.8_extract_panel	8550156	plink	--bfile panel/EUR --indep-pairwise 100kb 1 0.8 --extract in/table_variants.txt	0	2	3480516

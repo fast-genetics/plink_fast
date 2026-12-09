@@ -1,0 +1,108 @@
+plain pairphase_200kb_1_0.5_chr1: .prune.in differs: plink_fast --bfile chr/chr1 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr1
+plain pairphase_200kb_1_0.5_chr1: .prune.out differs: plink_fast --bfile chr/chr1 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr1
+threads1 pairphase_200kb_1_0.5_chr1: .prune.in differs: plink_fast --bfile chr/chr1 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr1
+threads1 pairphase_200kb_1_0.5_chr1: .prune.out differs: plink_fast --bfile chr/chr1 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr1
+threads4 pairphase_200kb_1_0.5_chr1: .prune.in differs: plink_fast --bfile chr/chr1 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr1
+threads4 pairphase_200kb_1_0.5_chr1: .prune.out differs: plink_fast --bfile chr/chr1 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr1
+plain pairphase_200kb_1_0.5_chr3: .prune.in differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr3
+plain pairphase_200kb_1_0.5_chr3: .prune.out differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr3
+plain pairphase_200kb_1_0.5_chr3: .log differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr3
+threads1 pairphase_200kb_1_0.5_chr3: .prune.in differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr3
+threads1 pairphase_200kb_1_0.5_chr3: .prune.out differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr3
+threads1 pairphase_200kb_1_0.5_chr3: .log differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr3
+threads4 pairphase_200kb_1_0.5_chr3: .prune.in differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr3
+threads4 pairphase_200kb_1_0.5_chr3: .prune.out differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr3
+threads4 pairphase_200kb_1_0.5_chr3: .log differs: plink_fast --bfile chr/chr3 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr3
+plain pairphase_200kb_1_0.5_chr5: .prune.in differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr5
+plain pairphase_200kb_1_0.5_chr5: .prune.out differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr5
+plain pairphase_200kb_1_0.5_chr5: .log differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr5
+threads1 pairphase_200kb_1_0.5_chr5: .prune.in differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr5
+threads1 pairphase_200kb_1_0.5_chr5: .prune.out differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr5
+threads1 pairphase_200kb_1_0.5_chr5: .log differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr5
+threads4 pairphase_200kb_1_0.5_chr5: .prune.in differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr5
+threads4 pairphase_200kb_1_0.5_chr5: .prune.out differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr5
+threads4 pairphase_200kb_1_0.5_chr5: .log differs: plink_fast --bfile chr/chr5 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr5
+plain pairphase_200kb_1_0.5_chr6: .prune.in differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr6
+plain pairphase_200kb_1_0.5_chr6: .prune.out differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr6
+plain pairphase_200kb_1_0.5_chr6: .log differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr6
+threads1 pairphase_200kb_1_0.5_chr6: .prune.in differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr6
+threads1 pairphase_200kb_1_0.5_chr6: .prune.out differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr6
+threads1 pairphase_200kb_1_0.5_chr6: .log differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr6
+threads4 pairphase_200kb_1_0.5_chr6: .prune.in differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr6
+threads4 pairphase_200kb_1_0.5_chr6: .prune.out differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr6
+threads4 pairphase_200kb_1_0.5_chr6: .log differs: plink_fast --bfile chr/chr6 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr6
+plain pairphase_200kb_1_0.5_chr9: .prune.in differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr9
+plain pairphase_200kb_1_0.5_chr9: .prune.out differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr9
+plain pairphase_200kb_1_0.5_chr9: .log differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr9
+threads1 pairphase_200kb_1_0.5_chr9: .prune.in differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr9
+threads1 pairphase_200kb_1_0.5_chr9: .prune.out differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr9
+threads1 pairphase_200kb_1_0.5_chr9: .log differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr9
+threads4 pairphase_200kb_1_0.5_chr9: .prune.in differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr9
+threads4 pairphase_200kb_1_0.5_chr9: .prune.out differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr9
+threads4 pairphase_200kb_1_0.5_chr9: .log differs: plink_fast --bfile chr/chr9 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr9
+plain pairphase_200kb_1_0.5_chr10: .prune.in differs: plink_fast --bfile chr/chr10 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr10
+plain pairphase_200kb_1_0.5_chr10: .prune.out differs: plink_fast --bfile chr/chr10 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr10
+threads1 pairphase_200kb_1_0.5_chr10: .prune.in differs: plink_fast --bfile chr/chr10 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr10
+threads1 pairphase_200kb_1_0.5_chr10: .prune.out differs: plink_fast --bfile chr/chr10 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr10
+threads4 pairphase_200kb_1_0.5_chr10: .prune.in differs: plink_fast --bfile chr/chr10 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr10
+threads4 pairphase_200kb_1_0.5_chr10: .prune.out differs: plink_fast --bfile chr/chr10 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr10
+plain pairphase_200kb_1_0.5_chr12: .prune.in differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr12
+plain pairphase_200kb_1_0.5_chr12: .prune.out differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr12
+plain pairphase_200kb_1_0.5_chr12: .log differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr12
+threads1 pairphase_200kb_1_0.5_chr12: .prune.in differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr12
+threads1 pairphase_200kb_1_0.5_chr12: .prune.out differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr12
+threads1 pairphase_200kb_1_0.5_chr12: .log differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr12
+threads4 pairphase_200kb_1_0.5_chr12: .prune.in differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr12
+threads4 pairphase_200kb_1_0.5_chr12: .prune.out differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr12
+threads4 pairphase_200kb_1_0.5_chr12: .log differs: plink_fast --bfile chr/chr12 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr12
+plain pairphase_200kb_1_0.5_chr15: .prune.in differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr15
+plain pairphase_200kb_1_0.5_chr15: .prune.out differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr15
+plain pairphase_200kb_1_0.5_chr15: .log differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr15
+threads1 pairphase_200kb_1_0.5_chr15: .prune.in differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr15
+threads1 pairphase_200kb_1_0.5_chr15: .prune.out differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr15
+threads1 pairphase_200kb_1_0.5_chr15: .log differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr15
+threads4 pairphase_200kb_1_0.5_chr15: .prune.in differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr15
+threads4 pairphase_200kb_1_0.5_chr15: .prune.out differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr15
+threads4 pairphase_200kb_1_0.5_chr15: .log differs: plink_fast --bfile chr/chr15 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr15
+plain pairphase_200kb_1_0.5_chr16: .prune.in differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr16
+plain pairphase_200kb_1_0.5_chr16: .prune.out differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr16
+plain pairphase_200kb_1_0.5_chr16: .log differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr16
+threads1 pairphase_200kb_1_0.5_chr16: .prune.in differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr16
+threads1 pairphase_200kb_1_0.5_chr16: .prune.out differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr16
+threads1 pairphase_200kb_1_0.5_chr16: .log differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr16
+threads4 pairphase_200kb_1_0.5_chr16: .prune.in differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr16
+threads4 pairphase_200kb_1_0.5_chr16: .prune.out differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr16
+threads4 pairphase_200kb_1_0.5_chr16: .log differs: plink_fast --bfile chr/chr16 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr16
+plain pairphase_200kb_1_0.5_chr17: .prune.in differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr17
+plain pairphase_200kb_1_0.5_chr17: .prune.out differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr17
+plain pairphase_200kb_1_0.5_chr17: .log differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr17
+threads1 pairphase_200kb_1_0.5_chr17: .prune.in differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr17
+threads1 pairphase_200kb_1_0.5_chr17: .prune.out differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr17
+threads1 pairphase_200kb_1_0.5_chr17: .log differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr17
+threads4 pairphase_200kb_1_0.5_chr17: .prune.in differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr17
+threads4 pairphase_200kb_1_0.5_chr17: .prune.out differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr17
+threads4 pairphase_200kb_1_0.5_chr17: .log differs: plink_fast --bfile chr/chr17 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr17
+plain pairphase_200kb_1_0.5_chr18: .prune.in differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr18
+plain pairphase_200kb_1_0.5_chr18: .prune.out differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr18
+plain pairphase_200kb_1_0.5_chr18: .log differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr18
+threads1 pairphase_200kb_1_0.5_chr18: .prune.in differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr18
+threads1 pairphase_200kb_1_0.5_chr18: .prune.out differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr18
+threads1 pairphase_200kb_1_0.5_chr18: .log differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr18
+threads4 pairphase_200kb_1_0.5_chr18: .prune.in differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr18
+threads4 pairphase_200kb_1_0.5_chr18: .prune.out differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr18
+threads4 pairphase_200kb_1_0.5_chr18: .log differs: plink_fast --bfile chr/chr18 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr18
+plain pairphase_200kb_1_0.5_chr21: .prune.in differs: plink_fast --bfile chr/chr21 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr21
+plain pairphase_200kb_1_0.5_chr21: .prune.out differs: plink_fast --bfile chr/chr21 --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_chr21
+threads1 pairphase_200kb_1_0.5_chr21: .prune.in differs: plink_fast --bfile chr/chr21 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr21
+threads1 pairphase_200kb_1_0.5_chr21: .prune.out differs: plink_fast --bfile chr/chr21 --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_chr21
+threads4 pairphase_200kb_1_0.5_chr21: .prune.in differs: plink_fast --bfile chr/chr21 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr21
+threads4 pairphase_200kb_1_0.5_chr21: .prune.out differs: plink_fast --bfile chr/chr21 --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_chr21
+plain pairphase_200kb_1_0.5_panel: .prune.in differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_panel
+plain pairphase_200kb_1_0.5_panel: .prune.out differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_panel
+plain pairphase_200kb_1_0.5_panel: .log differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --plain --out out/pairphase_200kb_1_0.5_panel
+threads1 pairphase_200kb_1_0.5_panel: .prune.in differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_panel
+threads1 pairphase_200kb_1_0.5_panel: .prune.out differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_panel
+threads1 pairphase_200kb_1_0.5_panel: .log differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --threads 1 --out out/pairphase_200kb_1_0.5_panel
+threads4 pairphase_200kb_1_0.5_panel: .prune.in differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_panel
+threads4 pairphase_200kb_1_0.5_panel: .prune.out differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_panel
+threads4 pairphase_200kb_1_0.5_panel: .log differs: plink_fast --bfile panel/EUR --indep-pairphase 200 kb 1 0.5 --threads 4 --out out/pairphase_200kb_1_0.5_panel

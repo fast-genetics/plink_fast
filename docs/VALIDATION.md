@@ -14,7 +14,9 @@ program writes its own).
 
 The sections "The public campaign" and "Held-out review" below are of `--clump` with its three
 thresholds and `--r square --keep-allele-order`, the program of 0.3.0. The parts added since
-have their own sections further down, each with what is in and what is still to come.
+have their own sections further down, each with its key, its public campaign (run on 9
+December 2026 with `validation/public/parts_campaign.py`) and its held-out review. One of
+the four campaigns did not pass: pruning with `--indep-pairphase` and a large window.
 
 ## The bundled answer key
 
@@ -174,7 +176,28 @@ PLINK's log that the program does not write.
 * **PLINK at 1, 2 and 4 threads** on cases with `--clump-verbose`, `--clump-best`,
   `--clump-annotate` and `--clump-allow-overlap`: the same bytes.
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
-* **Public campaign:** to come.
+* **Public campaign** (9 December 2026, `validation/public/parts_campaign.py clump`): 612 cases on
+  the 1000 Genomes European panel: every 45th trait of the table of the first campaign (102
+  traits of 1 to 870 rows), each under six sets of options, run by PLINK with one thread (and
+  every fourth trait also with four) and by plink_fast on the plain path, with one thread
+  and with four. The sets: `--clump-p1 1e-10 --clump-p2 1e-8 --clump-r2 0.1 --clump-kb 1000`;
+  `--clump-p2 1 --clump-verbose --clump-annotate GENE,ROW --clump-allow-overlap`;
+  `--clump-best --clump-annotate ROW`; and, with the trait split into two files whose
+  columns have different names (`--clump-snp-field SNP RSID --clump-field P PVAL`), the two
+  files alone, with `--clump-index-first --clump-replicate`, and with
+  `--clump-index-first --clump-best --clump-verbose` (the last five with
+  `--clump-p1 1 --clump-r2 0.1 --clump-kb 10000`). PLINK wrote 731 files and stopped on
+  none.
+
+  | Compared with PLINK on one thread | Runs | Files | Logs | Differences |
+  |---|---:|---:|---:|---:|
+  | `--plain`, `--threads 1`, `--threads 4`: exit status, `.clumped`, `.clumped.best`, log | 1,836 | 2,193 | 1,836 | 0 |
+  | PLINK with `--threads 4`: exit status and files | 156 | | | 0 |
+  | `plink_fast clump` with `--clump-p2` on the 102 traits in one table, three ways, against PLINK's single runs of the first set | 3 | 306 | | 0 |
+
+  The cases, with their commands, are in `docs/results/parts_clump_cases.tsv`, the runs in
+  `parts_clump_runs.tsv`, the counts in `parts_clump_summary.tsv`. `--clump-range` and
+  `--clump-range-border` were not run in this campaign; they are in the bundled key.
 * **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-clumpopt`; manifest
   SHA-256 `6599159889e880a3b8a87f18809460f2363fc8023d1e88bd7755f1e1a1482c66`): an independent
   reviewer on another model made 389 calls before reading the port's tests (a simulated
@@ -208,7 +231,30 @@ PLINK's log that the program does not write.
 * **Not measured:** PLINK's computation in several blocks under low memory (read from the
   source to give the same numbers; PLINK was not forced into small blocks).
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
-* **Public campaign:** to come.
+* **Public campaign** (9 December 2026, `validation/public/parts_campaign.py ld`): 430 cases on
+  the 1000 Genomes European panel, each run by PLINK with one thread and with four and by
+  plink_fast on the plain path, with one thread and with four. 96 matrices: windows of 200,
+  1,000, 2,000 and 4,000 consecutive variants on chromosomes 1, 6 (from 29 Mb), 15 and 22,
+  each as `--r square`, `--r2 square0 spaces`, `--r triangle`, `--r2 square bin`,
+  `--r triangle bin4` and `--r2 square --keep-allele-order`. 62 tables of whole chromosomes:
+  `--r2` with its defaults and `--r with-freqs --ld-window-r2 0` on each of the 22,
+  `--r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5` on
+  13 to 22, `--r d in-phase --ld-window 20 --ld-window-r2 0` and
+  `--r2 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0.8` on 19 to 22. 8 tables with
+  `inter-chr` (with and without `dprime with-freqs`) on 3,000 variants of two chromosomes,
+  on the whole panel. 40 tables with `--ld-snp` and 4 with `--ld-snp-list` of 100 variants.
+  220 runs of `--ld` on two variants up to 50 apart, ten per chromosome, half with
+  `hwe-midp`. PLINK wrote 21.3 GB in 210 files (the largest 668 MB) and stopped on none.
+
+  | Compared with PLINK on one thread | Runs | Files | Logs | Differences |
+  |---|---:|---:|---:|---:|
+  | `--plain`, `--threads 1`, `--threads 4`: exit status, `.ld` or `.ld.bin`, log | 1,290 | 630 | 1,290 | 0 |
+  | PLINK with `--threads 4`: exit status and files | 430 | 210 | | 0 |
+
+  A whole chromosome is a fileset that PLINK itself cut from the panel
+  (`--chr N --keep-allele-order --make-bed`), given to both programs: plink_fast has no
+  `--chr` with PLINK's command line. Every run is in `docs/results/parts_ld_runs.tsv`, every
+  command line in `parts_ld_cases.tsv`.
 * **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-ldtab`; manifest
   SHA-256 `e546410bae61b3e2345cc89a44451eb3799ae6b68e247f39a2c1fd084ea20cba`): 529 calls
   (simulated filesets with families, missing calls and odd variants, three windows of the
@@ -244,7 +290,58 @@ PLINK's log that the program does not write.
   (docs/PLINK_NOTES.md, "Pruning") agrees with the program's on every table searched and
   every run made.
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
-* **Public campaign:** to come.
+* **Public campaign** (9 December 2026, `validation/public/parts_campaign.py prune`): **it did
+  not pass.** Six settings on each of the 22 chromosomes of the 1000 Genomes European panel
+  (filesets cut from it by PLINK with `--chr N --keep-allele-order --make-bed`) and on the
+  whole panel, 138 cases, each run by PLINK with one thread and with four and by plink_fast
+  three ways.
+
+  | Setting | Cases | Identical three ways | Differ |
+  |---|---:|---:|---:|
+  | `--indep-pairwise 50 5 0.2` | 23 | 23 | 0 |
+  | `--indep-pairwise 500kb 1 0.2` | 23 | 23 | 0 |
+  | `--indep-pairwise 1000 100 0.1` | 23 | 23 | 0 |
+  | `--indep-pairphase 50 5 0.2` | 23 | 23 | 0 |
+  | `--indep-pairwise 100kb 1 0.8 --extract` (the 512,329 variant names of the table) | 23 | 23 | 0 |
+  | `--indep-pairphase 200 kb 1 0.5` | 23 | 10 | **13** |
+
+  In the 125 cases that agree, the exit status, both lists and the log are PLINK's on the
+  plain path, on one thread and on four (750 files, 375 logs). PLINK on four threads wrote
+  the lists of PLINK on one in all 138.
+
+  **The difference.** With `--indep-pairphase 200 kb 1 0.5`, plink_fast's lists are not
+  PLINK's on chromosomes 1, 3, 5, 6, 9, 10, 12, 15, 16, 17, 18 and 21 and on the whole
+  panel. Between 0 and 9 names are only in PLINK's `.prune.in` and between 1 and 17 only in
+  plink_fast's, of 19,024 to 97,717 kept on a chromosome (on the whole panel 2 and 3 of
+  1,204,340): `docs/results/parts_prune_difference_counts.tsv`. The plain path, one thread
+  and four threads write the same (wrong) lists. The commands are in
+  `docs/results/parts_prune_differences.txt`. **It is not fixed and its cause is not
+  established.** What trials by hand on chromosome 21 showed (they are not stored as a
+  script):
+  * The smallest command found: the first 331 variants of chromosome 21 of the panel as an
+    `--extract` list, `--indep-pairphase 318 1 0.5`. PLINK keeps 203 variants, plink_fast
+    204: `rs71205710` is in PLINK's `.prune.out` and in plink_fast's `.prune.in`.
+  * It needs `--indep-pairphase` and a large window. On the first 3,000 variants of
+    chromosome 21 with step 1 and threshold 0.5, windows of 100, 200, 250, 300 and 317
+    variants give PLINK's lists; 318, 320, 323, 324, 325, 330, 350, 400, 500 and 1,000 do not
+    (321 and 322 do). With `500 1 0.2` PLINK keeps 82 of the 3,000 and plink_fast 507. With
+    `500 50 0.5` and `1000 100 0.5` three names differ. `--indep-pairwise 500 1 0.5` and
+    `1000 1 0.5` on the same variants give PLINK's lists.
+  * On the whole chromosome 21, `50kb 1 0.5` differs in 121 names, `500 1 0.5` in 65,
+    `2000 1 0.5` in 29, `200kb 1 0.8` in 2; `200kb 1 0.2`, `100kb 1 0.5`, `200kb 5 0.5` and
+    `50 5 0.5` agree.
+  * PLINK's own lists for a chromosome are not the same when it prunes the chromosome alone
+    and when it prunes the whole panel: on the twelve chromosomes above, 32 variants that
+    PLINK keeps in the run of one chromosome are not kept in its run of the panel.
+    plink_fast keeps the same variants both ways. PLINK run twice on the same fileset wrote
+    the same lists, with `--memory 4000` too. This suggests, and does not show, that PLINK's
+    result with such windows rests on more than the genotypes of the window.
+
+  Until this is understood, `--indep-pairphase` with a window of more than about 300
+  variants (or a kb window that holds as many) is **not validated and known to differ**;
+  see "What is not validated". The bundled key and the held-out set have no window of that
+  size on real LD, which is why both passed. Every run is in
+  `docs/results/parts_prune_runs.tsv`, every command line in `parts_prune_cases.tsv`.
 * **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-prune`; manifest
   SHA-256 `9575c9c97d0dcad61376e41d6bf28f6dda81b02ad978d4713884c24dcddad6ca`): 301 calls
   (four simulated cohorts, a hand-made fileset of special variants, six cuts of the 1000
@@ -289,7 +386,30 @@ PLINK's log that the program does not write.
 * **Not compared:** the log and the wording of messages (the program's own). **Not sure of:**
   the three points at the end of docs/PLINK_NOTES.md.
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
-* **Public campaign:** to come.
+* **Public campaign** (9 December 2026, `validation/public/parts_campaign.py plink2`): 369
+  single runs on the whole 1000 Genomes European panel, each by plink2 with one thread and
+  with four and by plink_fast three ways, and `plink_fast ld` three ways.
+  * 69 windows: 500, 1,000, 2,000, 4,000 and 8,000 consecutive variants from the first
+    variant of chromosomes 1, 6 (from 29 Mb), 15 and 22, and 16,000 on chromosome 6, given as
+    `--chr`, `--from-bp`, `--to-bp`, with `--maf 0.01 --r-unphased square bin4 ref-based`;
+    up to 4,000 also with `bin` (doubles), with `--maf 0.05 ... triangle bin4` and without
+    `--maf` as `square0 bin4`.
+  * 300 regions drawn with a fixed seed (chromosomes in proportion to their variants, start
+    anywhere on the chromosome, 100 kb, 250 kb, 500 kb or 1 Mb long; 0 to 7,181 variants,
+    median 1,112), each as a single run with `--maf 0.01`, and all of them through
+    `plink_fast ld --regions ... --maf 0.01`.
+
+  | Compared with plink2 on one thread | Runs | Files | Differences |
+  |---|---:|---:|---:|
+  | single runs, `--plain`, `--threads 1`, `--threads 4`: exit status, matrix, `.vars` | 1,107 | 2,160 | 0 |
+  | `plink_fast ld` on the 300 regions, three ways: each region's status, matrix and `.vars` against plink2's single run | 3 | 1,746 | 0 |
+  | plink2 with `--threads 4`: exit status and files | 369 | 720 | 0 |
+
+  plink2 stops on 9 of the regions (no variant in the window, status 13); plink_fast stops
+  with the same status in the single run and reports it for the region in
+  `PREFIX.regions.tsv`. plink2 wrote 7.8 GB (the largest matrix, of 16,000 variants, 1.02
+  GB). Every run is in `docs/results/parts_plink2_runs.tsv`, every command line in
+  `parts_plink2_cases.tsv`.
 * **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-plink2cmd`; manifest
   SHA-256 `39fde09de5d3bf2fe31a76decb9b2313148ca70a22ebaf12289a776c9fb7b13b`): 293 calls
   (273 single runs, 20 runs of `ld` over 126 regions; simulated cohorts, `plink2 --dummy`,
@@ -303,21 +423,39 @@ PLINK's log that the program does not write.
 
 ## What is not validated
 
-* **The parts added after 0.3.0** on public data:
-  see "to come" in the four sections above. No part of them has run on macOS, Windows or
-  Linux arm64.
+* **`--indep-pairphase` with a large window.** The public campaign found lists that are not
+  PLINK's with a window of 318 or more variants, or a kb window that holds as many ("Pruning"
+  above). It is open: use PLINK for such a run. `--indep-pairwise` with the same windows
+  agreed in every case.
+* **The parts added after 0.3.0 on macOS, Windows or Linux arm64:** not run there. Their
+  public campaigns ran on Linux x86-64.
+* **`--clump-range`, the `gz` modifier, `--indep`** and the rest of "Not here" in
+  `AGENTS.md`: refused, so nothing to compare.
 
 * **The lines of PLINK's log that plink_fast does not write** (see the top of this page),
   and PLINK's empty lines, which the key drops and the program does not write.
 
-* **Larger LD matrices** than 4,000 variants.
+* **Larger LD matrices** than 4,000 variants (PLINK 1.9) and 16,000 (plink2).
 * **The other 4,056 traits of the table** against PLINK (about four CPU hours of PLINK;
   `--every 1` runs them).
 * **Other panels**: more people, missing genotypes at scale, other chromosomes' layouts than
   this panel has.
 * **`fast_plink2`** (plink2's `--r-unphased` and `--maf`) is validated through its own key,
-  through the key of the command (`tests/key2`) and through susie_fast's campaign; the
-  command has no public campaign of its own yet.
+  through the key of the command (`tests/key2`), through the public campaign of the command
+  above and through susie_fast's campaign.
 * **macOS, Windows and Linux arm64** run the bundled key before a release, not the campaign.
   0.2.1 alone was released without that run; the program's `selftest` and `clump` paths of
   0.2.1 are first run there at the next release.
+
+## Simulated cohorts (an additional check)
+
+Identity with the originals rests on the keys and the public campaigns above. The scaling
+runs of `docs/BENCHMARKS.md` are on simulated cohorts (`validation/synthetic/scaling.py`:
+seven cohorts of 500 to 30,000 samples and 20,000 to 500,000 variants, one of them with 2 %
+of the genotypes missing), and every run there is compared as well: six commands (`--clump`
+with the three thresholds, `--clump` with two files and `--clump-p2 --clump-verbose`,
+`--extract ... --r square --keep-allele-order`, `--r2 dprime with-freqs` as a table,
+`--indep-pairwise 50 5 0.2`, and plink2's matrix of 4,000 variants), each run twice by the
+original and by plink_fast with one thread and with four. Of the 168 runs of plink_fast, 0
+differ from the original's first run on one thread in the exit status, in a file (224
+compared) or, for PLINK 1.9, in the log. The runs are in `docs/results/scaling_runs.tsv`.

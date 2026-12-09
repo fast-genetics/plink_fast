@@ -6,10 +6,12 @@ matrices and tables, pruning) for many runs at once, with PLINK's numbers.
 **State: 0.3.0.** The program runs clumping with its options, the LD reports and LD pruning of
 PLINK 1.9, and the LD matrix of plink2 for one run or many regions. What was compared with
 PLINK is in `docs/VALIDATION.md`, what was timed in `docs/BENCHMARKS.md` (both from
-`validation/public/campaign.py`, on public data; results in `docs/results/`); for the parts
+`validation/public/campaign.py`, on public data; results in `docs/results/`). The parts
 added after 0.3.0 (the options of `--clump`, the LD reports beyond `--r square`, pruning, the
-plink2 command) the bundled keys are in, the public campaign and the held-out review are not
-yet. The proposal, its scope and the measurements of step 1 are in
+plink2 command) have their bundled keys, their held-out reviews and a public campaign
+(`validation/public/parts_campaign.py`, 9 December 2026): the options of `--clump`, the LD
+reports and the plink2 matrix gave the original's files in every case; **pruning did not
+pass** (`--indep-pairphase` with a large window, see "Things that go wrong"). The proposal, its scope and the measurements of step 1 are in
 [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67). Read it
 before doing anything here.
 
@@ -266,7 +268,8 @@ trait with one row) are in mr_fast, not here.
 * **`ref-based`**: the correlation is between counts of the first allele of the `.bim`
   file's two (column 5).
 * **`--from-bp 1.5` or `-1`**: plink2 takes them, the program refuses them.
-* **Memory.** Clumping: about PLINK's, 0.4 to 0.5 GB on a panel of 8.55 million variants. A
+* **Memory.** Clumping: about PLINK's on a panel of 503 people, 0.4 to 0.5 GB with 8.55
+  million variants (far more than PLINK's with many samples, see below). A
   PLINK 1.9 matrix or table is held in memory before it is written (a matrix is 8 or 16
   bytes per pair in text, 4 or 8 in binary; a table with `inter-chr` and `--ld-window-r2 0`
   is as large). A plink2 matrix needs about 8 bytes x p^2 while it is made (8,000 variants:
@@ -275,8 +278,26 @@ trait with one row) are in mr_fast, not here.
 * **Where it is not faster.** The LD reports and pruning on one thread cost about what
   PLINK's cost; pruning gains from threads by chromosome, so one chromosome alone gains
   nothing. `bin` of the plink2 command (doubles) runs on the plain kernel, about as fast as
-  plink2. `--plain` is several times slower than PLINK for the reports and pruning. None of
-  the new parts has a benchmark yet (`docs/BENCHMARKS.md`).
+  plink2. `--plain` is slower than PLINK for the reports and pruning (1.2 to 4.4 times).
+  Measured on the public panel (`docs/BENCHMARKS.md`), the original is as fast or faster
+  for: the LD table with `with-freqs` and `--ld-window-r2 0` (PLINK needs two thirds of the
+  CPU time) and with `d in-phase`; the default table and matrices of 4,000 variants (the
+  same cost); `--indep-pairwise` with a window of 500 kb on one thread; one plink2 matrix
+  from a whole panel, on the clock; a plink2 matrix of 8,000 variants or more on four
+  threads; `bin` at 4,000 variants. PLINK prunes 8.55 million variants with
+  `--indep-pairwise 50 5 0.2` in 5 CPU seconds: for one pruning use whichever is at hand.
+* **`--indep-pairphase` with a window of 318 variants or more does not always give PLINK's
+  list.** In the public campaign `--indep-pairphase 200 kb 1 0.5` differed from PLINK on 12
+  of 22 chromosomes and on the whole panel, by 2 to 26 variant names each; the smallest case is
+  the first 331 variants of chromosome 21 with `--indep-pairphase 318 1 0.5` (PLINK keeps
+  203, the program 204), and with `500 1 0.2` on the first 3,000 variants PLINK keeps 82 and
+  the program 507. `--indep-pairwise` and `--indep-pairphase 50 5 0.2` gave PLINK's
+  lists everywhere. The cause is not known. For `--indep-pairphase` with a large window use
+  PLINK, and tell the user so (`docs/VALIDATION.md`, "Pruning").
+* **Many samples.** Clumping holds the whole `.bed` file: 1.09 GB for 30,000 simulated
+  samples and 100,000 variants, where PLINK needs about 20 MB, and from 8,000 samples PLINK
+  clumps one trait in less CPU time (1.74 s against 2.46 s at 30,000). The gain of clumping
+  is the loading of a panel of many variants and many traits in one run.
 * **The LD matrix of plink2** (`fast_plink2`) gains little from threads: plink2 is faster on
   the clock on four threads for large matrices (issue 67).
 
@@ -293,7 +314,10 @@ checked by its SHA-256), the pinned plink2 in `container/original/plink2_origina
 bioconda package and the two libraries it needs, each checked by its SHA-256; written from
 the list of packages that was used, not built yet). `validation/clumpopt/compare_random.py`
 runs PLINK and plink_fast on random `--clump` files and options (it needs PLINK). The public
-campaign is `validation/public/campaign.py`; the held-out review is in `validation/heldout/`
+campaign is `validation/public/campaign.py` and, for the parts added after 0.3.0,
+`validation/public/parts_campaign.py` (one part per call; `validation/synthetic/scaling.py`
+runs the simulated cohorts, `validation/bench_report.py` makes the tables and charts of
+`docs/BENCHMARKS.md` from the result tables); the held-out review is in `validation/heldout/`
 and `docs/VALIDATION.md`.
 
 CI (`.github/workflows/ci.yml`) runs both on every pull request and on `main`, on Linux

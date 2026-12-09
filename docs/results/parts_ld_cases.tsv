@@ -1,0 +1,431 @@
+case	group	size	original	command	exit	files	bytes
+m_r_square_chr1_200	matrix_200	200	plink	--bfile chr/chr1 --extract in/win_chr1_200.txt --r square	0	1	416960
+m_r2_square0_spaces_chr1_200	matrix_200	200	plink	--bfile chr/chr1 --extract in/win_chr1_200.txt --r2 square0 spaces	0	1	262794
+m_r_triangle_chr1_200	matrix_200	200	plink	--bfile chr/chr1 --extract in/win_chr1_200.txt --r triangle	0	1	208680
+m_r2_square_bin_chr1_200	matrix_200	200	plink	--bfile chr/chr1 --extract in/win_chr1_200.txt --r2 square bin	0	1	320000
+m_r_triangle_bin4_chr1_200	matrix_200	200	plink	--bfile chr/chr1 --extract in/win_chr1_200.txt --r triangle bin4	0	1	80400
+m_r2_square_kao_chr1_200	matrix_200	200	plink	--bfile chr/chr1 --extract in/win_chr1_200.txt --keep-allele-order --r2 square	0	1	445188
+m_r_square_chr1_1000	matrix_1000	1000	plink	--bfile chr/chr1 --extract in/win_chr1_1000.txt --r square	0	1	10289038
+m_r2_square0_spaces_chr1_1000	matrix_1000	1000	plink	--bfile chr/chr1 --extract in/win_chr1_1000.txt --r2 square0 spaces	0	1	6486291
+m_r_triangle_chr1_1000	matrix_1000	1000	plink	--bfile chr/chr1 --extract in/win_chr1_1000.txt --r triangle	0	1	5145519
+m_r2_square_bin_chr1_1000	matrix_1000	1000	plink	--bfile chr/chr1 --extract in/win_chr1_1000.txt --r2 square bin	0	1	8000000
+m_r_triangle_bin4_chr1_1000	matrix_1000	1000	plink	--bfile chr/chr1 --extract in/win_chr1_1000.txt --r triangle bin4	0	1	2002000
+m_r2_square_kao_chr1_1000	matrix_1000	1000	plink	--bfile chr/chr1 --extract in/win_chr1_1000.txt --keep-allele-order --r2 square	0	1	10970582
+m_r_square_chr1_2000	matrix_2000	2000	plink	--bfile chr/chr1 --extract in/win_chr1_2000.txt --r square	0	1	41322628
+m_r2_square0_spaces_chr1_2000	matrix_2000	2000	plink	--bfile chr/chr1 --extract in/win_chr1_2000.txt --r2 square0 spaces	0	1	26066027
+m_r_triangle_chr1_2000	matrix_2000	2000	plink	--bfile chr/chr1 --extract in/win_chr1_2000.txt --r triangle	0	1	20663314
+m_r2_square_bin_chr1_2000	matrix_2000	2000	plink	--bfile chr/chr1 --extract in/win_chr1_2000.txt --r2 square bin	0	1	32000000
+m_r_triangle_bin4_chr1_2000	matrix_2000	2000	plink	--bfile chr/chr1 --extract in/win_chr1_2000.txt --r triangle bin4	0	1	8004000
+m_r2_square_kao_chr1_2000	matrix_2000	2000	plink	--bfile chr/chr1 --extract in/win_chr1_2000.txt --keep-allele-order --r2 square	0	1	44128054
+m_r_square_chr1_4000	matrix_4000	4000	plink	--bfile chr/chr1 --extract in/win_chr1_4000.txt --r square	0	1	166048872
+m_r2_square0_spaces_chr1_4000	matrix_4000	4000	plink	--bfile chr/chr1 --extract in/win_chr1_4000.txt --r2 square0 spaces	0	1	104785118
+m_r_triangle_chr1_4000	matrix_4000	4000	plink	--bfile chr/chr1 --extract in/win_chr1_4000.txt --r triangle	0	1	83028436
+m_r2_square_bin_chr1_4000	matrix_4000	4000	plink	--bfile chr/chr1 --extract in/win_chr1_4000.txt --r2 square bin	0	1	128000000
+m_r_triangle_bin4_chr1_4000	matrix_4000	4000	plink	--bfile chr/chr1 --extract in/win_chr1_4000.txt --r triangle bin4	0	1	32008000
+m_r2_square_kao_chr1_4000	matrix_4000	4000	plink	--bfile chr/chr1 --extract in/win_chr1_4000.txt --keep-allele-order --r2 square	0	1	177562236
+m_r_square_chr6_200	matrix_200	200	plink	--bfile chr/chr6 --extract in/win_chr6_200.txt --r square	0	1	386334
+m_r2_square0_spaces_chr6_200	matrix_200	200	plink	--bfile chr/chr6 --extract in/win_chr6_200.txt --r2 square0 spaces	0	1	238576
+m_r_triangle_chr6_200	matrix_200	200	plink	--bfile chr/chr6 --extract in/win_chr6_200.txt --r triangle	0	1	193367
+m_r2_square_bin_chr6_200	matrix_200	200	plink	--bfile chr/chr6 --extract in/win_chr6_200.txt --r2 square bin	0	1	320000
+m_r_triangle_bin4_chr6_200	matrix_200	200	plink	--bfile chr/chr6 --extract in/win_chr6_200.txt --r triangle bin4	0	1	80400
+m_r2_square_kao_chr6_200	matrix_200	200	plink	--bfile chr/chr6 --extract in/win_chr6_200.txt --keep-allele-order --r2 square	0	1	396752
+m_r_square_chr6_1000	matrix_1000	1000	plink	--bfile chr/chr6 --extract in/win_chr6_1000.txt --r square	0	1	9736090
+m_r2_square0_spaces_chr6_1000	matrix_1000	1000	plink	--bfile chr/chr6 --extract in/win_chr6_1000.txt --r2 square0 spaces	0	1	6017513
+m_r_triangle_chr6_1000	matrix_1000	1000	plink	--bfile chr/chr6 --extract in/win_chr6_1000.txt --r triangle	0	1	4869045
+m_r2_square_bin_chr6_1000	matrix_1000	1000	plink	--bfile chr/chr6 --extract in/win_chr6_1000.txt --r2 square bin	0	1	8000000
+m_r_triangle_bin4_chr6_1000	matrix_1000	1000	plink	--bfile chr/chr6 --extract in/win_chr6_1000.txt --r triangle bin4	0	1	2002000
+m_r2_square_kao_chr6_1000	matrix_1000	1000	plink	--bfile chr/chr6 --extract in/win_chr6_1000.txt --keep-allele-order --r2 square	0	1	10033026
+m_r_square_chr6_2000	matrix_2000	2000	plink	--bfile chr/chr6 --extract in/win_chr6_2000.txt --r square	0	1	40024014
+m_r2_square0_spaces_chr6_2000	matrix_2000	2000	plink	--bfile chr/chr6 --extract in/win_chr6_2000.txt --r2 square0 spaces	0	1	24791370
+m_r_triangle_chr6_2000	matrix_2000	2000	plink	--bfile chr/chr6 --extract in/win_chr6_2000.txt --r triangle	0	1	20014007
+m_r2_square_bin_chr6_2000	matrix_2000	2000	plink	--bfile chr/chr6 --extract in/win_chr6_2000.txt --r2 square bin	0	1	32000000
+m_r_triangle_bin4_chr6_2000	matrix_2000	2000	plink	--bfile chr/chr6 --extract in/win_chr6_2000.txt --r triangle bin4	0	1	8004000
+m_r2_square_kao_chr6_2000	matrix_2000	2000	plink	--bfile chr/chr6 --extract in/win_chr6_2000.txt --keep-allele-order --r2 square	0	1	41578740
+m_r_square_chr6_4000	matrix_4000	4000	plink	--bfile chr/chr6 --extract in/win_chr6_4000.txt --r square	0	1	161535452
+m_r2_square0_spaces_chr6_4000	matrix_4000	4000	plink	--bfile chr/chr6 --extract in/win_chr6_4000.txt --r2 square0 spaces	0	1	100259218
+m_r_triangle_chr6_4000	matrix_4000	4000	plink	--bfile chr/chr6 --extract in/win_chr6_4000.txt --r triangle	0	1	80771726
+m_r2_square_bin_chr6_4000	matrix_4000	4000	plink	--bfile chr/chr6 --extract in/win_chr6_4000.txt --r2 square bin	0	1	128000000
+m_r_triangle_bin4_chr6_4000	matrix_4000	4000	plink	--bfile chr/chr6 --extract in/win_chr6_4000.txt --r triangle bin4	0	1	32008000
+m_r2_square_kao_chr6_4000	matrix_4000	4000	plink	--bfile chr/chr6 --extract in/win_chr6_4000.txt --keep-allele-order --r2 square	0	1	168510436
+m_r_square_chr15_200	matrix_200	200	plink	--bfile chr/chr15 --extract in/win_chr15_200.txt --r square	0	1	393314
+m_r2_square0_spaces_chr15_200	matrix_200	200	plink	--bfile chr/chr15 --extract in/win_chr15_200.txt --r2 square0 spaces	0	1	239743
+m_r_triangle_chr15_200	matrix_200	200	plink	--bfile chr/chr15 --extract in/win_chr15_200.txt --r triangle	0	1	196857
+m_r2_square_bin_chr15_200	matrix_200	200	plink	--bfile chr/chr15 --extract in/win_chr15_200.txt --r2 square bin	0	1	320000
+m_r_triangle_bin4_chr15_200	matrix_200	200	plink	--bfile chr/chr15 --extract in/win_chr15_200.txt --r triangle bin4	0	1	80400
+m_r2_square_kao_chr15_200	matrix_200	200	plink	--bfile chr/chr15 --extract in/win_chr15_200.txt --keep-allele-order --r2 square	0	1	399086
+m_r_square_chr15_1000	matrix_1000	1000	plink	--bfile chr/chr15 --extract in/win_chr15_1000.txt --r square	0	1	10151422
+m_r2_square0_spaces_chr15_1000	matrix_1000	1000	plink	--bfile chr/chr15 --extract in/win_chr15_1000.txt --r2 square0 spaces	0	1	6295197
+m_r_triangle_chr15_1000	matrix_1000	1000	plink	--bfile chr/chr15 --extract in/win_chr15_1000.txt --r triangle	0	1	5076711
+m_r2_square_bin_chr15_1000	matrix_1000	1000	plink	--bfile chr/chr15 --extract in/win_chr15_1000.txt --r2 square bin	0	1	8000000
+m_r_triangle_bin4_chr15_1000	matrix_1000	1000	plink	--bfile chr/chr15 --extract in/win_chr15_1000.txt --r triangle bin4	0	1	2002000
+m_r2_square_kao_chr15_1000	matrix_1000	1000	plink	--bfile chr/chr15 --extract in/win_chr15_1000.txt --keep-allele-order --r2 square	0	1	10588394
+m_r_square_chr15_2000	matrix_2000	2000	plink	--bfile chr/chr15 --extract in/win_chr15_2000.txt --r square	0	1	41442408
+m_r2_square0_spaces_chr15_2000	matrix_2000	2000	plink	--bfile chr/chr15 --extract in/win_chr15_2000.txt --r2 square0 spaces	0	1	25964714
+m_r_triangle_chr15_2000	matrix_2000	2000	plink	--bfile chr/chr15 --extract in/win_chr15_2000.txt --r triangle	0	1	20723204
+m_r2_square_bin_chr15_2000	matrix_2000	2000	plink	--bfile chr/chr15 --extract in/win_chr15_2000.txt --r2 square bin	0	1	32000000
+m_r_triangle_bin4_chr15_2000	matrix_2000	2000	plink	--bfile chr/chr15 --extract in/win_chr15_2000.txt --r triangle bin4	0	1	8004000
+m_r2_square_kao_chr15_2000	matrix_2000	2000	plink	--bfile chr/chr15 --extract in/win_chr15_2000.txt --keep-allele-order --r2 square	0	1	43925428
+m_r_square_chr15_4000	matrix_4000	4000	plink	--bfile chr/chr15 --extract in/win_chr15_4000.txt --r square	0	1	167048014
+m_r2_square0_spaces_chr15_4000	matrix_4000	4000	plink	--bfile chr/chr15 --extract in/win_chr15_4000.txt --r2 square0 spaces	0	1	105134950
+m_r_triangle_chr15_4000	matrix_4000	4000	plink	--bfile chr/chr15 --extract in/win_chr15_4000.txt --r triangle	0	1	83528007
+m_r2_square_bin_chr15_4000	matrix_4000	4000	plink	--bfile chr/chr15 --extract in/win_chr15_4000.txt --r2 square bin	0	1	128000000
+m_r_triangle_bin4_chr15_4000	matrix_4000	4000	plink	--bfile chr/chr15 --extract in/win_chr15_4000.txt --r triangle bin4	0	1	32008000
+m_r2_square_kao_chr15_4000	matrix_4000	4000	plink	--bfile chr/chr15 --extract in/win_chr15_4000.txt --keep-allele-order --r2 square	0	1	178261900
+m_r_square_chr22_200	matrix_200	200	plink	--bfile chr/chr22 --extract in/win_chr22_200.txt --r square	0	1	409968
+m_r2_square0_spaces_chr22_200	matrix_200	200	plink	--bfile chr/chr22 --extract in/win_chr22_200.txt --r2 square0 spaces	0	1	255799
+m_r_triangle_chr22_200	matrix_200	200	plink	--bfile chr/chr22 --extract in/win_chr22_200.txt --r triangle	0	1	205184
+m_r2_square_bin_chr22_200	matrix_200	200	plink	--bfile chr/chr22 --extract in/win_chr22_200.txt --r2 square bin	0	1	320000
+m_r_triangle_bin4_chr22_200	matrix_200	200	plink	--bfile chr/chr22 --extract in/win_chr22_200.txt --r triangle bin4	0	1	80400
+m_r2_square_kao_chr22_200	matrix_200	200	plink	--bfile chr/chr22 --extract in/win_chr22_200.txt --keep-allele-order --r2 square	0	1	431198
+m_r_square_chr22_1000	matrix_1000	1000	plink	--bfile chr/chr22 --extract in/win_chr22_1000.txt --r square	0	1	10191096
+m_r2_square0_spaces_chr22_1000	matrix_1000	1000	plink	--bfile chr/chr22 --extract in/win_chr22_1000.txt --r2 square0 spaces	0	1	6341267
+m_r_triangle_chr22_1000	matrix_1000	1000	plink	--bfile chr/chr22 --extract in/win_chr22_1000.txt --r triangle	0	1	5096548
+m_r2_square_bin_chr22_1000	matrix_1000	1000	plink	--bfile chr/chr22 --extract in/win_chr22_1000.txt --r2 square bin	0	1	8000000
+m_r_triangle_bin4_chr22_1000	matrix_1000	1000	plink	--bfile chr/chr22 --extract in/win_chr22_1000.txt --r triangle bin4	0	1	2002000
+m_r2_square_kao_chr22_1000	matrix_1000	1000	plink	--bfile chr/chr22 --extract in/win_chr22_1000.txt --keep-allele-order --r2 square	0	1	10680534
+m_r_square_chr22_2000	matrix_2000	2000	plink	--bfile chr/chr22 --extract in/win_chr22_2000.txt --r square	0	1	40905078
+m_r2_square0_spaces_chr22_2000	matrix_2000	2000	plink	--bfile chr/chr22 --extract in/win_chr22_2000.txt --r2 square0 spaces	0	1	25515793
+m_r_triangle_chr22_2000	matrix_2000	2000	plink	--bfile chr/chr22 --extract in/win_chr22_2000.txt --r triangle	0	1	20454539
+m_r2_square_bin_chr22_2000	matrix_2000	2000	plink	--bfile chr/chr22 --extract in/win_chr22_2000.txt --r2 square bin	0	1	32000000
+m_r_triangle_bin4_chr22_2000	matrix_2000	2000	plink	--bfile chr/chr22 --extract in/win_chr22_2000.txt --r triangle bin4	0	1	8004000
+m_r2_square_kao_chr22_2000	matrix_2000	2000	plink	--bfile chr/chr22 --extract in/win_chr22_2000.txt --keep-allele-order --r2 square	0	1	43027586
+m_r_square_chr22_4000	matrix_4000	4000	plink	--bfile chr/chr22 --extract in/win_chr22_4000.txt --r square	0	1	166027286
+m_r2_square0_spaces_chr22_4000	matrix_4000	4000	plink	--bfile chr/chr22 --extract in/win_chr22_4000.txt --r2 square0 spaces	0	1	104264443
+m_r_triangle_chr22_4000	matrix_4000	4000	plink	--bfile chr/chr22 --extract in/win_chr22_4000.txt --r triangle	0	1	83017643
+m_r2_square_bin_chr22_4000	matrix_4000	4000	plink	--bfile chr/chr22 --extract in/win_chr22_4000.txt --r2 square bin	0	1	128000000
+m_r_triangle_bin4_chr22_4000	matrix_4000	4000	plink	--bfile chr/chr22 --extract in/win_chr22_4000.txt --r triangle bin4	0	1	32008000
+m_r2_square_kao_chr22_4000	matrix_4000	4000	plink	--bfile chr/chr22 --extract in/win_chr22_4000.txt --keep-allele-order --r2 square	0	1	176520886
+table_default_chr1	table_default	661214	plink	--bfile chr/chr1 --r2	0	1	161258330
+table_default_chr2	table_default	714076	plink	--bfile chr/chr2 --r2	0	1	174765124
+table_default_chr3	table_default	602454	plink	--bfile chr/chr3 --r2	0	1	149601948
+table_default_chr4	table_default	624694	plink	--bfile chr/chr4 --r2	0	1	161868000
+table_default_chr5	table_default	537015	plink	--bfile chr/chr5 --r2	0	1	131388600
+table_default_chr6	table_default	580057	plink	--bfile chr/chr6 --r2	0	1	143255968
+table_default_chr7	table_default	506637	plink	--bfile chr/chr7 --r2	0	1	125079520
+table_default_chr8	table_default	470737	plink	--bfile chr/chr8 --r2	0	1	117176688
+table_default_chr9	table_default	372145	plink	--bfile chr/chr9 --r2	0	1	86238160
+table_default_chr10	table_default	436648	plink	--bfile chr/chr10 --r2	0	1	107343412
+table_default_chr11	table_default	424230	plink	--bfile chr/chr11 --r2	0	1	105514894
+table_default_chr12	table_default	410200	plink	--bfile chr/chr12 --r2	0	1	98365806
+table_default_chr13	table_default	313003	plink	--bfile chr/chr13 --r2	0	1	76711574
+table_default_chr14	table_default	281157	plink	--bfile chr/chr14 --r2	0	1	65572880
+table_default_chr15	table_default	244681	plink	--bfile chr/chr15 --r2	0	1	59578412
+table_default_chr16	table_default	266568	plink	--bfile chr/chr16 --r2	0	1	61627600
+table_default_chr17	table_default	229019	plink	--bfile chr/chr17 --r2	0	1	54874240
+table_default_chr18	table_default	243711	plink	--bfile chr/chr18 --r2	0	1	59590220
+table_default_chr19	table_default	201342	plink	--bfile chr/chr19 --r2	0	1	50503554
+table_default_chr20	table_default	188605	plink	--bfile chr/chr20 --r2	0	1	43968366
+table_default_chr21	table_default	120528	plink	--bfile chr/chr21 --r2	0	1	29516960
+table_default_chr22	table_default	121435	plink	--bfile chr/chr22 --r2	0	1	28939604
+table_r_freqs_chr1	table_r_freqs	661214	plink	--bfile chr/chr1 --r with-freqs --ld-window-r2 0	0	1	618865000
+table_r_freqs_chr2	table_r_freqs	714076	plink	--bfile chr/chr2 --r with-freqs --ld-window-r2 0	0	1	668326672
+table_r_freqs_chr3	table_r_freqs	602454	plink	--bfile chr/chr3 --r with-freqs --ld-window-r2 0	0	1	563887688
+table_r_freqs_chr4	table_r_freqs	624694	plink	--bfile chr/chr4 --r with-freqs --ld-window-r2 0	0	1	584699024
+table_r_freqs_chr5	table_r_freqs	537015	plink	--bfile chr/chr5 --r with-freqs --ld-window-r2 0	0	1	502636784
+table_r_freqs_chr6	table_r_freqs	580057	plink	--bfile chr/chr6 --r with-freqs --ld-window-r2 0	0	1	542924096
+table_r_freqs_chr7	table_r_freqs	506637	plink	--bfile chr/chr7 --r with-freqs --ld-window-r2 0	0	1	474202976
+table_r_freqs_chr8	table_r_freqs	470737	plink	--bfile chr/chr8 --r with-freqs --ld-window-r2 0	0	1	440600576
+table_r_freqs_chr9	table_r_freqs	372145	plink	--bfile chr/chr9 --r with-freqs --ld-window-r2 0	0	1	341620032
+table_r_freqs_chr10	table_r_freqs	436648	plink	--bfile chr/chr10 --r with-freqs --ld-window-r2 0	0	1	408693272
+table_r_freqs_chr11	table_r_freqs	424230	plink	--bfile chr/chr11 --r with-freqs --ld-window-r2 0	0	1	397070024
+table_r_freqs_chr12	table_r_freqs	410200	plink	--bfile chr/chr12 --r with-freqs --ld-window-r2 0	0	1	383937944
+table_r_freqs_chr13	table_r_freqs	313003	plink	--bfile chr/chr13 --r with-freqs --ld-window-r2 0	0	1	292966232
+table_r_freqs_chr14	table_r_freqs	281157	plink	--bfile chr/chr14 --r with-freqs --ld-window-r2 0	0	1	258097638
+table_r_freqs_chr15	table_r_freqs	244681	plink	--bfile chr/chr15 --r with-freqs --ld-window-r2 0	0	1	229016840
+table_r_freqs_chr16	table_r_freqs	266568	plink	--bfile chr/chr16 --r with-freqs --ld-window-r2 0	0	1	244700346
+table_r_freqs_chr17	table_r_freqs	229019	plink	--bfile chr/chr17 --r with-freqs --ld-window-r2 0	0	1	210225162
+table_r_freqs_chr18	table_r_freqs	243711	plink	--bfile chr/chr18 --r with-freqs --ld-window-r2 0	0	1	228104240
+table_r_freqs_chr19	table_r_freqs	201342	plink	--bfile chr/chr19 --r with-freqs --ld-window-r2 0	0	1	188446856
+table_r_freqs_chr20	table_r_freqs	188605	plink	--bfile chr/chr20 --r with-freqs --ld-window-r2 0	0	1	169735600
+table_r_freqs_chr21	table_r_freqs	120528	plink	--bfile chr/chr21 --r with-freqs --ld-window-r2 0	0	1	110623080
+table_r_freqs_chr22	table_r_freqs	121435	plink	--bfile chr/chr22 --r with-freqs --ld-window-r2 0	0	1	113658584
+table_dprime_chr13	table_dprime	313003	plink	--bfile chr/chr13 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	540655596
+table_dprime_chr14	table_dprime	281157	plink	--bfile chr/chr14 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	452898060
+table_dprime_chr15	table_dprime	244681	plink	--bfile chr/chr15 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	393171012
+table_dprime_chr16	table_dprime	266568	plink	--bfile chr/chr16 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	398483625
+table_dprime_chr17	table_dprime	229019	plink	--bfile chr/chr17 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	367651435
+table_dprime_chr18	table_dprime	243711	plink	--bfile chr/chr18 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	399439404
+table_dprime_chr19	table_dprime	201342	plink	--bfile chr/chr19 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	315945396
+table_dprime_chr20	table_dprime	188605	plink	--bfile chr/chr20 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	289285085
+table_dprime_chr21	table_dprime	120528	plink	--bfile chr/chr21 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	197488235
+table_dprime_chr22	table_dprime	121435	plink	--bfile chr/chr22 --r2 dprime-signed with-freqs --ld-window 100 --ld-window-kb 500 --ld-window-r2 0.5	0	1	174176613
+table_d_phase_chr19	table_d_phase	201342	plink	--bfile chr/chr19 --r d in-phase --ld-window 20 --ld-window-r2 0	0	1	405462614
+table_d_phase_chr20	table_d_phase	188605	plink	--bfile chr/chr20 --r d in-phase --ld-window 20 --ld-window-r2 0	0	1	365477832
+table_d_phase_chr21	table_d_phase	120528	plink	--bfile chr/chr21 --r d in-phase --ld-window 20 --ld-window-r2 0	0	1	238123912
+table_d_phase_chr22	table_d_phase	121435	plink	--bfile chr/chr22 --r d in-phase --ld-window 20 --ld-window-r2 0	0	1	244550056
+table_1000kb_chr19	table_1000kb	201342	plink	--bfile chr/chr19 --r2 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0.8	0	1	260371074
+table_1000kb_chr20	table_1000kb	188605	plink	--bfile chr/chr20 --r2 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0.8	0	1	198508050
+table_1000kb_chr21	table_1000kb	120528	plink	--bfile chr/chr21 --r2 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0.8	0	1	123096480
+table_1000kb_chr22	table_1000kb	121435	plink	--bfile chr/chr22 --r2 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0.8	0	1	129127532
+table_inter_chr_chr1_chr2	table_inter_chr	3000	plink	--bfile panel/EUR --extract in/sub_chr1_chr2.txt --r2 inter-chr --ld-window-r2 0.2	0	1	8685932
+table_inter_chr_dprime_chr1_chr2	table_inter_chr_dprime	3000	plink	--bfile panel/EUR --extract in/sub_chr1_chr2.txt --r inter-chr dprime with-freqs --ld-window-r2 0	0	1	526324617
+table_inter_chr_chr6_chr7	table_inter_chr	3000	plink	--bfile panel/EUR --extract in/sub_chr6_chr7.txt --r2 inter-chr --ld-window-r2 0.2	0	1	16870720
+table_inter_chr_dprime_chr6_chr7	table_inter_chr_dprime	3000	plink	--bfile panel/EUR --extract in/sub_chr6_chr7.txt --r inter-chr dprime with-freqs --ld-window-r2 0	0	1	517327615
+table_inter_chr_chr15_chr16	table_inter_chr	3000	plink	--bfile panel/EUR --extract in/sub_chr15_chr16.txt --r2 inter-chr --ld-window-r2 0.2	0	1	8058304
+table_inter_chr_dprime_chr15_chr16	table_inter_chr_dprime	3000	plink	--bfile panel/EUR --extract in/sub_chr15_chr16.txt --r inter-chr dprime with-freqs --ld-window-r2 0	0	1	526324617
+table_inter_chr_chr21_chr22	table_inter_chr	3000	plink	--bfile panel/EUR --extract in/sub_chr21_chr22.txt --r2 inter-chr --ld-window-r2 0.2	0	1	7957360
+table_inter_chr_dprime_chr21_chr22	table_inter_chr_dprime	3000	plink	--bfile panel/EUR --extract in/sub_chr21_chr22.txt --r inter-chr dprime with-freqs --ld-window-r2 0	0	1	517327615
+table_ld_snp_chr1_0	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs12048836 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	573672
+table_ld_snp_chr1_1	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs557499259 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	556370
+table_ld_snp_chr1_2	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs55876677 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	424186
+table_ld_snp_chr1_3	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs78719396 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	474370
+table_ld_snp_chr1_4	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs181665245 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	449360
+table_ld_snp_chr1_5	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs79005146 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	490032
+table_ld_snp_chr1_6	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs17024508 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	328246
+table_ld_snp_chr1_7	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs947676 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	489622
+table_ld_snp_chr1_8	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs2390225 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	515452
+table_ld_snp_chr1_9	table_ld_snp	1	plink	--bfile chr/chr1 --r2 --ld-snp rs11579226 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	415166
+table_ld_snp_list_chr1	table_ld_snp_list	100	plink	--bfile chr/chr1 --r2 in-phase --ld-snp-list in/snplist_chr1.txt --ld-window-kb 250 --ld-window 99999 --ld-window-r2 0.2	0	1	1183797
+table_ld_snp_chr6_0	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs76912984 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	411394
+table_ld_snp_chr6_1	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs9393041 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	585808
+table_ld_snp_chr6_2	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs7763632 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	554156
+table_ld_snp_chr6_3	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs192693742 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	478798
+table_ld_snp_chr6_4	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs75491070 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	547596
+table_ld_snp_chr6_5	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs9482297 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	506596
+table_ld_snp_chr6_6	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs9484592 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	396142
+table_ld_snp_chr6_7	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs57987699 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	603110
+table_ld_snp_chr6_8	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs2147819 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	641896
+table_ld_snp_chr6_9	table_ld_snp	1	plink	--bfile chr/chr6 --r2 --ld-snp rs1929326 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	675598
+table_ld_snp_list_chr6	table_ld_snp_list	100	plink	--bfile chr/chr6 --r2 in-phase --ld-snp-list in/snplist_chr6.txt --ld-window-kb 250 --ld-window 99999 --ld-window-r2 0.2	0	1	2101707
+table_ld_snp_chr15_0	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs893724 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	524964
+table_ld_snp_chr15_1	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs74871911 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	474452
+table_ld_snp_chr15_2	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs4778023 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	605078
+table_ld_snp_chr15_3	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs9788672 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	355552
+table_ld_snp_chr15_4	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs141264292 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	335134
+table_ld_snp_chr15_5	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs11074231 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	673384
+table_ld_snp_chr15_6	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs113453908 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	456576
+table_ld_snp_chr15_7	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs2589961 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	520290
+table_ld_snp_chr15_8	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs28414947 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	633778
+table_ld_snp_chr15_9	table_ld_snp	1	plink	--bfile chr/chr15 --r2 --ld-snp rs12595711 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	548498
+table_ld_snp_list_chr15	table_ld_snp_list	100	plink	--bfile chr/chr15 --r2 in-phase --ld-snp-list in/snplist_chr15.txt --ld-window-kb 250 --ld-window 99999 --ld-window-r2 0.2	0	1	1264521
+table_ld_snp_chr22_0	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs61729097 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	603602
+table_ld_snp_chr22_1	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs113371665 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	608522
+table_ld_snp_chr22_2	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs148503934 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	440996
+table_ld_snp_chr22_3	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs762283 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	573672
+table_ld_snp_chr22_4	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs80189120 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	566210
+table_ld_snp_chr22_5	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs9613207 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	644520
+table_ld_snp_chr22_6	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs376272620 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	698722
+table_ld_snp_chr22_7	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs720913 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	655836
+table_ld_snp_chr22_8	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs12483832 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	407212
+table_ld_snp_chr22_9	table_ld_snp	1	plink	--bfile chr/chr22 --r2 --ld-snp rs77866145 --ld-window-kb 1000 --ld-window 99999 --ld-window-r2 0	0	1	586218
+table_ld_snp_list_chr22	table_ld_snp_list	100	plink	--bfile chr/chr22 --r2 in-phase --ld-snp-list in/snplist_chr22.txt --ld-window-kb 250 --ld-window 99999 --ld-window-r2 0.2	0	1	924141
+ld_pair_chr1_0	ld_pair	2	plink	--bfile chr/chr1 --ld rs12036284 rs3131839	0	0	0
+ld_pair_chr1_1	ld_pair	2	plink	--bfile chr/chr1 --ld rs115640364 rs77874600 hwe-midp	0	0	0
+ld_pair_chr1_2	ld_pair	2	plink	--bfile chr/chr1 --ld rs7545326 rs17020298	0	0	0
+ld_pair_chr1_3	ld_pair	2	plink	--bfile chr/chr1 --ld rs17160050 rs12025594 hwe-midp	0	0	0
+ld_pair_chr1_4	ld_pair	2	plink	--bfile chr/chr1 --ld rs72652675 rs6603927	0	0	0
+ld_pair_chr1_5	ld_pair	2	plink	--bfile chr/chr1 --ld rs11589248 rs12089691 hwe-midp	0	0	0
+ld_pair_chr1_6	ld_pair	2	plink	--bfile chr/chr1 --ld rs6663350 rs11165420	0	0	0
+ld_pair_chr1_7	ld_pair	2	plink	--bfile chr/chr1 --ld rs61783183 rs6687408 hwe-midp	0	0	0
+ld_pair_chr1_8	ld_pair	2	plink	--bfile chr/chr1 --ld rs77829738 rs3817918	0	0	0
+ld_pair_chr1_9	ld_pair	2	plink	--bfile chr/chr1 --ld rs6678429 rs10925637 hwe-midp	0	0	0
+ld_pair_chr2_0	ld_pair	2	plink	--bfile chr/chr2 --ld rs55720192 rs72795388	0	0	0
+ld_pair_chr2_1	ld_pair	2	plink	--bfile chr/chr2 --ld rs150136530 rs58777879 hwe-midp	0	0	0
+ld_pair_chr2_2	ld_pair	2	plink	--bfile chr/chr2 --ld rs12475002 rs77830114	0	0	0
+ld_pair_chr2_3	ld_pair	2	plink	--bfile chr/chr2 --ld rs72782950 rs72782996 hwe-midp	0	0	0
+ld_pair_chr2_4	ld_pair	2	plink	--bfile chr/chr2 --ld rs10496843 rs11903085	0	0	0
+ld_pair_chr2_5	ld_pair	2	plink	--bfile chr/chr2 --ld rs272116 rs112343916 hwe-midp	0	0	0
+ld_pair_chr2_6	ld_pair	2	plink	--bfile chr/chr2 --ld rs62148145 rs144817900	0	0	0
+ld_pair_chr2_7	ld_pair	2	plink	--bfile chr/chr2 --ld rs4666695 rs6718535 hwe-midp	0	0	0
+ld_pair_chr2_8	ld_pair	2	plink	--bfile chr/chr2 --ld rs72973073 rs11889753	0	0	0
+ld_pair_chr2_9	ld_pair	2	plink	--bfile chr/chr2 --ld rs66889373 rs1579868 hwe-midp	0	0	0
+ld_pair_chr3_0	ld_pair	2	plink	--bfile chr/chr3 --ld rs3774202 rs27498	0	0	0
+ld_pair_chr3_1	ld_pair	2	plink	--bfile chr/chr3 --ld rs6776129 rs11919495 hwe-midp	0	0	0
+ld_pair_chr3_2	ld_pair	2	plink	--bfile chr/chr3 --ld rs9810782 rs78659734	0	0	0
+ld_pair_chr3_3	ld_pair	2	plink	--bfile chr/chr3 --ld rs114258659 rs13088505 hwe-midp	0	0	0
+ld_pair_chr3_4	ld_pair	2	plink	--bfile chr/chr3 --ld rs147495667 rs151002305	0	0	0
+ld_pair_chr3_5	ld_pair	2	plink	--bfile chr/chr3 --ld rs62294418 rs13088267 hwe-midp	0	0	0
+ld_pair_chr3_6	ld_pair	2	plink	--bfile chr/chr3 --ld rs9878724 rs79478788	0	0	0
+ld_pair_chr3_7	ld_pair	2	plink	--bfile chr/chr3 --ld rs78444569 rs73155205 hwe-midp	0	0	0
+ld_pair_chr3_8	ld_pair	2	plink	--bfile chr/chr3 --ld rs6768333 rs13065380	0	0	0
+ld_pair_chr3_9	ld_pair	2	plink	--bfile chr/chr3 --ld rs6766475 rs6777018 hwe-midp	0	0	0
+ld_pair_chr4_0	ld_pair	2	plink	--bfile chr/chr4 --ld rs73810758 rs1870611	0	0	0
+ld_pair_chr4_1	ld_pair	2	plink	--bfile chr/chr4 --ld rs973629 rs13118306 hwe-midp	0	0	0
+ld_pair_chr4_2	ld_pair	2	plink	--bfile chr/chr4 --ld rs17472015 rs7693468	0	0	0
+ld_pair_chr4_3	ld_pair	2	plink	--bfile chr/chr4 --ld rs34991888 rs17766168 hwe-midp	0	0	0
+ld_pair_chr4_4	ld_pair	2	plink	--bfile chr/chr4 --ld rs7656639 rs13121248	0	0	0
+ld_pair_chr4_5	ld_pair	2	plink	--bfile chr/chr4 --ld rs59022753 rs11131627 hwe-midp	0	0	0
+ld_pair_chr4_6	ld_pair	2	plink	--bfile chr/chr4 --ld rs7691150 rs75137818	0	0	0
+ld_pair_chr4_7	ld_pair	2	plink	--bfile chr/chr4 --ld rs62300674 rs115815679 hwe-midp	0	0	0
+ld_pair_chr4_8	ld_pair	2	plink	--bfile chr/chr4 --ld rs10011515 rs72877000	0	0	0
+ld_pair_chr4_9	ld_pair	2	plink	--bfile chr/chr4 --ld rs1448808 rs80282954 hwe-midp	0	0	0
+ld_pair_chr5_0	ld_pair	2	plink	--bfile chr/chr5 --ld rs36001818 rs61296732	0	0	0
+ld_pair_chr5_1	ld_pair	2	plink	--bfile chr/chr5 --ld rs16896295 rs139927039 hwe-midp	0	0	0
+ld_pair_chr5_2	ld_pair	2	plink	--bfile chr/chr5 --ld rs437171 rs2053929	0	0	0
+ld_pair_chr5_3	ld_pair	2	plink	--bfile chr/chr5 --ld rs718927 rs2913469 hwe-midp	0	0	0
+ld_pair_chr5_4	ld_pair	2	plink	--bfile chr/chr5 --ld rs115653636 rs1839112	0	0	0
+ld_pair_chr5_5	ld_pair	2	plink	--bfile chr/chr5 --ld rs17328331 rs12653594 hwe-midp	0	0	0
+ld_pair_chr5_6	ld_pair	2	plink	--bfile chr/chr5 --ld rs116884567 rs72796596	0	0	0
+ld_pair_chr5_7	ld_pair	2	plink	--bfile chr/chr5 --ld rs6875253 rs556306494 hwe-midp	0	0	0
+ld_pair_chr5_8	ld_pair	2	plink	--bfile chr/chr5 --ld rs59008505 rs11249803	0	0	0
+ld_pair_chr5_9	ld_pair	2	plink	--bfile chr/chr5 --ld rs72806191 rs4705235 hwe-midp	0	0	0
+ld_pair_chr6_0	ld_pair	2	plink	--bfile chr/chr6 --ld rs75955585 rs77365462	0	0	0
+ld_pair_chr6_1	ld_pair	2	plink	--bfile chr/chr6 --ld rs9295960 rs6922553 hwe-midp	0	0	0
+ld_pair_chr6_2	ld_pair	2	plink	--bfile chr/chr6 --ld rs2008660 rs78113432	0	0	0
+ld_pair_chr6_3	ld_pair	2	plink	--bfile chr/chr6 --ld rs139918944 rs2396502 hwe-midp	0	0	0
+ld_pair_chr6_4	ld_pair	2	plink	--bfile chr/chr6 --ld rs146881486 rs116661539	0	0	0
+ld_pair_chr6_5	ld_pair	2	plink	--bfile chr/chr6 --ld rs3924604 rs13202506 hwe-midp	0	0	0
+ld_pair_chr6_6	ld_pair	2	plink	--bfile chr/chr6 --ld rs78568336 rs113209630	0	0	0
+ld_pair_chr6_7	ld_pair	2	plink	--bfile chr/chr6 --ld rs11154921 rs3850213 hwe-midp	0	0	0
+ld_pair_chr6_8	ld_pair	2	plink	--bfile chr/chr6 --ld rs59447713 rs72975814	0	0	0
+ld_pair_chr6_9	ld_pair	2	plink	--bfile chr/chr6 --ld rs12213344 rs17137114 hwe-midp	0	0	0
+ld_pair_chr7_0	ld_pair	2	plink	--bfile chr/chr7 --ld rs147815210 rs76356499	0	0	0
+ld_pair_chr7_1	ld_pair	2	plink	--bfile chr/chr7 --ld rs7798069 rs1181950 hwe-midp	0	0	0
+ld_pair_chr7_2	ld_pair	2	plink	--bfile chr/chr7 --ld rs12538214 rs62481181	0	0	0
+ld_pair_chr7_3	ld_pair	2	plink	--bfile chr/chr7 --ld rs78094768 rs12718807 hwe-midp	0	0	0
+ld_pair_chr7_4	ld_pair	2	plink	--bfile chr/chr7 --ld rs117764071 rs73076235	0	0	0
+ld_pair_chr7_5	ld_pair	2	plink	--bfile chr/chr7 --ld rs1466163 rs11575301 hwe-midp	0	0	0
+ld_pair_chr7_6	ld_pair	2	plink	--bfile chr/chr7 --ld rs56408377 rs56105653	0	0	0
+ld_pair_chr7_7	ld_pair	2	plink	--bfile chr/chr7 --ld rs6974535 rs146347815 hwe-midp	0	0	0
+ld_pair_chr7_8	ld_pair	2	plink	--bfile chr/chr7 --ld rs73048672 rs143283190	0	0	0
+ld_pair_chr7_9	ld_pair	2	plink	--bfile chr/chr7 --ld rs10241479 rs11764032 hwe-midp	0	0	0
+ld_pair_chr8_0	ld_pair	2	plink	--bfile chr/chr8 --ld rs568610 rs1036710	0	0	0
+ld_pair_chr8_1	ld_pair	2	plink	--bfile chr/chr8 --ld rs35990157 rs77731151 hwe-midp	0	0	0
+ld_pair_chr8_2	ld_pair	2	plink	--bfile chr/chr8 --ld rs4733547 rs61226110	0	0	0
+ld_pair_chr8_3	ld_pair	2	plink	--bfile chr/chr8 --ld rs7825628 rs77224640 hwe-midp	0	0	0
+ld_pair_chr8_4	ld_pair	2	plink	--bfile chr/chr8 --ld rs10102901 rs7442	0	0	0
+ld_pair_chr8_5	ld_pair	2	plink	--bfile chr/chr8 --ld rs73357265 rs112082334 hwe-midp	0	0	0
+ld_pair_chr8_6	ld_pair	2	plink	--bfile chr/chr8 --ld rs117372531 rs12547865	0	0	0
+ld_pair_chr8_7	ld_pair	2	plink	--bfile chr/chr8 --ld rs7013610 rs2408099 hwe-midp	0	0	0
+ld_pair_chr8_8	ld_pair	2	plink	--bfile chr/chr8 --ld rs6991839 rs12155946	0	0	0
+ld_pair_chr8_9	ld_pair	2	plink	--bfile chr/chr8 --ld rs1831322 rs13261265 hwe-midp	0	0	0
+ld_pair_chr9_0	ld_pair	2	plink	--bfile chr/chr9 --ld rs143873366 rs17081046	0	0	0
+ld_pair_chr9_1	ld_pair	2	plink	--bfile chr/chr9 --ld rs62543231 rs7862571 hwe-midp	0	0	0
+ld_pair_chr9_2	ld_pair	2	plink	--bfile chr/chr9 --ld rs117812165 rs74473181	0	0	0
+ld_pair_chr9_3	ld_pair	2	plink	--bfile chr/chr9 --ld rs7043969 rs66528636 hwe-midp	0	0	0
+ld_pair_chr9_4	ld_pair	2	plink	--bfile chr/chr9 --ld rs35064081 rs58658499	0	0	0
+ld_pair_chr9_5	ld_pair	2	plink	--bfile chr/chr9 --ld rs55811236 rs10811621 hwe-midp	0	0	0
+ld_pair_chr9_6	ld_pair	2	plink	--bfile chr/chr9 --ld rs7852425 rs556275984	0	0	0
+ld_pair_chr9_7	ld_pair	2	plink	--bfile chr/chr9 --ld rs1230693 rs73577782 hwe-midp	0	0	0
+ld_pair_chr9_8	ld_pair	2	plink	--bfile chr/chr9 --ld rs7867621 rs1928849	0	0	0
+ld_pair_chr9_9	ld_pair	2	plink	--bfile chr/chr9 --ld rs56123339 rs4837605 hwe-midp	0	0	0
+ld_pair_chr10_0	ld_pair	2	plink	--bfile chr/chr10 --ld rs11816958 rs10762259	0	0	0
+ld_pair_chr10_1	ld_pair	2	plink	--bfile chr/chr10 --ld rs9663704 rs55984521 hwe-midp	0	0	0
+ld_pair_chr10_2	ld_pair	2	plink	--bfile chr/chr10 --ld rs2394595 rs12780594	0	0	0
+ld_pair_chr10_3	ld_pair	2	plink	--bfile chr/chr10 --ld rs12355581 rs72798582 hwe-midp	0	0	0
+ld_pair_chr10_4	ld_pair	2	plink	--bfile chr/chr10 --ld rs878564 rs75021049	0	0	0
+ld_pair_chr10_5	ld_pair	2	plink	--bfile chr/chr10 --ld rs36051669 rs10787705 hwe-midp	0	0	0
+ld_pair_chr10_6	ld_pair	2	plink	--bfile chr/chr10 --ld rs11239423 rs9664826	0	0	0
+ld_pair_chr10_7	ld_pair	2	plink	--bfile chr/chr10 --ld rs74805311 rs117972479 hwe-midp	0	0	0
+ld_pair_chr10_8	ld_pair	2	plink	--bfile chr/chr10 --ld rs72775256 rs10905401	0	0	0
+ld_pair_chr10_9	ld_pair	2	plink	--bfile chr/chr10 --ld rs35906730 rs117662920 hwe-midp	0	0	0
+ld_pair_chr11_0	ld_pair	2	plink	--bfile chr/chr11 --ld rs12577332 rs11033465	0	0	0
+ld_pair_chr11_1	ld_pair	2	plink	--bfile chr/chr11 --ld rs10736530 rs17676038 hwe-midp	0	0	0
+ld_pair_chr11_2	ld_pair	2	plink	--bfile chr/chr11 --ld rs79491209 rs12224414	0	0	0
+ld_pair_chr11_3	ld_pair	2	plink	--bfile chr/chr11 --ld rs4280006 rs79660582 hwe-midp	0	0	0
+ld_pair_chr11_4	ld_pair	2	plink	--bfile chr/chr11 --ld rs12797914 rs4323882	0	0	0
+ld_pair_chr11_5	ld_pair	2	plink	--bfile chr/chr11 --ld rs12360995 rs3758735 hwe-midp	0	0	0
+ld_pair_chr11_6	ld_pair	2	plink	--bfile chr/chr11 --ld rs4343022 rs17298544	0	0	0
+ld_pair_chr11_7	ld_pair	2	plink	--bfile chr/chr11 --ld rs117028246 rs656562 hwe-midp	0	0	0
+ld_pair_chr11_8	ld_pair	2	plink	--bfile chr/chr11 --ld rs1581435 rs11245705	0	0	0
+ld_pair_chr11_9	ld_pair	2	plink	--bfile chr/chr11 --ld rs10892975 rs7104894 hwe-midp	0	0	0
+ld_pair_chr12_0	ld_pair	2	plink	--bfile chr/chr12 --ld rs149733996 rs61914329	0	0	0
+ld_pair_chr12_1	ld_pair	2	plink	--bfile chr/chr12 --ld rs17712736 rs149924703 hwe-midp	0	0	0
+ld_pair_chr12_2	ld_pair	2	plink	--bfile chr/chr12 --ld rs10850944 rs4767650	0	0	0
+ld_pair_chr12_3	ld_pair	2	plink	--bfile chr/chr12 --ld rs9668403 rs41369952 hwe-midp	0	0	0
+ld_pair_chr12_4	ld_pair	2	plink	--bfile chr/chr12 --ld rs79867411 rs73136433	0	0	0
+ld_pair_chr12_5	ld_pair	2	plink	--bfile chr/chr12 --ld rs61911312 rs77302570 hwe-midp	0	0	0
+ld_pair_chr12_6	ld_pair	2	plink	--bfile chr/chr12 --ld rs35121039 rs61090459	0	0	0
+ld_pair_chr12_7	ld_pair	2	plink	--bfile chr/chr12 --ld rs76381021 rs80216217 hwe-midp	0	0	0
+ld_pair_chr12_8	ld_pair	2	plink	--bfile chr/chr12 --ld rs10735831 rs75602756	0	0	0
+ld_pair_chr12_9	ld_pair	2	plink	--bfile chr/chr12 --ld rs12819502 rs201290304 hwe-midp	0	0	0
+ld_pair_chr13_0	ld_pair	2	plink	--bfile chr/chr13 --ld rs1781553 rs142734100	0	0	0
+ld_pair_chr13_1	ld_pair	2	plink	--bfile chr/chr13 --ld rs951738 rs73179646 hwe-midp	0	0	0
+ld_pair_chr13_2	ld_pair	2	plink	--bfile chr/chr13 --ld rs35629689 rs3809337	0	0	0
+ld_pair_chr13_3	ld_pair	2	plink	--bfile chr/chr13 --ld rs35619253 rs1977285 hwe-midp	0	0	0
+ld_pair_chr13_4	ld_pair	2	plink	--bfile chr/chr13 --ld rs9540016 rs9598786	0	0	0
+ld_pair_chr13_5	ld_pair	2	plink	--bfile chr/chr13 --ld rs2876812 rs7323880 hwe-midp	0	0	0
+ld_pair_chr13_6	ld_pair	2	plink	--bfile chr/chr13 --ld rs9575513 rs4638455	0	0	0
+ld_pair_chr13_7	ld_pair	2	plink	--bfile chr/chr13 --ld rs724563 rs9519800 hwe-midp	0	0	0
+ld_pair_chr13_8	ld_pair	2	plink	--bfile chr/chr13 --ld rs71437971 rs78354418	0	0	0
+ld_pair_chr13_9	ld_pair	2	plink	--bfile chr/chr13 --ld rs35757270 rs9549197 hwe-midp	0	0	0
+ld_pair_chr14_0	ld_pair	2	plink	--bfile chr/chr14 --ld rs60999667 rs12432574	0	0	0
+ld_pair_chr14_1	ld_pair	2	plink	--bfile chr/chr14 --ld rs11621703 rs35240563 hwe-midp	0	0	0
+ld_pair_chr14_2	ld_pair	2	plink	--bfile chr/chr14 --ld rs67175465 rs11620631	0	0	0
+ld_pair_chr14_3	ld_pair	2	plink	--bfile chr/chr14 --ld rs898925 rs2370529 hwe-midp	0	0	0
+ld_pair_chr14_4	ld_pair	2	plink	--bfile chr/chr14 --ld rs7149821 rs4898689	0	0	0
+ld_pair_chr14_5	ld_pair	2	plink	--bfile chr/chr14 --ld rs79933562 rs74058741 hwe-midp	0	0	0
+ld_pair_chr14_6	ld_pair	2	plink	--bfile chr/chr14 --ld rs113077191 rs78765410	0	0	0
+ld_pair_chr14_7	ld_pair	2	plink	--bfile chr/chr14 --ld rs17619250 rs77292141 hwe-midp	0	0	0
+ld_pair_chr14_8	ld_pair	2	plink	--bfile chr/chr14 --ld rs75944182 rs2401699	0	0	0
+ld_pair_chr14_9	ld_pair	2	plink	--bfile chr/chr14 --ld rs7142800 rs77481539 hwe-midp	0	0	0
+ld_pair_chr15_0	ld_pair	2	plink	--bfile chr/chr15 --ld rs4477645 rs80249975	0	0	0
+ld_pair_chr15_1	ld_pair	2	plink	--bfile chr/chr15 --ld rs577188543 rs184585720 hwe-midp	0	0	0
+ld_pair_chr15_2	ld_pair	2	plink	--bfile chr/chr15 --ld rs71480544 rs189429522	0	0	0
+ld_pair_chr15_3	ld_pair	2	plink	--bfile chr/chr15 --ld rs56224146 rs72744817 hwe-midp	0	0	0
+ld_pair_chr15_4	ld_pair	2	plink	--bfile chr/chr15 --ld rs7183525 rs112193794	0	0	0
+ld_pair_chr15_5	ld_pair	2	plink	--bfile chr/chr15 --ld rs16976734 rs9672928 hwe-midp	0	0	0
+ld_pair_chr15_6	ld_pair	2	plink	--bfile chr/chr15 --ld rs188135583 rs2120021	0	0	0
+ld_pair_chr15_7	ld_pair	2	plink	--bfile chr/chr15 --ld rs28728092 rs79611824 hwe-midp	0	0	0
+ld_pair_chr15_8	ld_pair	2	plink	--bfile chr/chr15 --ld rs4267253 rs7182948	0	0	0
+ld_pair_chr15_9	ld_pair	2	plink	--bfile chr/chr15 --ld rs7178835 rs111432920 hwe-midp	0	0	0
+ld_pair_chr16_0	ld_pair	2	plink	--bfile chr/chr16 --ld rs6499608 rs12447078	0	0	0
+ld_pair_chr16_1	ld_pair	2	plink	--bfile chr/chr16 --ld rs138243823 rs8050653 hwe-midp	0	0	0
+ld_pair_chr16_2	ld_pair	2	plink	--bfile chr/chr16 --ld rs56389763 rs2450591	0	0	0
+ld_pair_chr16_3	ld_pair	2	plink	--bfile chr/chr16 --ld rs2450356 rs2040391 hwe-midp	0	0	0
+ld_pair_chr16_4	ld_pair	2	plink	--bfile chr/chr16 --ld rs3112600 rs78841172	0	0	0
+ld_pair_chr16_5	ld_pair	2	plink	--bfile chr/chr16 --ld rs12933399 rs74687609 hwe-midp	0	0	0
+ld_pair_chr16_6	ld_pair	2	plink	--bfile chr/chr16 --ld rs13332002 rs141572029	0	0	0
+ld_pair_chr16_7	ld_pair	2	plink	--bfile chr/chr16 --ld rs12448832 rs117384460 hwe-midp	0	0	0
+ld_pair_chr16_8	ld_pair	2	plink	--bfile chr/chr16 --ld rs74522044 rs2015185	0	0	0
+ld_pair_chr16_9	ld_pair	2	plink	--bfile chr/chr16 --ld rs79176324 rs17766945 hwe-midp	0	0	0
+ld_pair_chr17_0	ld_pair	2	plink	--bfile chr/chr17 --ld rs62055036 rs34449223	0	0	0
+ld_pair_chr17_1	ld_pair	2	plink	--bfile chr/chr17 --ld rs12945248 rs57357256 hwe-midp	0	0	0
+ld_pair_chr17_2	ld_pair	2	plink	--bfile chr/chr17 --ld rs17727765 rs7208798	0	0	0
+ld_pair_chr17_3	ld_pair	2	plink	--bfile chr/chr17 --ld rs112055822 rs140899842 hwe-midp	0	0	0
+ld_pair_chr17_4	ld_pair	2	plink	--bfile chr/chr17 --ld rs7210599 rs55986816	0	0	0
+ld_pair_chr17_5	ld_pair	2	plink	--bfile chr/chr17 --ld rs118117566 rs4790497 hwe-midp	0	0	0
+ld_pair_chr17_6	ld_pair	2	plink	--bfile chr/chr17 --ld rs80224826 rs78664124	0	0	0
+ld_pair_chr17_7	ld_pair	2	plink	--bfile chr/chr17 --ld rs112677036 rs8071789 hwe-midp	0	0	0
+ld_pair_chr17_8	ld_pair	2	plink	--bfile chr/chr17 --ld rs9893419 rs34661033	0	0	0
+ld_pair_chr17_9	ld_pair	2	plink	--bfile chr/chr17 --ld rs9895719 rs2004797 hwe-midp	0	0	0
+ld_pair_chr18_0	ld_pair	2	plink	--bfile chr/chr18 --ld rs78812161 rs57958293	0	0	0
+ld_pair_chr18_1	ld_pair	2	plink	--bfile chr/chr18 --ld rs117059809 rs75718008 hwe-midp	0	0	0
+ld_pair_chr18_2	ld_pair	2	plink	--bfile chr/chr18 --ld rs9944722 rs4358044	0	0	0
+ld_pair_chr18_3	ld_pair	2	plink	--bfile chr/chr18 --ld rs150464013 rs77651682 hwe-midp	0	0	0
+ld_pair_chr18_4	ld_pair	2	plink	--bfile chr/chr18 --ld rs117383640 rs12605275	0	0	0
+ld_pair_chr18_5	ld_pair	2	plink	--bfile chr/chr18 --ld rs72878163 rs72878178 hwe-midp	0	0	0
+ld_pair_chr18_6	ld_pair	2	plink	--bfile chr/chr18 --ld rs8099366 rs9945316	0	0	0
+ld_pair_chr18_7	ld_pair	2	plink	--bfile chr/chr18 --ld rs4299212 rs8082888 hwe-midp	0	0	0
+ld_pair_chr18_8	ld_pair	2	plink	--bfile chr/chr18 --ld rs73543901 rs12961645	0	0	0
+ld_pair_chr18_9	ld_pair	2	plink	--bfile chr/chr18 --ld rs4799325 rs72940728 hwe-midp	0	0	0
+ld_pair_chr19_0	ld_pair	2	plink	--bfile chr/chr19 --ld rs141717564 rs6512125	0	0	0
+ld_pair_chr19_1	ld_pair	2	plink	--bfile chr/chr19 --ld rs117795495 rs79742410 hwe-midp	0	0	0
+ld_pair_chr19_2	ld_pair	2	plink	--bfile chr/chr19 --ld rs34246930 rs79711805	0	0	0
+ld_pair_chr19_3	ld_pair	2	plink	--bfile chr/chr19 --ld rs61744216 rs7507158 hwe-midp	0	0	0
+ld_pair_chr19_4	ld_pair	2	plink	--bfile chr/chr19 --ld rs7250004 rs117761310	0	0	0
+ld_pair_chr19_5	ld_pair	2	plink	--bfile chr/chr19 --ld rs1074607 rs8100812 hwe-midp	0	0	0
+ld_pair_chr19_6	ld_pair	2	plink	--bfile chr/chr19 --ld rs145399750 rs113795935	0	0	0
+ld_pair_chr19_7	ld_pair	2	plink	--bfile chr/chr19 --ld rs2219396 rs111601695 hwe-midp	0	0	0
+ld_pair_chr19_8	ld_pair	2	plink	--bfile chr/chr19 --ld rs74782222 rs7246865	0	0	0
+ld_pair_chr19_9	ld_pair	2	plink	--bfile chr/chr19 --ld rs116991136 rs11085286 hwe-midp	0	0	0
+ld_pair_chr20_0	ld_pair	2	plink	--bfile chr/chr20 --ld rs11087636 rs199952762	0	0	0
+ld_pair_chr20_1	ld_pair	2	plink	--bfile chr/chr20 --ld rs6080895 rs11697218 hwe-midp	0	0	0
+ld_pair_chr20_2	ld_pair	2	plink	--bfile chr/chr20 --ld rs6019159 rs6066750	0	0	0
+ld_pair_chr20_3	ld_pair	2	plink	--bfile chr/chr20 --ld rs218448 rs57695703 hwe-midp	0	0	0
+ld_pair_chr20_4	ld_pair	2	plink	--bfile chr/chr20 --ld rs56849896 rs1003356	0	0	0
+ld_pair_chr20_5	ld_pair	2	plink	--bfile chr/chr20 --ld rs62202171 rs6046888 hwe-midp	0	0	0
+ld_pair_chr20_6	ld_pair	2	plink	--bfile chr/chr20 --ld rs41304403 rs56130140	0	0	0
+ld_pair_chr20_7	ld_pair	2	plink	--bfile chr/chr20 --ld rs6104684 rs1536491 hwe-midp	0	0	0
+ld_pair_chr20_8	ld_pair	2	plink	--bfile chr/chr20 --ld rs12480577 rs118064055	0	0	0
+ld_pair_chr20_9	ld_pair	2	plink	--bfile chr/chr20 --ld rs80205175 rs73245627 hwe-midp	0	0	0
+ld_pair_chr21_0	ld_pair	2	plink	--bfile chr/chr21 --ld rs2898110 rs1893581	0	0	0
+ld_pair_chr21_1	ld_pair	2	plink	--bfile chr/chr21 --ld rs186773980 rs11088529 hwe-midp	0	0	0
+ld_pair_chr21_2	ld_pair	2	plink	--bfile chr/chr21 --ld rs17001762 rs73199416	0	0	0
+ld_pair_chr21_3	ld_pair	2	plink	--bfile chr/chr21 --ld rs73161647 rs2839125 hwe-midp	0	0	0
+ld_pair_chr21_4	ld_pair	2	plink	--bfile chr/chr21 --ld rs35382371 rs1028270	0	0	0
+ld_pair_chr21_5	ld_pair	2	plink	--bfile chr/chr21 --ld rs2829552 rs9974164 hwe-midp	0	0	0
+ld_pair_chr21_6	ld_pair	2	plink	--bfile chr/chr21 --ld rs1102610 rs1846993	0	0	0
+ld_pair_chr21_7	ld_pair	2	plink	--bfile chr/chr21 --ld rs9975262 rs41331745 hwe-midp	0	0	0
+ld_pair_chr21_8	ld_pair	2	plink	--bfile chr/chr21 --ld rs9983300 rs2823586	0	0	0
+ld_pair_chr21_9	ld_pair	2	plink	--bfile chr/chr21 --ld rs431460 rs11910362 hwe-midp	0	0	0
+ld_pair_chr22_0	ld_pair	2	plink	--bfile chr/chr22 --ld rs138027893 rs2853885	0	0	0
+ld_pair_chr22_1	ld_pair	2	plink	--bfile chr/chr22 --ld rs62225982 rs184977670 hwe-midp	0	0	0
+ld_pair_chr22_2	ld_pair	2	plink	--bfile chr/chr22 --ld rs6000157 rs132661	0	0	0
+ld_pair_chr22_3	ld_pair	2	plink	--bfile chr/chr22 --ld rs71316533 rs848729 hwe-midp	0	0	0
+ld_pair_chr22_4	ld_pair	2	plink	--bfile chr/chr22 --ld rs2179066 rs73881630	0	0	0
+ld_pair_chr22_5	ld_pair	2	plink	--bfile chr/chr22 --ld rs9612192 rs62220907 hwe-midp	0	0	0
+ld_pair_chr22_6	ld_pair	2	plink	--bfile chr/chr22 --ld rs1033407 rs1029301	0	0	0
+ld_pair_chr22_7	ld_pair	2	plink	--bfile chr/chr22 --ld rs147647068 rs6004016 hwe-midp	0	0	0
+ld_pair_chr22_8	ld_pair	2	plink	--bfile chr/chr22 --ld rs117163692 rs738320	0	0	0
+ld_pair_chr22_9	ld_pair	2	plink	--bfile chr/chr22 --ld rs136956 rs146967094 hwe-midp	0	0	0
