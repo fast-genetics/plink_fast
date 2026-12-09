@@ -1,0 +1,3 @@
+Error: Matrix-only and table-only --r-unphased settings cannot be used
+together.
+For more info, try "plink2 --help <flag name>" or "plink2 --help | more".

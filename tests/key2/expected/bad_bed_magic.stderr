@@ -1,0 +1,2 @@
+Error: PgfiInitPhase1() was called with raw_variant_ct == 40, but
+panels/bad_bed_magic.bed contains 202116623 variants.

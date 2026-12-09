@@ -1,0 +1,3 @@
+Error: Line 4 of panels/bad_bim_interior_hash.bim starts with a '#'. (This is
+only permitted before the first nonheader line, and if a #CHROM header line is
+present it must denote the end of the header block.)
