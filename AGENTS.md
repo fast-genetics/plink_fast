@@ -10,8 +10,10 @@ PLINK is in `docs/VALIDATION.md`, what was timed in `docs/BENCHMARKS.md` (both f
 added after 0.3.0 (the options of `--clump`, the LD reports beyond `--r square`, pruning, the
 plink2 command) have their bundled keys, their held-out reviews and a public campaign
 (`validation/public/parts_campaign.py`, 9 December 2026): the options of `--clump`, the LD
-reports and the plink2 matrix gave the original's files in every case; **pruning did not
-pass** (`--indep-pairphase` with a large window, see "Things that go wrong"). The proposal, its scope and the measurements of step 1 are in
+reports, pruning and the plink2 matrix gave the original's files in every case. The first
+run of the pruning campaign did not: it found an error of PLINK in `--indep-pairphase` with
+more than 256 variants in a window, which the program now reproduces (see "Things that go
+wrong"). The proposal, its scope and the measurements of step 1 are in
 [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67). Read it
 before doing anything here.
 
@@ -286,14 +288,17 @@ trait with one row) are in mr_fast, not here.
   from a whole panel, on the clock; a plink2 matrix of 8,000 variants or more on four
   threads; `bin` at 4,000 variants. PLINK prunes 8.55 million variants with
   `--indep-pairwise 50 5 0.2` in 5 CPU seconds: for one pruning use whichever is at hand.
-* **`--indep-pairphase` with a window of 318 variants or more does not always give PLINK's
-  list.** In the public campaign `--indep-pairphase 200 kb 1 0.5` differed from PLINK on 12
-  of 22 chromosomes and on the whole panel, by 2 to 26 variant names each; the smallest case is
-  the first 331 variants of chromosome 21 with `--indep-pairphase 318 1 0.5` (PLINK keeps
-  203, the program 204), and with `500 1 0.2` on the first 3,000 variants PLINK keeps 82 and
-  the program 507. `--indep-pairwise` and `--indep-pairphase 50 5 0.2` gave PLINK's
-  lists everywhere. The cause is not known. For `--indep-pairphase` with a large window use
-  PLINK, and tell the user so (`docs/VALIDATION.md`, "Pruning").
+* **`--indep-pairphase` with more than 256 variants in a window is wrong in PLINK, and the
+  same here.** PLINK clears bits past the end of an array of flags and so overwrites the
+  genotype totals of the first variants of the window; pairs are then pruned by tables that
+  hold numbers such as 4,294,967,268. The program reproduces this, bit for bit, because
+  there is one mode, the original's result. On the public panel `--indep-pairphase 200 kb
+  1 0.5` gives lists that differ from the method's on 12 of 22 chromosomes, by 2 to 26
+  names; with `500 1 0.2` on 3,000 variants PLINK keeps 82 where the method keeps 507.
+  With a kb window the result of a chromosome also depends on the other chromosomes of
+  the fileset. Tell the user: for `--indep-pairphase` keep the window at 256 variants or
+  fewer (for a kb window: fewer than 257 variants within it anywhere), or use
+  `--indep-pairwise`, which does not have the error (`docs/PLINK_NOTES.md`, "Pruning").
 * **Many samples.** Clumping holds the whole `.bed` file: 1.09 GB for 30,000 simulated
   samples and 100,000 variants, where PLINK needs about 20 MB, and from 8,000 samples PLINK
   clumps one trait in less CPU time (1.74 s against 2.46 s at 30,000). The gain of clumping
@@ -334,7 +339,7 @@ that one version and put back after it); its crates are those of 0.2.0, which ra
 |---|---|---|
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
 | `crates/ld` (`fast_plink_ld`) | PLINK 1.9 `--clump` (`clump`, `phase`) and `--r square` (`ldmat`; the routines named `_v2` read the `--extract` list as PLINK does, the ones without it are those released up to 0.2.1 and differ for bytes outside ASCII), each with a plain path and a fast one; `order`, an order a caller may impose on the index candidates; `clump_opts`, the options of `--clump` and several files, beside the released `clump`, which is unchanged (one path, the clumps formed on one thread); `ldrep`, the matrices in every shape and encoding and the LD table; `twolocus`, `--ld`; `prune`, `--indep-pairwise` and `--indep-pairphase` (`Plain` and `Fast`) | the program's key, and mr_fast's key, which runs the released routines |
-| `crates/cli` (`plink_fast`) | the program: PLINK's command line (`main.rs`; `ldtab.rs`, the command line of the LD reports with PLINK's checks and messages), `clump` for many traits, and plink2's command line with `ld` for many regions (`ld2.rs`: the fileset as plink2 loads it, plink2's filters and stops in its order, the shapes and encodings) | `tests/key`: 956 runs of PLINK 1.9 (`cases.tsv`: 86 of `--clump` and `--r square`, 235 `co_*` of the options of `--clump`, 394 `ldt_*` of the LD reports, 237 `prune_*`), made by `validation/key/make_inputs.py` and `make_key.sh`; `crates/cli/tests/key.rs` runs each on the plain path, on one thread and on four; `tests/clump_opts.rs` and `tests/prune.rs` hold the new routines to the released one, the refusals, and the counts without the population-count instruction. `tests/key2`: 301 runs of plink2 2.0.0-b.1.4 (`cases.tsv`, `cases_regions.tsv`), made by `validation/plink2/make_cmd_inputs.py` and `make_cmd_key.sh`; `crates/cli/tests/key2.rs` runs each three ways and `ld` against the single runs |
+| `crates/cli` (`plink_fast`) | the program: PLINK's command line (`main.rs`; `ldtab.rs`, the command line of the LD reports with PLINK's checks and messages), `clump` for many traits, and plink2's command line with `ld` for many regions (`ld2.rs`: the fileset as plink2 loads it, plink2's filters and stops in its order, the shapes and encodings) | `tests/key`: 979 runs of PLINK 1.9 (`cases.tsv`: 86 of `--clump` and `--r square`, 235 `co_*` of the options of `--clump`, 394 `ldt_*` of the LD reports, 260 `prune_*`), made by `validation/key/make_inputs.py` and `make_key.sh`; `crates/cli/tests/key.rs` runs each on the plain path, on one thread and on four; `tests/clump_opts.rs` and `tests/prune.rs` hold the new routines to the released one, the refusals, and the counts without the population-count instruction. `tests/key2`: 301 runs of plink2 2.0.0-b.1.4 (`cases.tsv`, `cases_regions.tsv`), made by `validation/plink2/make_cmd_inputs.py` and `make_cmd_key.sh`; `crates/cli/tests/key2.rs` runs each three ways and `ld` against the single runs |
 | `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
 
 ## Rules for a change
@@ -354,7 +359,10 @@ that one version and put back after it); its crates are those of 0.2.0, which ra
 * **What the original leaves undefined is refused, not guessed**: where PLINK reads or writes
   outside its arrays (a pruning step above the window, a centimorgan window that walks
   backwards, a `--ld-snps` range compared past the end of a name), the program stops with a
-  `plink_fast:` message and status 2, and a test holds the refusal.
+  `plink_fast:` message and status 2, and a test holds the refusal. One overrun is
+  reproduced instead: the bits `--indep-pairphase` clears past its flags fall into PLINK's
+  own next array, the same way in every run, and refusing it would refuse every window of
+  more than 256 variants.
 * **A released routine of the crates never changes a bit.** Tools pin them by tag. A fix,
   a faster kernel with other bytes, or another version of PLINK is a new routine beside the
   old one, with its own key. A faster path with the same bytes is tested against the plain one.

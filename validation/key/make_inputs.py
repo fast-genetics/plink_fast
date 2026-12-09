@@ -275,6 +275,19 @@ def prune_filesets():
     # negative positions (PLINK leaves such a variant out as it loads): one within a chromosome,
     # and the only variant of chromosome 0
     put("negative", people(20), names("z", "0", [-5]) + names("q", "1", [100, -7, 200, 300, 400]), few)
+    # big: chromosomes with more variants than 256, 512 and 1024, the window sizes from which
+    # --indep-pairphase of PLINK overwrites the genotype totals of the first variants of a
+    # window (docs/PLINK_NOTES.md). 84 people, 80 founders; most variants have every call
+    # (PLINK then takes cells of the table from the totals), some do not
+    def some_missing(cols, every, miss):
+        return [[None if k % every == every - 1 and u() < miss else g for g in col] for k, col in enumerate(cols)]
+    nb = 84
+    cols = some_missing(haps(nb, 640, keep=0.5, miss=0.0), 9, 0.05); bim = names("h", "11", spaced(640, 1000, 2000))
+    cols += haps(nb, 300, keep=0.8, miss=0.0); bim += names("k", "12", spaced(300, 1000, 2000))
+    cols += some_missing(haps(nb, 1150, keep=0.6, miss=0.0), 5, 0.1); bim += names("n", "13", spaced(1150, 1000, 600))
+    put("big", people(nb, children=range(80, 84)), bim, cols)
+    idb = [b[1] for b in bim]
+    write("../prune/x_big.txt", [i for k, i in enumerate(idb) if k % 7 != 3])
 prune_filesets()
 # ---- the LD reports (--r, --r2, --ld): filesets tests/key/panel/ldt_* and lists inputs/ldt_* ----
 # Haplotypes that copy the variant before them with some probability, so that there is LD;

@@ -369,6 +369,35 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   it wrote lists that follow from what lay behind the buffers. Not reproduced: refused. Where
   no chromosome has more variants than the window, the run is PLINK's
   [`prune_step_over_window_all`, `prune_a_w100_s150`].
+* **`--indep-pairphase` with more than 256 variants in a window prunes by counts that are
+  not counts.** After each step PLINK clears the flags of the window slots that became free
+  with `clear_bits(ulii, window_max, zmiss)` (plink_ld.c 10725). The second argument of
+  `clear_bits` is a length (plink_common.c 3462), not an end, so the bits from `ulii` (the
+  variants that stay) to `ulii + window_max` are cleared. `zmiss` holds one bit per slot,
+  rounded up to 512 bits, which is the 64 bytes PLINK rounds every allocation to; the bits
+  after it are the first bits of `cur_tots`, the array allocated next, which holds for each
+  variant of the window the numbers of founders with each genotype. From a window size of
+  257 on (513 for a window above 512, 1,025 above 1,024, and so on: whenever the variants
+  that stay plus the window size exceed the bits of `zmiss`) the totals of the first
+  variants of the window are set to 0 or lose their low bits. PLINK takes the cells of the
+  3 x 3 table that it does not count from these totals by subtraction, when one of the two
+  variants has a call for every founder (10637 to 10654), in unsigned 32-bit arithmetic: a
+  cell then holds a number such as 4,294,967,268, and r2 comes from that table. With a
+  window in kb the window size is the largest number of variants any window of any
+  chromosome holds, so a fileset of one chromosome and the whole panel give different lists
+  for the same chromosome. Nothing is read or written outside PLINK's own memory, and the
+  outcome is the same in every run, so it is reproduced, not refused: the walk keeps
+  PLINK's totals and clears the same bits (`walk` and `phase_table` of `prune.rs`). What
+  the user gets is PLINK's list, which is not the list of the method. In the public
+  campaign, `--indep-pairphase 200 kb 1 0.5` on the 1000 Genomes European panel gave lists
+  that differ from those of the same walk without the overwrite on 12 of 22 chromosomes and
+  on the whole panel, by 2 to 26 variant names each; on the first 3,000 variants of
+  chromosome 21 with `--indep-pairphase 500 1 0.2` PLINK keeps 82 variants, the walk
+  without the overwrite 507 (`docs/VALIDATION.md`, "Pruning"). `--indep-pairwise` does not
+  have the array. For `--indep-pairphase` keep the window at 256 variants or fewer (with a
+  kb window: no 256 variants within the window anywhere in the fileset), in PLINK and here
+  [the `prune_big_pp_*` cases, on a fileset with chromosomes of 640, 300 and 1,150
+  variants: nine of them give another list without the overwrite].
 * **A window of one variant is never loaded**: the only variant of a chromosome is kept even
   when it has no variance or no call at all [`prune_var1_50_5_02`].
 * **Chromosome 0.** Its variants are in neither list, and the log says "Ignoring N

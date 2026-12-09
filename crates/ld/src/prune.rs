@@ -34,7 +34,7 @@ use crate::clump::{founders_line, load_log, not_ported, pass_line};
 use crate::ldmat::extract_step_v2;
 use crate::numfmt::scan_doublex;
 use crate::panel::{Geno, Panel, Run, Stop};
-use crate::phase::{em_phase_hethet, SMALL_EPSILON};
+use crate::phase::{em_phase_known, SMALL_EPSILON};
 use crate::wrap::wordwrap;
 
 const MORE: &str = "For more information, try \"plink --help <flag name>\" or \"plink --help | more\".";
@@ -183,7 +183,10 @@ trait Source {
     /// filters), and whether it stays: false when it shows no variation.
     fn load(&mut self, k: usize) -> Result<(Self::V, bool), Fail>;
     /// r2 of the pair, the variant earlier in the window first; None when PLINK skips the pair.
-    fn r2(&self, fixed: &Self::V, var: &Self::V) -> Option<f64>;
+    /// `tots` are the totals PLINK holds for the two (`indep_pairphase` only).
+    fn r2(&self, fixed: &Self::V, var: &Self::V, tots: [&[u32; 3]; 2]) -> Option<f64>;
+    /// The numbers of founders with each genotype, as `indep_pairphase` stores them.
+    fn tots(&self, v: &Self::V) -> [u32; 3];
     fn maf(&self, v: &Self::V) -> f64;
     /// A variant that left the window.
     fn done(&mut self, _v: Self::V) {}
@@ -229,6 +232,11 @@ fn walk<S: Source>(src: &mut S, pos: &[u32], p: &PruneParams, window_max: usize)
     let mut live_indices: Vec<usize> = Vec::new();
     let mut start_arr: Vec<usize> = Vec::new();
     let mut vars: Vec<S::V> = Vec::new();
+    // indep_pairphase: the genotype totals of the variants in the window (cur_tots), and the
+    // number of bits its array of flags (zmiss) holds before the totals begin: PLINK rounds
+    // an allocation up to 64 bytes
+    let mut tots: Vec<[u32; 3]> = Vec::new();
+    let zmiss_bits = 512 * window_max.div_ceil(64).div_ceil(8);
 
     // ld_prune_start_chrom()
     let mut window_unfiltered_start = 0usize;
@@ -256,6 +264,7 @@ fn walk<S: Source>(src: &mut S, pos: &[u32], p: &PruneParams, window_max: usize)
     if cur_window_size > 1 {
         for &uii in live_indices.iter() {
             let (v, stays) = src.load(uii)?;
+            tots.push(src.tots(&v));
             vars.push(v);
             if !stays { pruned[uii] = true; cur_exclude_ct += 1; }
         }
@@ -273,7 +282,7 @@ fn walk<S: Source>(src: &mut S, pos: &[u32], p: &PruneParams, window_max: usize)
                     }
                     while ujj < cur_window_size {
                         if pruned[live_indices[ujj]] { ujj += 1; continue; }
-                        if let Some(dxx) = src.r2(&vars[uii], &vars[ujj]) {
+                        if let Some(dxx) = src.r2(&vars[uii], &vars[ujj], [&tots[uii], &tots[ujj]]) {
                             if dxx > prune_ld_thresh {
                                 at_least_one_prune = true;
                                 cur_exclude_ct += 1;
@@ -320,6 +329,7 @@ fn walk<S: Source>(src: &mut S, pos: &[u32], p: &PruneParams, window_max: usize)
                 live_indices[uii] = live_indices[ujj];
                 start_arr[uii] = start_arr[ujj];
                 vars.push(old[ujj].take().unwrap());
+                tots[uii] = tots[ujj];
                 uii += 1;
             }
             ujj += 1;
@@ -327,6 +337,21 @@ fn walk<S: Source>(src: &mut S, pos: &[u32], p: &PruneParams, window_max: usize)
         for v in old.into_iter().flatten() { src.done(v); }
         live_indices.truncate(uii);
         start_arr.truncate(uii);
+        tots.truncate(uii);
+        if p.pairphase {
+            // PLINK clears the flags of the slots that are free now with
+            // clear_bits(ulii, window_max, zmiss), whose second argument is a length, not an
+            // end: the bits from ulii to ulii + window_max are cleared, and those past the
+            // end of zmiss are the first bits of cur_tots, the array allocated after it. The
+            // totals of the first variants of the window lose them, and with the totals the
+            // counts PLINK takes from them by subtraction. (plink_ld.c, indep_pairphase())
+            let over = (uii + window_max).saturating_sub(zmiss_bits);
+            for q in 0..over.div_ceil(32) {
+                if q / 3 >= uii { break; }
+                let cleared = (over - 32 * q).min(32);
+                tots[q / 3][q % 3] &= if cleared == 32 { 0 } else { !((1u32 << cleared) - 1) };
+            }
+        }
 
         let prev_end = uii;
         cur_window_size = uii;
@@ -345,6 +370,7 @@ fn walk<S: Source>(src: &mut S, pos: &[u32], p: &PruneParams, window_max: usize)
             start_arr.push(0);
             if cur_window_size > prev_end { start_arr[cur_window_size - 1] = window_unfiltered_end; }
             let (v, stays) = src.load(window_unfiltered_end)?;
+            tots.push(src.tots(&v));
             vars.push(v);
             if !stays { pruned[window_unfiltered_end] = true; cur_exclude_ct += 1; }
             cur_window_size += 1;
@@ -391,12 +417,37 @@ fn process_load(hom1: u32, hom2: u32, missing_ct: u32, founder_ct: u32) -> (bool
     (ssq * (founder_ct - missing_ct) as i64 - sum * sum != 0, 0.0, 0.0)
 }
 
-/// r2 of `indep_pairphase` from the table of genotype counts of the pair.
+/// r2 of `indep_pairphase` from the table of the pair, as `phase_table` gives it.
 fn r2_phase(counts: &[u32; 9]) -> Option<f64> {
-    let f = em_phase_hethet(counts)?;
+    // em_phase_hethet_nobase(): the sums are those of 32-bit unsigned numbers, and the counts
+    // need not be those of a table (see `walk`)
+    let known = |a: usize, b: usize, c: usize| counts[a].wrapping_mul(2).wrapping_add(counts[b]).wrapping_add(counts[c]) as f64;
+    let f = em_phase_known(known(0, 1, 3), known(2, 1, 5), known(6, 3, 7), known(8, 5, 7), counts[4])?;
     let freq11_expected = f.freqx1 * f.freq1x;
     let rsq = f.freq11 - freq11_expected;
     Some(rsq * rsq / (freq11_expected * f.freq2x * f.freqx2))
+}
+
+/// The table of `indep_pairphase` for a pair: `d` holds the counts taken from the genotypes
+/// (`d[3 i + j]`: genotype i of the earlier variant with j of the later one), `zmiss` whether
+/// each variant has a call for every founder, `tots` the totals PLINK holds for each. With
+/// such a variant PLINK counts four or six cells and takes the others from the totals, in
+/// 32-bit unsigned arithmetic; the cells of `d` it does not count are not read here.
+fn phase_table(d: &[u32; 9], zmiss: [bool; 2], tots: [&[u32; 3]; 2]) -> [u32; 9] {
+    let (t1, t2) = (tots[0], tots[1]);
+    let mut c = *d;
+    if zmiss[1] {
+        c[2] = t1[0].wrapping_sub(c[0]).wrapping_sub(c[1]);
+        c[5] = t1[1].wrapping_sub(c[3]).wrapping_sub(c[4]);
+    }
+    if zmiss[0] {
+        c[6] = t2[0].wrapping_sub(c[0]).wrapping_sub(c[3]);
+        c[7] = t2[1].wrapping_sub(c[1]).wrapping_sub(c[4]);
+        c[8] = t2[2].wrapping_sub(c[2]).wrapping_sub(c[5]);
+    } else if zmiss[1] {
+        c[8] = t1[2].wrapping_sub(c[6]).wrapping_sub(c[7]);
+    }
+    c
 }
 
 /// Whether `indep_pairphase` keeps a variant with these numbers of founders per genotype: not
@@ -447,14 +498,15 @@ impl Source for Plain<'_> {
         let (stays, sum, variance_recip) = if self.pairphase { (phase_stays([hom1, lh, hom2]), 0.0, 0.0) } else { process_load(hom1, hom2, missing_ct, founder_ct) };
         Ok((PlainVar { g, called, missing, hom, missing_ct, sum, variance_recip, maf }, stays))
     }
-    fn r2(&self, fixed: &PlainVar, var: &PlainVar) -> Option<f64> {
+    fn tots(&self, v: &PlainVar) -> [u32; 3] { [popcount(&v.g.hom1), popcount(&v.g.het), popcount(&v.g.hom2)] }
+    fn r2(&self, fixed: &PlainVar, var: &PlainVar, tots: [&[u32; 3]; 2]) -> Option<f64> {
         let (y, x) = (fixed, var);
         if self.pairphase {
             // counts[3 i + j]: genotype i of the earlier variant with genotype j of the later one
             fn class(v: &Geno, c: usize) -> &[u64] { match c { 0 => &v.hom1, 1 => &v.het, _ => &v.hom2 } }
             let mut counts = [0u32; 9];
             for i in 0..3 { for j in 0..3 { counts[3 * i + j] = count(class(&y.g, i), class(&x.g, j)) as u32; } }
-            return r2_phase(&counts);
+            return r2_phase(&phase_table(&counts, [y.missing_ct == 0, x.missing_ct == 0], tots));
         }
         // the product of the two genotypes, summed over the founders (a missing call is 0)
         let dot = count(&y.g.hom1, &x.g.hom1) + count(&y.g.hom2, &x.g.hom2) - count(&y.g.hom1, &x.g.hom2) - count(&y.g.hom2, &x.g.hom1);
@@ -631,7 +683,8 @@ impl Source for Fast<'_> {
         let (stays, sum, variance_recip) = if self.pairphase { (phase_stays([hom1, lh, hom2]), 0.0, 0.0) } else { process_load(hom1, hom2, founder_ct - called, founder_ct) };
         Ok((FastVar { sets, hom1, hom2, called, complete: called == founder_ct, reverse, sum, variance_recip, maf }, stays))
     }
-    fn r2(&self, fixed: &FastVar, var: &FastVar) -> Option<f64> {
+    fn tots(&self, v: &FastVar) -> [u32; 3] { [v.hom1, v.called - v.hom1 - v.hom2, v.hom2] }
+    fn r2(&self, fixed: &FastVar, var: &FastVar, tots: [&[u32; 3]; 2]) -> Option<f64> {
         let words = self.words;
         let (y, x) = (fixed, var);
         // the sets of each variant by PLINK's genotype: -1 (two copies of its first allele), 0, 1
@@ -643,14 +696,11 @@ impl Source for Fast<'_> {
             let mut c = [0u32; 9];
             if y.complete && x.complete {
                 let [c00, c01, c10, c11] = k_four(y1, yh, x1, xh);
-                let (ty, tx) = ([y.hom1, y.called - y.hom1 - y.hom2, y.hom2], [x.hom1, x.called - x.hom1 - x.hom2, x.hom2]);
-                c[0] = c00; c[1] = c01; c[2] = ty[0] - c00 - c01;
-                c[3] = c10; c[4] = c11; c[5] = ty[1] - c10 - c11;
-                c[6] = tx[0] - c00 - c10; c[7] = tx[1] - c01 - c11; c[8] = ty[2] - c[6] - c[7];
+                c[0] = c00; c[1] = c01; c[3] = c10; c[4] = c11;
             } else {
                 c = k_nine([y1, yh, y2], [x1, xh, x2]);
             }
-            return r2_phase(&c);
+            return r2_phase(&phase_table(&c, [y.complete, x.complete], tots));
         }
         // the founders with the same homozygous genotype at both, and with opposite ones: the
         // two sets of each count share no founder

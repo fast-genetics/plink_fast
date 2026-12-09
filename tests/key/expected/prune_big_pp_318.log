@@ -1,0 +1,10 @@
+2090 variants loaded from .bim file.
+84 people (0 males, 0 females, 84 ambiguous) loaded from .fam.
+Before main variant filters, 80 founders and 4 nonfounders present.
+2090 variants and 84 people pass filters and QC.
+Pruned 324 variants from chromosome 11, leaving 316.
+Pruned 251 variants from chromosome 12, leaving 49.
+Pruned 760 variants from chromosome 13, leaving 390.
+Pruning complete.  1335 of 2090 variants removed.
+Marker lists written to out/prune_big_pp_318.prune.in and
+out/prune_big_pp_318.prune.out .

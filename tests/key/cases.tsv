@@ -955,3 +955,26 @@ usage_extract_two	--extract inputs/x_block.txt inputs/x_some_absent.txt --r squa
 usage_extract_three	--extract inputs/x_block.txt inputs/x_some_absent.txt inputs/all.txt --r square --keep-allele-order
 usage_extract_two_prune	! --bfile prune/a --indep-pairwise 50 5 0.2 --extract inputs/x_block.txt inputs/x_some_absent.txt
 usage_extract_two_clump	--clump inputs/all.txt --extract inputs/x_block.txt inputs/x_some_absent.txt
+prune_big_pp_256	! --bfile prune/big --indep-pairphase 256 1 0.5
+prune_big_pp_257	! --bfile prune/big --indep-pairphase 257 1 0.5
+prune_big_pp_300	! --bfile prune/big --indep-pairphase 300 1 0.5
+prune_big_pp_318	! --bfile prune/big --indep-pairphase 318 1 0.2
+prune_big_pp_400_step	! --bfile prune/big --indep-pairphase 400 7 0.4
+prune_big_pp_512	! --bfile prune/big --indep-pairphase 512 1 0.5
+prune_big_pp_513	! --bfile prune/big --indep-pairphase 513 1 0.5
+prune_big_pp_600_step	! --bfile prune/big --indep-pairphase 600 3 0.5
+prune_big_pp_700	! --bfile prune/big --indep-pairphase 700 1 0.8
+prune_big_pp_1024	! --bfile prune/big --indep-pairphase 1024 1 0.5
+prune_big_pp_1025	! --bfile prune/big --indep-pairphase 1025 1 0.9
+prune_big_pp_1100	! --bfile prune/big --indep-pairphase 1100 1 0.3
+prune_big_pp_2000	! --bfile prune/big --indep-pairphase 2000 1 0.5
+prune_big_pp_150kb	! --bfile prune/big --indep-pairphase 150kb 1 0.5
+prune_big_pp_300kb	! --bfile prune/big --indep-pairphase 300 kb 1 0.5
+prune_big_pp_700kb	! --bfile prune/big --indep-pairphase 700kb 1 0.4
+prune_big_pp_1200kb	! --bfile prune/big --indep-pairphase 1200kb 1 0.6
+prune_big_pp_kb_step	! --bfile prune/big --indep-pairphase 400kb 2 0.5
+prune_big_pp_extract	! --bfile prune/big --indep-pairphase 500 1 0.5 --extract prune/x_big.txt
+prune_big_pp_extract_kb	! --bfile prune/big --indep-pairphase 500kb 1 0.3 --extract prune/x_big.txt
+prune_big_pp_order	! --bfile prune/big --indep-pairphase 450 1 0.5 --keep-allele-order
+prune_big_pw_400	! --bfile prune/big --indep-pairwise 400 1 0.5
+prune_big_pw_600kb	! --bfile prune/big --indep-pairwise 600kb 1 0.3
