@@ -11,6 +11,7 @@ Stage: build
     Cargo.lock /src/Cargo.lock
     crates /src/crates
     tests/key /src/tests/key
+    tests/key2 /src/tests/key2
 
 %post
     cd /src && cargo build --release --locked
