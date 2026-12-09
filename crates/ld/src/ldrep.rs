@@ -351,12 +351,12 @@ fn matrix(panel: &Panel, kept: &[usize], keep_allele_order: bool, rep: &Report, 
         match cells {
             Cells::Bin => {
                 out.reserve(8 * m);
-                for x in 0..end { let (n, dp) = l.sums(y, x, run.plain); out.extend_from_slice(&corr(n, &dp, rep.r2, false).to_le_bytes()); }
+                for x in 0..end { let (n, dp) = l.sums(y, x, run.plain); out.extend_from_slice(&nan_x86(corr(n, &dp, rep.r2, false)).to_le_bytes()); }
                 if shape == Shape::Square0 { out.resize(8 * m, 0); }
             }
             Cells::Bin4 => {
                 out.reserve(4 * m);
-                for x in 0..end { let (n, dp) = l.sums(y, x, run.plain); out.extend_from_slice(&corr_f(n, &dp, rep.r2).to_le_bytes()); }
+                for x in 0..end { let (n, dp) = l.sums(y, x, run.plain); out.extend_from_slice(&nan_x86_f(corr_f(n, &dp, rep.r2)).to_le_bytes()); }
                 if shape == Shape::Square0 { out.resize(4 * m, 0); }
             }
             Cells::Tabs | Cells::Spaces => {
@@ -946,3 +946,9 @@ fn dprime_cell(counts: &[u32; 9], rep: &Report) -> (f64, f64) {
     }
     (first, dxx)
 }
+
+/// A NaN as the processor PLINK was built for makes it: every NaN of a correlation comes
+/// from an invalid operation on numbers (0 / 0 and the like), whose result on x86-64 has the
+/// sign bit set. Other processors give another NaN, and the binary matrix holds its bytes.
+fn nan_x86(v: f64) -> f64 { if v.is_nan() { f64::from_bits(0xFFF8_0000_0000_0000) } else { v } }
+fn nan_x86_f(v: f32) -> f32 { if v.is_nan() { f32::from_bits(0xFFC0_0000) } else { v } }
