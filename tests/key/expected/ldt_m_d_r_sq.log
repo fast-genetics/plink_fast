@@ -1,0 +1,5 @@
+45 variants loaded from .bim file.
+256 people (85 males, 85 females, 86 ambiguous) loaded from .fam.
+Before main variant filters, 256 founders and 0 nonfounders present.
+45 variants and 256 people pass filters and QC.
+--r square to out/ldt_m_d_r_sq.ld ... done.

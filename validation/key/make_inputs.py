@@ -94,3 +94,89 @@ fileset("badmagic", bed=b"\xff\xff\xff" + bed[3:])
 # a name with a byte above 0x7f, and names that occur twice
 b2 = list(bim); b2[2] = b2[2].replace(ids[2], ids[2][:4] + "é" + ids[2][4:]); fileset("highbyte", bim=b2)
 b3 = list(bim); b3[700] = b3[700].replace(ids[700], ids[650]); b3[10] = b3[10].replace(ids[10], "."); b3[11] = b3[11].replace(ids[11], "."); fileset("dupids", bim=b3)
+
+# ---- the LD reports (--r, --r2, --ld): filesets tests/key/panel/ldt_* and lists inputs/ldt_* ----
+# Haplotypes that copy the variant before them with some probability, so that there is LD;
+# then variants of special kinds. Nothing here is real data.
+def ld_fileset(name, n, layout, founders=None, miss=0.02, cm=True, special=True):
+    """layout: (chromosome, number of variants, mean spacing in bp) per chromosome."""
+    haps = None; rows = []; bimrows = []; k = 0
+    for chrom, m, gap in layout:
+        pos = 1000; cmv = 0.0
+        for j in range(m):
+            k += 1
+            f = 0.05 + 0.9 * unif()
+            if haps is None or j == 0 or unif() < 0.15: haps = [[int(unif() < f) for _ in range(n)] for _ in range(2)]
+            else: haps = [[(1 - h if unif() < 0.08 else h) for h in hh] for hh in haps]
+            g = [haps[0][s] + haps[1][s] for s in range(n)]            # copies of A2
+            g = [(-1 if unif() < miss else x) for x in g]
+            kind = k % 23 if special else -1
+            if kind == 3: g = [2] * n                                   # one allele only
+            elif kind == 5: g = [0] * n
+            elif kind == 7: g = [-1] * n                                # no call at all
+            elif kind == 9: g = [1] * n                                 # every call heterozygous
+            elif kind == 11: g = [(0 if s % 2 else 2) for s in range(n)]  # frequency exactly 0.5
+            elif kind == 13: g = [(-1 if s % 5 == 0 else (0 if s % 2 else 2)) for s in range(n)]
+            elif kind == 15: g = [(-1 if unif() < 0.4 else x) for x in g]   # many missing calls
+            elif kind == 17 and rows: g = list(rows[-1])                # the variant before it
+            elif kind == 19 and rows: g = [(-1 if x < 0 else 2 - x) for x in rows[-1]]   # its mirror image
+            elif kind == 21: g = [0] * n; g[0] = 1                      # one heterozygous call
+            rows.append(g)
+            pos += 0 if (k % 29 == 0) else 1 + int(unif() * 2 * gap)    # some variants share a position
+            cmv += unif() * gap / 1e5
+            a1, a2 = [("A", "G"), ("C", "T"), ("ATT", "A"), ("G", "GCC"), ("T", "C")][k % 5]
+            vid = "v%s_%d" % (chrom, j + 1) if k % 31 else "a_rather_long_variant_name_%d" % k
+            bimrows.append([str(chrom), vid, ("%.4f" % cmv) if cm else "0", str(pos), a1, a2])
+    code = {0: 0, -1: 1, 1: 2, 2: 3}
+    data = bytearray(b"\x6c\x1b\x01")
+    for g in rows:
+        for b in range(0, n, 4):
+            byte = 0
+            for s in range(b, min(b + 4, n)): byte |= code[g[s]] << (2 * (s - b))
+            data.append(byte)
+    famrows = []
+    for s in range(n):
+        famrows.append(["f%d" % (s + 1), "i%d" % (s + 1), "0", "0", "012"[s % 3], "-9"])
+    if founders is not None:
+        for s in range(founders, n): famrows[s][0] = "f1"; famrows[s][2], famrows[s][3] = "i1", "i2"
+        famrows[1][0] = "f1"
+    fileset(name, bed=bytes(data), bim=["\t".join(r) for r in bimrows] + [""], fam=famrows)
+    return bimrows, famrows, bytes(data)
+# 83 people, 77 of them founders; three chromosomes with centimorgans
+ba, fa, da = ld_fileset("ldt_a", 83, [(1, 60, 3000), (2, 50, 20000), (5, 40, 400000)], founders=77)
+ida = [r[1] for r in ba]
+# 200 founders (more than 192), no missing call but for the special variants
+bb, fb, db = ld_fileset("ldt_b", 200, [(3, 70, 5000)], miss=0.0)
+# 65 people, no missing call at all, chromosome 0 first
+bc, fc, dc = ld_fileset("ldt_c", 65, [(0, 12, 5000), (4, 30, 5000)], miss=0.0, special=False)
+# 256 people with missing calls, one chromosome, no centimorgans
+bd, fd, dd = ld_fileset("ldt_d", 256, [(7, 45, 800)], miss=0.05, cm=False)
+def bimlines(rows): return ["\t".join(r) for r in rows] + [""]
+# centimorgans that decrease; centimorgans with a "0" after larger ones; positions that decrease
+r = [list(x) for x in ba]; r[20][2], r[21][2] = r[21][2], r[20][2]; fileset("ldt_cmuns", bed=da, bim=bimlines(r), fam=fa)
+r = [list(x) for x in ba]
+for k in (10, 11, 30, 75): r[k][2] = "0"
+fileset("ldt_cm0", bed=da, bim=bimlines(r), fam=fa)
+r = [list(x) for x in ba]; r[70][2] = "x1"; fileset("ldt_cmbad", bed=da, bim=bimlines(r), fam=fa)
+r = [list(x) for x in ba]; r[15][3], r[16][3] = r[16][3], r[15][3]; fileset("ldt_bpuns", bed=da, bim=bimlines(r), fam=fa)
+# one founder, and none
+f1 = [list(x) for x in fa]
+for s in range(2, 83): f1[s][2], f1[s][3] = "i1", "i2"
+f1[1][2], f1[1][3] = "i1", "gone"; fileset("ldt_1f", bed=da, bim=bimlines(ba), fam=f1)
+f0 = [list(x) for x in f1]; f0[0][2], f0[0][3] = "gone", "gone"; fileset("ldt_0f", bed=da, bim=bimlines(ba), fam=f0)
+# a variant with a negative position (PLINK leaves it out), and a name that occurs twice
+r = [list(x) for x in ba]; r[4][3] = "-5"; r[40][3] = "-1"; fileset("ldt_neg", bed=da, bim=bimlines(r), fam=fa)
+r = [list(x) for x in ba]; r[8][1] = r[2][1]; fileset("ldt_dup", bed=da, bim=bimlines(r), fam=fa)
+# lists
+write("ldt_x_a.txt", ida[::3])
+write("ldt_x_a2.txt", ida[5:60:2] + ida[60:110:7] + ida[110:150:4])
+write("ldt_x_few.txt", ida[0:9])
+write("ldt_snps.txt", [ida[2], ida[33], ida[61], ida[149]])
+write("ldt_snps_some_absent.txt", [ida[2], "absent1", ida[61]])
+write("ldt_snps_none.txt", ["absent1", "absent2"])
+write("ldt_snps_twice.txt", [ida[2], ida[33], ida[2]])
+raw("ldt_snps_oneline.txt", (" ".join([ida[7], ida[8], ida[100]]) + "\t" + ida[120]).encode())
+open(os.path.join(out, "ldt_snps_empty.txt"), "w").close()
+write("ldt_x_one.txt", [ida[40]])
+write("ldt_x_two.txt", [ida[40], ida[41]])
+write("ldt_x_odd.txt", [ida[k] for k in (2, 4, 6, 8, 10, 12)])    # the special variants only

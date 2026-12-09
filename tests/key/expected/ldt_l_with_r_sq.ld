@@ -1,0 +1,9 @@
+1	0.80981	nan	-0.000515431	nan	0.0683111	nan	0.0103229	nan
+0.80981	1	nan	-0.0579816	nan	0.0201641	nan	-0.0753591	nan
+nan	nan	nan	nan	nan	nan	nan	nan	nan
+-0.000515431	-0.0579816	nan	1	nan	0.489088	nan	0.45727	nan
+nan	nan	nan	nan	nan	nan	nan	nan	nan
+0.0683111	0.0201641	nan	0.489088	nan	1	nan	0.702469	nan
+nan	nan	nan	nan	nan	nan	nan	nan	nan
+0.0103229	-0.0753591	nan	0.45727	nan	0.702469	nan	1	nan
+nan	nan	nan	nan	nan	nan	nan	nan	nan

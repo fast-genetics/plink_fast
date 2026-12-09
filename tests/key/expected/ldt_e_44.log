@@ -1,0 +1,2 @@
+Error: --ld-snps cannot be used with --ld-snp or --ld-snp-list.
+For more information, try "plink --help <flag name>" or "plink --help | more".

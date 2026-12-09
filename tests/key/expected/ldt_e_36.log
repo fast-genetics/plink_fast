@@ -1,0 +1,2 @@
+Error: --ld-window flag must be used with --r/--r2.
+For more information, try "plink --help <flag name>" or "plink --help | more".

@@ -1,0 +1,2 @@
+Error: Invalid --ld-window-cm parameter 'abc'.
+For more information, try "plink --help <flag name>" or "plink --help | more".
