@@ -81,7 +81,7 @@ the measuring script, not the program.
 
 **In short.** On one thread plink_fast needs 3.9 times less CPU time than PLINK for the
 options of `--clump` (3.6 to 4.1 by set of options), 1.41 times less for the LD reports as
-a whole (from 0.67 times, slower, to 2.7 times), 1.25 times less for pruning (0.93 to 2.2)
+a whole (from 0.67 times, slower, to 2.7 times), 1.23 times less for pruning (0.90 to 2.2)
 and 1.29 times less than plink2 for
 its matrix (0.84 to 2.1). These are small gains, and in several groups there is none: see
 each section and "Where it is not faster". What plink_fast adds for these parts is the same
@@ -201,59 +201,61 @@ the loading of 8.55 million variants; the `inter-chr` tables run on the whole pa
 138 cases: six settings on each of the 22 chromosomes (one fileset each) and on the whole
 panel. This is also the measurement of what PLINK's pruning costs, which the proposal still
 owed: **PLINK prunes the whole panel of 8.55 million variants and 503 people with
-`--indep-pairwise 50 5 0.2` in 5.1 CPU seconds**;
+`--indep-pairwise 50 5 0.2` in 5.2 CPU seconds**;
 with a window of 500 kb in 65 seconds, and with `--indep-pairphase 200 kb 1 0.5` in
-173 seconds. PLINK's pruning does not use its threads: its times with `--threads 4` are
-those with one.
+169 seconds. PLINK's pruning does not use its threads: its times with `--threads 4` are
+those with one. The tables are of the second run of the campaign, in which every case gave
+PLINK's files (`docs/VALIDATION.md`, "Pruning").
 
 **CPU seconds, summed over the runs of a group**
 
 | Group | Runs | Original, 1 thread | Original, 4 threads | `--plain` | `--threads 1` | `--threads 4` | Original / `--threads 1` |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `pairwise_50_5_0.2` | 22 | 5.14 | 5.11 | 22.8 | 4.07 | 4.22 | 1.26 |
-| `pairwise_50_5_0.2_panel` | 1 | 5.08 | 5.32 | 23.2 | 4.06 | 4.47 | 1.25 |
-| `pairwise_500kb_1_0.2` | 22 | 65.2 | 65.8 | 126 | 69.8 | 69.4 | 0.93 |
-| `pairwise_500kb_1_0.2_panel` | 1 | 65.1 | 64.9 | 125 | 69.5 | 70.3 | 0.94 |
-| `pairwise_1000_100_0.1` | 22 | 8.77 | 8.72 | 29.3 | 7.83 | 7.92 | 1.12 |
-| `pairwise_1000_100_0.1_panel` | 1 | 8.74 | 8.79 | 30.0 | 7.85 | 8.27 | 1.11 |
-| `pairphase_50_5_0.2` | 22 | 19.7 | 19.6 | 30.2 | 9.02 | 9.07 | 2.18 |
-| `pairphase_50_5_0.2_panel` | 1 | 19.8 | 19.7 | 30.1 | 9.09 | 9.49 | 2.18 |
-| `pairphase_200kb_1_0.5` | 22 | 173 | 173 | 212 | 127 | 127 | 1.37 |
-| `pairphase_200kb_1_0.5_panel` | 1 | 173 | 172 | 211 | 127 | 130 | 1.35 |
-| `pairwise_100kb_1_0.8_extract` | 22 | 2.41 | 2.41 | 3.36 | 1.88 | 1.93 | 1.28 |
-| `pairwise_100kb_1_0.8_extract_panel` | 1 | 2.15 | 2.22 | 3.15 | 1.25 | 1.53 | 1.71 |
-| all | | 548 | 548 | 846 | 439 | 443 | 1.25 |
+| `pairwise_50_5_0.2` | 22 | 5.26 | 5.01 | 23.2 | 4.12 | 4.19 | 1.28 |
+| `pairwise_50_5_0.2_panel` | 1 | 5.17 | 5.08 | 23.9 | 4.09 | 4.35 | 1.26 |
+| `pairwise_500kb_1_0.2` | 22 | 64.9 | 64.8 | 121 | 71.1 | 71.2 | 0.91 |
+| `pairwise_500kb_1_0.2_panel` | 1 | 64.6 | 64.0 | 115 | 71.8 | 71.7 | 0.90 |
+| `pairwise_1000_100_0.1` | 22 | 8.59 | 8.63 | 29.1 | 7.73 | 7.81 | 1.11 |
+| `pairwise_1000_100_0.1_panel` | 1 | 8.46 | 8.68 | 29.8 | 7.72 | 8.16 | 1.10 |
+| `pairphase_50_5_0.2` | 22 | 19.4 | 19.4 | 29.7 | 8.91 | 9.00 | 2.17 |
+| `pairphase_50_5_0.2_panel` | 1 | 19.5 | 19.3 | 29.4 | 8.87 | 9.30 | 2.20 |
+| `pairphase_200kb_1_0.5` | 22 | 169 | 169 | 198 | 124 | 125 | 1.36 |
+| `pairphase_200kb_1_0.5_panel` | 1 | 169 | 169 | 198 | 125 | 126 | 1.35 |
+| `pairwise_100kb_1_0.8_extract` | 22 | 2.35 | 2.35 | 3.26 | 1.81 | 1.94 | 1.30 |
+| `pairwise_100kb_1_0.8_extract_panel` | 1 | 2.00 | 2.17 | 3.11 | 1.18 | 1.57 | 1.70 |
+| all | | 539 | 537 | 803 | 437 | 440 | 1.23 |
 
 **Wall seconds, and peak memory in MB (the largest of the group)**
 
 | Group | Original, 1 thread | Original, 4 threads | `--threads 1` | `--threads 4` | Peak MB, original | Peak MB, `--threads 1` | Peak MB, `--threads 4` |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `pairwise_50_5_0.2` | 5.17 | 5.14 | 4.09 | 3.78 | 37 | 51 | 51 |
-| `pairwise_50_5_0.2_panel` | 5.08 | 5.35 | 4.09 | 1.32 | 376 | 574 | 576 |
-| `pairwise_500kb_1_0.2` | 65.3 | 66.0 | 69.9 | 69.1 | 37 | 52 | 52 |
-| `pairwise_500kb_1_0.2_panel` | 65.2 | 65.0 | 69.8 | 18.2 | 376 | 569 | 573 |
-| `pairwise_1000_100_0.1` | 8.84 | 8.77 | 7.87 | 7.50 | 37 | 52 | 52 |
-| `pairwise_1000_100_0.1_panel` | 8.77 | 8.83 | 7.90 | 2.33 | 376 | 570 | 572 |
-| `pairphase_50_5_0.2` | 19.7 | 19.7 | 9.06 | 8.65 | 37 | 51 | 52 |
-| `pairphase_50_5_0.2_panel` | 19.8 | 19.7 | 9.14 | 2.63 | 376 | 574 | 577 |
-| `pairphase_200kb_1_0.5` | 174 | 174 | 127 | 127 | 37 | 52 | 52 |
-| `pairphase_200kb_1_0.5_panel` | 173 | 172 | 128 | 40.0 | 376 | 576 | 578 |
-| `pairwise_100kb_1_0.8_extract` | 2.43 | 2.43 | 1.89 | 1.61 | 33 | 43 | 43 |
-| `pairwise_100kb_1_0.8_extract_panel` | 2.15 | 2.23 | 1.26 | 0.83 | 328 | 421 | 423 |
+| `pairwise_50_5_0.2` | 5.46 | 5.04 | 4.14 | 3.81 | 34 | 51 | 51 |
+| `pairwise_50_5_0.2_panel` | 5.42 | 5.09 | 4.11 | 1.65 | 373 | 574 | 576 |
+| `pairwise_500kb_1_0.2` | 65.1 | 64.9 | 71.3 | 70.9 | 34 | 52 | 52 |
+| `pairwise_500kb_1_0.2_panel` | 64.8 | 64.0 | 71.9 | 18.6 | 373 | 568 | 573 |
+| `pairwise_1000_100_0.1` | 8.62 | 8.66 | 7.76 | 7.37 | 34 | 52 | 52 |
+| `pairwise_1000_100_0.1_panel` | 8.46 | 8.69 | 7.74 | 2.26 | 373 | 572 | 572 |
+| `pairphase_50_5_0.2` | 19.4 | 19.5 | 8.94 | 8.59 | 34 | 51 | 51 |
+| `pairphase_50_5_0.2_panel` | 19.6 | 19.4 | 8.90 | 2.55 | 373 | 574 | 577 |
+| `pairphase_200kb_1_0.5` | 170 | 169 | 125 | 125 | 34 | 52 | 52 |
+| `pairphase_200kb_1_0.5_panel` | 169 | 169 | 125 | 32.2 | 373 | 576 | 578 |
+| `pairwise_100kb_1_0.8_extract` | 2.36 | 2.36 | 1.83 | 1.51 | 30 | 43 | 43 |
+| `pairwise_100kb_1_0.8_extract_panel` | 2.00 | 2.18 | 1.18 | 0.71 | 326 | 422 | 423 |
 
 * **On one thread** plink_fast needs 1.1 to 1.3 times less CPU time than PLINK for
-  `--indep-pairwise` with a window counted in variants, **7 % more with a window of 500 kb**
-  (69.8 s against 65.2 s over the 22 chromosomes), and 2.2 times less for
-  `--indep-pairphase 50 5 0.2`.
-* **On four threads** the whole panel is pruned 2.7 to 7.5 times faster on the clock than
-  by PLINK (1.3 s against 5.4 s for `50 5 0.2`, 18.2 s against 65.0 s for `500kb 1 0.2`),
+  `--indep-pairwise` with a window counted in variants, **9 to 11 % more with a window of
+  500 kb** (71.1 s against 64.9 s over the 22 chromosomes, 71.8 s against 64.6 s on the
+  whole panel), 2.2 times less for `--indep-pairphase 50 5 0.2` and 1.4 times less for
+  `--indep-pairphase 200 kb 1 0.5`.
+* **On four threads** the whole panel is pruned 3.1 to 7.6 times faster on the clock than
+  by PLINK (1.65 s against 5.09 s for `50 5 0.2`, 18.6 s against 64.0 s for `500kb 1 0.2`),
   for the same CPU time: the chromosomes run side by side. A fileset of one chromosome
   gains nothing from the threads (the rows without `_panel`).
-* **Memory:** on the whole panel 0.57 GB against PLINK's 0.38 GB.
-* **`--plain`** is 1.2 to 4.4 times slower than PLINK.
-* The times of `pairphase_200kb_1_0.5` are of runs whose lists are **not PLINK's** on 13 of
-  the 23 cases (`docs/VALIDATION.md`, "Pruning"); they say what the computation costs, not
-  that the result is right.
+* **Memory:** on the whole panel 0.58 GB against PLINK's 0.37 GB.
+* **`--plain`** is 1.2 to 4.6 times slower than PLINK.
+* The lists of `pairphase_200kb_1_0.5` are PLINK's, and PLINK's are not the method's where
+  a window holds more than 256 variants (`docs/PLINK_NOTES.md`, "Pruning"): the times say
+  what PLINK's computation costs in both programs.
 
 ### The LD matrix of plink2 (`--r-unphased`, `plink_fast ld`)
 
@@ -462,7 +464,7 @@ Wall time and peak memory of every point are in `docs/results/scaling_runs.tsv` 
 * **The parts added after 0.3.0**, measured above. PLINK or plink2 is as fast or faster
   for: the LD table with `with-freqs` and every pair written (14.2 CPU seconds against 21.1)
   and with `d in-phase`; the default LD table and matrices of 4,000 variants (the same
-  cost); `--indep-pairwise` with a window of 500 kb on one thread (65 s against 70 s); one
+  cost); `--indep-pairwise` with a window of 500 kb on one thread (65 s against 71 s); one
   matrix of plink2 from the whole panel, on the clock (183 s against 205 s over 300
   regions), and a large one on four threads (4.0 s against 5.5 s at 16,000 variants); the
   `bin` matrix of plink2 at 4,000 variants; and, on simulated cohorts, `--clump` from 8,000
@@ -471,8 +473,10 @@ Wall time and peak memory of every point are in `docs/results/scaling_runs.tsv` 
   writes it, and the whole `.bed` file for clumping: 2.8 times PLINK's memory for a matrix
   of 4,000 variants, 3.3 GB against plink2's 1.4 GB at 16,000, 1.09 GB against 20 MB for
   clumping 30,000 simulated samples.
-* **Pruning with `--indep-pairphase` and a window of 318 variants or more** does not give
-  PLINK's list (`docs/VALIDATION.md`, "Pruning"); its times above are of that code.
+* **Pruning with `--indep-pairphase` and more than 256 variants in a window** gives PLINK's
+  list, which is not the method's: PLINK overwrites its genotype totals there, and the
+  program does the same (`docs/PLINK_NOTES.md`, "Pruning"). Its times above are of that
+  computation.
 * **Not measured:** each case of the public campaigns was run once; panels of more than 503
   real people; simulated cohorts above 30,000 samples or 500,000 variants; other machines.
 * **The plain path** (`--plain`) is slower than PLINK for the LD matrix (table above). It is

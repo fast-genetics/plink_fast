@@ -15,16 +15,18 @@ program writes its own).
 The sections "The public campaign" and "Held-out review" below are of `--clump` with its three
 thresholds and `--r square --keep-allele-order`, the program of 0.3.0. The parts added since
 have their own sections further down, each with its key, its public campaign (run on 9
-December 2026 with `validation/public/parts_campaign.py`) and its held-out review. One of
-the four campaigns did not pass: pruning with `--indep-pairphase` and a large window.
+December 2026 with `validation/public/parts_campaign.py`) and its held-out review. All four
+campaigns passed. The first run of the pruning campaign did not: it found an error of PLINK
+in `--indep-pairphase` with more than 256 variants in a window, which the program now
+reproduces ("Pruning" below).
 
 ## The bundled answer key
 
-`tests/key` holds 956 runs of PLINK 1.9 v1.90b7.2 (`cases.tsv`), all made by PLINK itself
+`tests/key` holds 979 runs of PLINK 1.9 v1.90b7.2 (`cases.tsv`), all made by PLINK itself
 (`validation/key/make_key.sh`) on synthetic filesets: the 86 of 0.3.0 described here, and
-235, 394 and 237 of the parts added since (their sections below), and 4 added after their
+235, 394 and 260 of the parts added since (their sections below), and 4 added after their
 held-out reviews (`usage_extract_two*`, `usage_extract_three`). `cargo test --release`
-runs every one on the plain path, on one thread and on four (2,868 runs). `tests/key2` holds
+runs every one on the plain path, on one thread and on four (2,937 runs). `tests/key2` holds
 301 runs of plink2 (below).
 
 **PLINK against itself.** Every case of `tests/key` was also run by PLINK with `--threads 2`
@@ -268,15 +270,20 @@ PLINK's log that the program does not write.
 
 ## Pruning (`--indep-pairwise`, `--indep-pairphase`)
 
-* **The key:** 237 cases named `prune_*`, on synthetic filesets under `tests/key/prune`
+* **The key:** 260 cases named `prune_*`, on synthetic filesets under `tests/key/prune`
   (made by `prune_filesets()` of `validation/key/make_inputs.py`): non-founders and missing
   calls, founders only, 2,000 people, one and two founders, one, two and three variants,
   chromosome 0 alone and beside one variant, negative positions, unsorted, split, a `.bed`
-  cut short. They cover the window in variants and in kb, the four-parameter form, steps from
+  cut short, and the fileset `big` (chromosomes of 640, 300 and 1,150 variants, 84 people
+  of whom 80 are founders) for windows of more than 256 variants. They cover the window
+  in variants and in kb, the four-parameter form, steps from
   1 to above the window (where PLINK stays within its buffers), thresholds 0, small, near 1,
   `nan`, hexadecimal, 1 and out of range, chromosomes in a file order that is not numerical,
   single-variant chromosomes, monomorphic, all-missing and all-heterozygous variants, copies
   and flipped copies, `--extract`, `--keep-allele-order`, and the errors of the command line.
+  The 23 cases `prune_big_*` were added after the first run of the public campaign (below):
+  they hold PLINK's overwrite of its genotype totals in `--indep-pairphase`, and nine of
+  them give another list without it.
   Status, both lists and log, each three ways; `crates/cli/tests/prune.rs` adds the refusals
   and runs the pruning cases again with the counts made without the population-count
   instruction (`PLINK_FAST_PLAIN_COUNTS=1`).
@@ -290,11 +297,11 @@ PLINK's log that the program does not write.
   (docs/PLINK_NOTES.md, "Pruning") agrees with the program's on every table searched and
   every run made.
 * **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
-* **Public campaign** (9 December 2026, `validation/public/parts_campaign.py prune`): **it did
-  not pass.** Six settings on each of the 22 chromosomes of the 1000 Genomes European panel
-  (filesets cut from it by PLINK with `--chr N --keep-allele-order --make-bed`) and on the
-  whole panel, 138 cases, each run by PLINK with one thread and with four and by plink_fast
-  three ways.
+* **Public campaign** (9 December 2026, `validation/public/parts_campaign.py prune`): it
+  passed on its second run. Six settings on each of the 22 chromosomes of the 1000 Genomes
+  European panel (filesets cut from it by PLINK with `--chr N --keep-allele-order
+  --make-bed`) and on the whole panel, 138 cases, each run by PLINK with one thread and with
+  four and by plink_fast three ways.
 
   | Setting | Cases | Identical three ways | Differ |
   |---|---:|---:|---:|
@@ -303,45 +310,47 @@ PLINK's log that the program does not write.
   | `--indep-pairwise 1000 100 0.1` | 23 | 23 | 0 |
   | `--indep-pairphase 50 5 0.2` | 23 | 23 | 0 |
   | `--indep-pairwise 100kb 1 0.8 --extract` (the 512,329 variant names of the table) | 23 | 23 | 0 |
-  | `--indep-pairphase 200 kb 1 0.5` | 23 | 10 | **13** |
+  | `--indep-pairphase 200 kb 1 0.5` | 23 | 23 | 0 |
 
-  In the 125 cases that agree, the exit status, both lists and the log are PLINK's on the
-  plain path, on one thread and on four (750 files, 375 logs). PLINK on four threads wrote
-  the lists of PLINK on one in all 138.
+  In all 138 cases the exit status, both lists and the log are PLINK's on the plain path,
+  on one thread and on four (828 files, 414 logs). PLINK on four threads wrote the lists of
+  PLINK on one in all 138. Every run is in `docs/results/parts_prune_runs.tsv`, every
+  command line in `parts_prune_cases.tsv`.
 
-  **The difference.** With `--indep-pairphase 200 kb 1 0.5`, plink_fast's lists are not
-  PLINK's on chromosomes 1, 3, 5, 6, 9, 10, 12, 15, 16, 17, 18 and 21 and on the whole
-  panel. Between 0 and 9 names are only in PLINK's `.prune.in` and between 1 and 17 only in
-  plink_fast's, of 19,024 to 97,717 kept on a chromosome (on the whole panel 2 and 3 of
-  1,204,340): `docs/results/parts_prune_difference_counts.tsv`. The plain path, one thread
-  and four threads write the same (wrong) lists. The commands are in
-  `docs/results/parts_prune_differences.txt`. **It is not fixed and its cause is not
-  established.** What trials by hand on chromosome 21 showed (they are not stored as a
-  script):
-  * The smallest command found: the first 331 variants of chromosome 21 of the panel as an
-    `--extract` list, `--indep-pairphase 318 1 0.5`. PLINK keeps 203 variants, plink_fast
-    204: `rs71205710` is in PLINK's `.prune.out` and in plink_fast's `.prune.in`.
-  * It needs `--indep-pairphase` and a large window. On the first 3,000 variants of
-    chromosome 21 with step 1 and threshold 0.5, windows of 100, 200, 250, 300 and 317
-    variants give PLINK's lists; 318, 320, 323, 324, 325, 330, 350, 400, 500 and 1,000 do not
-    (321 and 322 do). With `500 1 0.2` PLINK keeps 82 of the 3,000 and plink_fast 507. With
-    `500 50 0.5` and `1000 100 0.5` three names differ. `--indep-pairwise 500 1 0.5` and
-    `1000 1 0.5` on the same variants give PLINK's lists.
-  * On the whole chromosome 21, `50kb 1 0.5` differs in 121 names, `500 1 0.5` in 65,
-    `2000 1 0.5` in 29, `200kb 1 0.8` in 2; `200kb 1 0.2`, `100kb 1 0.5`, `200kb 5 0.5` and
-    `50 5 0.5` agree.
-  * PLINK's own lists for a chromosome are not the same when it prunes the chromosome alone
-    and when it prunes the whole panel: on the twelve chromosomes above, 32 variants that
-    PLINK keeps in the run of one chromosome are not kept in its run of the panel.
-    plink_fast keeps the same variants both ways. PLINK run twice on the same fileset wrote
-    the same lists, with `--memory 4000` too. This suggests, and does not show, that PLINK's
-    result with such windows rests on more than the genotypes of the window.
+  **The first run, on the same day, did not pass.** With `--indep-pairphase 200 kb 1 0.5`
+  the lists of the program as it then was were not PLINK's in 13 of the 23 cases: on
+  chromosomes 1, 3, 5, 6, 9, 10, 12, 15, 16, 17, 18 and 21 and on the whole panel. Between
+  0 and 9 names were only in PLINK's `.prune.in` and between 1 and 17 only in plink_fast's,
+  of 19,024 to 97,717 kept on a chromosome (on the whole panel 2 and 3 of 1,204,340):
+  `docs/results/parts_prune_first_run_difference_counts.tsv`, with the commands in
+  `docs/results/parts_prune_first_run_differences.txt`. The plain path, one thread and four
+  threads wrote the same lists, and the five other settings agreed in all their 115 cases.
+  Trials by hand on chromosome 21 (not stored as a script) gave the smallest command found:
+  the first 331 variants of the chromosome as an `--extract` list, `--indep-pairphase 318 1
+  0.5`, where PLINK keeps 203 variants and the program kept 204. On the first 3,000
+  variants with `500 1 0.2` PLINK keeps 82 and the program kept 507. `--indep-pairwise`
+  with the same windows gave PLINK's lists.
 
-  Until this is understood, `--indep-pairphase` with a window of more than about 300
-  variants (or a kb window that holds as many) is **not validated and known to differ**;
-  see "What is not validated". The bundled key and the held-out set have no window of that
-  size on real LD, which is why both passed. Every run is in
-  `docs/results/parts_prune_runs.tsv`, every command line in `parts_prune_cases.tsv`.
+  **The cause is an error of PLINK**, not of the port: with more than 256 variants in a
+  window, `--indep-pairphase` clears bits past the end of an array of flags and so
+  overwrites the genotype totals of the first variants of the window, and pairs are pruned
+  by tables made from those totals (`docs/PLINK_NOTES.md`, "Pruning"). The program before
+  the fix was the same walk without the overwrite, so the two stored files of the first run
+  now say how far PLINK's lists are from the lists of that walk. The program now reproduces
+  the overwrite bit for bit, and the campaign was run again with it (the table above). The
+  error also explains what the first run showed of PLINK alone: its lists for a chromosome
+  were not the same when it pruned the chromosome as a fileset of its own and when it
+  pruned the whole panel (on the twelve chromosomes above, 32 variants that PLINK keeps in
+  the run of one chromosome are not kept in its run of the panel). With a kb window the
+  window size PLINK uses is the largest of any chromosome of the fileset, and which totals
+  are overwritten depends on it.
+
+  The bundled key and the held-out set had no window above 256 variants, which is why both
+  passed before the fix; the key now has the `prune_big_*` cases. A random sweep made during
+  the fix and not stored: 70 random settings of `--indep-pairphase` with windows of 200 to
+  1,300 variants or kb on the fileset `big`, with and without `--extract` and
+  `--keep-allele-order`, each on the plain path, on one thread and on three: 210 runs, none
+  differs from PLINK.
 * **Held-out review** (9 December 2026, `validation/heldout/2026-12-09-prune`; manifest
   SHA-256 `9575c9c97d0dcad61376e41d6bf28f6dda81b02ad978d4713884c24dcddad6ca`): 301 calls
   (four simulated cohorts, a hand-made fileset of special variants, six cuts of the 1000
@@ -423,10 +432,10 @@ PLINK's log that the program does not write.
 
 ## What is not validated
 
-* **`--indep-pairphase` with a large window.** The public campaign found lists that are not
-  PLINK's with a window of 318 or more variants, or a kb window that holds as many ("Pruning"
-  above). It is open: use PLINK for such a run. `--indep-pairwise` with the same windows
-  agreed in every case.
+* **That PLINK's result is the method's.** What is validated is identity with PLINK. For
+  `--indep-pairphase` with more than 256 variants in a window the validated result is
+  PLINK's own, which is not the method's: PLINK overwrites its genotype totals there
+  ("Pruning" above; `docs/PLINK_NOTES.md`). `--indep-pairwise` does not have the error.
 * **The parts added after 0.3.0 on macOS, Windows or Linux arm64:** not run there. Their
   public campaigns ran on Linux x86-64.
 * **`--clump-range`, the `gz` modifier, `--indep`** and the rest of "Not here" in

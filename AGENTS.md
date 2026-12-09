@@ -3,17 +3,16 @@
 plink_fast does the LD work on a reference panel that PLINK 1.9 and plink2 do (clumping, LD
 matrices and tables, pruning) for many runs at once, with PLINK's numbers.
 
-**State: 0.3.0.** The program runs clumping with its options, the LD reports and LD pruning of
+**State: 0.4.0.** The program runs clumping with its options, the LD reports and LD pruning of
 PLINK 1.9, and the LD matrix of plink2 for one run or many regions. What was compared with
 PLINK is in `docs/VALIDATION.md`, what was timed in `docs/BENCHMARKS.md` (both from
 `validation/public/campaign.py`, on public data; results in `docs/results/`). The parts
-added after 0.3.0 (the options of `--clump`, the LD reports beyond `--r square`, pruning, the
+added in 0.4.0 (the options of `--clump`, the LD reports beyond `--r square`, pruning, the
 plink2 command) have their bundled keys, their held-out reviews and a public campaign
-(`validation/public/parts_campaign.py`, 9 December 2026): the options of `--clump`, the LD
-reports, pruning and the plink2 matrix gave the original's files in every case. The first
-run of the pruning campaign did not: it found an error of PLINK in `--indep-pairphase` with
-more than 256 variants in a window, which the program now reproduces (see "Things that go
-wrong"). The proposal, its scope and the measurements of step 1 are in
+(`validation/public/parts_campaign.py`, 9 December 2026), in which every case gave the
+original's files. The first run of the pruning campaign did not: it found an error of PLINK
+in `--indep-pairphase` with more than 256 variants in a window, which the program now
+reproduces (see "Things that go wrong"). The proposal, its scope and the measurements of step 1 are in
 [fast-genetics/skills, issue 67](https://github.com/fast-genetics/skills/issues/67). Read it
 before doing anything here.
 
@@ -280,7 +279,7 @@ trait with one row) are in mr_fast, not here.
 * **Where it is not faster.** The LD reports and pruning on one thread cost about what
   PLINK's cost; pruning gains from threads by chromosome, so one chromosome alone gains
   nothing. `bin` of the plink2 command (doubles) runs on the plain kernel, about as fast as
-  plink2. `--plain` is slower than PLINK for the reports and pruning (1.2 to 4.4 times).
+  plink2. `--plain` is slower than PLINK for the reports and pruning (1.2 to 4.6 times).
   Measured on the public panel (`docs/BENCHMARKS.md`), the original is as fast or faster
   for: the LD table with `with-freqs` and `--ld-window-r2 0` (PLINK needs two thirds of the
   CPU time) and with `d in-phase`; the default table and matrices of 4,000 variants (the
