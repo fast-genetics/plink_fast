@@ -160,6 +160,19 @@ that one version and put back after it); its crates are those of 0.2.0, which ra
 * **A released routine of the crates never changes a bit.** Tools pin them by tag. A fix,
   a faster kernel with other bytes, or another version of PLINK is a new routine beside the
   old one, with its own key. A faster path with the same bytes is tested against the plain one.
+* **Rewriting a released routine** is allowed only with a test, in the same pull request,
+  that runs the old form and the new one on fresh random inputs and compares every byte; the
+  old form stays in the tests as the reference, and the release notes name the test. The
+  tools rest on this: they raise their pin on the strength of their bundled key alone
+  ([CONTRIBUTING.md, "Raising a pin"](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md#raising-a-pin)).
+* **A key file of a crate that a release holds may gain lines and never loses or changes
+  one.** CI (`keys` in `ci.yml`) compares every file under `crates/*/tests` that is not a
+  script, the program's own (`crates/cli`) left out, with the last release.
+* **After a release**, CI (`bump` in `ci.yml`) opens a pull request in every repository of
+  the organisation that pins an older tag (the workflow `bump-dependents` of
+  fast-genetics/.github). It needs the organisation's secret `BUMP_TOKEN`; without it the job
+  says so and does nothing. The pin of fast_core here is raised the same way, by the pull
+  request that a release of fast_core opens.
 * The order of floating-point operations is part of the result. Nothing calls the platform's
   maths library; a function that is needed comes from fast_core's `fast_libm`.
 * The crates hand on no type of fast_core, so a tool can take them at any tag of either.
