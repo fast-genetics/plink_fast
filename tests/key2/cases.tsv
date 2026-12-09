@@ -258,3 +258,7 @@ bad_fam_one_founder_maf	same	--bfile panels/bad_fam_one_founder --maf 0.01 --r-u
 bad_fam_no_founder_maf06	same	--bfile panels/bad_fam_no_founder --maf 0.6 --r-unphased square bin4 ref-based
 x_window_forced	same	--bfile panels/a --force-intersect --extract inputs/x_spread.txt --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
 x_window_none_forced	same	--bfile panels/a --force-intersect --extract inputs/x_chr2.txt --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+a_maf_minor	refused	--bfile panels/a --maf 0.05 minor --r-unphased square bin4 ref-based
+a_maf_nref	refused	--bfile panels/a --maf 0.05 nref --r-unphased square bin4 ref-based
+a_maf_alt1	refused	--bfile panels/a --maf 0.05 alt1 --r-unphased square bin4 ref-based
+a_maf_major	same	--bfile panels/a --maf 0.05 major --r-unphased square bin4 ref-based

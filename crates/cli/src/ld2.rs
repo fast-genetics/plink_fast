@@ -419,6 +419,8 @@ fn parse_maf(v: &[String]) -> Result<Result<f64, Stop>, String> {
                 _ => Ok(stop(8, format!("Invalid --maf argument '{x}'."))),
             }
         }
+        // plink2's three modes say which allele's frequency is meant; only its default is here
+        [_, mode] if matches!(mode.as_str(), "nref" | "alt1" | "minor") => Err(format!("plink_fast: of --maf only a number is available here (not the mode '{mode}').")),
         _ => Ok(stop(8, format!("Invalid --maf mode '{}'.", v[1]))),
     }
 }
