@@ -141,9 +141,8 @@ Lines are of `plink_ld.c` unless `plink.c` is named.
   `Error: No p-value field found in F.`, status 3 (13070, 13073). The variant column is
   looked for first.
 * **A header that has a name twice:** `Error: Duplicate column header 'X' in F.`, status 3
-  (14100). This is also given when a name of higher precedence stands after one of lower
-  precedence that was already found... only for the same name; two different names of one
-  list in one header are fine, the one of higher precedence is used.
+  (14100). Only the same name twice is an error: a header with two different names of one
+  list is read, and the name of higher precedence is used wherever it stands.
 * **The same name in two of the three lists** (or twice in one):
   `Error: Duplicate --clump-snp-field/--clump-field/--clump-annotate field name.`, status 5
   (12926), before a file is opened.
@@ -177,8 +176,9 @@ corrected, and three cases (`co_first_warns_then_*`) hold it.
 * The file is another one: per clump a header line, the index variant with its other
   lines, the table of the variants in the clump (KB, RSQ, ALLELES, F, P and, with
   `--clump-annotate`, ANNOT), and the range line. The log and the status are as without it.
-* For a variant with several lines in one file, the p-value shown on each of its lines is
-  that of each entry in list order (the last line of the file first).
+* A variant with several lines of one file is shown once per line, and each of these lines
+  shows the same p-value: that of the first of them in its list (the last line of the file
+  that names it), not its own.
 * The ALLELES column gives the phase of the two variants (`AG/CT`); alleles of several
   letters are padded and the columns widen by the longest allele of the clump. The two
   alleles of a variant are turned round when the second allele of the fileset is the major
@@ -192,22 +192,22 @@ corrected, and three cases (`co_first_warns_then_*`) hold it.
 
 ### `--clump-best`
 
-* Writes `.clumped.best` beside `.clumped`: per index variant its best proxy (the variant
-  of the clump with the largest r2), KB, RSQ, ALLELES, F and, with `--clump-annotate`, the
-  annotation.
+* Writes `.clumped.best` beside `.clumped`: per index variant its best proxy (the entry of
+  the clump with the largest r2) in the columns INDEX, PSNP, RSQ, KB, P, ALLELES, F and,
+  with `--clump-annotate`, the annotation. Where the proxy is the index variant itself, RSQ
+  is `*`.
 * Every line with p not above 1 is loaded (see above), which changes TOTAL and the S
   columns of `.clumped` against a run without `--clump-best`.
 * With two files `--clump-index-first` is required (`Error: --clump-best can no longer be
   used with two --clump files unless --clump-index-first is also specified.`, 12953); with
   more than two it is refused by PLINK (`Error: --clump-best can no longer be used with
   more than two --clump files.`, 12957). Both status 5, after the fileset is loaded. The
-  proxies are then drawn from the second file only.
+  With two files the proxies are drawn from the second file only.
 * The largest r2 is kept with its sign but compared by its size (13457): the RSQ column of
-  `.clumped.best` can be negative in PLINK's arithmetic only where r2 itself is; nothing in
-  the key shows a negative one.
+  `.clumped.best` is printed from the signed value.
 * A further line of the index variant itself counts as a proxy with r2 1 (13513), whatever
   file it is in. An index variant with two lines is therefore its own best proxy.
-* An index variant without a proxy has `NA` in every column.
+* An index variant without a proxy has `NA` in every column after its name.
 
 ### `--clump-annotate`
 
@@ -232,9 +232,8 @@ bytes each time. `clump_reports` itself runs on one thread.
 ## The log and the exit statuses
 
 * A run that reports clumps ends with `--clump: N clump(s) formed from M top variant(s).`
-  and `Results written to X.clumped .`, as before; with `--clump-best` the second line
-  names both files (`Results written to X.clumped and X.clumped.best .` form, as PLINK
-  writes it).
+  and `Results written to X.clumped .`, as before; with `--clump-best` a third line follows,
+  `--clump-best: Best proxies written to X.clumped.best .`
 * No candidate: `Warning: No significant --clump results.  Skipping.`, status 0, no file.
 * Status 0: done. 2: a file cannot be opened. 3: a file is not as PLINK needs it (no
   column, a duplicate header, a negative p-value). 5: the command line (an option without
