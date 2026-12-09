@@ -1,0 +1,2 @@
+Error: --maf argument '-0.1' too small (must be >= 0).
+For more info, try "plink2 --help <flag name>" or "plink2 --help | more".

@@ -1,0 +1,3 @@
+Error: --from-bp/-kb/-mb and --to-bp/-kb/-mb must be used with --chr, and only
+one chromosome.
+For more info, try "plink2 --help <flag name>" or "plink2 --help | more".

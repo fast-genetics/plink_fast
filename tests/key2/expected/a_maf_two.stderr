@@ -1,0 +1,2 @@
+Error: Invalid --maf mode '0.2'.
+For more info, try "plink2 --help <flag name>" or "plink2 --help | more".

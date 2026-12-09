@@ -1,0 +1,39 @@
+name	port	args
+reg_r1_all	same	--bfile panels/a --chr 1 --from-bp 1 --to-bp 1000000000 --r-unphased square bin4 ref-based
+regmaf_r1_all	same	--bfile panels/a --chr 1 --from-bp 1 --to-bp 1000000000 --maf 0.01 --r-unphased square bin4 ref-based
+regx_r1_all	same	--bfile panels/a --chr 1 --from-bp 1 --to-bp 1000000000 --force-intersect --extract inputs/x_spread.txt --r-unphased square bin4 ref-based
+reg_r1_first	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 26153 --r-unphased square bin4 ref-based
+regmaf_r1_first	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 26153 --maf 0.01 --r-unphased square bin4 ref-based
+regx_r1_first	same	--bfile panels/a --chr 1 --from-bp 10952 --to-bp 26153 --force-intersect --extract inputs/x_spread.txt --r-unphased square bin4 ref-based
+reg_r1_mid	same	--bfile panels/a --chr 1 --from-bp 29201 --to-bp 47522 --r-unphased square bin4 ref-based
+regmaf_r1_mid	same	--bfile panels/a --chr 1 --from-bp 29201 --to-bp 47522 --maf 0.01 --r-unphased square bin4 ref-based
+regx_r1_mid	same	--bfile panels/a --chr 1 --from-bp 29201 --to-bp 47522 --force-intersect --extract inputs/x_spread.txt --r-unphased square bin4 ref-based
+reg_r1_nocall	same	--bfile panels/a --chr 1 --from-bp 13440 --to-bp 14800 --r-unphased square bin4 ref-based
+regmaf_r1_nocall	same	--bfile panels/a --chr 1 --from-bp 13440 --to-bp 14800 --maf 0.01 --r-unphased square bin4 ref-based
+regx_r1_nocall	same	--bfile panels/a --chr 1 --from-bp 13440 --to-bp 14800 --force-intersect --extract inputs/x_spread.txt --r-unphased square bin4 ref-based
+reg_r1_one	same	--bfile panels/a --chr 1 --from-bp 16241 --to-bp 16241 --r-unphased square bin4 ref-based
+regmaf_r1_one	same	--bfile panels/a --chr 1 --from-bp 16241 --to-bp 16241 --maf 0.01 --r-unphased square bin4 ref-based
+regx_r1_one	same	--bfile panels/a --chr 1 --from-bp 16241 --to-bp 16241 --force-intersect --extract inputs/x_spread.txt --r-unphased square bin4 ref-based
+reg_r1_none	same	--bfile panels/a --chr 1 --from-bp 16242 --to-bp 16264 --r-unphased square bin4 ref-based
+regmaf_r1_none	same	--bfile panels/a --chr 1 --from-bp 16242 --to-bp 16264 --maf 0.01 --r-unphased square bin4 ref-based
+regx_r1_none	same	--bfile panels/a --chr 1 --from-bp 16242 --to-bp 16264 --force-intersect --extract inputs/x_spread.txt --r-unphased square bin4 ref-based
+reg_r1_before	same	--bfile panels/a --chr 1 --from-bp 1 --to-bp 5 --r-unphased square bin4 ref-based
+regmaf_r1_before	same	--bfile panels/a --chr 1 --from-bp 1 --to-bp 5 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r1_after	same	--bfile panels/a --chr 1 --from-bp 100000000 --to-bp 200000000 --r-unphased square bin4 ref-based
+regmaf_r1_after	same	--bfile panels/a --chr 1 --from-bp 100000000 --to-bp 200000000 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r1_rare	same	--bfile panels/a --chr 1 --from-bp 40534 --to-bp 46570 --r-unphased square bin4 ref-based
+regmaf_r1_rare	same	--bfile panels/a --chr 1 --from-bp 40534 --to-bp 46570 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r2_all	same	--bfile panels/a --chr 2 --from-bp 1 --to-bp 1000000000 --r-unphased square bin4 ref-based
+regmaf_r2_all	same	--bfile panels/a --chr 2 --from-bp 1 --to-bp 1000000000 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r2_part	same	--bfile panels/a --chr 2 --from-bp 17481 --to-bp 41496 --r-unphased square bin4 ref-based
+regmaf_r2_part	same	--bfile panels/a --chr 2 --from-bp 17481 --to-bp 41496 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r22_all	same	--bfile panels/a --chr 22 --from-bp 0 --to-bp 2147483647 --r-unphased square bin4 ref-based
+regmaf_r22_all	same	--bfile panels/a --chr 22 --from-bp 0 --to-bp 2147483647 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r22_tail	same	--bfile panels/a --chr chr22 --from-bp 36876 --to-bp 56170 --r-unphased square bin4 ref-based
+regmaf_r22_tail	same	--bfile panels/a --chr chr22 --from-bp 36876 --to-bp 56170 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r1_overlap	same	--bfile panels/a --chr chr1 --from-bp 20676 --to-bp 36552 --r-unphased square bin4 ref-based
+regmaf_r1_overlap	same	--bfile panels/a --chr chr1 --from-bp 20676 --to-bp 36552 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r_unknown	same	--bfile panels/a --chr 17 --from-bp 1 --to-bp 1000 --r-unphased square bin4 ref-based
+regmaf_r_unknown	same	--bfile panels/a --chr 17 --from-bp 1 --to-bp 1000 --maf 0.01 --r-unphased square bin4 ref-based
+reg_r_x	refused	--bfile panels/a --chr X --from-bp 1 --to-bp 1000 --r-unphased square bin4 ref-based
+regmaf_r_x	refused	--bfile panels/a --chr X --from-bp 1 --to-bp 1000 --maf 0.01 --r-unphased square bin4 ref-based

@@ -61,7 +61,9 @@ dependencies = [
 name = "plink_fast"
 version = "0.3.0"
 dependencies = [
+ "fast_plink2",
  "fast_plink_ld",
+ "rayon",
 ]
 
 [[package]]

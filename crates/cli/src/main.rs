@@ -9,6 +9,8 @@ use fast_plink_ld::{par, plink_r_square_with_v2, Panel, Run, Stop};
 use std::collections::HashMap;
 use std::process::ExitCode;
 
+mod ld2;
+
 const HELP: &str = "\
 plink_fast: LD work on a reference panel as PLINK 1.9 (v1.90b7.2) does it
 
@@ -40,6 +42,22 @@ Many traits in one run, the panel read once:
       writes PREFIX.clumped.tsv (id and the columns of PLINK's .clumped file) and
       PREFIX.traits.tsv (id, rows, PLINK's exit status, clumps, message)
 
+The LD matrix of plink2 (v2.0.0-b.1.4), plink2's command line (the same files, byte for byte):
+  plink_fast --bfile PANEL [--maf M] [--extract FILE...] [--chr C [--from-bp A] [--to-bp B]]
+             --r-unphased square bin4 ref-based --out PREFIX
+      writes PREFIX.unphased.vcor1.bin (floats, by rows), PREFIX.unphased.vcor1.bin.vars
+      (the names of its variants) and PREFIX.log (a log of this program, not plink2's)
+      also: square0 or triangle for square; bin (doubles) for bin4; --extract together
+      with --from-bp or --to-bp needs --force-intersect, as in plink2
+
+The same matrix for many regions, the panel read once:
+  plink_fast ld --bfile PANEL --regions TABLE --out PREFIX [--maf M] [--extract FILE...]
+      TABLE: tab-separated with a header and the columns region_id, chr, start, end
+      (positions from 1, both ends in the region). {chr} in PANEL: one fileset per chromosome.
+      writes PREFIX.ld/<region_id>.unphased.vcor1.bin and .vars, what plink2 writes with
+      --chr CHR --from-bp START --to-bp END, and PREFIX.regions.tsv (region, plink2's exit
+      status, variants in the window, variants of the matrix, seconds, message)
+
 Everywhere:
   --threads N    threads (default: all; nothing that is written depends on N)
   --plain        one thread and PLINK's own steps, none of the shortcuts (the same files)
@@ -51,6 +69,9 @@ the machine or the clock and those of steps that are not made here (the .nosex f
 frequencies and genotyping rate over all genotypes, the reading of phenotypes).
 Exit status: PLINK's (0 done, 2 to 12 as PLINK stops); 2 for an option that is not available;
 clump: 0, or 1 when PLINK stops on some trait (see PREFIX.traits.tsv).
+With --r-unphased: plink2's (0 done, 3 a file that is not there, 6 a malformed file, 7 input
+that does not fit, 8 a bad command line, 13 no variant left). ld: 0, or 1 when plink2 stops
+on some region (see PREFIX.regions.tsv).
 An option of PLINK that is not listed here stops the program: nothing is ignored.
 ";
 
@@ -441,6 +462,8 @@ fn main() -> ExitCode {
         Some("version") | Some("--version") => { println!("plink_fast {} (PLINK v1.90b7.2)", env!("CARGO_PKG_VERSION")); return ExitCode::SUCCESS; }
         Some("selftest") => selftest(),
         Some("clump") => clump_many(&argv[1..]),
+        Some("ld") => ld2::ld_many(&argv[1..]),
+        _ if ld2::is_plink2_line(&argv) => ld2::plink2_line(&argv),
         _ => plink_line(&argv),
     };
     match r { Ok(code) => code, Err(msg) => { eprintln!("{msg}"); ExitCode::from(2) } }

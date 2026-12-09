@@ -1,0 +1,2 @@
+Error: --from-bp and --to-bp require a sorted .pvar/.bim.  Retry this command
+after using --make-pgen/--make-bed + --sort-vars to sort your data.

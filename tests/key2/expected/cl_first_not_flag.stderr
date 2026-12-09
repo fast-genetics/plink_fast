@@ -1,0 +1,2 @@
+Error: First argument must be a flag.
+For more info, try "plink2 --help <flag name>" or "plink2 --help | more".
