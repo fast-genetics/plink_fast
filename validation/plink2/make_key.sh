@@ -1,6 +1,7 @@
 #!/bin/bash
 # Make the answer key of crates/plink2 with plink2 itself (the pinned build: 2.0.0-b.1.4,
-# bioconda plink2=2.0.0b1.post4=hea6131b_0, x86-64).
+# bioconda plink2=2.0.0b1.post4=hea6131b_0, x86-64; the recipe with its checksums is
+# container/original/plink2_original.def).
 #
 #   make_key.sh bundled <dir>   the bundled key: run with <dir> = crates/plink2/tests/fixtures
 #   make_key.sh large <dir>     larger panels, not bundled; compare them with

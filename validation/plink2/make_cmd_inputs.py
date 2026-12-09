@@ -2,6 +2,8 @@
 """The filesets and lists of the answer key of the plink2 LD command (tests/key2/panels and
 tests/key2/inputs), made with a fixed generator. Run from the repository root:
     python3 validation/plink2/make_cmd_inputs.py
+The key itself is then made by make_cmd_key.sh with the pinned plink2
+(container/original/plink2_original.def).
 Nothing here is random between runs, and nothing is real data."""
 import os
 root = "tests/key2"

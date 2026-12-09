@@ -6,12 +6,26 @@ options on, without the lines that depend on the machine or the clock (host, dir
 times, seed, memory, threads) and without the lines of steps plink_fast does not make: the
 `.nosex` file, the pass over all genotypes for allele frequencies and the genotyping rate,
 and the reading of phenotypes. `keep` in `validation/key/make_key.sh` is that filter, and
-plink_fast writes exactly what it leaves. No comparison has a tolerance.
+plink_fast writes exactly what it leaves. No comparison has a tolerance. For the parts added
+after 0.3.0 the files are `.clumped` and `.clumped.best`, `.ld` and `.ld.bin`, `.prune.in` and
+`.prune.out`, under the same rule and the same filter. For the plink2 command the result is
+plink2's exit status, its matrix and its `.vars` file; plink2's log is not compared (the
+program writes its own).
+
+The sections "The public campaign" and "Held-out review" below are of `--clump` with its three
+thresholds and `--r square --keep-allele-order`, the program of 0.3.0. The parts added since
+have their own sections further down, each with what is in and what is still to come.
 
 ## The bundled answer key
 
-`tests/key`, made by PLINK 1.9 v1.90b7.2 itself (`validation/key/make_key.sh`) on a synthetic
-panel of 900 variants and 120 people: 86 runs, 47 of `--clump`, 18 of
+`tests/key` holds 952 runs of PLINK 1.9 v1.90b7.2 (`cases.tsv`), all made by PLINK itself
+(`validation/key/make_key.sh`) on synthetic filesets: the 86 of 0.3.0 described here, and
+235, 394 and 237 of the parts added since (their sections below). `cargo test --release`
+runs every one on the plain path, on one thread and on four (2,856 runs). `tests/key2` holds
+297 runs of plink2 (below).
+
+The 86 of 0.3.0, on a synthetic
+panel of 900 variants and 120 people: 47 of `--clump`, 18 of
 `--extract ... --r square --keep-allele-order` and 21 of command lines PLINK refuses or has
 nothing to do for, with ordinary inputs and with the ones PLINK
 has rules of its own for (ties, duplicates, p-values of 0 and below the smallest double, variants not in the panel, lines that are short,
@@ -21,8 +35,8 @@ a table and a `.bim` file, line ends of Windows and of old Macs, p-values that a
 numbers, option values at the edge of what PLINK takes, filesets with sexes, phenotypes and
 non-founders, with names that occur twice, and with a `.bed` file that does not start with
 PLINK's bytes, a directory in the place of a file, and bad command lines. 38 of the 86 are
-runs PLINK stops on or has nothing to do in. `cargo test --release` runs every one on the plain
-path, on one thread and on four (258 runs), and `plink_fast clump` against the single runs.
+runs PLINK stops on or has nothing to do in. They are run three ways (258 runs), and
+`plink_fast clump` against the single runs.
 CI runs it on Linux x86-64 on every pull request and on Linux arm64, macOS on Apple silicon
 and Windows x86-64 before a release. The crates `fast_plink` and `fast_plink2` have keys of
 their own (see the README).
@@ -127,10 +141,139 @@ wrong first bytes or sizes and 26 bad command lines with PLINK: the same stops.
 What the review does not show: anything about speed, the other platforms, or the lines of
 PLINK's log that the program does not write.
 
+## The options of `--clump`
+
+* **The key:** 235 cases named `co_*` in `tests/key/cases.tsv`, on the panel of the first 86
+  and on three further synthetic filesets (`tests/key/panel/co_mix.*`: 123 people of whom 9
+  are children, 360 variants on chromosomes 1, 3 and 5, alleles of several letters, missing
+  calls, variants with one allele and variants without a call, long names; `co_nofounders.*`;
+  `co_unsorted.*`). They cover several files (comma and space, the same file twice, odd
+  commas, files with different headers), `--clump-p2` (the default, ties with both
+  thresholds, values PLINK refuses, `nan`), `--clump-field` and `--clump-snp-field` with
+  several names, `--clump-index-first`, `--clump-replicate`, `--clump-allow-overlap`,
+  `--clump-verbose`, `--clump-best`, `--clump-annotate` and their combinations, variants on
+  several lines, files that are missing, empty or malformed, the refusals, and PLINK's
+  command-line errors. Status, `.clumped`, `.clumped.best` and log, each three ways.
+* **Held to the released routine:** `crates/cli/tests/clump_opts.rs` requires the new routine,
+  given one file and no option, to give the status, log and file of the released one on
+  every input of the key, on two filesets, with four sets of parameters; and
+  `plink_fast clump` with `--clump-p2` to write for each trait the file of the single run.
+* **Random runs against PLINK:** `validation/clumpopt/compare_random.py` (in the repository;
+  it needs PLINK and is not run by `cargo test`) runs PLINK and plink_fast on random files
+  and random options and compares the status, both files and the log. During the port it
+  found one difference (a warning of `--clump-index-first` that the port left out before a
+  later error of the command line); after that was corrected, 7,300 runs gave none. The runs
+  themselves are not stored.
+* **PLINK at 1, 2 and 4 threads** on cases with `--clump-verbose`, `--clump-best`,
+  `--clump-annotate` and `--clump-allow-overlap`: the same bytes.
+* **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
+* **Public campaign:** to come.
+* **Held-out review:** to come.
+
+## The LD reports (`--r`, `--r2`, `--ld`)
+
+* **The key:** 394 cases named `ldt_*`: 71 matrices (`ldt_m_`: `--r` and `--r2`, `square`,
+  `square0`, `triangle`, `spaces`, `bin`, `bin4`, with and without `--keep-allele-order` and
+  `--extract`), 176 tables (`ldt_t_`: the modifiers, the four windows, the three kinds of
+  list), 77 runs of `--ld` (`ldt_l_`) and 70 command-line and other errors (`ldt_e_`). 994
+  expected files: 183 `.ld`, 23 `.ld.bin`, 393 logs, 394 statuses, one standard error. PLINK
+  ends 264 of them with status 0, 117 with 5, 6 with 3, 3 with 2, 2 with 12, one with 10 and
+  one with 7. On twelve further synthetic filesets (`tests/key/panel/ldt_*`: several
+  chromosomes and chromosome 0, missing calls, non-founders, no founder and one, positions
+  and centimorgans out of order, unreadable centimorgans, names that occur twice, a negative
+  position) and the filesets of the earlier cases. 13 of the cases use `bin4`. Each three
+  ways.
+* **Random runs against PLINK, made during the port and not stored in the repository:** 9,000
+  random command lines on the key's panels (matrices, tables with random modifiers, windows
+  and lists, `--ld`), each run by the pinned PLINK and by plink_fast with a random number of
+  threads or `--plain`: no difference in a file, a log or a status; a handful were refused by
+  plink_fast (the two cases where PLINK's result is not defined, docs/PLINK_NOTES.md). And a
+  random panel of 3,000 variants and 701 samples with missing calls: ten matrix and table
+  commands and two of `--ld` gave PLINK's bytes with 4 threads and with `--plain`.
+* **PLINK at 1, 2 and 4 threads:** all 394 cases run by PLINK with `--threads 2` and
+  `--threads 4` and compared with the key (made with one thread): no difference.
+* **Not measured:** PLINK's computation in several blocks under low memory (read from the
+  source to give the same numbers; PLINK was not forced into small blocks).
+* **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
+* **Public campaign:** to come.
+* **Held-out review:** to come.
+
+## Pruning (`--indep-pairwise`, `--indep-pairphase`)
+
+* **The key:** 237 cases named `prune_*`, on synthetic filesets under `tests/key/prune`
+  (made by `prune_filesets()` of `validation/key/make_inputs.py`): non-founders and missing
+  calls, founders only, 2,000 people, one and two founders, one, two and three variants,
+  chromosome 0 alone and beside one variant, negative positions, unsorted, split, a `.bed`
+  cut short. They cover the window in variants and in kb, the four-parameter form, steps from
+  1 to above the window (where PLINK stays within its buffers), thresholds 0, small, near 1,
+  `nan`, hexadecimal, 1 and out of range, chromosomes in a file order that is not numerical,
+  single-variant chromosomes, monomorphic, all-missing and all-heterozygous variants, copies
+  and flipped copies, `--extract`, `--keep-allele-order`, and the errors of the command line.
+  Status, both lists and log, each three ways; `crates/cli/tests/prune.rs` adds the refusals
+  and runs the pruning cases again with the counts made without the population-count
+  instruction (`PLINK_FAST_PLAIN_COUNTS=1`).
+* **Random runs against PLINK, made during the port and not stored in the repository:** 5,040
+  runs on random filesets (3 to 1,100 people, 1 to 4 chromosomes, missing calls,
+  non-founders, both flags, windows in variants and kb), on the plain path, one thread and
+  four: no difference in status, lists or the pruning lines of the log.
+* **PLINK at 1, 2 and 4 threads:** 4 filesets and 5 settings, 40 comparisons with the run on
+  one thread: no difference.
+* **Tested, not proved:** PLINK's choice among several solutions of the EM estimate
+  (docs/PLINK_NOTES.md, "Pruning") agrees with the program's on every table searched and
+  every run made.
+* **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
+* **Public campaign:** to come.
+* **Held-out review:** to come.
+
+## The LD matrix of plink2 as a command (`--r-unphased`, `ld`)
+
+* **The pinned plink2:** 2.0.0-b.1.4, the bioconda package named in
+  `container/original/plink2_original.def`, with its checksums. Before the key was made, it
+  wrote the matrices of the crate's own key (`crates/plink2/tests/fixtures`) again, byte for
+  byte (three panels, both `--maf` values).
+* **The key:** `tests/key2`, 297 runs of plink2: 259 lines of `cases.tsv` and 38 of
+  `cases_regions.tsv` (the regions of the tables as single runs), made by
+  `validation/plink2/make_cmd_inputs.py` (the synthetic filesets and lists) and
+  `make_cmd_key.sh` (plink2 on every line: its exit status, its files but the log, its
+  standard error where it stops). plink2 writes a matrix in 160, stops in 104, and 33 are
+  command lines the program refuses (plink2 writes a matrix for 18 of them and stops on 15;
+  the test requires status 2, a message and no matrix). They cover whole panels and windows;
+  `--maf` absent, 0, 0.01, at and around a variant's frequency, above 0.5; variants without
+  a call and monomorphic variants; windows with no variant and with one; several chromosomes
+  in one matrix; non-founders; 1, 2, 3, 63, 64, 65, 67, 130 and 1,100 samples; variants with
+  1,023 to 1,100 missing calls of 1,100; duplicate names and positions; coordinates 0 and
+  2,147,483,646; chromosome names with `chr`; filesets that are not sorted; damaged filesets
+  and files with odd lines (56 cases); and every stop of the command line that was found.
+* **The tests:** `crates/cli/tests/key2.rs` runs every case on the plain path, on one thread
+  and on four (891 runs): plink2's exit status and every byte of the matrix and of the
+  `.vars` file. `many_regions_are_single_runs` runs `plink_fast ld` seven ways in each of the
+  three modes and compares every region with plink2's single run for it, also from one
+  fileset per chromosome.
+* **Larger panels, run during the port and not stored in the repository** (made with
+  `plink2 --dummy`: 503 to 11,863 samples, 1,200 to 8,000 variants, up to 30 % missing
+  calls): the whole matrix with `--maf` absent, 0.01 and 0.2 on one thread and on four (24
+  runs), `bin` and the plain path (10 runs), and 60 random windows through `ld` on one
+  thread, on four and plain, each against a run of plink2: every byte the same.
+* **Against `susie_fast ld`:** the same bytes as its `.ld.f32` for a window of a panel of
+  2,504 samples and for a region of the key (run during the port, not stored).
+* **plink2 at 1, 2 and 4 threads:** the key made with `THREADS=2` and `THREADS=4` is the key
+  made with one: the same files and statuses.
+* **Not compared:** the log and the wording of messages (the program's own). **Not sure of:**
+  the three points at the end of docs/PLINK_NOTES.md.
+* **Platforms:** tests run on Linux x86-64; the three other targets were compile-checked.
+* **Public campaign:** to come.
+* **Held-out review:** to come.
+
 ## What is not validated
 
+* **The parts added after 0.3.0** on public data and by a reviewer that did not write them:
+  see "to come" in the four sections above. No part of them has run on macOS, Windows or
+  Linux arm64.
+
 * **PLINK against itself**, beyond 17 calls of the held-out set run twice (the same files).
-  PLINK was not run with other thread counts; one thread was used throughout.
+  For `--clump` with its three thresholds and `--r square`, PLINK was not run with other
+  thread counts; one thread was used throughout. For the parts added since, it was (the four
+  sections above).
 * **The lines of PLINK's log that plink_fast does not write** (see the top of this page).
 
 * **Larger LD matrices** than 4,000 variants.
@@ -138,8 +281,9 @@ PLINK's log that the program does not write.
   `--every 1` runs them).
 * **Other panels**: more people, missing genotypes at scale, other chromosomes' layouts than
   this panel has.
-* **`fast_plink2`** (plink2's `--r-unphased` and `--maf`) has no command here; it is
-  validated through its own key and through susie_fast's campaign.
+* **`fast_plink2`** (plink2's `--r-unphased` and `--maf`) is validated through its own key,
+  through the key of the command (`tests/key2`) and through susie_fast's campaign; the
+  command has no public campaign of its own yet.
 * **macOS, Windows and Linux arm64** run the bundled key before a release, not the campaign.
   0.2.1 alone was released without that run; the program's `selftest` and `clump` paths of
   0.2.1 are first run there at the next release.

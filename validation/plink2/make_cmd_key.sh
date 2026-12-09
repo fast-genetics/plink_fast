@@ -1,7 +1,8 @@
 #!/bin/bash
 # The answer key of the plink2 LD command of the program (tests/key2/expected), made by
 # plink2 itself, the pinned build 2.0.0-b.1.4 (bioconda plink2=2.0.0b1.post4=hea6131b_0,
-# x86-64). Run from the repository root, after validation/plink2/make_cmd_inputs.py:
+# x86-64; the recipe with its checksums is container/original/plink2_original.def).
+# Run from the repository root, after validation/plink2/make_cmd_inputs.py:
 #   PLINK2=/path/to/plink2 bash validation/plink2/make_cmd_key.sh
 # For every line of tests/key2/cases.tsv and cases_regions.tsv, plink2 is run in tests/key2
 # with the line's arguments and --out out/<name>. Kept: its exit status, every file it wrote

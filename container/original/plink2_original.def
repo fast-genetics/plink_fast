@@ -1,0 +1,50 @@
+# Apptainer / Singularity image of the second original that plink_fast is compared with:
+# plink2 2.0.0-b.1.4 64-bit (7 Nov 2026), the build of the bioconda package
+# plink2=2.0.0b1.post4=hea6131b_0 (linux-64), with the two conda-forge libraries it needs to
+# start (libopenblas.so.0 and the libgfortran that library needs). Each package is checked by
+# its SHA-256 (the value in its channel's index), and the executable by its own.
+#
+# NOT BUILT YET. This recipe is written from the list of packages that was used to make the
+# keys (the three files below, unpacked side by side, with their lib directory on the
+# library path); no container tool was at hand to build it. The first build may show that a
+# further library is needed from the base image or from conda-forge; the %test section tells.
+#
+#   apptainer build plink2_original.sif container/original/plink2_original.def     (no root needed)
+#   apptainer exec plink2_original.sif plink2 --version
+#   PLINK2="apptainer exec plink2_original.sif plink2" bash validation/plink2/make_cmd_key.sh
+#   PLINK2="apptainer exec plink2_original.sif plink2" bash validation/plink2/make_key.sh bundled crates/plink2/tests/fixtures
+# The keys made with it: tests/key2 (the plink2 command of the program) and
+# crates/plink2/tests/fixtures (the crate fast_plink2).
+Bootstrap: docker
+From: debian:bookworm-slim
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends ca-certificates curl unzip zstd
+    rm -rf /var/lib/apt/lists/*
+    mkdir -p /opt/plink2 /opt/pkgs && cd /opt/pkgs
+    curl -sSL -O https://conda.anaconda.org/bioconda/linux-64/plink2-2.0.0b1.post4-hea6131b_0.conda
+    curl -sSL -O https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_h94d23a6_0.conda
+    curl -sSL -O https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_7.conda
+    sha256sum -c - <<'SUMS'
+2f31d6937a971d79bdbc6b60fe4ea95b31ae679762851863a3288c7822c81921  plink2-2.0.0b1.post4-hea6131b_0.conda
+23392fc4f4e5ba230fcd1ef825878ba5ca7ee4f6259fac0cbb13299134b7bf7a  libopenblas-0.3.34-pthreads_h94d23a6_0.conda
+04dbab12c925b92977bb835dd2f5eda413607afa79f95a554e5a04b07a380322  libgfortran5-16.2.0-h6b99dfc_7.conda
+SUMS
+    # a .conda file is a zip archive that holds pkg-<name>.tar.zst (the files) and info-<name>.tar.zst
+    for f in *.conda; do
+        unzip -q -o "$f" "pkg-*.tar.zst"
+        tar --zstd -xf "pkg-${f%.conda}.tar.zst" -C /opt/plink2
+    done
+    # the executable itself, so that a copy run outside this image can be checked against it
+    echo "7876f881acd48de7fd08e5255294e892b64d2e26256c7c469396330a893eb2e5  /opt/plink2/bin/plink2" | sha256sum -c -
+    printf '#!/bin/sh\nLD_LIBRARY_PATH=/opt/plink2/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} exec /opt/plink2/bin/plink2 "$@"\n' > /usr/local/bin/plink2
+    chmod +x /usr/local/bin/plink2
+    cd / && rm -r /opt/pkgs
+
+%test
+    plink2 --version | grep -q "v2.0.0-b.1.4 64-bit (7 Nov 2026)"
+
+%help
+    plink2 2.0.0-b.1.4 (Christopher Chang, GPL-3.0-or-later; licence files of the packages
+    under /opt/plink2): the original whose --r-unphased matrix and --maf filter plink_fast
+    reproduces. Not the image of PLINK 1.9: that is plink_original.def.

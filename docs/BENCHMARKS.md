@@ -72,7 +72,14 @@ which is where the gain for clumping comes from.
   trait on this panel, measured by hand on 41 traits) and has no per-trait mode: several
   files given to it are clumped together. It is another program with other output; nothing
   here is compared with it.
-* **The LD matrix of plink2** (`fast_plink2`) has no command and no benchmark here. Measured
+* **The parts added after 0.3.0** (the options of `--clump`, the LD reports beyond
+  `--r square`, pruning, the plink2 command and `plink_fast ld`) have no benchmark yet. What
+  single runs during the port showed, on small synthetic data and not repeated: the options
+  of `--clump` run at the speed of the plain path of the released routine; the LD reports
+  and pairwise pruning on one thread cost about what PLINK costs, and pruning gains from
+  threads only across chromosomes; `bin` of the plink2 command is about as fast as plink2 on
+  four threads, `bin4` faster; `--plain` is several times slower throughout.
+* **The LD matrix of plink2** (`fast_plink2`) has no benchmark here. Measured
   by hand (fast-genetics/skills, issue 67): half of plink2's CPU time on one thread, and
   slower than plink2 on the clock on four threads, because the kernel does not scale with
   threads.
