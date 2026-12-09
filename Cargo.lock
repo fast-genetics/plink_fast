@@ -35,8 +35,8 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "fast_libm"
-version = "0.12.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.12.0#7f503a98d515a159eac9f684113e5b3f55a50248"
+version = "0.14.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18dba3476424785f23b7917b6b5a7f74"
 
 [[package]]
 name = "fast_plink"
