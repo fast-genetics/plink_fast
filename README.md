@@ -58,8 +58,9 @@ cargo build --release && target/release/plink_fast selftest
 beyond `--r square`, pruning and the plink2 command, were run on Linux x86-64 only so far and
 compile-checked for the other three.)
 
-`selftest` checks the build on your machine: six runs of the bundled key (of `--clump` and
-`--r square`) on the plain path, on one thread and on four, every byte against PLINK's. There is one mode, so it has nothing
+`selftest` checks the build on your machine: thirteen runs of the bundled keys (at least one
+of every part, one of them of plink2) on the plain path, on one thread and on four, every
+byte against the original's. There is one mode, so it has nothing
 to choose. Containers: `docker run ghcr.io/fast-genetics/plink_fast:latest` (or
 `apptainer pull docker://ghcr.io/fast-genetics/plink_fast:latest`), or the Apptainer image
 of the release, `plink_fast-X.Y.Z-x86_64.sif`.

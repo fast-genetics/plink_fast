@@ -60,11 +60,12 @@ chmod +x plink_fast && ./plink_fast selftest     # Linux x86-64, glibc 2.17 or n
 Other platforms (Linux arm64, macOS on Apple silicon, Windows x86-64): no binary is released;
 build from source with `cargo build --release` and run `target/release/plink_fast selftest`.
 Containers: `ghcr.io/fast-genetics/plink_fast:X.Y.Z` (Docker) and
-`plink_fast-X.Y.Z-x86_64.sif` on the release page. `selftest` runs six cases of the bundled
-key on the plain path, on one thread and on four, compares every byte with PLINK's, prints
-`... selftest: 18 runs, 33 files, every byte as PLINK v1.90b7.2 wrote it: ok` and exits 0, or
-prints `selftest FAILED:` with the file and line that differ and exits 1. Its cases are of
-`--clump` and `--r square`; the parts added since have none in it yet.
+`plink_fast-X.Y.Z-x86_64.sif` on the release page. `selftest` runs thirteen cases of the
+bundled keys (clumping with one file and with two, `--r square`, an LD matrix, table and
+`--ld`, both kinds of pruning, one matrix of plink2) on the plain path, on one thread and on
+four, compares every byte with the original's, prints
+`... selftest: 39 runs, 78 files, every byte as PLINK v1.90b7.2 and plink2 v2.0.0-b.1.4 wrote it: ok`
+and exits 0, or prints `selftest FAILED:` with the file and line that differ and exits 1.
 
 ```bash
 plink_fast --bfile panel --clump gwas.txt --clump-p1 5e-8 --clump-r2 0.1 --clump-kb 10000 --out run
