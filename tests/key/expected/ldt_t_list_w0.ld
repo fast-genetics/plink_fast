@@ -1,0 +1,17 @@
+ CHR_A         BP_A                           SNP_A  CHR_B         BP_B                           SNP_B      PHASE            R 
+     1       108476                           v1_34      1        99552   a_rather_long_variant_name_31      TC/CT    -0.137655 
+     1       108476                           v1_34      1       103420                           v1_33    TG/CGCC    -0.117808 
+     1       108476                           v1_34      1       108476                           v1_34      TT/CC            1 
+     1       108476                           v1_34      1       111516                           v1_35      TG/CA   -0.0634125 
+     1       108476                           v1_34      1       112663                           v1_36      TC/CT            1 
+     1       108476                           v1_34      1       115250                           v1_37    TATT/CA    0.0496604 
+     1       108476                           v1_34      1       119698                           v1_38    TGCC/CG     0.259168 
+     2        66010   a_rather_long_variant_name_62      2        38413                            v2_1    ATTC/AT     0.830965 
+     2        66010   a_rather_long_variant_name_62      2        66010   a_rather_long_variant_name_62  ATTATT/AA            1 
+     2        66010   a_rather_long_variant_name_62      2        80882                            v2_3  ATTG/AGCC            1 
+     2        66010   a_rather_long_variant_name_62      2        84534                            v2_4    ATTT/AC      0.71417 
+     2        66010   a_rather_long_variant_name_62      2        85934                            v2_5    ATTG/AA      0.71417 
+     2        66010   a_rather_long_variant_name_62      2       119678                            v2_6    ATTC/AT     0.436635 
+     5     13648267                           v5_40      5     12981510                           v5_38    GGCC/AG     0.614705 
+     5     13648267                           v5_40      5     13610443                           v5_39      GC/AT   -0.0430331 
+     5     13648267                           v5_40      5     13648267                           v5_40      GG/AA            1 

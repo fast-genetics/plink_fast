@@ -1,0 +1,13 @@
+150 variants loaded from .bim file.
+83 people (28 males, 27 females, 28 ambiguous) loaded from .fam.
+Before main variant filters, 77 founders and 6 nonfounders present.
+150 variants and 83 people pass filters and QC.
+--ld v1_40 v1_42:
+   R-sq = 0.325807       D' = 0.802035
+   Haplotype     Frequency    Expectation under LE
+   ---------     ---------    --------------------
+        GATT      0.146992                0.049515
+        AATT      0.142481                0.239958
+          GA      0.024060                0.121537
+          AA      0.686466                0.588989
+   In phase alleles are GATT/AA

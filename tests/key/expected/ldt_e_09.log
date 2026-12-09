@@ -1,0 +1,2 @@
+Error: --r/--r2 'with-freqs' cannot be used with matrix output.
+For more information, try "plink --help <flag name>" or "plink --help | more".

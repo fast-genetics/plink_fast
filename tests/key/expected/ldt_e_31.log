@@ -1,0 +1,3 @@
+Error: --ld-window-kb flag cannot be used with the --r/--r2 'inter-chr' or
+matrix output modifiers.
+For more information, try "plink --help <flag name>" or "plink --help | more".

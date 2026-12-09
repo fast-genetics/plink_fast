@@ -1,0 +1,13 @@
+42 variants loaded from .bim file.
+65 people (22 males, 21 females, 22 ambiguous) loaded from .fam.
+Before main variant filters, 65 founders and 0 nonfounders present.
+42 variants and 65 people pass filters and QC.
+--ld v0_3 v4_3:
+   R-sq = 0.00049223     D' = 0.025884
+   Haplotype     Frequency    Expectation under LE
+   ---------     ---------    --------------------
+          GA      0.120939                0.115976
+        GCCA      0.255984                0.260947
+          GG      0.186754                0.191716
+        GCCG      0.436323                0.431361
+   In phase alleles are GA/GCCG

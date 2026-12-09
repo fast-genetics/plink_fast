@@ -24,9 +24,11 @@
 pub mod clump;
 pub mod clump_opts;
 pub mod ldmat;
+pub mod ldrep;
 pub mod order;
 pub mod phase;
 pub mod prune;
+pub mod twolocus;
 
 pub use fast_plink::{numfmt, panel, par, wrap};
 

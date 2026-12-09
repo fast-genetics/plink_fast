@@ -557,3 +557,397 @@ prune_usage_kb_no_extract_file	! --bfile prune/a --extract prune/absent.txt --in
 prune_negative_50_5_02	! --bfile prune/negative --indep-pairwise 50 5 0.2
 prune_negative_phase_50_5_02	! --bfile prune/negative --indep-pairphase 50 5 0.2
 prune_negative_kb	! --bfile prune/negative --indep-pairwise 1 kb 1 0.2
+ldt_m_r_sq_all	! --bfile panel/ldt_a --r square
+ldt_m_r2_sq_all	! --bfile panel/ldt_a --r2 square
+ldt_m_r_sq	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square
+ldt_m_r2_sq	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square
+ldt_m_r2_sq_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square --keep-allele-order
+ldt_m_r_sq_kao_noextract	! --bfile panel/ldt_a --r square --keep-allele-order
+ldt_m_r_sq0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square0
+ldt_m_r2_sq0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square0
+ldt_m_r_tri	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r triangle
+ldt_m_r2_tri	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 triangle
+ldt_m_r_tri_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r triangle --keep-allele-order
+ldt_m_r_sq_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square spaces
+ldt_m_r2_sq_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 spaces square
+ldt_m_r_sq0_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square0 spaces
+ldt_m_r2_tri_sp	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 triangle spaces
+ldt_m_r_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r bin
+ldt_m_r2_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 bin
+ldt_m_r_sq_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square bin
+ldt_m_r2_sq_bin_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 square bin --keep-allele-order
+ldt_m_r_sq0_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r square0 bin
+ldt_m_r2_tri_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 triangle bin
+ldt_m_r_tri_bin_all	! --bfile panel/ldt_a --r triangle bin
+ldt_m_r_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r bin4
+ldt_m_r2_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 bin4
+ldt_m_r_sq_bin4_all	! --bfile panel/ldt_a --r square bin4
+ldt_m_r2_sq_bin4_all	! --bfile panel/ldt_a --r2 square bin4
+ldt_m_r_sq0_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r bin4 square0
+ldt_m_r2_tri_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 triangle bin4
+ldt_m_r_tri_bin4_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r triangle bin4 --keep-allele-order
+ldt_m_r_sq_yes	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square yes-really
+ldt_m_r_sq_t4	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r square --threads 4
+ldt_m_r2_one	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r2 square
+ldt_m_r_one_tri	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r triangle
+ldt_m_r_one_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r square0 bin
+ldt_m_r_two	! --bfile panel/ldt_a --extract inputs/ldt_x_two.txt --r square
+ldt_m_r_odd	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r square
+ldt_m_r2_odd	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 triangle
+ldt_m_r_odd_bin4	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r square bin4
+ldt_m_r2_odd_bin	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 square bin
+ldt_m_r_none	! --bfile panel/ldt_a --extract inputs/x_none.txt --r square
+ldt_m_r_extract_absent	! --bfile panel/ldt_a --extract inputs/absent.txt --r square
+ldt_m_b_r_sq	! --bfile panel/ldt_b --r square
+ldt_m_b_r2_tri	! --bfile panel/ldt_b --r2 triangle
+ldt_m_b_r_bin4	! --bfile panel/ldt_b --r square bin4
+ldt_m_b_r2_bin	! --bfile panel/ldt_b --r2 square0 bin
+ldt_m_c_r_sq	! --bfile panel/ldt_c --r square
+ldt_m_c_r2_tri	! --bfile panel/ldt_c --r2 triangle
+ldt_m_c_r_bin4	! --bfile panel/ldt_c --r square bin4
+ldt_m_c_r2_bin	! --bfile panel/ldt_c --r2 square0 bin
+ldt_m_d_r_sq	! --bfile panel/ldt_d --r square
+ldt_m_d_r2_tri	! --bfile panel/ldt_d --r2 triangle
+ldt_m_d_r_bin4	! --bfile panel/ldt_d --r square bin4
+ldt_m_d_r2_bin	! --bfile panel/ldt_d --r2 square0 bin
+ldt_m_panel_r	--extract inputs/x_block.txt --r square
+ldt_m_panel_r2	--extract inputs/x_block.txt --r2 square
+ldt_m_panel_r2_scattered	--extract inputs/x_scattered.txt --r2 triangle
+ldt_m_panel_shuffled	--extract inputs/x_shuffled.txt --r square0 spaces
+ldt_m_pheno	! --bfile panel/pheno --extract inputs/x_block.txt --r2 square
+ldt_m_casecontrol	! --bfile panel/casecontrol --extract inputs/x_scattered.txt --r square
+ldt_m_dupids	! --bfile panel/dupids --extract inputs/x_block.txt --r square
+ldt_m_highbyte	! --bfile panel/highbyte --extract inputs/x_high_byte.txt --r2 square
+ldt_m_neg	! --bfile panel/ldt_neg --extract inputs/ldt_x_a.txt --r square
+ldt_m_dup	! --bfile panel/ldt_dup --extract inputs/ldt_x_few.txt --r2 triangle
+ldt_m_1f	! --bfile panel/ldt_1f --extract inputs/ldt_x_a.txt --r square
+ldt_m_0f	! --bfile panel/ldt_0f --extract inputs/ldt_x_a.txt --r2 square bin
+ldt_m_bpuns	! --bfile panel/ldt_bpuns --extract inputs/ldt_x_few.txt --r square
+ldt_m_cmuns	! --bfile panel/ldt_cmuns --extract inputs/ldt_x_few.txt --r2 square
+ldt_m_cmbad	! --bfile panel/ldt_cmbad --extract inputs/ldt_x_few.txt --r2 square
+ldt_m_cmbad_cm	! --bfile panel/ldt_cmbad --extract inputs/ldt_x_few.txt --r2 square --ld-window-cm 1
+ldt_m_cmuns_cm	! --bfile panel/ldt_cmuns --extract inputs/ldt_x_few.txt --r2 square --ld-window-cm 1
+ldt_m_badmagic	! --bfile panel/badmagic --extract inputs/x_block.txt --r2 square
+ldt_e_00	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square gz bin
+ldt_e_01	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square bin gz
+ldt_e_02	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square triangle
+ldt_e_03	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square0 square
+ldt_e_04	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square inter-chr
+ldt_e_05	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr triangle
+ldt_e_06	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square dprime
+ldt_e_07	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime-signed square
+ldt_e_08	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d square0
+ldt_e_09	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square with-freqs
+ldt_e_10	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r with-freqs triangle
+ldt_e_11	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square in-phase
+ldt_e_12	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 in-phase square
+ldt_e_13	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r spaces
+ldt_e_14	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 spaces with-freqs
+ldt_e_15	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square bin spaces
+ldt_e_16	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r spaces bin4 triangle
+ldt_e_17	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square single-prec
+ldt_e_18	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r bogus
+ldt_e_19	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d dprime
+ldt_e_20	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 dprime d
+ldt_e_21	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime dprime-signed
+ldt_e_22	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime-signed dprime
+ldt_e_23	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d dprime-signed
+ldt_e_24	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 dprime-signed d
+ldt_e_25	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square bin bin4
+ldt_e_26	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 a b c d e f g
+ldt_e_27	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square yes-really spaces bin extra
+ldt_e_28	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r --r2
+ldt_e_29	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --r square
+ldt_e_30	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square --ld-window 5
+ldt_e_31	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 triangle --ld-window-kb 5
+ldt_e_32	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square --ld-window-r2 0
+ldt_e_33	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square --ld-snp v1_1
+ldt_e_34	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r square --ld-snps v1_1
+ldt_e_35	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 bin --ld-snp-list inputs/ldt_snps.txt
+ldt_e_36	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window 5
+ldt_e_37	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window-kb 5
+ldt_e_38	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window-r2 0.1
+ldt_e_39	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-window-cm 1
+ldt_e_40	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-snp v1_1
+ldt_e_41	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-snps v1_1
+ldt_e_42	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld-snp-list inputs/ldt_snps.txt
+ldt_e_43	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp v1_1 --ld-snps v1_2
+ldt_e_44	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snps v1_2 --ld-snp-list inputs/ldt_snps.txt
+ldt_e_45	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp v1_1 --ld-snp-list inputs/ldt_snps.txt
+ldt_e_46	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window 5
+ldt_e_47	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r inter-chr --ld-window-kb 5
+ldt_e_48	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-cm 5
+ldt_e_49	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-r2 0.9
+ldt_e_50	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r --ld-window-r2 0.9
+ldt_e_51	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square --ld-window-cm 1
+ldt_e_52	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window
+ldt_e_53	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window 3 4
+ldt_e_54	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window-kb
+ldt_e_55	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window-r2
+ldt_e_56	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-window-cm
+ldt_e_57	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp
+ldt_e_58	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp a b
+ldt_e_59	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snps
+ldt_e_60	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp-list
+ldt_e_61	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp-list a b
+ldt_e_62	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --r2
+ldt_e_63	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r yes-really
+ldt_e_64	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 yes-really square yes-really
+ldt_e_65	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 square square
+ldt_e_66	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 d d
+ldt_e_67	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 with-freqs with-freqs
+ldt_e_68	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 in-phase in-phase dprime
+ldt_e_69	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r inter-chr inter-chr
+ldt_t_r2	! --bfile panel/ldt_a --r2
+ldt_t_r	! --bfile panel/ldt_a --r
+ldt_t_r2_kao	! --bfile panel/ldt_a --r2 --keep-allele-order
+ldt_t_r_kao	! --bfile panel/ldt_a --r --keep-allele-order
+ldt_t_r2_x	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2
+ldt_t_r2_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 --ld-window-r2 0
+ldt_t_r_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r --ld-window-r2 0
+ldt_t_r_w05	! --bfile panel/ldt_a --r --ld-window-r2 0.5
+ldt_t_r2_w05	! --bfile panel/ldt_a --r2 --ld-window-r2 0.5
+ldt_t_r2_w1	! --bfile panel/ldt_a --r2 --ld-window-r2 1
+ldt_t_r2_w_big	! --bfile panel/ldt_a --r2 --ld-window-r2 1.5
+ldt_t_r2_w_neg	! --bfile panel/ldt_a --r2 --ld-window-r2 -0.1
+ldt_t_r2_w_text	! --bfile panel/ldt_a --r2 --ld-window-r2 abc
+ldt_t_r2_w_exp	! --bfile panel/ldt_a --r2 --ld-window-r2 1e-1
+ldt_t_win_2	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2
+ldt_t_win_3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 3
+ldt_t_win_4	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 4
+ldt_t_win_99999	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999
+ldt_t_win_1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 1
+ldt_t_win_0	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 0
+ldt_t_win_x	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window x
+ldt_t_win_m3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window -3
+ldt_t_win_2_5	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2.5
+ldt_t_win_3x	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 3x
+ldt_t_win_p3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window +3
+ldt_t_win_2147483647	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2147483647
+ldt_t_win_2147483648	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 2147483648
+ldt_t_kb_0	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 0
+ldt_t_kb_1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 1
+ldt_t_kb_5_5	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 5.5
+ldt_t_kb_20	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 20
+ldt_t_kb_1e9	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 1e9
+ldt_t_kb_m1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb -1
+ldt_t_kb_abc	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb abc
+ldt_t_kb_0_001	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 0.001
+ldt_t_kb_2147483_646	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 2147483.646
+ldt_t_kb_2147483_7	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 2147483.7
+ldt_t_kb_5kb	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-kb 5kb
+ldt_t_cm_0	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 0
+ldt_t_cm_0_05	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 0.05
+ldt_t_cm_0_5	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 0.5
+ldt_t_cm_100	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 100
+ldt_t_cm_m1	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm -1
+ldt_t_cm_abc	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm abc
+ldt_t_cm_1em3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 1e-3
+ldt_t_cm_r	! --bfile panel/ldt_a --r --ld-window-cm 0.3 --ld-window-kb 100000
+ldt_t_cm0	! --bfile panel/ldt_cm0 --r2 --ld-window 99999 --ld-window-cm 0.2
+ldt_t_cmuns	! --bfile panel/ldt_cmuns --r2 --ld-window-cm 0.2
+ldt_t_cmuns_nocm	! --bfile panel/ldt_cmuns --r2
+ldt_t_cmuns_inter	! --bfile panel/ldt_cmuns --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-cm 0.2
+ldt_t_cmbad	! --bfile panel/ldt_cmbad --r2 --ld-window-cm 0.2
+ldt_t_cmbad_nocm	! --bfile panel/ldt_cmbad --extract inputs/ldt_x_a.txt --r2
+ldt_t_d_cm	! --bfile panel/ldt_d --r2 --ld-window-cm 0.2
+ldt_t_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 inter-chr
+ldt_t_inter_r	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r inter-chr
+ldt_t_inter_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-r2 0
+ldt_t_inter_all	! --bfile panel/ldt_a --r2 inter-chr --ld-window-r2 0.6
+ldt_t_inter_yes	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r inter-chr yes-really
+ldt_t_freqs	! --bfile panel/ldt_a --r2 with-freqs
+ldt_t_freqs_r	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r with-freqs --ld-window-r2 0
+ldt_t_freqs_kao	! --bfile panel/ldt_a --r2 with-freqs --keep-allele-order
+ldt_t_phase	! --bfile panel/ldt_a --r2 in-phase
+ldt_t_phase_r	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r in-phase --ld-window-r2 0
+ldt_t_phase_kao	! --bfile panel/ldt_a --r in-phase --keep-allele-order
+ldt_t_phase_freqs	! --bfile panel/ldt_a --r2 in-phase with-freqs
+ldt_t_phase_freqs_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 inter-chr in-phase with-freqs
+ldt_t_d	! --bfile panel/ldt_a --r2 d
+ldt_t_dprime	! --bfile panel/ldt_a --r2 dprime
+ldt_t_dps	! --bfile panel/ldt_a --r2 dprime-signed
+ldt_t_r_d	! --bfile panel/ldt_a --r d
+ldt_t_r_dprime	! --bfile panel/ldt_a --r dprime
+ldt_t_r_dps	! --bfile panel/ldt_a --r dprime-signed
+ldt_t_d_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 d --ld-window-r2 0
+ldt_t_dprime_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 dprime --ld-window-r2 0
+ldt_t_dps_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r dprime-signed --ld-window-r2 0
+ldt_t_r_d_w0_kao	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r d --ld-window-r2 0 --keep-allele-order
+ldt_t_dprime_kao	! --bfile panel/ldt_a --r2 dprime --keep-allele-order
+ldt_t_dprime_all	! --bfile panel/ldt_a --r2 dprime in-phase with-freqs
+ldt_t_dps_all_r	! --bfile panel/ldt_a --r dprime-signed with-freqs in-phase
+ldt_t_d_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a2.txt --r2 d inter-chr with-freqs
+ldt_t_dprime_inter_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r dprime inter-chr in-phase --ld-window-r2 0
+ldt_t_dprime_win	! --bfile panel/ldt_a --r2 dprime --ld-window 4 --ld-window-kb 30 --ld-window-r2 0.05
+ldt_t_dprime_cm	! --bfile panel/ldt_a --r2 dprime-signed --ld-window-cm 0.2 --ld-window 99999
+ldt_t_dprime_yes	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 dprime yes-really
+ldt_t_odd	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 --ld-window-r2 0
+ldt_t_odd_r	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r in-phase with-freqs --ld-window-r2 0
+ldt_t_odd_dprime	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r2 dprime in-phase with-freqs --ld-window-r2 0
+ldt_t_odd_dps	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r dprime-signed --ld-window-r2 0
+ldt_t_odd_d	! --bfile panel/ldt_a --extract inputs/ldt_x_odd.txt --r d --ld-window-r2 0
+ldt_t_one	! --bfile panel/ldt_a --extract inputs/ldt_x_one.txt --r2
+ldt_t_two	! --bfile panel/ldt_a --extract inputs/ldt_x_two.txt --r2 --ld-window-r2 0
+ldt_t_none	! --bfile panel/ldt_a --extract inputs/x_none.txt --r2
+ldt_t_snp	! --bfile panel/ldt_a --r2 --ld-snp v1_34
+ldt_t_snp_r	! --bfile panel/ldt_a --r --ld-snp v1_34 --ld-window-r2 0
+ldt_t_snp_long	! --bfile panel/ldt_a --r2 --ld-snp a_rather_long_variant_name_62 --ld-window-r2 0 --ld-window 6
+ldt_t_snp_first	! --bfile panel/ldt_a --r2 --ld-snp v1_1 --ld-window-r2 0
+ldt_t_snp_last	! --bfile panel/ldt_a --r2 --ld-snp v5_40 --ld-window-r2 0
+ldt_t_snp_absent	! --bfile panel/ldt_a --r2 --ld-snp absent
+ldt_t_snp_extracted_out	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --r2 --ld-snp v5_40
+ldt_t_snp_inter	! --bfile panel/ldt_a --r2 inter-chr --ld-snp v1_34
+ldt_t_mis_snp	! --bfile panel/ldt_a --r2 --ld-snp v1_34 inter-chr
+ldt_t_mis_w	! --bfile panel/ldt_a --r --ld-window-r2 0 in-phase
+ldt_t_mis_snps	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 --ld-snps v1_1-v1_10 inter-chr
+ldt_t_snp_inter_w0	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r inter-chr with-freqs in-phase --ld-snp v1_34 --ld-window-r2 0
+ldt_t_snp_dprime	! --bfile panel/ldt_a --r2 dprime --ld-snp v1_34 --ld-window-r2 0 --ld-window 99999 --ld-window-kb 40
+ldt_t_snp_dprime_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 dprime-signed inter-chr with-freqs --ld-snp v2_1
+ldt_t_snp_kb0	! --bfile panel/ldt_a --r2 --ld-snp v1_29 --ld-window-kb 0 --ld-window-r2 0
+ldt_t_snp_cm	! --bfile panel/ldt_a --r2 --ld-snp v1_34 --ld-window-cm 0.05 --ld-window-r2 0 --ld-window 99999
+ldt_t_snp_odd	! --bfile panel/ldt_a --r2 --ld-snp v1_7 --ld-window-r2 0
+ldt_t_snps	! --bfile panel/ldt_a --r2 --ld-snps v1_2-v1_6,v2_3 v5_1
+ldt_t_snps_w0	! --bfile panel/ldt_a --r --ld-snps v1_2-v1_6,v2_3 v5_1 --ld-window-r2 0 --ld-window 4
+ldt_t_snps_one	! --bfile panel/ldt_a --r2 --ld-snps v1_34
+ldt_t_snps_absent	! --bfile panel/ldt_a --r2 --ld-snps v1_2,absent
+ldt_t_snps_range_absent	! --bfile panel/ldt_a --r2 --ld-snps v1_2-absent
+ldt_t_snps_reversed	! --bfile panel/ldt_a --r2 --ld-snps v1_6-v1_2
+ldt_t_snps_same	! --bfile panel/ldt_a --r2 --ld-snps v1_6-v1_6
+ldt_t_snps_twice	! --bfile panel/ldt_a --r2 --ld-snps v1_6,v1_6
+ldt_t_snps_twice2	! --bfile panel/ldt_a --r2 --ld-snps v1_6 v1_7 v1_6
+ldt_t_snps_overlap	! --bfile panel/ldt_a --r2 --ld-snps v1_2-v1_6 v1_4-v1_8 --ld-window-r2 0 --ld-window 3
+ldt_t_snps_cross	! --bfile panel/ldt_a --r2 --ld-snps v1_59-v2_3 --ld-window-r2 0 --ld-window 3
+ldt_t_snps_comma_end	! --bfile panel/ldt_a --r2 --ld-snps v1_2,
+ldt_t_snps_dash_end	! --bfile panel/ldt_a --r2 --ld-snps v1_2-
+ldt_t_snps_two_dash	! --bfile panel/ldt_a --r2 --ld-snps v1_2-v1_4-v1_6
+ldt_t_snps_inter	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 inter-chr --ld-snps v1_1-v1_10
+ldt_t_snps_dup_panel	! --bfile panel/ldt_dup --r2 --ld-snps v1_3
+ldt_t_snp_dup_panel	! --bfile panel/ldt_dup --r2 --ld-snp v1_3 --ld-window-r2 0
+ldt_t_list	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps.txt
+ldt_t_list_w0	! --bfile panel/ldt_a --r in-phase --ld-snp-list inputs/ldt_snps.txt --ld-window-r2 0 --ld-window 5
+ldt_t_list_some_absent	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_some_absent.txt
+ldt_t_list_none	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_none.txt
+ldt_t_list_twice	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_twice.txt
+ldt_t_list_oneline	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_oneline.txt --ld-window-r2 0.4
+ldt_t_list_empty	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/ldt_snps_empty.txt
+ldt_t_list_missing	! --bfile panel/ldt_a --r2 --ld-snp-list inputs/absent.txt
+ldt_t_list_dir	! --bfile panel/ldt_a --r2 --ld-snp-list inputs
+ldt_t_list_inter_dprime	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 inter-chr dprime --ld-snp-list inputs/ldt_snps.txt
+ldt_t_list_extract	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 --ld-snp-list inputs/ldt_x_a2.txt --ld-window-r2 0 --ld-window 3
+ldt_t_list_dup_panel	! --bfile panel/ldt_dup --r2 --ld-snp-list inputs/ldt_snps.txt
+ldt_t_bpuns	! --bfile panel/ldt_bpuns --r2
+ldt_t_bpuns_inter	! --bfile panel/ldt_bpuns --extract inputs/ldt_x_a.txt --r2 inter-chr
+ldt_t_bpuns_dprime	! --bfile panel/ldt_bpuns --r2 dprime
+ldt_t_bpuns_snp	! --bfile panel/ldt_bpuns --r2 --ld-snp v1_34
+ldt_t_1f	! --bfile panel/ldt_1f --r2
+ldt_t_0f	! --bfile panel/ldt_0f --r dprime
+ldt_t_neg	! --bfile panel/ldt_neg --r2
+ldt_t_neg_snp	! --bfile panel/ldt_neg --r2 --ld-snp v1_5
+ldt_t_neg_snps	! --bfile panel/ldt_neg --r2 --ld-snps v1_3-v1_8 --ld-window 4 --ld-window-r2 0
+ldt_t_neg_kb	! --bfile panel/ldt_neg --r with-freqs --ld-window-kb 8 --ld-window 99999
+ldt_t_neg_dprime	! --bfile panel/ldt_neg --r2 dprime
+ldt_t_dup	! --bfile panel/ldt_dup --r2 in-phase
+ldt_t_pb_r2	! --bfile panel/ldt_b --r2
+ldt_t_pb_r_all	! --bfile panel/ldt_b --r in-phase with-freqs --ld-window 5 --ld-window-r2 0.01
+ldt_t_pb_dprime	! --bfile panel/ldt_b --r2 dprime with-freqs in-phase --ld-window 6 --ld-window-r2 0
+ldt_t_pb_dps	! --bfile panel/ldt_b --r dprime-signed --ld-window-kb 20
+ldt_t_pb_inter	! --bfile panel/ldt_b --r2 inter-chr with-freqs
+ldt_t_pc_r2	! --bfile panel/ldt_c --r2
+ldt_t_pc_r_all	! --bfile panel/ldt_c --r in-phase with-freqs --ld-window 5 --ld-window-r2 0.01
+ldt_t_pc_dprime	! --bfile panel/ldt_c --r2 dprime with-freqs in-phase --ld-window 6 --ld-window-r2 0
+ldt_t_pc_dps	! --bfile panel/ldt_c --r dprime-signed --ld-window-kb 20
+ldt_t_pc_inter	! --bfile panel/ldt_c --r2 inter-chr with-freqs
+ldt_t_pd_r2	! --bfile panel/ldt_d --r2
+ldt_t_pd_r_all	! --bfile panel/ldt_d --r in-phase with-freqs --ld-window 5 --ld-window-r2 0.01
+ldt_t_pd_dprime	! --bfile panel/ldt_d --r2 dprime with-freqs in-phase --ld-window 6 --ld-window-r2 0
+ldt_t_pd_dps	! --bfile panel/ldt_d --r dprime-signed --ld-window-kb 20
+ldt_t_pd_inter	! --bfile panel/ldt_d --r2 inter-chr with-freqs
+ldt_t_panel	--r2
+ldt_t_panel_r	--extract inputs/x_block.txt --r in-phase with-freqs --ld-window-r2 0
+ldt_t_panel_dprime	--extract inputs/x_scattered.txt --r2 dprime inter-chr
+ldt_t_pheno	! --bfile panel/pheno --extract inputs/x_block.txt --r2 dprime-signed
+ldt_t_casecontrol	! --bfile panel/casecontrol --extract inputs/x_scattered.txt --r2 with-freqs --ld-window-r2 0
+ldt_t_dupids	! --bfile panel/dupids --extract inputs/x_block.txt --r2
+ldt_t_highbyte	! --bfile panel/highbyte --extract inputs/x_high_byte.txt --r2 in-phase --ld-window-r2 0
+ldt_t_badmagic	! --bfile panel/badmagic --r2
+ldt_t_absent_panel	! --bfile panel/absent --r2
+ldt_t_t4	! --bfile panel/ldt_a --r2 in-phase --threads 4
+ldt_t_dprime_t4	! --bfile panel/ldt_a --r2 dprime --threads 4
+ldt_l_00	! --bfile panel/ldt_a --ld v1_1 v1_2
+ldt_l_01	! --bfile panel/ldt_a --ld v1_16 v1_17
+ldt_l_02	! --bfile panel/ldt_a --ld v1_18 v1_19
+ldt_l_03	! --bfile panel/ldt_a --ld v1_9 v1_32
+ldt_l_04	! --bfile panel/ldt_a --ld v1_9 v1_1
+ldt_l_05	! --bfile panel/ldt_a --ld v1_1 v1_9
+ldt_l_06	! --bfile panel/ldt_a --ld v1_3 v1_1
+ldt_l_07	! --bfile panel/ldt_a --ld v1_1 v1_3
+ldt_l_08	! --bfile panel/ldt_a --ld v1_5 v1_2
+ldt_l_09	! --bfile panel/ldt_a --ld v1_7 v1_1
+ldt_l_10	! --bfile panel/ldt_a --ld v1_1 v1_7
+ldt_l_11	! --bfile panel/ldt_a --ld v1_11 v1_13
+ldt_l_12	! --bfile panel/ldt_a --ld v1_11 v1_34
+ldt_l_13	! --bfile panel/ldt_a --ld v1_13 v1_15
+ldt_l_14	! --bfile panel/ldt_a --ld v1_21 v1_22
+ldt_l_15	! --bfile panel/ldt_a --ld v1_21 v1_9
+ldt_l_16	! --bfile panel/ldt_a --ld v1_15 v1_16
+ldt_l_17	! --bfile panel/ldt_a --ld v1_1 absent
+ldt_l_18	! --bfile panel/ldt_a --ld absent v1_1
+ldt_l_19	! --bfile panel/ldt_a --ld v1_1 v1_1
+ldt_l_20	! --bfile panel/ldt_a --ld v1_2 v5_40
+ldt_l_21	! --bfile panel/ldt_a --ld a_rather_long_variant_name_62 v2_1
+ldt_l_22	! --bfile panel/ldt_a --ld v2_1 a_rather_long_variant_name_62
+ldt_l_23	! --bfile panel/ldt_a --ld v2_10 v2_11
+ldt_l_24	! --bfile panel/ldt_a --ld v2_20 v2_22
+ldt_l_25	! --bfile panel/ldt_a --ld v5_3 v5_4
+ldt_l_26	! --bfile panel/ldt_a --ld v5_30 v5_31
+ldt_l_27	! --bfile panel/ldt_a --ld v1_44 v1_45
+ldt_l_28	! --bfile panel/ldt_a --ld v1_3 v1_5
+ldt_l_29	! --bfile panel/ldt_a --ld v1_9 v1_9
+ldt_l_30	! --bfile panel/ldt_a --ld v1_40 v1_42
+ldt_l_31	! --bfile panel/ldt_a --ld v2_30 v2_33
+ldt_l_midp	! --bfile panel/ldt_a --ld v1_1 v1_2 hwe-midp
+ldt_l_midp_het	! --bfile panel/ldt_a --ld v1_9 v1_32 hwe-midp
+ldt_l_midp_het2	! --bfile panel/ldt_a --ld v1_9 v1_1 hwe-midp
+ldt_l_bad3	! --bfile panel/ldt_a --ld v1_1 v1_2 midp
+ldt_l_one	! --bfile panel/ldt_a --ld v1_1
+ldt_l_four	! --bfile panel/ldt_a --ld v1_1 v1_2 hwe-midp x
+ldt_l_none	! --bfile panel/ldt_a --ld
+ldt_l_kao	! --bfile panel/ldt_a --ld v1_1 v1_2 --keep-allele-order
+ldt_l_kao2	! --bfile panel/ldt_a --ld v1_18 v1_19 --keep-allele-order
+ldt_l_extract	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --ld v1_1 v1_4
+ldt_l_extract_out	! --bfile panel/ldt_a --extract inputs/ldt_x_a.txt --ld v1_1 v1_2
+ldt_l_with_r2	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld v1_1 v1_2 --r2
+ldt_l_with_r_sq	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld v1_1 v1_2 --r square
+ldt_l_with_r_fail	! --bfile panel/ldt_a --extract inputs/ldt_x_few.txt --ld v1_1 absent --r square
+ldt_l_0f	! --bfile panel/ldt_0f --ld v1_1 v1_2
+ldt_l_1f	! --bfile panel/ldt_1f --ld v1_1 v1_2
+ldt_l_dup	! --bfile panel/ldt_dup --ld v1_3 v1_1
+ldt_l_dup2	! --bfile panel/ldt_dup --ld v1_1 v1_3
+ldt_l_neg	! --bfile panel/ldt_neg --ld v1_5 v1_1
+ldt_l_bpuns	! --bfile panel/ldt_bpuns --ld v1_16 v1_17
+ldt_l_b_v3_1_v3_2	! --bfile panel/ldt_b --ld v3_1 v3_2
+ldt_l_b_v3_1_v3_2_midp	! --bfile panel/ldt_b --ld v3_1 v3_2 hwe-midp
+ldt_l_b_v3_9_v3_32	! --bfile panel/ldt_b --ld v3_9 v3_32
+ldt_l_b_v3_9_v3_32_midp	! --bfile panel/ldt_b --ld v3_9 v3_32 hwe-midp
+ldt_l_b_v3_9_v3_55	! --bfile panel/ldt_b --ld v3_9 v3_55
+ldt_l_b_v3_9_v3_55_midp	! --bfile panel/ldt_b --ld v3_9 v3_55 hwe-midp
+ldt_l_b_v3_40_v3_41	! --bfile panel/ldt_b --ld v3_40 v3_41
+ldt_l_b_v3_40_v3_41_midp	! --bfile panel/ldt_b --ld v3_40 v3_41 hwe-midp
+ldt_l_b_v3_11_v3_13	! --bfile panel/ldt_b --ld v3_11 v3_13
+ldt_l_b_v3_11_v3_13_midp	! --bfile panel/ldt_b --ld v3_11 v3_13 hwe-midp
+ldt_l_c_v0_1_v0_2	! --bfile panel/ldt_c --ld v0_1 v0_2
+ldt_l_c_v0_1_v0_2_midp	! --bfile panel/ldt_c --ld v0_1 v0_2 hwe-midp
+ldt_l_c_v4_1_v4_2	! --bfile panel/ldt_c --ld v4_1 v4_2
+ldt_l_c_v4_1_v4_2_midp	! --bfile panel/ldt_c --ld v4_1 v4_2 hwe-midp
+ldt_l_c_v0_3_v4_3	! --bfile panel/ldt_c --ld v0_3 v4_3
+ldt_l_c_v0_3_v4_3_midp	! --bfile panel/ldt_c --ld v0_3 v4_3 hwe-midp
+ldt_l_d_v7_1_v7_2	! --bfile panel/ldt_d --ld v7_1 v7_2
+ldt_l_d_v7_1_v7_2_midp	! --bfile panel/ldt_d --ld v7_1 v7_2 hwe-midp
+ldt_l_d_v7_9_v7_32	! --bfile panel/ldt_d --ld v7_9 v7_32
+ldt_l_d_v7_9_v7_32_midp	! --bfile panel/ldt_d --ld v7_9 v7_32 hwe-midp
+ldt_l_d_v7_20_v7_22	! --bfile panel/ldt_d --ld v7_20 v7_22
+ldt_l_d_v7_20_v7_22_midp	! --bfile panel/ldt_d --ld v7_20 v7_22 hwe-midp
+ldt_l_d_v7_40_v7_41	! --bfile panel/ldt_d --ld v7_40 v7_41
+ldt_l_d_v7_40_v7_41_midp	! --bfile panel/ldt_d --ld v7_40 v7_41 hwe-midp
+ldt_l_panel	--ld rs10001 rs10003

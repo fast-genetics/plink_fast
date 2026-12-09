@@ -1,0 +1,2 @@
+Error: Missing --ld-snp-list parameter.
+For more information, try "plink --help <flag name>" or "plink --help | more".

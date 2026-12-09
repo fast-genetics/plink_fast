@@ -1,0 +1,10 @@
+ CHR_A         BP_A                           SNP_A  CHR_B         BP_B                           SNP_B           R2 
+     1       108476                           v1_34      1       108476                           v1_34            1 
+     1       108476                           v1_34      1       112663                           v1_36            1 
+     2        66010   a_rather_long_variant_name_62      2        38413                            v2_1     0.690502 
+     2        66010   a_rather_long_variant_name_62      2        66010   a_rather_long_variant_name_62            1 
+     2        66010   a_rather_long_variant_name_62      2        80882                            v2_3            1 
+     2        66010   a_rather_long_variant_name_62      2        84534                            v2_4     0.510039 
+     2        66010   a_rather_long_variant_name_62      2        85934                            v2_5     0.510039 
+     5     13648267                           v5_40      5     12981510                           v5_38     0.377862 
+     5     13648267                           v5_40      5     13648267                           v5_40            1 

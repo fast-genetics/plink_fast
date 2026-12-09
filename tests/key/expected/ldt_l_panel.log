@@ -1,0 +1,13 @@
+900 variants loaded from .bim file.
+120 people (0 males, 0 females, 120 ambiguous) loaded from .fam.
+Before main variant filters, 120 founders and 0 nonfounders present.
+900 variants and 120 people pass filters and QC.
+--ld rs10001 rs10003:
+   R-sq = 0.355301       D' = 0.611279
+   Haplotype     Frequency    Expectation under LE
+   ---------     ---------    --------------------
+          AC      0.355978                0.208125
+          TC      0.106522                0.254375
+          AT      0.094022                0.241875
+          TT      0.443478                0.295625
+   In phase alleles are AC/TT

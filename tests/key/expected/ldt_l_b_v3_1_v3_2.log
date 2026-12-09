@@ -1,0 +1,13 @@
+70 variants loaded from .bim file.
+200 people (67 males, 66 females, 67 ambiguous) loaded from .fam.
+Before main variant filters, 200 founders and 0 nonfounders present.
+70 variants and 200 people pass filters and QC.
+--ld v3_1 v3_2:
+   R-sq = 0.696832       D' = 0.852625
+   Haplotype     Frequency    Expectation under LE
+   ---------     ---------    --------------------
+        CATT      0.343424                0.146281
+        TATT      0.044076                0.241219
+          CA      0.034076                0.231219
+          TA      0.578424                0.381281
+   In phase alleles are CATT/TA

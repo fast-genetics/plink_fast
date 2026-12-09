@@ -36,8 +36,8 @@ fn what_is_refused() {
         // or writes lists that follow from what lay behind them
         ("step_over_window", "--bfile prune/a --indep-pairwise 20 25 0.2", "plink_fast: not ported: a step size above the window size"),
         ("step_over_window_phase", "--bfile prune/a --indep-pairphase 2 40 0.2", "plink_fast: not ported: a step size above the window size"),
-        ("with_r", "--bfile prune/a --indep-pairwise 50 5 0.2 --r square", "plink_fast: --indep-pairwise or --indep-pairphase together with --clump or --r"),
-        ("with_clump", "--bfile prune/a --indep-pairphase 50 5 0.2 --clump inputs/all.txt", "plink_fast: --indep-pairwise or --indep-pairphase together with --clump or --r"),
+        ("with_r", "--bfile prune/a --indep-pairwise 50 5 0.2 --r square", "plink_fast: --indep-pairwise or --indep-pairphase together with --clump, --r, --r2 or --ld"),
+        ("with_clump", "--bfile prune/a --indep-pairphase 50 5 0.2 --clump inputs/all.txt", "plink_fast: --indep-pairwise or --indep-pairphase together with --clump, --r, --r2 or --ld"),
         ("with_maf", "--bfile prune/a --indep-pairwise 50 5 0.2 --maf 0.05", "plink_fast: the option --maf is not available here"),
     ];
     for mode in [&["--plain"][..], &["--threads", "1"], &["--threads", "4"]] {
