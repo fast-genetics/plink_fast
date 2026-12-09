@@ -422,41 +422,61 @@ fn clump_many(argv: &[String]) -> Result<ExitCode, String> {
     Ok(if stopped == 0 { ExitCode::SUCCESS } else { ExitCode::from(1) })
 }
 
-/// Cases of the answer key (tests/key, from PLINK 1.9 v1.90b7.2) compiled into the program.
+/// Cases of the answer keys (tests/key, from PLINK 1.9 v1.90b7.2; tests/key2, from plink2
+/// 2.0.0-b.1.4) compiled into the program.
 macro_rules! key { ($f:literal) => { ($f, include_bytes!(concat!("../../../tests/key/", $f)) as &[u8]) }; }
-const SELF_FILES: [(&str, &[u8]); 7] = [
+macro_rules! key2 { ($f:literal) => { (concat!("key2/", $f), include_bytes!(concat!("../../../tests/key2/", $f)) as &[u8]) }; }
+const SELF_FILES: [(&str, &[u8]); 19] = [
     key!("panel/panel.bed"), key!("panel/panel.bim"), key!("panel/panel.fam"),
     key!("inputs/all.txt"), key!("inputs/ties.txt"), key!("inputs/x_block.txt"), key!("inputs/x_some_absent.txt"),
+    key!("inputs/co_a.txt"), key!("inputs/co_b.txt"), key!("inputs/ldt_x_a.txt"),
+    key!("panel/ldt_a.bed"), key!("panel/ldt_a.bim"), key!("panel/ldt_a.fam"),
+    key!("prune/a.bed"), key!("prune/a.bim"), key!("prune/a.fam"),
+    key2!("panels/a.bed"), key2!("panels/a.bim"), key2!("panels/a.fam"),
 ];
-macro_rules! want { ($n:literal, $e:literal) => { include_bytes!(concat!("../../../tests/key/expected/", $n, ".", $e)) as &[u8] }; }
-/// name, the options PLINK was given, its exit status, its result file (extension, bytes), its log
-const SELF_CASES: [(&str, &str, i32, Option<(&str, &[u8])>, &[u8]); 6] = [
-    ("clump_all_default", "--clump inputs/all.txt", 0, Some(("clumped", want!("clump_all_default", "clumped"))), want!("clump_all_default", "log")),
-    ("clump_all_r01", "--clump inputs/all.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000", 0, Some(("clumped", want!("clump_all_r01", "clumped"))), want!("clump_all_r01", "log")),
-    ("clump_ties", "--clump inputs/ties.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000", 0, Some(("clumped", want!("clump_ties", "clumped"))), want!("clump_ties", "log")),
-    ("clump_missing_file", "--clump inputs/absent.txt", 2, None, want!("clump_missing_file", "log")),
-    ("ld_block", "--extract inputs/x_block.txt --r square --keep-allele-order", 0, Some(("ld", want!("ld_block", "ld"))), want!("ld_block", "log")),
-    ("ld_some_absent", "--extract inputs/x_some_absent.txt --r square --keep-allele-order", 0, Some(("ld", want!("ld_some_absent", "ld"))), want!("ld_some_absent", "log")),
+macro_rules! want { ($n:literal, $e:literal) => { ($e, include_bytes!(concat!("../../../tests/key/expected/", $n, ".", $e)) as &[u8]) }; }
+macro_rules! want2 { ($n:literal, $e:literal) => { ($e, include_bytes!(concat!("../../../tests/key2/expected/", $n, ".", $e)) as &[u8]) }; }
+/// name, the command line the original was given, its exit status, the files it wrote
+/// (extension, bytes; the log among them where it is the original's)
+type SelfCase = (&'static str, &'static str, i32, &'static [(&'static str, &'static [u8])]);
+const SELF_CASES: [SelfCase; 13] = [
+    ("clump_all_default", "--bfile panel/panel --clump inputs/all.txt", 0, &[want!("clump_all_default", "clumped"), want!("clump_all_default", "log")]),
+    ("clump_all_r01", "--bfile panel/panel --clump inputs/all.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000", 0, &[want!("clump_all_r01", "clumped"), want!("clump_all_r01", "log")]),
+    ("clump_ties", "--bfile panel/panel --clump inputs/ties.txt --clump-p1 1 --clump-r2 0.1 --clump-kb 10000", 0, &[want!("clump_ties", "clumped"), want!("clump_ties", "log")]),
+    ("clump_missing_file", "--bfile panel/panel --clump inputs/absent.txt", 2, &[want!("clump_missing_file", "log")]),
+    ("ld_block", "--bfile panel/panel --extract inputs/x_block.txt --r square --keep-allele-order", 0, &[want!("ld_block", "ld"), want!("ld_block", "log")]),
+    ("ld_some_absent", "--bfile panel/panel --extract inputs/x_some_absent.txt --r square --keep-allele-order", 0, &[want!("ld_some_absent", "ld"), want!("ld_some_absent", "log")]),
+    // the parts added in 0.4.0: several --clump files, pruning, the LD reports, plink2's matrix
+    ("co_two_comma", "--bfile panel/panel --clump inputs/co_a.txt,inputs/co_b.txt --clump-p1 1e-5 --clump-r2 0.2", 0, &[want!("co_two_comma", "clumped"), want!("co_two_comma", "log")]),
+    ("prune_a_r02", "--bfile prune/a --indep-pairwise 50 5 0.2", 0, &[want!("prune_a_r02", "prune.in"), want!("prune_a_r02", "prune.out"), want!("prune_a_r02", "log")]),
+    ("prune_a_phase_r02", "--bfile prune/a --indep-pairphase 50 5 0.2", 0, &[want!("prune_a_phase_r02", "prune.in"), want!("prune_a_phase_r02", "prune.out"), want!("prune_a_phase_r02", "log")]),
+    ("ldt_m_r2_tri", "--bfile panel/ldt_a --extract inputs/ldt_x_a.txt --r2 triangle", 0, &[want!("ldt_m_r2_tri", "ld"), want!("ldt_m_r2_tri", "log")]),
+    ("ldt_t_dprime", "--bfile panel/ldt_a --r2 dprime", 0, &[want!("ldt_t_dprime", "ld"), want!("ldt_t_dprime", "log")]),
+    ("ldt_l_00", "--bfile panel/ldt_a --ld v1_1 v1_2", 0, &[want!("ldt_l_00", "log")]),
+    // plink2's own log is not reproduced: the matrix and the list of its variants are compared
+    ("a_maf0", "--bfile key2/panels/a --chr 1 --maf 0 --r-unphased square bin4 ref-based", 0, &[want2!("a_maf0", "unphased.vcor1.bin"), want2!("a_maf0", "unphased.vcor1.bin.vars")]),
 ];
 
 /// `selftest`: the compiled-in cases, run by this program as PLINK was run, on the plain path,
-/// on one thread and on four; exit status, result file and log must be PLINK's, byte for byte.
+/// on one thread and on four; exit status, result files and log must be the original's, byte
+/// for byte.
 fn selftest() -> Result<ExitCode, String> {
     let exe = std::env::current_exe().map_err(|e| format!("selftest: {e}"))?;
     let dir = std::env::temp_dir().join(format!("plink_fast_selftest_{}", std::process::id()));
     let io = |e: std::io::Error| format!("selftest: {}: {e}", dir.display());
-    for sub in ["panel", "inputs", "out"] { std::fs::create_dir_all(dir.join(sub)).map_err(io)?; }
+    for sub in ["panel", "inputs", "prune", "key2/panels", "out"] { std::fs::create_dir_all(dir.join(sub)).map_err(io)?; }
     for (name, bytes) in SELF_FILES { std::fs::write(dir.join(name), bytes).map_err(io)?; }
     let mut wrong: Vec<String> = Vec::new();
     let (mut runs, mut files) = (0, 0);
     for mode in [&["--plain"][..], &["--threads", "1"], &["--threads", "4"]] {
-        for (name, args, status, result, log) in SELF_CASES {
-            for ext in ["clumped", "ld", "log"] { let _ = std::fs::remove_file(dir.join(format!("out/{name}.{ext}"))); }
-            let out = std::process::Command::new(&exe).current_dir(&dir).args(["--bfile", "panel/panel"]).args(args.split(' '))
+        for (name, args, status, results) in SELF_CASES {
+            for (ext, _) in results { let _ = std::fs::remove_file(dir.join(format!("out/{name}.{ext}"))); }
+            let _ = std::fs::remove_file(dir.join(format!("out/{name}.log")));
+            let out = std::process::Command::new(&exe).current_dir(&dir).args(args.split(' '))
                 .args(mode).args(["--out", &format!("out/{name}")]).output().map_err(io)?;
             runs += 1;
             let label = format!("{name} {}", mode.join(" "));
-            if out.status.code() != Some(status) { wrong.push(format!("{label}: exit status {:?}, PLINK's {status}", out.status.code())); }
+            if out.status.code() != Some(status) { wrong.push(format!("{label}: exit status {:?}, the original's {status}", out.status.code())); }
             let mut check = |ext: &str, want: &[u8]| {
                 files += 1;
                 match std::fs::read(dir.join(format!("out/{name}.{ext}"))) {
@@ -464,18 +484,17 @@ fn selftest() -> Result<ExitCode, String> {
                     Ok(got) => {
                         let at = got.iter().zip(want).position(|(a, b)| a != b).unwrap_or(got.len().min(want.len()));
                         let line = want[..at].iter().filter(|&&b| b == b'\n').count() + 1;
-                        wrong.push(format!("{label}: {name}.{ext} differs from PLINK's at line {line}"));
+                        wrong.push(format!("{label}: {name}.{ext} differs from the original's at byte {at}, line {line}"));
                     }
                     Err(_) => wrong.push(format!("{label}: {name}.{ext} was not written")),
                 }
             };
-            if let Some((ext, want)) = result { check(ext, want); }
-            check("log", log);
+            for (ext, want) in results { check(ext, want); }
         }
     }
     let _ = std::fs::remove_dir_all(&dir);
     if wrong.is_empty() {
-        println!("plink_fast {} selftest: {runs} runs, {files} files, every byte as PLINK v1.90b7.2 wrote it: ok", env!("CARGO_PKG_VERSION"));
+        println!("plink_fast {} selftest: {runs} runs, {files} files, every byte as PLINK v1.90b7.2 and plink2 v2.0.0-b.1.4 wrote it: ok", env!("CARGO_PKG_VERSION"));
         Ok(ExitCode::SUCCESS)
     } else {
         println!("selftest FAILED:");
