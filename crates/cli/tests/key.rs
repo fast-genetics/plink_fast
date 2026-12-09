@@ -2,7 +2,7 @@
 // Part of plink_fast (https://github.com/fast-genetics/plink_fast). See LICENSE.
 //! The answer key of the program (tests/key, made by validation/key/make_key.sh with PLINK
 //! 1.9 v1.90b7.2): for every case of cases.tsv the program is run as PLINK was, on the plain
-//! path, on one thread and on four, and its exit status, its `.clumped` or `.ld` file and its
+//! path, on one thread and on four, and its exit status, every file it writes and its
 //! log must be PLINK's, byte for byte.
 use std::path::PathBuf;
 use std::process::Command;
@@ -34,7 +34,17 @@ fn answer_key() {
             let status = out.status.code().unwrap_or(-1);
             let want: i32 = std::fs::read_to_string(key.join("expected").join(format!("{name}.status"))).unwrap().trim().parse().unwrap();
             if status != want { wrong.push(format!("{mode} {name}: exit status {status}, PLINK's {want}: {}", String::from_utf8_lossy(&out.stderr))); }
-            for ext in ["clumped", "ld", "log", "stderr"] {
+            // every file PLINK wrote for the case, and every file this run wrote
+            let mut exts: Vec<String> = Vec::new();
+            for d in [key.join("expected"), dir.join("out")] {
+                for e in std::fs::read_dir(&d).unwrap() {
+                    let f = e.unwrap().file_name().to_string_lossy().into_owned();
+                    if let Some(ext) = f.strip_prefix(&format!("{name}.")) { if ext != "status" && !exts.iter().any(|x| x == ext) { exts.push(ext.to_string()); } }
+                }
+            }
+            if !exts.iter().any(|x| x == "stderr") { exts.push("stderr".to_string()); }
+            exts.sort();
+            for ext in exts.iter().map(|x| x.as_str()) {
                 // where PLINK stops before it opens its log, the key holds its standard error
                 let mine = if ext == "stderr" { key.join("expected").join(format!("{name}.stderr")).exists().then(|| out.stderr.clone()) } else { std::fs::read(dir.join("out").join(format!("{name}.{ext}"))).ok() };
                 let theirs = std::fs::read(key.join("expected").join(format!("{name}.{ext}"))).ok();
