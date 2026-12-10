@@ -229,7 +229,15 @@ Lines are of `plink_ld.c` of PLINK 1.9 v1.90b7.2 unless `plink.c` is named; the 
   terminator (13830, 13914: `*(++bufptr2)`), which it never set. That byte was 0 in every
   run made (the entry lies in memory not used before), and PLINK then writes 11 spaces. Reproduced as observed; this is a
   byte PLINK does not set for the purpose, and the least certain point of this part
-  [`co_annotate_absent`, `co_annotate_two_files`].
+  [`co_annotate_absent`, `co_annotate_two_files`]. It is not refused, because the byte is
+  not outside PLINK's arrays: the entry is 21 bytes (the annotation starts at byte 20) in a
+  block of 32 taken from the end of PLINK's workspace, and the byte read is the first of
+  the block's padding. It was looked for again on 10 December 2026 with the pinned PLINK:
+  the bundled case with `--memory 64`, `200` and `4000`, with `--keep`, `--extract`,
+  `--keep-fam`, `--make-founders`, `--maf` and `--geno` before the clumping, and a table of
+  3,000 variants on the public panel with `--memory 300` and `--maf 0.05`: 14 runs, 668
+  annotated lines, 11 spaces on every one. Only a single absent column can meet it: with
+  two columns the annotation holds their separator and is not empty.
 
 ### What is refused
 
