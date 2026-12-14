@@ -32,8 +32,8 @@ read by title, and the candidates opened; none names them.
 
 | Error | Mark |
 |---|---|
-| `--indep-pairphase` with more than 256 variants in a window ("Pruning") | report, first |
-| A pruning step above the window ("Pruning") | report, second |
+| `--indep-pairphase` with more than 256 variants in a window ("Pruning") | report |
+| A pruning step above the window ("Pruning") | report |
 | `em_phase_hethet` keeps the wrong likelihood ("Pruning") | fixed upstream in 1.9.0 |
 | The kb window in 32 bits ("Pruning") | not reported: only a window of more than 4.29 billion bases, longer than any chromosome |
 | A window of 0 centimorgans ("The LD reports") | not reported for now: see the pull request that added this table |
@@ -401,7 +401,7 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   ended PLINK with a segmentation fault (three runs of three); with step 25 on a window of 20
   it wrote lists that follow from what lay behind the buffers. Not reproduced: refused. Where
   no chromosome has more variants than the window, the run is PLINK's
-  [`prune_step_over_window_all`, `prune_a_w100_s150`]. **Upstream:** report (second).
+  [`prune_step_over_window_all`, `prune_a_w100_s150`]. **Upstream:** report.
 * **`--indep-pairphase` with more than 256 variants in a window prunes by counts that are
   not counts.** After each step PLINK clears the flags of the window slots that became free
   with `clear_bits(ulii, window_max, zmiss)` (plink_ld.c 10725). The second argument of
@@ -430,8 +430,7 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   have the array. For `--indep-pairphase` keep the window at 256 variants or fewer (with a
   kb window: no 256 variants within the window anywhere in the fileset), in PLINK and here
   [the `prune_big_pp_*` cases, on a fileset with chromosomes of 640, 300 and 1,150
-  variants: nine of them give another list without the overwrite]. **Upstream:** report
-  (first).
+  variants: nine of them give another list without the overwrite]. **Upstream:** report.
 * **A window of one variant is never loaded**: the only variant of a chromosome is kept even
   when it has no variance or no call at all [`prune_var1_50_5_02`].
 * **Chromosome 0.** Its variants are in neither list, and the log says "Ignoring N
