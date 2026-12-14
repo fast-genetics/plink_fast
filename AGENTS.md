@@ -362,6 +362,9 @@ that one version and put back after it); its crates are those of 0.2.0, which ra
   reproduced instead: the bits `--indep-pairphase` clears past its flags fall into PLINK's
   own next array, the same way in every run, and refusing it would refuse every window of
   more than 256 variants.
+* **An error of PLINK or plink2 that is found** is written down in `docs/PLINK_NOTES.md`
+  and marked in its table "What is reported to PLINK's maintainers" (report it or not, and
+  why), by the rule of the `port-tool` skill, step 7; no agent files a report on its own.
 * **A released routine of the crates never changes a bit.** Tools pin them by tag. A fix,
   a faster kernel with other bytes, or another version of PLINK is a new routine beside the
   old one, with its own key. A faster path with the same bytes is tested against the plain one.

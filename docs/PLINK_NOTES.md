@@ -22,6 +22,31 @@ stops with a `plink_fast:` message (status 2) instead: a pruning step above the 
 absent annotation column, "The options of `--clump`"), and one has not shown in any result
 (the likelihood comparison of `em_phase_hethet`, "Pruning").
 
+## What is reported to PLINK's maintainers
+
+Checked on 14 December 2026: PLINK 1.9 has left beta. plink-ng's head is `8407d13`
+(10 December 2026), and v1.9.0, v1.9.1 and v1.9.2 were released after v1.90b7.2, the version
+pinned here (v1.9.2 on 8 December 2026). The two pruning errors below are unchanged in v1.9.2
+and on the head (`plink_ld.c` 10801 and 1283 to 1300 there). The 319 issues of plink-ng were
+read by title, and the candidates opened; none names them.
+
+| Error | Mark |
+|---|---|
+| `--indep-pairphase` with more than 256 variants in a window ("Pruning") | report, first |
+| A pruning step above the window ("Pruning") | report, second |
+| `em_phase_hethet` keeps the wrong likelihood ("Pruning") | fixed upstream in 1.9.0 |
+| The kb window in 32 bits ("Pruning") | not reported: only a window of more than 4.29 billion bases, longer than any chromosome |
+| A window of 0 centimorgans ("The LD reports") | not reported for now: see the pull request that added this table |
+| The duplicate check of a `--ld-snps` range ("The LD reports") | not reported: an error message where none is due, or a stop; nothing wrong is written |
+| The byte PLINK prints for an absent annotation column ("The options of `--clump`") | not reported: one byte of padding, and no run showed it otherwise than as a blank |
+| p-values stored as 0 taken in panel order ("p-values stored as 0") | not reported: the order the file no longer holds |
+
+plink2 2.0.0-b.1.4: no error was found in the part ported here.
+
+The rule is in the port-tool skill (`references/UPSTREAM_REPORT.md`). Reports are filed by a
+maintainer of fast-genetics, one at a time; a filed report changes its mark to
+`reported: <link>`.
+
 ## p-values stored as 0
 
 A very large study has p-values below the smallest double (4.9e-324). A table stores them as
@@ -376,7 +401,7 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   ended PLINK with a segmentation fault (three runs of three); with step 25 on a window of 20
   it wrote lists that follow from what lay behind the buffers. Not reproduced: refused. Where
   no chromosome has more variants than the window, the run is PLINK's
-  [`prune_step_over_window_all`, `prune_a_w100_s150`].
+  [`prune_step_over_window_all`, `prune_a_w100_s150`]. **Upstream:** report (second).
 * **`--indep-pairphase` with more than 256 variants in a window prunes by counts that are
   not counts.** After each step PLINK clears the flags of the window slots that became free
   with `clear_bits(ulii, window_max, zmiss)` (plink_ld.c 10725). The second argument of
@@ -405,7 +430,8 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   have the array. For `--indep-pairphase` keep the window at 256 variants or fewer (with a
   kb window: no 256 variants within the window anywhere in the fileset), in PLINK and here
   [the `prune_big_pp_*` cases, on a fileset with chromosomes of 640, 300 and 1,150
-  variants: nine of them give another list without the overwrite].
+  variants: nine of them give another list without the overwrite]. **Upstream:** report
+  (first).
 * **A window of one variant is never loaded**: the only variant of a chromosome is kept even
   when it has no variance or no call at all [`prune_var1_50_5_02`].
 * **Chromosome 0.** Its variants are in neither list, and the log says "Ignoring N
@@ -437,7 +463,8 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   raised and every later solution that beats the first replaces the one kept. The released
   `phase.rs` keeps the best. A search (every 3 x 3 table with cells 0 to 3, and 400,000
   random larger tables) found no table on which the two choose differently, and the random
-  runs against PLINK agree; there is no proof that none exists.
+  runs against PLINK agree; there is no proof that none exists. **Upstream:** fixed upstream
+  in 1.9.0 (`best_lnlike = cur_lnlike`).
 * **An unsorted `.bim`** is status 5 ("LD-based pruning requires a sorted .bim."); a split
   chromosome stops the load itself [`prune_unsorted_50_5_02`, `prune_split_50_5_02`].
 * **PLINK's "Out of memory" for a very large window in variants** (it reserves window x
