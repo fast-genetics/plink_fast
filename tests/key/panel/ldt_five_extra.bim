@@ -1,0 +1,6 @@
+# comment before the first variant line
+
+1 s1 100 A C
+1 skip -1 A C
+1 s2 200 A C extra
+1 s3 300 A C extra

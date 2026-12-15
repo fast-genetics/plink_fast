@@ -20,16 +20,94 @@ campaigns passed. The first run of the pruning campaign did not: it found an err
 in `--indep-pairphase` with more than 256 variants in a window, which the program now
 reproduces ("Pruning" below).
 
+## Independent review of 0.4.0
+
+On 15 December 2026, the director of [the port review](https://github.com/fast-genetics/skills/issues/65)
+requested an independent check of the published tool and its crates, followed by fixes and a
+release. A separate session from the one that wrote the port made the set before reading
+the implementation, tests or key. The first run used the published Linux x86-64 binary
+of 0.4.0 (`55d0f29`). The [scripts and results](../validation/heldout/2026-12-15/)
+include the manifest frozen before that run, SHA-256
+`3dbc6b07bcdabbf02388b379dd94dfb50a02d056bd187b1cbeedb46968c86475`.
+
+The set contains 3,449 calls of PLINK 1.9 and 775 calls of plink2. It uses 243 variants
+from chromosomes 9 and 14 of the public HapMap III tutorial panel (165 people), three
+seeded cohorts, and constructed or damaged filesets. It covers clumping, LD matrices
+and tables, two-locus reports, both pruning commands, and plink2's filtered matrices.
+Two additional batch checks compare six traits and five regions with the original single
+runs. No complete panel was reused from the bundled key. One no-input case (`t0409`,
+a missing fileset) repeats the check in `cl_bfile_absent`.
+
+The two original executables matched the recipe hashes. The review ran the pinned
+programs and libraries in Debian bookworm-slim under Docker. The plink2 runtime needed
+`libquadmath.so.0` added. Five repeated reference cases agreed. A one-byte change in a
+copy of a pruning result failed the comparison at the altered byte. The comparison checks
+statuses, data files byte for byte, PLINK's log after the documented omissions, and
+plink2 log and diagnostic conventions. It does not require the text of plink2's own log.
+
+| Version | PLINK 1.9 differences | plink2 differences | Total different | Total matching |
+|---|---:|---:|---:|---:|
+| [0.4.0 first run](../validation/heldout/2026-12-15/first-differences.tsv) | 211 | 4 | 215 | 4,009 |
+| [0.4.1 replay](../validation/heldout/2026-12-15/after-differences.tsv) | 192 | 2 | 194 | 4,030 |
+
+Each row gives the count in **each** mode. Default and `--plain` agreed on every
+single call, and both batch checks passed in both modes. The replay changed only the
+21 results below.
+
+* In 19 clumping calls, the program accepted `--keep-allele-order` but still reordered
+  alleles. Fifteen verbose files and seven best-proxy files differed, with three calls
+  in both groups. For example, in `t0603` the proxy of s93 was s105 (r² 0.243) instead
+  of s94 (0.711). The CLI now uses the requested order for phase and proxy selection.
+  A six-founder example also changes clump membership.
+* In `t0361` and `t0362`, plink2 stopped with 6 at a malformed centimorgan field.
+  The program wrote matrices of 137 and four variants. Validation now precedes
+  `--extract`, even if that list omits the damaged row.
+
+The remaining 194 differences stay in the counts. The program explicitly refuses
+`--clump` with `--extract` (192 calls) and a fractional `--from-bp` (`t0454`).
+For `t0447` both programs return 3 for a missing list. The frozen rule expected a
+log for that status. The program checks for the file during command-line processing,
+prints the diagnostic and writes no log.
+
+### Checks after the first run
+
+* A five-column PLINK 1.9 `.bim` omits cM. The LD table had used base pairs as cM,
+  dropping all three pairs of a small example. The new routine uses zero cM.
+* For 1,000 founders and `--maf 0.0005`, the old filter selected a and c instead of b
+  and c. The command now follows plink2's order of operations for the A2 frequency.
+  The single and batch matrices agree with plink2, including the variant names.
+* plink2 checks IID 0, malformed alleles and centimorgan values, and stops with 7
+  if every selected position is negative. The CLI now checks these cases and reads
+  Zstandard ID lists, including mixed plain and compressed files. The old reader could
+  silently drop the IDs from a compressed file.
+* Repeating a selected batch clump column could silently change the index variant
+  when the two columns were exchanged. The program now reports the ambiguous header.
+* Both PLINK and the program change their pruning lists with `--keep-allele-order`
+  in `prune_big_pp_order` (1,784 retained versus 1,764 without the flag). The earlier
+  description was wrong. The two runs are now in the key.
+* Regenerating the plink2 crate's synthetic panels depended on the thread count of
+  `--dummy`. With four threads fixed, all 77 files reproduced. The original's recipe
+  now installs the missing runtime library.
+* Recounting saved public results separated single and batch CPU totals, file
+  comparisons and expected absences. The [benchmark notes](BENCHMARKS.md) explain
+  the memory floor from the Python launcher. No timing run was repeated.
+
+The command keys gained seven cases from PLINK 1.9 and 15 from plink2. The Rust
+tests also cover the batch errors and compare released crate routines with the new
+entry points. The earlier campaign and held-out numbers below describe their
+original runs.
+
 ## The bundled answer key
 
-`tests/key` holds 979 runs of PLINK 1.9 v1.90b7.2 (`cases.tsv`), all made by PLINK itself
+`tests/key` holds 986 runs of PLINK 1.9 v1.90b7.2 (`cases.tsv`), all made by PLINK itself
 (`validation/key/make_key.sh`) on synthetic filesets: the 86 of 0.3.0 described here, and
 235, 394 and 260 of the parts added since (their sections below), and 4 added after their
-held-out reviews (`usage_extract_two*`, `usage_extract_three`). `cargo test --release`
-runs every one on the plain path, on one thread and on four (2,937 runs). `tests/key2` holds
-301 runs of plink2 (below).
+held-out reviews (`usage_extract_two*`, `usage_extract_three`), plus seven in 0.4.1
+(four clump, two LD table and one pruning case). `cargo test --release`
+runs every one on the plain path, on one thread and on four (2,958 runs). `tests/key2` holds
+316 runs of plink2 (below).
 
-**PLINK against itself.** Every case of `tests/key` was also run by PLINK with `--threads 2`
+**PLINK against itself.** In the earlier thread check the then-current key was also run by PLINK with `--threads 2`
 and with `--threads 4` (the key is made with one): 0 of the 2,646 files of the key differ,
 `--clump` with its three thresholds and `--r square` included. PLINK's results here do not
 depend on its threads.
@@ -195,7 +273,7 @@ PLINK's log that the program does not write.
   |---|---:|---:|---:|---:|
   | `--plain`, `--threads 1`, `--threads 4`: exit status, `.clumped`, `.clumped.best`, log | 1,836 | 2,193 | 1,836 | 0 |
   | PLINK with `--threads 4`: exit status and files | 156 | | | 0 |
-  | `plink_fast clump` with `--clump-p2` on the 102 traits in one table, three ways, against PLINK's single runs of the first set | 3 | 306 | | 0 |
+  | `plink_fast clump` with `--clump-p2` on the 102 traits in one table, three ways (198 files and 108 expected absences) | 3 | 198 | | 0 |
 
   The cases, with their commands, are in `docs/results/parts_clump_cases.tsv`, the runs in
   `parts_clump_runs.tsv`, the counts in `parts_clump_summary.tsv`. `--clump-range` and
@@ -365,21 +443,22 @@ PLINK's log that the program does not write.
   `container/original/plink2_original.def`, with its checksums. Before the key was made, it
   wrote the matrices of the crate's own key (`crates/plink2/tests/fixtures`) again, byte for
   byte (three panels, both `--maf` values).
-* **The key:** `tests/key2`, 301 runs of plink2: 263 lines of `cases.tsv` and 38 of
+* **The key:** `tests/key2`, 316 runs of plink2: 278 lines of `cases.tsv` and 38 of
   `cases_regions.tsv` (the regions of the tables as single runs), made by
   `validation/plink2/make_cmd_inputs.py` (the synthetic filesets and lists) and
   `make_cmd_key.sh` (plink2 on every line: its exit status, its files but the log, its
-  standard error where it stops). plink2 writes a matrix in 160, stops in 104, and 33 are
-  command lines the program refuses (plink2 writes a matrix for 18 of them and stops on 15;
-  the test requires status 2, a message and no matrix). They cover whole panels and windows;
+  standard error where it stops). Of 279 direct comparisons, plink2 writes a matrix in
+  165 and stops in 114. The other 37 are explicit refusals (plink2 succeeds in 22 and
+  stops in 15). For these, the test requires status 2, a message and no matrix.
+  They cover whole panels and windows;
   `--maf` absent, 0, 0.01, at and around a variant's frequency, above 0.5; variants without
   a call and monomorphic variants; windows with no variant and with one; several chromosomes
   in one matrix; non-founders; 1, 2, 3, 63, 64, 65, 67, 130 and 1,100 samples; variants with
   1,023 to 1,100 missing calls of 1,100; duplicate names and positions; coordinates 0 and
   2,147,483,646; chromosome names with `chr`; filesets that are not sorted; damaged filesets
-  and files with odd lines (56 cases); and every stop of the command line that was found.
+  and files with odd lines; and every stop of the command line that was found.
 * **The tests:** `crates/cli/tests/key2.rs` runs every case on the plain path, on one thread
-  and on four (903 runs): plink2's exit status and every byte of the matrix and of the
+  and on four (948 runs): plink2's exit status and every byte of the matrix and of the
   `.vars` file. `many_regions_are_single_runs` runs `plink_fast ld` seven ways in each of the
   three modes and compares every region with plink2's single run for it, also from one
   fileset per chromosome.
@@ -436,8 +515,7 @@ PLINK's log that the program does not write.
   `--indep-pairphase` with more than 256 variants in a window the validated result is
   PLINK's own, which is not the method's: PLINK overwrites its genotype totals there
   ("Pruning" above; `docs/PLINK_NOTES.md`). `--indep-pairwise` does not have the error.
-* **The parts added after 0.3.0 on macOS, Windows or Linux arm64:** not run there. Their
-  public campaigns ran on Linux x86-64.
+* **Public campaigns on macOS, Windows or Linux arm64.** The campaigns ran on Linux x86-64.
 * **`--clump-range`, the `gz` modifier, `--indep`** and the rest of "Not here" in
   `AGENTS.md`: refused, so nothing to compare.
 

@@ -1,0 +1,2 @@
+Error: inputs/x_corrupt.zst decompression failure: Restored data doesn't match
+checksum.

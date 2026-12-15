@@ -1,0 +1,2 @@
+Error: inputs/x_truncated.zst decompression failure: ZstRawStreamRead:
+zstd-compressed file appears to be truncated.

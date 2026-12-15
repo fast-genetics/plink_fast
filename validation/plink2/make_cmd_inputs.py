@@ -125,6 +125,12 @@ fileset("negpos", n, vneg, rc[:6])
 vcm = [("9", "m%d" % k, 100 * (k + 1), "A", "C") for k in range(6)]
 write(os.path.join(pan, "cm.bed"), bed_bytes(rc[:6], n)); write(os.path.join(pan, "cm.fam"), fam_text(n))
 write(os.path.join(pan, "cm.bim"), "".join("9\tm%d\t%s\t%d\tA\tC\n" % (k, ["0", "0.5", "1.25e0", "-1", "2", "3"][k], 100 * (k + 1)) for k in range(6)))
+# ---- one copy of A1 or A2 among the calls. 625 calls distinguish multiplying by
+#      the reciprocal of the allele count from dividing by that count.
+rare = [[1] + [g] * (nobs - 1) + [None] * (1000 - nobs) for nobs in (1000, 625) for g in (0, 2)]
+rare += [[0, 2, 1, None] * 250, [None] * 1000]
+fileset("rare", 1000, [("1", name, 100 * (k + 1), "A", "C") for k, name in
+                        enumerate(["a1_1000", "a2_1000", "a1_625", "a2_625", "common", "nocall"])], rare)
 # ---- damaged filesets, each a copy of a small good one (s3) with one thing wrong
 good = {e: open(os.path.join(pan, "s3." + e), "rb").read() for e in ("bed", "bim", "fam")}
 def damaged(name, **repl):
@@ -156,11 +162,16 @@ damaged("bad_fam_5fields", fam=b"".join(b"\t".join(l.split(b"\t")[:5]) + b"\n" f
 damaged("bad_fam_extra_sample", fam=good["fam"] + b"per9\tper9\t0\t0\t2\t-9\n")
 damaged("bad_fam_no_founder", fam=good["fam"].replace(b"\t0\t0\t", b"\tpa\tma\t"))
 damaged("bad_fam_one_founder", fam=good["fam"].replace(b"\t0\t0\t", b"\tpa\tma\t", 2))
+damaged("bad_fam_zero_iid", fam=good["fam"].replace(b"per1\tper1", b"per1\t0"))
 damaged("bad_fam_dup_id", fam=good["fam"].replace(b"per1\tper1", b"per0\tper0"))
 damaged("bad_fam_crlf", fam=good["fam"].replace(b"\n", b"\r\n"))
 damaged("bad_fam_no_newline", fam=good["fam"][:-1])
 bf = good["bim"].split(b"\n")[0].split(b"\t")
 def bim_line1(chr_=None, pos=None, extra=b""): return b"\n".join([b"\t".join([chr_ or bf[0], bf[1], bf[2], pos or bf[3], bf[4], bf[5]]) + extra] + bl[1:])
+damaged("bad_bim_cm", bim=bim_line1(chr_=b"3").replace(b"\t0\t", b"\tNA\t", 1))
+damaged("bad_bim_alt", bim=good["bim"].replace(b"\tA\tC\n", b"\tA,G\tC\n", 1))
+damaged("bad_bim_ref", bim=good["bim"].replace(b"\tA\tC\n", b"\tA\tC,G\n", 1))
+damaged("bad_bim_missing_alt", bim=good["bim"].replace(b"\tA\tC\n", b"\tA,.\tC\n", 1))
 damaged("bad_bim_header", bim=b"#CHROM\tID\tCM\tPOS\tALT\tREF\n" + good["bim"])
 damaged("bad_bim_interior_hash", bim=b"\n".join(bl[:3] + [b"#x"] + bl[3:]))
 damaged("bad_bim_first_5fields", bim=b"\n".join([b"\t".join(bf[:2] + bf[3:])] + bl[1:]))
@@ -194,6 +205,17 @@ lines("x_shuffled.txt", [ids[(k * 37) % 300] for k in range(80)])
 lines("x_some_absent.txt", ids[100:130] + ["absent1", "absent2"])
 lines("x_none.txt", ["absent1", "absent2"])
 lines("x_one.txt", [ids[10]])
+# Fixed frames from zstd -q -c on v1_11 to v1_30 and v1_31 to v1_40, one ID
+# per line on stdin. The first filename has no extension, so detection needs the magic.
+z1 = bytes.fromhex("28b52ffd0458350200440276315f31310a76315f31323334353637383932303132333435363738390a"
+                   "76315f33300a11004004dc81c68008b8038d011170173482c58008b8038d011170071a8b50e67723b2f1")
+z2 = bytes.fromhex("28b52ffd0458350100c876315f33310a76315f3332333435363738390a76315f34300a07040240c00106041c602973358f4799")
+write(os.path.join(inp, "x_zstd"), z1)
+write(os.path.join(inp, "x_concat.zst"), z1 + z2)
+write(os.path.join(inp, "x_truncated.zst"), z1 + z2[:-2])
+write(os.path.join(inp, "x_corrupt.zst"), z1[:-1] + b"\x00")
+# gzip -n on v1_11 and v1_12, one per line.
+write(os.path.join(inp, "x_gzip.gz"), bytes.fromhex("1f8b08000000000002032b338c3734e42a0392465c0088215c3f0c000000"))
 lines("x_nocall.txt", [ids[6], ids[7], ids[8]])
 lines("x_twice.txt", ids[10:20] + ids[15:25])
 lines("x_same_line.txt", [" ".join(ids[0:5]), "\t".join(ids[5:9]) + "  ", "", ids[9] + "\r"])

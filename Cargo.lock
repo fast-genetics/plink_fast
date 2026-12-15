@@ -40,18 +40,18 @@ source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18d
 
 [[package]]
 name = "fast_plink"
-version = "0.4.0"
+version = "0.4.1"
 
 [[package]]
 name = "fast_plink2"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "rayon",
 ]
 
 [[package]]
 name = "fast_plink_ld"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "fast_libm",
  "fast_plink",
@@ -59,11 +59,12 @@ dependencies = [
 
 [[package]]
 name = "plink_fast"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "fast_plink2",
  "fast_plink_ld",
  "rayon",
+ "ruzstd",
 ]
 
 [[package]]
@@ -85,3 +86,18 @@ dependencies = [
  "crossbeam-deque",
  "crossbeam-utils",
 ]
+
+[[package]]
+name = "ruzstd"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7c1c839d570d835527c9a5e4db7cb2198683a988cb9d7293fc8674e6bd58fc8"
+dependencies = [
+ "twox-hash",
+]
+
+[[package]]
+name = "twox-hash"
+version = "2.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"

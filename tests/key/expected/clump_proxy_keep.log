@@ -1,0 +1,7 @@
+3 variants loaded from .bim file.
+10 people (10 males, 0 females) loaded from .fam.
+Before main variant filters, 10 founders and 0 nonfounders present.
+3 variants and 10 people pass filters and QC.
+--clump: 1 clump formed from 1 top variant.
+Results written to out/clump_proxy_keep.clumped .
+--clump-best: Best proxies written to out/clump_proxy_keep.clumped.best .

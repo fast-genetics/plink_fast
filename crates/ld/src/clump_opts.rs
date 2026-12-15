@@ -3,7 +3,8 @@
 //! `plink --clump` of PLINK v1.90b7.2 with the options that `clump.rs` does not have:
 //! several files in one clumping, `--clump-p2`, `--clump-field`, `--clump-snp-field`,
 //! `--clump-index-first`, `--clump-replicate`, `--clump-allow-overlap`, `--clump-verbose`,
-//! `--clump-best` and `--clump-annotate`. Follows `clump_reports` of plink_ld.c and the
+//! `--clump-best`, `--clump-annotate` and (with `plink_clump_opts_v2`) `--keep-allele-order`.
+//! Follows `clump_reports` of plink_ld.c and the
 //! reading of the `--clump...` flags in `main` of plink.c, step by step. `--clump-range` and
 //! `--clump-range-border` are not ported (`parse_flags` refuses them).
 //!
@@ -277,6 +278,13 @@ impl ClumpOutput {
 /// The whole run: `plink --bfile <panel> --clump <files> <options> --out <out_name>`.
 /// `notes` are the lines `parse_flags` returned; they stand first in the log, as in PLINK's.
 pub fn plink_clump_opts(panel: Result<&Panel, &Stop>, files: &[ClumpFile], out_name: &str, opts: &ClumpOptions, notes: &[String], run: Run) -> ClumpOutput {
+    plink_clump_opts_v2(panel, files, out_name, opts, notes, false, run)
+}
+
+/// [`plink_clump_opts`] with PLINK's `--keep-allele-order` when `keep_allele_order` is true.
+/// The order of the alleles in the .bim then applies to the genotype counts as well as
+/// the report. It can change which side of the r2 threshold a pair falls on.
+pub fn plink_clump_opts_v2(panel: Result<&Panel, &Stop>, files: &[ClumpFile], out_name: &str, opts: &ClumpOptions, notes: &[String], keep_allele_order: bool, run: Run) -> ClumpOutput {
     let panel = match panel { Ok(p) => p, Err(stop) => return ClumpOutput::stop(notes.to_vec(), stop.clone()) };
     let mut log = notes.to_vec();
     log.extend(load_log(panel));
@@ -287,7 +295,7 @@ pub fn plink_clump_opts(panel: Result<&Panel, &Stop>, files: &[ClumpFile], out_n
     if panel.unsorted_bp() {
         return ClumpOutput::stop(log, Stop::new(5, "Error: --clump requires a sorted .bim.  Retry this command after using\n--make-bed to sort your data.\n"));
     }
-    clump_reports_opts(panel, files, out_name, opts, log, run)
+    clump_reports_opts_by(panel, files, out_name, opts, log, keep_allele_order, run)
 }
 
 /// A line of a file that was kept (`Clump_entry`).
@@ -366,8 +374,12 @@ fn spaces(out: &mut Vec<u8>, n: usize) { out.extend(std::iter::repeat_n(b' ', n)
 
 fn and_count(a: &[u64], b: &[u64]) -> u32 { a.iter().zip(b).map(|(x, y)| (x & y).count_ones()).sum() }
 
-/// `clump_reports()` with every option but `--clump-range`.
-pub fn clump_reports_opts(panel: &Panel, files: &[ClumpFile], out_name: &str, opts: &ClumpOptions, mut log: Vec<String>, run: Run) -> ClumpOutput {
+/// `clump_reports()` without `--clump-range` or `--keep-allele-order`.
+pub fn clump_reports_opts(panel: &Panel, files: &[ClumpFile], out_name: &str, opts: &ClumpOptions, log: Vec<String>, run: Run) -> ClumpOutput {
+    clump_reports_opts_by(panel, files, out_name, opts, log, false, run)
+}
+
+fn clump_reports_opts_by(panel: &Panel, files: &[ClumpFile], out_name: &str, opts: &ClumpOptions, mut log: Vec<String>, keep_allele_order: bool, run: Run) -> ClumpOutput {
     let ClumpParams { p1: p1_thresh, p2: p2_thresh, r2: r2_thresh, bp_radius } = opts.params;
     let done = |log: Vec<String>| ClumpOutput { status: 0, log, clumped: None, best: None, kept: Vec::new() };
     let annot_ct = opts.annotate.len();
@@ -550,17 +562,19 @@ pub fn clump_reports_opts(panel: &Panel, files: &[ClumpFile], out_name: &str, op
         let markers: Vec<u32> = touched.iter().map(|t| t.marker as u32).collect();
         if panel.load_genos(&markers, false, &mut geno, run.threads).is_err() { return read_failure(log); }
     }
-    for (k, t) in touched.iter_mut().enumerate() {
-        // marker_reverse() of the panel: the frequency of the second allele among the founders
-        let g = &mut geno[k * per..(k + 1) * per];
-        let count = |s: &[u64]| s.iter().map(|w| w.count_ones()).sum::<u32>();
-        let (ll, lh, hh) = (count(&g[..words]), count(&g[words..2 * words]), count(&g[2 * words..]));
-        let uii = 2 * (ll + lh + hh);
-        let freq = if uii == 0 { 0.5 } else { (2 * hh + lh) as f64 / uii as f64 };
-        if freq < 0.5 {
-            t.reversed = true;
-            let (a, b) = g.split_at_mut(2 * words);
-            a[..words].swap_with_slice(&mut b[..words]);
+    if !keep_allele_order {
+        for (k, t) in touched.iter_mut().enumerate() {
+            // marker_reverse() of the panel: the frequency of the second allele among the founders
+            let g = &mut geno[k * per..(k + 1) * per];
+            let count = |s: &[u64]| s.iter().map(|w| w.count_ones()).sum::<u32>();
+            let (ll, lh, hh) = (count(&g[..words]), count(&g[words..2 * words]), count(&g[2 * words..]));
+            let uii = 2 * (ll + lh + hh);
+            let freq = if uii == 0 { 0.5 } else { (2 * hh + lh) as f64 / uii as f64 };
+            if freq < 0.5 {
+                t.reversed = true;
+                let (a, b) = g.split_at_mut(2 * words);
+                a[..words].swap_with_slice(&mut b[..words]);
+            }
         }
     }
     let class = |k: usize, c: usize| &geno[(k * 3 + c) * words..(k * 3 + c + 1) * words];

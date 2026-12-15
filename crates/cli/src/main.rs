@@ -3,7 +3,7 @@
 //! The program: PLINK 1.9's command line for `--clump` and `--r square`, and `clump`, one
 //! clumping per trait of a table with the panel read once.
 use fast_plink_ld::clump::{founders_line, load_log, pass_line, plink_clump_fast, plink_clump_ordered, ClumpResult};
-use fast_plink_ld::clump_opts::{file_names, parse_flags, plink_clump_opts, ClumpFile, ClumpOptions};
+use fast_plink_ld::clump_opts::{file_names, parse_flags, plink_clump_opts, plink_clump_opts_v2, ClumpFile, ClumpOptions};
 use fast_plink_ld::prune::{self, PruneParams};
 use fast_plink_ld::{par, plink_r_square_with_v2, Panel, Run, Stop};
 use std::collections::HashMap;
@@ -20,6 +20,7 @@ One run, PLINK's command line (the same files, byte for byte):
       writes PREFIX.clumped and PREFIX.log
       FILE may be several files (a.txt,b.txt or a.txt b.txt): one clumping of all their lines
       --clump-p2 0.01                 the threshold of the SP2 column
+      --keep-allele-order             use the .bim allele order for clumping and reports
       --clump-field P [NAME ...]      the names of the p-value column, the first found wins
       --clump-snp-field SNP [NAME ...]  the same for the column of variant names
       --clump-index-first             index variants from the first file only
@@ -46,7 +47,7 @@ One run, PLINK's command line (the same files, byte for byte):
 Many traits in one run, the panel read once:
   plink_fast clump --bfile PANEL --in TABLE --out PREFIX [--clump-p1 X] [--clump-p2 X] [--clump-r2 X] [--clump-kb X]
       TABLE: tab-separated with a header; one clumping per value of the column id.
-      --id-col id  --snp-col rsid  --p-col pval     the names of its columns
+      --id-col id  --snp-col rsid  --p-col pval     the column names, each required once
       --plink-files DIR     also DIR/<id>.clumped, PLINK's own file for every trait
       writes PREFIX.clumped.tsv (id and the columns of PLINK's .clumped file) and
       PREFIX.traits.tsv (id, rows, PLINK's exit status, clumps, message)
@@ -241,7 +242,7 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
         let bfile = a.or("bfile", "plink");
         let job = ld_cli.job(bfile, a.one("extract"), a.has("keep-allele-order"))?;
         let panel = Panel::open_with(bfile, run);
-        let r = fast_plink_ld::ldrep::plink_ld(panel.as_ref(), &job, out, run);
+        let r = fast_plink_ld::ldrep::plink_ld_v2(panel.as_ref(), &job, out, run);
         if r.status == -1 { return Err(r.log.last().cloned().unwrap_or_default()); }
         for l in &r.log { eprintln!("{l}"); }
         write(&format!("{out}.log"), &log_bytes(&r.log))?;
@@ -287,9 +288,10 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
             if a.has("extract") { return Err("plink_fast: --extract together with --clump is not available here.".into()); }
             // several files or an option beyond the first three: the routines of clump_opts
             let plain_clump = a.map["clump"].len() == 1 && !file.contains(',') && a.map.keys().all(|k| !k.starts_with("clump-") || matches!(k.as_str(), "clump-kb" | "clump-p1" | "clump-r2"));
-            if !plain_clump {
+            let keep_allele_order = a.has("keep-allele-order");
+            if !plain_clump || keep_allele_order {
                 let (opts, notes) = clump_opts.ok_or("plink_fast: --clump without its options")?;
-                return clump_with_options(&a.map["clump"], &opts, &notes, panel.as_ref(), out, run);
+                return clump_with_options(&a.map["clump"], &opts, &notes, panel.as_ref(), out, keep_allele_order, run);
             }
             let (kb, p1, r2) = (a.or("clump-kb", "250"), a.or("clump-p1", "0.0001"), a.or("clump-r2", "0.5"));
             let Ok(input) = std::fs::read(file) else {
@@ -324,7 +326,7 @@ fn plink_line(argv: &[String]) -> Result<ExitCode, String> {
 
 /// `plink --clump` with several files or with an option beyond `--clump-p1`, `--clump-r2` and
 /// `--clump-kb`.
-fn clump_with_options(params: &[String], opts: &ClumpOptions, notes: &[String], panel: Result<&Panel, &Stop>, out: &str, run: Run) -> Result<ExitCode, String> {
+fn clump_with_options(params: &[String], opts: &ClumpOptions, notes: &[String], panel: Result<&Panel, &Stop>, out: &str, keep_allele_order: bool, run: Run) -> Result<ExitCode, String> {
     let names = file_names(params);
     // PLINK opens a directory and fails at its first read
     let read: Vec<Result<Vec<u8>, i32>> = names.iter().map(|n| std::fs::read(n).map_err(|_| if std::path::Path::new(n).is_dir() { 7 } else { 2 })).collect();
@@ -332,7 +334,7 @@ fn clump_with_options(params: &[String], opts: &ClumpOptions, notes: &[String], 
         return Err(format!("plink_fast: {} is compressed with gzip, which is not read here; decompress it first.", names[k]));
     }
     let files: Vec<ClumpFile> = names.iter().zip(&read).map(|(n, r)| ClumpFile { name: n, bytes: r.as_ref().map(|b| b.as_slice()).map_err(|e| *e) }).collect();
-    let r = plink_clump_opts(panel, &files, out, opts, notes, run);
+    let r = plink_clump_opts_v2(panel, &files, out, opts, notes, keep_allele_order, run);
     for l in &r.log { eprintln!("{l}"); }
     write(&format!("{out}.log"), &log_bytes(&r.log))?;
     if let Some(c) = &r.clumped { write(&format!("{out}.clumped"), c)?; }
@@ -348,7 +350,12 @@ fn read_table(path: &str, id_col: &str, snp_col: &str, p_col: &str) -> Result<Ve
     let text = String::from_utf8(bytes).map_err(|_| format!("plink_fast: {path} is not UTF-8 text"))?;
     let mut lines = text.split('\n').map(|l| l.strip_suffix('\r').unwrap_or(l));
     let header: Vec<&str> = lines.next().unwrap_or("").split('\t').collect();
-    let col = |name: &str| header.iter().position(|h| *h == name).ok_or(format!("plink_fast: {path} has no column '{name}'"));
+    let col = |name: &str| {
+        let mut matches = header.iter().enumerate().filter(|(_, h)| **h == name);
+        let (index, _) = matches.next().ok_or_else(|| format!("plink_fast: {path} has no column '{name}'"))?;
+        if matches.next().is_some() { return Err(format!("plink_fast: {path} has a duplicate column header '{name}'")); }
+        Ok(index)
+    };
     let (ci, cs, cp) = (col(id_col)?, col(snp_col)?, col(p_col)?);
     let mut order: Vec<Trait> = Vec::new();
     let mut at: HashMap<String, usize> = HashMap::new();

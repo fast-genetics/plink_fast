@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+case "$1" in
+1) bin=/opt/plink/plink;lib=/opt/plink;;
+2) bin=/opt/plink2/bin/plink2;lib=/opt/plink2/lib;;
+esac
+shift
+root=$(dirname "$(realpath "$0")")
+exec env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --host=unix:///var/run/docker.sock run --rm --network none -v "$root/opt:/opt:ro" -v "$root/inputs:/inputs:ro" -v "$PWD:/work" -w /work -e OPENBLAS_NUM_THREADS=1 -e LD_LIBRARY_PATH="$lib" debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e "$bin" "$@"
+

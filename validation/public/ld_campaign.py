@@ -42,13 +42,20 @@ def main():
             x = line.rstrip("\n").split("\t")
             if x[cs]: rows.setdefault(x[ci], []).append(x[cs])
     for i in [i for i in sorted(rows) if len(rows[i]) >= 2][::a.every]: lists["trait_" + i] = rows[i]
-    starts, bim = {}, []
+    # Holding the entire .bim in this launcher puts a high floor under the
+    # child's peak RSS from wait4. Keep only the requested slices, in order.
+    del rows
+    sizes = (100, 500, 1000, 2000, 4000)
+    starts, bim, stop = {}, [], 0
     with open(bfile + ".bim") as f:
         for n, line in enumerate(f):
-            x = line.split(); bim.append(x[1])
-            if x[0] not in starts and (x[0] != "6" or int(x[3]) >= 29_000_000) and x[0] in ("1", "6", "15", "22"): starts[x[0]] = n
+            x = line.split()
+            if x[0] not in starts and x[0] in ("1", "6", "15", "22") and (x[0] != "6" or int(x[3]) >= 29_000_000):
+                starts[x[0]] = len(bim)
+                stop = n + max(sizes)
+            if n < stop: bim.append(x[1])
     for c, n in starts.items():
-        for size in (100, 500, 1000, 2000, 4000): lists[f"window_chr{c}_{size}"] = bim[n:n + size]
+        for size in sizes: lists[f"window_chr{c}_{size}"] = bim[n:n + size]
     for name, ids in lists.items():
         with open(os.path.join(W, "ld_in", name + ".txt"), "w") as f: f.write("".join(i + "\n" for i in ids))
     names = sorted(lists, key=lambda n: len(lists[n]))
@@ -78,7 +85,7 @@ def main():
         for m, n, s, wall, cpu, mb in runs: f.write(f"{m}\t{n}\t{len(lists[n])}\t{s}\t{wall:.3f}\t{cpu:.3f}\t{mb:.0f}\n")
     with open(os.path.join(W, "ld_summary.tsv"), "w") as f:
         f.write("lists\tvariants\tn\t" + "\t".join(f"{m}_cpu_s\t{m}_wall_s" for m in modes) + "\tpeak_mb_plink\tpeak_mb_fast\n")
-        groups = [("traits", None)] + [("windows", s) for s in (100, 500, 1000, 2000, 4000)]
+        groups = [("traits", None)] + [("windows", s) for s in sizes]
         for g, size in groups:
             sel = [n for n in names if (n.startswith("trait_") if size is None else n.endswith(f"_{size}") and n.startswith("window"))]
             if not sel: continue

@@ -23,9 +23,15 @@ def rows(path):
         return [dict(zip(h, l.rstrip("\n").split("\t"))) for l in f if not l.startswith("#")]
 
 def part_groups(part):
-    """group -> run -> [runs, CPU s, wall s, peak MB]; only cases that every run of the group
-    has (the original on four threads runs a quarter of the clump cases)."""
+    """group -> run -> [runs, CPU s, wall s, peak MB], including partial and batch groups."""
     x = rows(f"{R}/parts_{part}_runs.tsv")
+    # A batch has no matching original. For single runs, require the same cases
+    # on both sides of each one-thread ratio, even if the row counts agree.
+    singles = {r["group"] for r in x if r["run"] == "orig1"}
+    def cases(mode):
+        return collections.Counter((r["group"], r["case"]) for r in x if r["group"] in singles and r["run"] == mode)
+    if cases("orig1") != cases("threads1"):
+        raise ValueError(f"{part}: one-thread cases differ between the original and plink_fast")
     out = collections.OrderedDict()
     for r in x:
         g = out.setdefault(r["group"], collections.OrderedDict()).setdefault(r["run"], [0, 0.0, 0.0, 0.0])
@@ -40,16 +46,19 @@ def tables():
         print(f"\n### {title}: CPU seconds, summed over the runs of a group\n")
         print("| Group | Runs | Original, 1 thread | Original, 4 threads | `--plain` | `--threads 1` | `--threads 4` | Original / `--threads 1` |")
         print("|---|---:|---:|---:|---:|---:|---:|---:|")
-        tot = collections.defaultdict(float)
-        for name, m in g.items():
-            n = m[next(iter(m))][0]
+        def cpu_row(label, m):
+            n = m["orig1"][0] if "orig1" in m else next(iter(m.values()))[0]
             cell = lambda k: (num(m[k][1]) + ("" if m[k][0] == n else f" ({m[k][0]} runs)")) if k in m else ""
             ratio = f"{m['orig1'][1] / m['threads1'][1]:.2f}" if "orig1" in m and "threads1" in m and m["threads1"][1] > 0 else ""
-            print(f"| `{name}` | {n} | " + " | ".join(cell(k) for k in RUNS) + f" | {ratio} |")
-            for k in m:
-                if m[k][0] == n or k == "orig4": tot[k] += m[k][1]
-        if "orig1" in tot:
-            print(f"| all | | " + " | ".join(num(tot[k]) if k in tot else "" for k in RUNS) + f" | {tot['orig1'] / tot['threads1']:.2f} |")
+            print(f"| {label} | {n} | " + " | ".join(cell(k) for k in RUNS) + f" | {ratio} |")
+        tot = collections.defaultdict(lambda: [0, 0.0])
+        for name, m in g.items():
+            cpu_row(f"`{name}`", m)
+            if "orig1" not in m: continue
+            for k, (count, cpu, _, _) in m.items():
+                tot[k][0] += count
+                tot[k][1] += cpu
+        if tot: cpu_row("all singles", tot)
         print(f"\n### {title}: wall seconds, and peak memory in MB (the largest of the group)\n")
         print("| Group | Original, 1 thread | Original, 4 threads | `--threads 1` | `--threads 4` | Peak MB, original | Peak MB, `--threads 1` | Peak MB, `--threads 4` |")
         print("|---|---:|---:|---:|---:|---:|---:|---:|")

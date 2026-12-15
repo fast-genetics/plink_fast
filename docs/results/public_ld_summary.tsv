@@ -6,3 +6,4 @@ windows	1000	4	2.05	2.08	2.49	2.53	0.93	0.96	1.37	0.42	656	656
 windows	2000	4	2.25	2.27	3.39	3.43	1.07	1.08	1.43	0.46	656	656
 windows	4000	4	3.21	3.24	5.02	5.05	1.87	1.91	2.24	0.76	656	839
 # lists compared: 206; PLINK stops on 8; differences: 0
+# The launcher held the panel IDs. Peaks of 655–656 MB reflect its measurement floor (816 of 824 runs).

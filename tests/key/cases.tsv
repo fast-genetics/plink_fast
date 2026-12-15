@@ -745,6 +745,8 @@ ldt_t_cm_abc	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --l
 ldt_t_cm_1em3	! --bfile panel/ldt_a --r2 --ld-window-r2 0.1 --ld-window 99999 --ld-window-cm 1e-3
 ldt_t_cm_r	! --bfile panel/ldt_a --r --ld-window-cm 0.3 --ld-window-kb 100000
 ldt_t_cm0	! --bfile panel/ldt_cm0 --r2 --ld-window 99999 --ld-window-cm 0.2
+ldt_t_cm_five	! --bfile panel/ldt_five --r2 --ld-window-r2 0 --ld-window-cm 0.1
+ldt_t_cm_five_extra	! --bfile panel/ldt_five_extra --r --ld-window-r2 0 --ld-window-cm 0.1 --ld-window-kb 0.15
 ldt_t_cmuns	! --bfile panel/ldt_cmuns --r2 --ld-window-cm 0.2
 ldt_t_cmuns_nocm	! --bfile panel/ldt_cmuns --r2
 ldt_t_cmuns_inter	! --bfile panel/ldt_cmuns --extract inputs/ldt_x_few.txt --r2 inter-chr --ld-window-cm 0.2
@@ -978,3 +980,8 @@ prune_big_pp_extract_kb	! --bfile prune/big --indep-pairphase 500kb 1 0.3 --extr
 prune_big_pp_order	! --bfile prune/big --indep-pairphase 450 1 0.5 --keep-allele-order
 prune_big_pw_400	! --bfile prune/big --indep-pairwise 400 1 0.5
 prune_big_pw_600kb	! --bfile prune/big --indep-pairwise 600kb 1 0.3
+clump_order	! --bfile panel/order6 --clump inputs/order6.txt
+clump_order_keep	! --bfile panel/order6 --clump inputs/order6.txt --keep-allele-order
+clump_proxy	! --bfile panel/order10 --clump inputs/order10.txt --clump-best --clump-verbose --clump-r2 .2
+clump_proxy_keep	! --bfile panel/order10 --clump inputs/order10.txt --clump-best --clump-verbose --clump-r2 .2 --keep-allele-order
+prune_big_pp_default_order	! --bfile prune/big --indep-pairphase 450 1 0.5

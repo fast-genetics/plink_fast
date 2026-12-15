@@ -1,0 +1,3 @@
+Error: panels/bad_bim_alt.bim contains multiallelic variant(s), despite having
+no #CHROM header line. Add that header line to make it obvious that this isn't
+a valid .bim.
