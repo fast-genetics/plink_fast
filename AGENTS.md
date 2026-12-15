@@ -275,6 +275,11 @@ trait with one row) are in mr_fast, not here.
   bytes per pair in text, 4 or 8 in binary; a table with `inter-chr` and `--ld-window-r2 0`
   is as large). A plink2 matrix needs about 8 bytes x p^2 while it is made (8,000 variants:
   256 MB as floats on disk).
+* **"PLINK 1.9" is v1.90b7.2 here.** PLINK 1.9 has left beta since (v1.9.0 to v1.9.2,
+  December 2026), and that is what a user downloads today. v1.9.1 changed
+  `--clump-replicate` and `--clump-best` to follow PLINK's documentation, so with those two
+  options a newer PLINK 1.9 can write other files than plink_fast. The other parts were not
+  compared with the newer versions. Tell the user which version a result matches.
 * **A small panel or a single trait**: PLINK takes a fraction of a second; little is gained.
 * **Where it is not faster.** The LD reports and pruning on one thread cost about what
   PLINK's cost; pruning gains from threads by chromosome, so one chromosome alone gains
