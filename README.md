@@ -310,6 +310,7 @@ fast_plink2 = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.3
 | | |
 |---|---|
 | Original | [PLINK 1.9](https://www.cog-genomics.org/plink/1.9/) v1.90b7.2, by Shaun Purcell and Christopher Chang; for the crate `fast_plink2`, [PLINK 2](https://www.cog-genomics.org/plink/2.0/) 2.0.0-b.1.4, by Christopher Chang |
+| Which PLINK 1.9 | v1.90b7.2, the last beta. PLINK 1.9 has since left beta (v1.9.0 to v1.9.2, December 2026), and a PLINK 1.9 downloaded today is one of these. They changed `--clump-replicate` and `--clump-best` to follow PLINK's documentation (v1.9.1), so with those two options their files can differ from plink_fast's; the other parts were not compared with them |
 | Licence of the original | GPL-3 (PLINK 1.9), GPL-3.0-or-later (PLINK 2) |
 | What was ported | `crates/plink` follows PLINK 1.9's loading of a fileset and its writing of numbers; `crates/ld` follows `--clump`, the LD reports and pruning of `plink_ld.c`; `crates/plink2` follows plink2's `--r-unphased` and `--maf`; all operation for operation. The plink2 command around that crate (filters, stops, file names) follows no source: it was made from runs of the pinned plink2 |
 | Other code followed | none (files and notices in [THIRD_PARTY.md](THIRD_PARTY.md)) |
