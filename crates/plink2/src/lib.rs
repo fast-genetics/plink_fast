@@ -87,7 +87,8 @@ impl Genotypes {
 
     pub fn n_variants(&self) -> usize { self.n_het.len() }
 
-    /// plink2 --maf: minor allele frequency over the non-missing calls. A variant without a
+    /// Original A1-first minor allele frequency. Use [`Self::maf_v2`] for the rounding of
+    /// plink2 at the filter boundary. A variant without a
     /// single call among the founders has no frequency; plink2 gives its alleles equal
     /// frequencies, so it passes the filter and its row of the matrix is undefined (NaN).
     pub fn maf(&self, i: usize) -> f64 {
@@ -98,8 +99,24 @@ impl Genotypes {
         f.min(1.0 - f)
     }
 
-    /// plink2's `--maf min_maf`: is variant `i` kept?
+    /// Original A1-first filter. See [`Self::passes_maf_v2`] for plink2's rounding.
     pub fn passes_maf(&self, i: usize, min_maf: f64) -> bool { self.maf(i) >= min_maf * (1.0 - MAF_EPS) }
+
+    /// Minor allele frequency of variant `i` as used by plink2 2.0.0-b.1.4.
+    /// It multiplies the A2 (REF) count by the reciprocal of the number of called
+    /// alleles, then takes the complement for A1. At small frequencies, dividing
+    /// directly or starting with A1 can change which variants pass `--maf`.
+    pub fn maf_v2(&self, i: usize) -> f64 {
+        let nobs = self.n_samples - self.n_miss[i] as usize;
+        if nobs == 0 { return 0.5; }
+        let total = 2.0 * nobs as f64;
+        let a2 = total - 2.0 * self.n_hom[i] as f64 - self.n_het[i] as f64;
+        let f = a2 * (1.0 / total);
+        f.min(1.0 - f)
+    }
+
+    /// Whether plink2 keeps variant `i` under `--maf min_maf`, using [`Self::maf_v2`].
+    pub fn passes_maf_v2(&self, i: usize, min_maf: f64) -> bool { self.maf_v2(i) >= min_maf * (1.0 - MAF_EPS) }
 
     #[inline] fn row(&self, v: usize) -> &[u8] { &self.raw[v * self.bpv..(v + 1) * self.bpv] }
 

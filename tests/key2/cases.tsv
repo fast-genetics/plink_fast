@@ -262,3 +262,18 @@ a_maf_minor	refused	--bfile panels/a --maf 0.05 minor --r-unphased square bin4 r
 a_maf_nref	refused	--bfile panels/a --maf 0.05 nref --r-unphased square bin4 ref-based
 a_maf_alt1	refused	--bfile panels/a --maf 0.05 alt1 --r-unphased square bin4 ref-based
 a_maf_major	same	--bfile panels/a --maf 0.05 major --r-unphased square bin4 ref-based
+rare_maf_1000	same	--bfile panels/rare --maf 0.0005 --r-unphased square bin4 ref-based
+rare_maf_625	same	--bfile panels/rare --maf 0.0008 --r-unphased square bin4 ref-based
+bad_fam_zero_iid	same	--bfile panels/bad_fam_zero_iid --r-unphased square bin4 ref-based
+bad_bim_cm	same	--bfile panels/bad_bim_cm --r-unphased square bin4 ref-based
+bad_bim_cm_filtered	same	--bfile panels/bad_bim_cm --chr 4 --r-unphased square bin4 ref-based
+bad_bim_cm_extract_none	same	--bfile panels/bad_bim_cm --extract inputs/x_none.txt --r-unphased square bin4 ref-based
+bad_bim_alt	same	--bfile panels/bad_bim_alt --r-unphased square bin4 ref-based
+bad_bim_alt_filtered	same	--bfile panels/bad_bim_alt --chr 3 --r-unphased square bin4 ref-based
+bad_bim_ref	same	--bfile panels/bad_bim_ref --r-unphased square bin4 ref-based
+bad_bim_missing_alt	same	--bfile panels/bad_bim_missing_alt --r-unphased square bin4 ref-based
+x_zstd	same	--bfile panels/a --extract inputs/x_zstd --r-unphased square bin4 ref-based
+x_mixed_concat	same	--bfile panels/a --extract inputs/x_one.txt inputs/x_concat.zst --r-unphased square bin4 ref-based
+x_truncated	same	--bfile panels/a --extract inputs/x_one.txt inputs/x_truncated.zst --r-unphased square bin4 ref-based
+x_corrupt	same	--bfile panels/a --extract inputs/x_corrupt.zst --r-unphased square bin4 ref-based
+x_mixed_gzip	refused	--bfile panels/a --extract inputs/x_one.txt inputs/x_gzip.gz --r-unphased square bin4 ref-based

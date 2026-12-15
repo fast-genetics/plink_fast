@@ -56,35 +56,42 @@ Up to 1,000 variants a run is the loading of the panel in both programs, and pli
 one thread needs 2.2 to 2.5 times less CPU time. At 4,000 variants it is 1.7 times; where
 the rest of the time goes (the correlations, or writing 16 million numbers as text) was not
 measured.
-Peak memory: 656 MB for PLINK at every size, 656 MB for plink_fast up to 2,000 variants and
-839 MB at 4,000. (`plink_fast ld`, added later, writes many matrices of plink2's kind with
-the panel read once; see below.)
+
+**Peak memory.** The launcher held 8.55 million variant IDs when it started each process.
+On Linux, `wait4` includes the resident memory the child inherited before loading the
+program. Of 824 runs in `docs/results/public_ld_runs.tsv`, 816 report 655–656 MB, the
+launcher's measurement floor. We cannot compare the two programs' memory use from those
+figures. Only the eight plink_fast runs with `--threads 1` or `--threads 4` at 4,000
+variants rose above that floor (829–839 MB). The script now keeps only the requested
+windows. The original measurements are unchanged.
 
 ## The parts added after 0.3.0
 
 Another run, on 9 December 2026, on a machine with 4 cores and 15 GB (Intel Xeon, 2.3 GHz),
 Linux x86-64, the data on a local disk and in the file cache, nothing else running. The
 numbers are from the public campaigns of these parts (`docs/VALIDATION.md`), made by
-`validation/public/parts_campaign.py`: every case was run by the original with `--threads 1`
-and with `--threads 4`, and by plink_fast with `--plain`, with `--threads 1` and with
-`--threads 4`, **one run at a time**, each timed with `wait4` (CPU time of the process, user
-and system; peak resident memory). Every run is in `docs/results/parts_*_runs.tsv`; the
+`validation/public/parts_campaign.py`. The original ran each case on one and four threads,
+except that PLINK ran only every fourth clumping trait on four threads. plink_fast ran
+each case with `--plain`, `--threads 1` and `--threads 4`. The script ran **one process
+at a time** and used `wait4` to record CPU time (user and system) and peak resident
+memory. Every run is in `docs/results/parts_*_runs.tsv`; the
 tables below are made from those files by `python3 validation/bench_report.py tables`, the
 charts by `... charts`. Each case was run once, so differences of a few per cent mean
 nothing. A group is a kind of case (its name is the first column of the runs table); the
-tables give sums over the cases of a group. Peak memory below about 20 MB is the floor of
-the measuring script, not the program.
+tables give sums over the cases of a group. The totals compare single runs. The separate
+`clump_many` and `ld_many` rows time those same traits or regions in a batch. The charts
+show only cases run by both programs at the indicated thread count.
+The measuring script imposes a floor of about 20 MB on reported peak memory.
 
 ![CPU seconds on one thread, the original against plink_fast, per group of cases of the four parts](img/parts_cpu.png)
 
 ![Wall seconds on four threads, the original against plink_fast, per group of cases of the four parts](img/parts_wall4.png)
 
-**In short.** On one thread plink_fast needs 3.9 times less CPU time than PLINK for the
-options of `--clump` (3.6 to 4.1 by set of options), 1.41 times less for the LD reports as
-a whole (from 0.67 times, slower, to 2.7 times), 1.23 times less for pruning (0.90 to 2.2)
-and 1.29 times less than plink2 for
-its matrix (0.84 to 2.1). These are small gains, and in several groups there is none: see
-each section and "Where it is not faster". What plink_fast adds for these parts is the same
+**In short.** On one thread PLINK used 3.87 times as much CPU time as plink_fast for the
+options of `--clump` (3.6 to 4.1 by set of options), 1.41 times as much for the LD reports
+(0.67 to 2.7) and 1.23 times as much for pruning (0.90 to 2.2). For single matrices
+plink2 used 1.38 times as much (0.84 to 2.1). The original is faster for ratios below 1.
+See "Where it is not faster" for those cases. What plink_fast adds for these parts is the same
 bytes in one program, threads where PLINK has none (pruning, by chromosome), and
 `plink_fast ld`, which reads the panel once for many regions.
 
@@ -104,7 +111,7 @@ single runs. PLINK with four threads was run on every fourth trait (26 per set).
 | `two_replicate` | 102 | 232 | 58.7 (26 runs) | 167 | 63.9 | 101 | 3.63 |
 | `two_best` | 102 | 262 | 66.5 (26 runs) | 166 | 63.5 | 101 | 4.12 |
 | `clump_many` | 1 |  |  | 1.76 | 0.66 | 1.05 |  |
-| all | | 1,479 | 376 | 1,005 | 383 | 610 | 3.86 |
+| all singles | 612 | 1,479 | 376 (156 runs) | 1,004 | 383 | 608 | 3.87 |
 
 **Wall seconds, and peak memory in MB (the largest of the group)**
 
@@ -123,9 +130,9 @@ single runs. PLINK with four threads was run on every fourth trait (26 per set).
   mostly the loading of the panel, and that is where the gain is, as for the released
   `--clump` in the first campaign.
 * **`--threads 4`** makes a run shorter on the clock (0.29 s against 0.63 s) and costs 1.6
-  times the CPU time of one thread (610 s against 383 s). PLINK gains nothing from its
+  times the CPU time of one thread (608 s against 383 s). PLINK gains nothing from its
   threads here: 58 to 67 s for 26 runs with four, the same per run as with one.
-* **`--plain`** needs 1.5 times less CPU time than PLINK (1,005 s).
+* **`--plain`** needs 1.5 times less CPU time than PLINK (1,004 s).
 * **Memory:** 414 MB against PLINK's 442 MB (572 MB with `--clump-verbose` or
   `--clump-best`).
 * **`plink_fast clump` with `--clump-p2`** on the 102 traits in one table: 0.66 CPU seconds
@@ -156,7 +163,7 @@ the loading of 8.55 million variants; the `inter-chr` tables run on the whole pa
 | `table_ld_snp` | 40 | 4.56 | 4.68 | 3.56 | 1.70 | 1.91 | 2.68 |
 | `table_ld_snp_list` | 4 | 1.09 | 1.12 | 1.62 | 0.47 | 0.56 | 2.30 |
 | `ld_pair` | 220 | 18.6 | 18.7 | 14.4 | 6.99 | 8.17 | 2.66 |
-| all | | 230 | 230 | 380 | 164 | 190 | 1.41 |
+| all singles | 430 | 230 | 230 | 380 | 164 | 190 | 1.41 |
 
 **Wall seconds, and peak memory in MB (the largest of the group)**
 
@@ -223,7 +230,7 @@ PLINK's files (`docs/VALIDATION.md`, "Pruning").
 | `pairphase_200kb_1_0.5_panel` | 1 | 169 | 169 | 198 | 125 | 126 | 1.35 |
 | `pairwise_100kb_1_0.8_extract` | 22 | 2.35 | 2.35 | 3.26 | 1.81 | 1.94 | 1.30 |
 | `pairwise_100kb_1_0.8_extract_panel` | 1 | 2.00 | 2.17 | 3.11 | 1.18 | 1.57 | 1.70 |
-| all | | 539 | 537 | 803 | 437 | 440 | 1.23 |
+| all singles | 138 | 539 | 537 | 803 | 437 | 440 | 1.23 |
 
 **Wall seconds, and peak memory in MB (the largest of the group)**
 
@@ -288,7 +295,7 @@ its CPU time in every row.
 | `window_bin4_16000` | 1 | 10.9 | 10.2 | 14.9 | 5.27 | 11.3 | 2.08 |
 | `region_single` | 300 | 284 | 285 | 240 | 204 | 234 | 1.40 |
 | `ld_many` | 1 |  |  | 54.5 | 19.2 | 39.3 |  |
-| all | | 366 | 366 | 381 | 284 | 351 | 1.29 |
+| all singles | 369 | 366 | 366 | 326 | 264 | 312 | 1.38 |
 
 **Wall seconds, and peak memory in MB (the largest of the group)**
 
@@ -315,11 +322,10 @@ its CPU time in every row.
 | `region_single` | 183 | 158 | 205 | 205 | 643 | 957 | 957 |
 | `ld_many` |  |  | 19.3 | 12.1 |  | 1,003 | 1,138 |
 
-* **Single runs:** a run of either program is mostly the loading of the panel (about 2 s on
-  the clock for both). Summed over the 300 regions plink_fast needs 1.4 times less CPU time
-  than plink2 (204 s against 284 s) and **more wall time: 205 s against 183 s for plink2
-  with one thread and 158 s with four.** For one matrix from a whole panel, plink2 is as
-  good or better.
+* **Single runs.** Over all 369 cases, plink2 used 365.854 CPU seconds on one thread
+  and plink_fast used 264.282. For the 300 regions alone, plink_fast used 204 CPU seconds
+  against plink2's 284. **plink_fast took more wall time** (205 s against 183 s for
+  plink2 with one thread and 158 s with four).
 * **Large matrices:** at 8,000 and 16,000 variants plink_fast on one thread needs 1.8 and
   2.1 times less CPU time than plink2 and less wall time than plink2 on one thread (7.0 s
   against 11.3 s for the four of 8,000; 5.3 s against 10.7 s at 16,000). **plink2 on four
@@ -330,11 +336,11 @@ its CPU time in every row.
   against 5.5 for the four windows).
 * **Memory:** plink_fast needs 3.3 GB for the matrix of 16,000 variants, plink2 1.4 GB; at
   8,000, 1.1 GB against 0.7 GB.
-* **Many regions:** `plink_fast ld` writes the 300 matrices in 19.2 CPU seconds on one
-  thread (19.3 s on the clock) and in 12.1 s on the clock with four threads (39.3 CPU
-  seconds), with a peak of 1.0 to 1.1 GB. plink2, one run per region, needs 284 CPU
-  seconds and 183 s on the clock: 15 times the CPU time. That is the panel read once, as
-  for `plink_fast clump`.
+* **Many regions.** Of the 300 regions, 291 produced a matrix and nine had no variants.
+  `plink_fast ld` processed the batch in 19.2 CPU seconds on one thread (19.3 s on the
+  clock) and in 12.1 s on the clock with four threads (39.3 CPU seconds), with a peak
+  of 1.0 to 1.1 GB. Running plink2 once per region used 15 times as much CPU time as
+  the one-thread batch. Like `plink_fast clump`, the batch reads the panel once.
 
 ## Scaling, on simulated cohorts
 
@@ -481,7 +487,7 @@ Wall time and peak memory of every point are in `docs/results/scaling_runs.tsv` 
   real people; simulated cohorts above 30,000 samples or 500,000 variants; other machines.
 * **The plain path** (`--plain`) is slower than PLINK for the LD matrix (table above). It is
   there to check the fast path, not to be used.
-* **Memory** of the released `--clump` and `--r square` on this panel: about as much as PLINK,
-  more on the plain path.
+* **Memory.** The released `--clump` used about as much as PLINK on this panel, more on
+  the plain path. The launcher's memory masked most `--r square` measurements in that run.
 * **Large traits.** The largest trait here has 3,169 rows. A GWAS with millions of rows
   below `--clump-p1` was not timed.

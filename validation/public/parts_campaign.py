@@ -201,11 +201,14 @@ class Campaign:
         p = lambda s: os.path.join(self.W, f"{self.part}_{s}")
         self.save()
         groups = list(dict.fromkeys(r[0] for r in self.runs))
+        singles = {r[0] for r in self.runs if r[3] == "orig1"}
+        total = "all_single" if len(singles) < len(groups) else "all"
         with open(p("summary.tsv"), "w") as f:
             f.write("group\trun\truns\tcpu_s\twall_s\tpeak_mb\n")
-            for g in groups + ["all"]:
+            for g in groups + [total]:
+                selected = singles if g == total else {g}
                 for m in dict.fromkeys(r[3] for r in self.runs):
-                    x = [r for r in self.runs if (g == "all" or r[0] == g) and r[3] == m]
+                    x = [r for r in self.runs if r[0] in selected and r[3] == m]
                     if x: f.write(f"{g}\t{m}\t{len(x)}\t{sum(r[6] for r in x):.2f}\t{sum(r[5] for r in x):.2f}\t{max(r[7] for r in x):.0f}\n")
             stops = sum(1 for c in self.cases if c[5] != 0)
             f.write(f"# cases: {len(self.cases)}; the original stops on {stops}; output files of plink_fast compared: {self.files}, logs: {self.logs}; "
@@ -253,15 +256,26 @@ def part_clump(c):
     # `plink_fast clump` with the four thresholds on the chosen traits: PLINK's file for every trait
     d = os.path.join(c.top, "many"); os.makedirs(os.path.join(d, "out"), exist_ok=True)
     if not os.path.lexists(os.path.join(d, "panel")): os.symlink(os.path.dirname(os.path.abspath(a.bfile)), os.path.join(d, "panel"))
-    bad = 0
+    checked = compared = absent = bad = 0
     for mode, extra in (("plain", ["--plain"]), ("threads1", ["--threads", "1"]), ("threads4", ["--threads", "4"])):
         shutil.rmtree(os.path.join(d, "files"), ignore_errors=True)
         c.extra("clump_many", "chosen_traits", len(ids), mode, [c.prog["fast"], "clump", "--bfile", c.bname, "--in", c.inp("chosen.tsv")] + p2 +
                 extra + ["--plink-files", "files", "--out", "out/chosen"], d)
         for i in ids:
-            if not same_file(os.path.join(c.dirs["orig1"], "out", f"p2_{i}.clumped"), os.path.join(d, "files", i + ".clumped")):
-                bad += 1; c.wrong.append(f"plink_fast clump, {mode}, trait {i}: the trait's file differs from PLINK's single run with {' '.join(p2)}")
-    c.notes = [f"traits: {len(ids)}; `plink_fast clump` with --clump-p2 on their table, three ways: {3 * len(ids)} trait files compared with PLINK's single runs, {bad} differ"]
+            want = os.path.join(c.dirs["orig1"], "out", f"p2_{i}.clumped")
+            got = os.path.join(d, "files", i + ".clumped")
+            checked += 1
+            have_want, have_got = os.path.exists(want), os.path.exists(got)
+            if have_want and have_got:
+                compared += 1
+                if filecmp.cmp(want, got, shallow=False): continue
+            elif not have_want and not have_got:
+                absent += 1
+                continue
+            bad += 1
+            c.wrong.append(f"plink_fast clump, {mode}, trait {i}: the trait's file differs from PLINK's single run with {' '.join(p2)}")
+    c.notes = [f"traits: {len(ids)}; `plink_fast clump` with --clump-p2 on their table, three ways: "
+               f"{checked} trait comparisons with PLINK's single runs, {compared} files compared, {absent} absent in both, {bad} differ"]
 
 # ---- the LD reports ------------------------------------------------------------------------------
 def part_ld(c):

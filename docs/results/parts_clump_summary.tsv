@@ -32,10 +32,11 @@ two_best	threads4	102	101.03	29.62	414
 clump_many	plain	1	1.76	1.77	518
 clump_many	threads1	1	0.66	0.66	414
 clump_many	threads4	1	1.05	0.31	414
-all	orig1	612	1479.47	1483.65	572
-all	orig4	156	375.55	376.68	572
-all	plain	613	1005.45	1008.71	518
-all	threads1	613	383.29	385.43	414
-all	threads4	613	609.53	178.23	414
+all_single	orig1	612	1479.47	1483.65	572
+all_single	orig4	156	375.55	376.68	572
+all_single	plain	612	1003.69	1006.93	518
+all_single	threads1	612	382.63	384.78	414
+all_single	threads4	612	608.49	177.91	414
+# all_single sums the saved per-run times in parts_clump_runs.tsv, excluding clump_many.
 # cases: 612; the original stops on 0; output files of plink_fast compared: 2193, logs: 1836; runs of the original on four threads that differ from one: 0; differences: 0
-# traits: 102; `plink_fast clump` with --clump-p2 on their table, three ways: 306 trait files compared with PLINK's single runs, 0 differ
+# traits: 102; `plink_fast clump` with --clump-p2 on their table, three ways: 306 trait comparisons with PLINK's single runs, 198 files compared, 108 absent in both, 0 differ

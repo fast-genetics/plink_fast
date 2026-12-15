@@ -347,6 +347,13 @@ bc, fc, dc = ld_fileset("ldt_c", 65, [(0, 12, 5000), (4, 30, 5000)], miss=0.0, s
 # 256 people with missing calls, one chromosome, no centimorgans
 bd, fd, dd = ld_fileset("ldt_d", 256, [(7, 45, 800)], miss=0.05, cm=False)
 def bimlines(rows): return ["\t".join(r) for r in rows] + [""]
+# Five columns: no centimorgans. The first variant sets the layout for the whole file.
+tiny_fam = [[str(i), "a", "0", "0", "1", "-9"] for i in range(1, 5)]
+fileset("ldt_five", bed=bytes.fromhex("6c1b01f80bf0"), fam=tiny_fam,
+        bim=["1 s1 100 A C", "1 s2 200 A C", "1 s3 300 A C", ""])
+fileset("ldt_five_extra", bed=bytes.fromhex("6c1b01f8000bf0"), fam=tiny_fam,
+        bim=["# comment before the first variant line", "", "1 s1 100 A C", "1 skip -1 A C",
+             "1 s2 200 A C extra", "1 s3 300 A C extra", ""])
 # centimorgans that decrease; centimorgans with a "0" after larger ones; positions that decrease
 r = [list(x) for x in ba]; r[20][2], r[21][2] = r[21][2], r[20][2]; fileset("ldt_cmuns", bed=da, bim=bimlines(r), fam=fa)
 r = [list(x) for x in ba]
@@ -375,3 +382,19 @@ open(os.path.join(out, "ldt_snps_empty.txt"), "w").close()
 write("ldt_x_one.txt", [ida[40]])
 write("ldt_x_two.txt", [ida[40], ida[41]])
 write("ldt_x_odd.txt", [ida[k] for k in (2, 4, 6, 8, 10, 12)])    # the special variants only
+
+# Clumping at an r² boundary, and proxies whose order depends on PLINK's signed
+# comparison. Each row lists the number of A/A founders, then the rest are C/C.
+def order_panel(n, counts, ps):
+    name = "order%d" % n
+    people = [[str(i+1), "a", "0", "0", "1", "-9"] for i in range(n)]
+    variants = ["1 %s 0 %d A C" % (x, (i+1)*10) for i, x in enumerate("xyz"[:len(counts)])]
+    data = bytearray([108, 27, 1])
+    for k in counts:
+        g = [0]*k + [3]*(n-k) + [0]*3
+        data.extend(sum(g[j+m] << (2*m) for m in range(4)) for j in range(0, n, 4))
+    fileset(name, bed=data, bim=variants+[""], fam=people)
+    write(name+".txt", table(zip("xyz", ps)))
+
+order_panel(6, [4, 3], ["1e-9", "1e-8"])
+order_panel(10, [6, 5, 4], ["1e-9", ".001", ".002"])

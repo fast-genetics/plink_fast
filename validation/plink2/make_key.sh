@@ -33,7 +33,8 @@ i=0
 for spec in $SPECS; do
   IFS=: read -r n m miss <<< "$spec"; i=$((i+1))
   name=n${n}_m${m}_miss$miss
-  $P --dummy $n $m $miss --seed $i --make-bed --out "$OUT/$name" > /dev/null
+  # The seeded dummy genotypes also depend on thread count. The released panels used four.
+  $P --dummy $n $m $miss --seed $i --threads 4 --make-bed --out "$OUT/$name" > /dev/null
   rm "$OUT/$name.log"
   ld $name
 done

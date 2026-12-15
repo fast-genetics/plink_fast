@@ -177,6 +177,14 @@ Lines are of `plink_ld.c` of PLINK 1.9 v1.90b7.2 unless `plink.c` is named; the 
 * **Each file has its own header**, so the files of one run may have different column names
   and orders [`co_three_fields`].
 
+### Allele order in clumping
+
+With `--keep-allele-order`, PLINK uses the alleles as stored when resolving phase.
+This can change which variants meet the clumping threshold and who wins a tie for
+the best proxy. In `clump_order_keep` it places both variants in a single clump.
+In `clump_proxy_keep` the best proxy of x is y with r² 0.667. Without the flag
+the corresponding cases give two clumps and z with r² 0.444.
+
 ### The thresholds
 
 * **`--clump-p2` must not be below `--clump-p1` and not above 1** ("Invalid --clump-p2
@@ -281,6 +289,9 @@ Lines are of `plink_ld.c` unless another file is named; the cases are the `ldt_*
 
 ### What is computed
 
+* **Five-column PLINK 1.9 variant files** omit cM. A table with `--ld-window-cm` uses
+  zero cM for those variants. The third field is the physical coordinate
+  [`ldt_t_cm_five`, `ldt_t_cm_five_extra`].
 * **Without `--keep-allele-order`** PLINK makes A1 the rarer allele before any LD report
   (`calc_marker_reverse_bin`, called from plink.c near 1705). The frequency is that of
   `calc_freqs_and_hwe` over the founders with a call; a variant is turned when the frequency
@@ -504,6 +515,14 @@ key `tests/key2`, named in brackets.
   the sorted check of a run without a window (7). So a fileset with one founder gives 13 for
   an empty window and 7 otherwise, and a damaged `.bed` gives 7 when `--chr` excludes
   everything and 6 otherwise [`s1_*`, `bad_fam_no_founder*`, `bad_fam_one_founder*`].
+* **plink2 ID lists** may mix plain and Zstandard files, including concatenated
+  frames. A damaged compressed stream can stop the single command with status 14.
+  The batch command reports an unreadable shared list as an input error (2).
+* **plink2 checks the sample and variant files before applying an ID list.**
+  An IID of 0, an invalid cM value on a selected chromosome or a multiallelic ALT
+  can stop the run even if the list would remove the affected variant. Excluding
+  a chromosome with `--chr` skips its cM check. If every selected position is
+  negative, plink2 stops with 7 before it checks the requested window.
 * **`--extract` with `--from-bp` or `--to-bp` is an error** (status 8, "Multiple variant
   inclusion filters specified") unless `--force-intersect` is given; with `--chr` alone it is
   taken [`x_window`, `x_window_forced`].
@@ -521,8 +540,11 @@ key `tests/key2`, named in brackets.
   program takes whole numbers and refuses the others. A `--to-bp` above 2^31 is taken
   [`w_fraction`, `w_negative`, `w_large_to`].
 * **`--maf` below the smallest normal double is 0**: `--maf 1e-310` removes nothing, while
-  `--maf 2.3e-308` removes the monomorphic variants. A variant with frequency exactly at the
-  threshold stays. `--maf` above 0.5 is taken and leaves nothing (status 13). A second value
+  `--maf 2.3e-308` removes the monomorphic variants. At a nominal tie, rounding matters. For biallelic genotypes,
+  multiply the A2 count by the reciprocal of twice the called founder count, then
+  use the smaller of that frequency and its complement. With 1,000 called founders
+  and `--maf 0.0005`, an A1 singleton falls just below the adjusted cutoff and an
+  A2 singleton stays [`rare_maf_1000`]. `--maf` above 0.5 is taken and leaves nothing (status 13). A second value
   is "Invalid --maf mode" [`a_maf_*`].
 * **A sample file with one sample more than the genotype file has room for is taken** when
   the number of bytes per variant is the same (3 samples and 4 both need one byte): the

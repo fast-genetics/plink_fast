@@ -1,0 +1,6 @@
+2 variants loaded from .bim file.
+6 people (6 males, 0 females) loaded from .fam.
+Before main variant filters, 6 founders and 0 nonfounders present.
+2 variants and 6 people pass filters and QC.
+--clump: 2 clumps formed from 2 top variants.
+Results written to out/clump_order.clumped .

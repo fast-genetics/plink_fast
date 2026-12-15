@@ -91,22 +91,28 @@ There is one mode: PLINK's result. No error of PLINK is corrected here, so there
 
 ## Is it really the same?
 
+The [independent review of 0.4.0](docs/VALIDATION.md#independent-review-of-040) found
+215 differences in 4,224 calls. Version 0.4.1 fixes the 19 clumping results and two
+invalid-input checks. The remaining 194 comparisons include 193 unsupported calls and
+one log expectation for a missing file. The original results and the replay are both
+[available](validation/heldout/2026-12-15).
+
 | What was compared with PLINK 1.9 v1.90b7.2 | How much | Different |
 |---|---:|---:|
 | `--clump` and `--r square` on a synthetic panel: exit status, `.clumped` or `.ld` file, log; each on the plain path, on one thread and on four | 86 runs | **0** |
 | The options of `--clump` (several files, `--clump-p2`, the field names, `--clump-index-first`, `--clump-replicate`, `--clump-allow-overlap`, `--clump-verbose`, `--clump-best`, `--clump-annotate`) on synthetic panels: exit status, `.clumped` and `.clumped.best` files, log; three ways as above | 235 runs | **0** |
 | The LD reports (`--r`/`--r2` matrices in every shape and encoding, the table with its modifiers and windows, `--ld`) on synthetic panels: exit status, `.ld` or `.ld.bin` file, log; three ways | 394 runs | **0** |
 | `--indep-pairwise` and `--indep-pairphase` on synthetic panels: exit status, `.prune.in`, `.prune.out`, log; three ways | 260 runs | **0** |
-| plink2 2.0.0-b.1.4, `--r-unphased ... ref-based` with its filters on synthetic panels: exit status, the matrix and its `.vars` file; three ways (33 of the runs are command lines the program refuses, and are checked to be refused) | 301 runs | **0** |
+| Extra PLINK 1.9 cases covering invalid `--extract`, allele order in clumping and pruning, and five-column LD reports | 11 runs | **0** |
+| plink2 2.0.0-b.1.4, `--r-unphased ... ref-based` with its filters on synthetic panels: exit status, the matrix and its `.vars` file; three ways (37 of the runs are command lines the program refuses, and are checked to be refused) | 316 runs | **0** |
 | A held-out set made by a reviewer that had not seen the tests (cuts of the public panel, a simulated cohort, damaged filesets, bad command lines): exit status, `.clumped` or `.ld` file; 0.3.0, after the fixes its first run on 0.2.1 asked for | 382 runs and 626 traits | **0** |
 | `--clump` on the 1000 Genomes European panel (8.55 million variants), traits from the eQTL Catalogue: exit status, `.clumped` file, log; plain path, one thread, four | 508 traits | **0** |
 | `plink_fast clump` on those traits in one run: each trait's `.clumped` file | 508 traits | **0** |
 | `--r square` on that panel, for the variants of 186 traits and 20 windows of 100 to 4,000 variants: exit status, `.ld` file, log; plain path, one thread, four | 206 lists | **0** |
 
 The comparison is on Linux x86-64, the reference platform; Linux arm64, macOS and Windows
-run the bundled keys before every release and must give the same bytes. Rows two to five are
-bundled keys of parts added after 0.3.0: the held-out set and the public rows do not cover
-those parts yet. The three public rows can
+run the bundled keys before every release and must give the same bytes. The last four rows cover the original
+0.3.0 scope. The three public rows can
 be repeated from public data alone ([validation/public](validation/public/README.md)). The log
 that is compared is PLINK's without the lines plink_fast does not write (those of the machine,
 the clock, and steps it does not make). A held-out review of 0.2.1 found one wrong matrix, five exit statuses that were not PLINK's and
@@ -136,7 +142,7 @@ with a message instead of guessing.
 
 | Command | Options | Writes |
 |---|---|---|
-| `plink_fast --bfile P --clump FILE[,FILE...]` | `--clump-p1` (0.0001), `--clump-p2` (0.01), `--clump-r2` (0.5), `--clump-kb` (250), `--clump-field`, `--clump-snp-field`, `--clump-index-first`, `--clump-replicate`, `--clump-allow-overlap`, `--clump-verbose`, `--clump-best`, `--clump-annotate`, `--out` | `OUT.clumped`, with `--clump-best` also `OUT.clumped.best`, `OUT.log` |
+| `plink_fast --bfile P --clump FILE[,FILE...]` | `--clump-p1` (0.0001), `--clump-p2` (0.01), `--clump-r2` (0.5), `--clump-kb` (250), `--clump-field`, `--clump-snp-field`, `--clump-index-first`, `--clump-replicate`, `--clump-allow-overlap`, `--clump-verbose`, `--clump-best`, `--clump-annotate`, `--keep-allele-order`, `--out` | `OUT.clumped`, with `--clump-best` also `OUT.clumped.best`, `OUT.log` |
 | `plink_fast clump --bfile P --in TABLE` | `--clump-p1`, `--clump-p2`, `--clump-r2`, `--clump-kb`, `--id-col`, `--snp-col`, `--p-col`, `--plink-files DIR`, `--out` | `OUT.clumped.tsv`, `OUT.traits.tsv` |
 | `plink_fast --bfile P --r` or `--r2` with `square`, `square0` or `triangle` | `spaces`, `bin`, `bin4`, `--extract FILE`, `--keep-allele-order`, `--out` | `OUT.ld`, or `OUT.ld.bin` with `bin` and `bin4`; `OUT.log` |
 | `plink_fast --bfile P --r` or `--r2` (the table) | `inter-chr`, `with-freqs`, `in-phase`, `d`, `dprime`, `dprime-signed`, `yes-really`, `--ld-window` (10), `--ld-window-kb` (1000), `--ld-window-cm`, `--ld-window-r2` (0.2), `--ld-snp`, `--ld-snps`, `--ld-snp-list`, `--extract FILE`, `--keep-allele-order`, `--out` | `OUT.ld`, `OUT.log` |
@@ -147,9 +153,11 @@ with a message instead of guessing.
 | `plink_fast selftest`, `version`, `--help` | | |
 
 Everywhere: `--threads N` (default all) and `--plain` (the original's own steps on one
-thread); neither changes a byte that is written. Not available, and the program stops when
+thread); neither changes a byte that is written. Each selected column in a batch clump
+table must occur exactly once. The two plink2 commands accept plain and Zstandard
+`--extract` lists. Not available, and the program stops when
 asked: `--clump-range`, a gzip-compressed `--clump` file, the `gz` modifier of `--r`/`--r2`,
-`--indep`, PLINK's filters other than `--extract`, plink2's text matrix and table of pairs,
+`--indep`, `--clump` with `--extract`, PLINK's filters other than `--extract`, plink2's text matrix and table of pairs,
 `--r-unphased` without `ref-based`, the sex chromosomes, and every other option of PLINK and
 plink2 ([the list](AGENTS.md#what-of-the-original-is-here-and-what-is-not)). Nothing is
 ignored. Defaults a user may not expect, all the original's: a table of `--r` or `--r2`
@@ -163,6 +171,9 @@ filters by `--maf` only when `--maf` is given
 <details>
 <summary><b>How it was validated</b></summary>
 
+[Independent review](docs/VALIDATION.md#independent-review-of-040) found 215 differences
+in 4,224 calls on 0.4.0 and 194 on the unchanged set after the fixes in 0.4.1.
+
 A bundled answer key made by PLINK 1.9 itself on a synthetic panel (86 runs, 38 of which
 PLINK stops on: ties, duplicates, p-values of 0, variants not in the panel, broken files,
 options out of range, bad command lines), run on every platform; and a public campaign in which PLINK and
@@ -172,7 +183,8 @@ which clumps through ieugwasr, passes on the same code.
 
 The parts added after 0.3.0 each have a bundled key made by the original itself, run three
 ways (plain path, one thread, four): 235 runs of the options of `--clump`, 394 of the LD
-reports, 260 of pruning (979 runs of PLINK 1.9 in all with the first 86), and 301 runs of
+reports, 260 of pruning and 11 added cases (986 PLINK 1.9 runs including the first 86),
+and 316 runs of
 plink2 2.0.0-b.1.4 for its LD matrix. During the port each part was also compared with the
 original on random inputs (numbers in [docs/VALIDATION.md](docs/VALIDATION.md)), and each
 has a held-out review, stored in `validation/heldout/` and reported there.
@@ -187,7 +199,8 @@ file and the log compared.
 | The options of `--clump` (102 traits, six sets of options) | 612 | 1,836 | 2,193 | 0 |
 | The LD reports (96 matrices, 114 tables, 220 runs of `--ld`) | 430 | 1,290 | 630 | 0 |
 | Pruning (six settings, 22 chromosomes and the whole panel) | 138 | 414 | 828 | 0 |
-| The LD matrix of plink2 (69 windows, 300 regions), and `plink_fast ld` on the 300 regions | 369 | 1,107 | 2,160 | 0 |
+| The LD matrix of plink2 (69 windows, 300 regions) | 369 | 1,107 | 2,160 | 0 |
+| `plink_fast ld` on the same 300 regions | 300 | 3 | 1,746 | 0 |
 
 **The first run of the pruning campaign did not pass, and found an error of PLINK.** With
 `--indep-pairphase 200 kb 1 0.5` the lists of the program as it then was differed from
@@ -226,9 +239,10 @@ on it every run of the set has PLINK's file and status
 
 On the public panel a clumping costs about as much as loading the panel, so
 the gain of `plink_fast clump` grows with the number of traits, and the single run's gain
-(4.4 times) with the size of the panel's variant table. Memory is PLINK's (0.4 to 0.5 GB on
-8.55 million variants). The LD matrix of up to 1,000 variants costs the loading of the panel (2.2 to 2.5 times less
-CPU time than PLINK), and 1.7 times less at 4,000 variants.
+(4.4 times) with the size of the panel's variant table. Both programs used 0.4 to 0.5 GB
+to clump on 8.55 million variants. Loading the panel accounts for most of the time for
+LD matrices up to 1,000 variants. PLINK used 2.2 to 2.5 times as much CPU time as
+plink_fast for these matrices and 1.7 times as much at 4,000 variants.
 
 The parts added after 0.3.0, on the same panel, CPU seconds on one thread summed over the
 cases of the public campaign (9 December 2026, a machine with 4 cores and 15 GB; each case
@@ -239,7 +253,7 @@ run once):
 | The options of `--clump`, 612 runs | 1,479 | 383 | 3.9 | none on this panel |
 | The LD reports, 430 runs | 230 | 164 | 1.4 | table with `with-freqs` and every pair (14.2 against 21.1), `d in-phase`; the same cost for the default table and matrices of 4,000 |
 | Pruning, 138 runs | 539 | 437 | 1.23 | window of 500 kb (65 against 71) |
-| The LD matrix of plink2, 369 runs | 366 | 284 | 1.3 | wall time of single runs (183 s against 205 s for 300 regions), large matrices on four threads, `bin` at 4,000 variants |
+| The LD matrix of plink2, 369 single runs | 366 | 264 | 1.38 | wall time of single runs (183 s against 205 s for 300 regions), large matrices on four threads, `bin` at 4,000 variants |
 | `plink_fast ld`, 300 regions in one run | 284 | 19.2 | 15 | |
 
 PLINK prunes the whole panel with `--indep-pairwise 50 5 0.2` in 5.2 CPU seconds, so
@@ -295,14 +309,16 @@ a bit.
 | Crate | Holds | Its answer key |
 |---|---|---|
 | `fast_plink` (`crates/plink`) | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 synthetic filesets as PLINK 1.9 v1.90b7.2 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`) |
-| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one; beside them the options of `--clump`, the LD reports (`--r`, `--r2`, `--ld`) and pruning | through the program: 979 runs of PLINK 1.9 v1.90b7.2 on synthetic panels, status, files and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the routines released before |
+| `fast_plink_ld` (`crates/ld`) | PLINK 1.9 `--clump` and `--r square --keep-allele-order`: the `.clumped` and `.ld` files and the log, a plain path beside a fast one; beside them the options of `--clump`, the LD reports (`--r`, `--r2`, `--ld`) and pruning | through the program: 986 runs of PLINK 1.9 v1.90b7.2 on synthetic panels, status, files and log (`tests/key`, `validation/key/make_key.sh`); and mr_fast's key, which runs the routines released before |
 | `fast_plink2` (`crates/plink2`) | the LD matrix of `plink2 --r-unphased square bin4 ref-based` and plink2's `--maf` filter, from the 2-bit genotype rows of a PLINK 1 fileset; AVX-512, AVX2 or plain loops with the same bytes | 11 synthetic filesets with the matrices and kept variants of plink2 2.0.0-b.1.4 at `--maf 0.01` and `0` (`validation/plink2/make_key.sh`) |
 
-Use from a tool, pinned by tag:
+For the 0.4.1 behavior, use `clump_opts::plink_clump_opts_v2` with the allele-order
+argument, `ldrep::plink_ld_v2`, and `Genotypes::maf_v2` or `passes_maf_v2`.
+The earlier entry points keep the 0.4.0 behavior. Pin the crates by tag.
 
 ```toml
-fast_plink  = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.3.0" }
-fast_plink2 = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.3.0" }
+fast_plink  = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.4.1" }
+fast_plink2 = { git = "https://github.com/fast-genetics/plink_fast", tag = "v0.4.1" }
 ```
 
 ## Upstream and licence

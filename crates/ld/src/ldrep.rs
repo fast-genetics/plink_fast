@@ -108,22 +108,33 @@ fn unreadable(name: &str, is_dir: bool) -> Stop { if is_dir { stop(7, "Error: Fi
 fn popcount(v: &[u64]) -> u32 { v.iter().map(|w| w.count_ones()).sum() }
 fn and_count(a: &[u64], b: &[u64]) -> i32 { a.iter().zip(b).map(|(x, y)| (x & y).count_ones() as i32).sum() }
 
-/// The whole run. `out_name` is the value of `--out` (it appears in the log).
+/// The 0.4.0 routine. With `--ld-window-cm` it always takes column three for centimorgans,
+/// even in a five-column `.bim` file. See [`plink_ld_v2`] for PLINK's rule.
 pub fn plink_ld(panel: Result<&Panel, &Stop>, job: &Job, out_name: &str, run: Run) -> LdRun {
+    plink_ld_by(panel, job, out_name, run, false)
+}
+
+/// The whole run. `out_name` is the value of `--out` (it appears in the log).
+/// Like PLINK, treat a missing centimorgan column as zeros.
+pub fn plink_ld_v2(panel: Result<&Panel, &Stop>, job: &Job, out_name: &str, run: Run) -> LdRun {
+    plink_ld_by(panel, job, out_name, run, true)
+}
+
+fn plink_ld_by(panel: Result<&Panel, &Stop>, job: &Job, out_name: &str, run: Run, detect_layout: bool) -> LdRun {
     let mut log = Vec::new();
-    match run_job(panel, job, out_name, run, &mut log) {
+    match run_job(panel, job, out_name, run, &mut log, detect_layout) {
         Ok(file) => LdRun { status: 0, log, file },
         Err(stop) => { log.extend(stop.log); LdRun { status: stop.status, log, file: None } }
     }
 }
 
-fn run_job(panel: Result<&Panel, &Stop>, job: &Job, out_name: &str, run: Run, log: &mut Vec<String>) -> Result<Option<(&'static str, Vec<u8>)>, Stop> {
+fn run_job(panel: Result<&Panel, &Stop>, job: &Job, out_name: &str, run: Run, log: &mut Vec<String>, detect_layout: bool) -> Result<Option<(&'static str, Vec<u8>)>, Stop> {
     // load_bim() reads the centimorgans for a table with --ld-window-cm, and stops on one it
     // cannot read before anything is logged
     let cm_needed = job.report.as_ref().is_some_and(|r| r.matrix.is_none() && r.window_cm.is_some());
     let mut bim: Option<Vec<BimLine>> = None;
     if cm_needed {
-        match std::fs::read(format!("{}.bim", job.bfile)).ok().map(|b| scan_bim(&b)) {
+        match std::fs::read(format!("{}.bim", job.bfile)).ok().map(|b| scan_bim(&b, detect_layout)) {
             Some(Ok(lines)) => bim = Some(lines),
             Some(Err(BimStop::BadCm(line))) => {
                 if panel.is_err() { return Err(not_ported("a fileset that cannot be loaded and has a centimorgan position that cannot be read, with --ld-window-cm")); }
@@ -397,18 +408,24 @@ enum BimStop { BadCm(usize), Other }
 
 /// The centimorgan column as `load_bim` reads it: the token "0" (a `0` followed by nothing
 /// that C's `char` holds above the space) is left alone, anything else goes through strtod.
-fn scan_bim(bytes: &[u8]) -> Result<Vec<BimLine>, BimStop> {
+fn scan_bim(bytes: &[u8], detect_layout: bool) -> Result<Vec<BimLine>, BimStop> {
     let mut lines = Vec::new();
+    let mut has_cm = true;
     let body = bytes.strip_suffix(b"\n").unwrap_or(bytes);
     if body.is_empty() { return Ok(lines); }
     for (n, line) in body.split(|&c| c == b'\n').enumerate() {
         let t = tokens(line);
         if t.is_empty() || t[0][0] == b'#' { continue; }
-        if t.len() < 4 { return Err(BimStop::Other); }
-        let c = t[2];
+        // As in Panel::load_bim, the first variant decides the layout for every row.
+        if detect_layout && lines.is_empty() {
+            if t.len() < 5 { return Err(BimStop::Other); }
+            has_cm = t.len() >= 6;
+        }
+        let bp = t.get(if has_cm { 3 } else { 2 }).ok_or(BimStop::Other)?;
+        let c = if has_cm { t[2] } else { b"0" };
         let zero = c[0] == b'0' && (c.len() == 1 || c[1] >= 0x80);
         let cm = if zero { None } else { Some(scan_double(c).ok_or(BimStop::BadCm(n + 1))?) };
-        lines.push(BimLine { chrom: t[0].to_vec(), cm, negative_bp: t[3][0] == b'-' && t[3].iter().any(|d| (b'1'..=b'9').contains(d)) });
+        lines.push(BimLine { chrom: t[0].to_vec(), cm, negative_bp: bp[0] == b'-' && bp.iter().any(|d| (b'1'..=b'9').contains(d)) });
     }
     Ok(lines)
 }

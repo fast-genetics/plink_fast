@@ -55,7 +55,11 @@ fn bim_bp(tok: &[u8]) -> Option<i64> {
 
 struct Var { chr: u32, pos: i32, id: (u32, u32) }
 /// A run of consecutive variants of one chromosome (plink2 stops on a chromosome in two runs).
-struct Block { chr: u32, lo: usize, hi: usize, sorted: bool, negative: bool }
+struct Block {
+    chr: u32, lo: usize, hi: usize, sorted: bool, negative: bool,
+    // plink2 validates these fields only for chromosomes included by --chr.
+    field_error: Option<Stop>,
+}
 
 /// A PLINK 1 binary fileset as plink2 loads it for an LD run.
 pub struct Fileset {
@@ -65,6 +69,7 @@ pub struct Fileset {
     bim: Vec<u8>,
     vars: Vec<Var>,
     blocks: Vec<Block>,
+    multiallelic: bool,
 }
 
 impl Fileset {
@@ -87,6 +92,7 @@ impl Fileset {
                 continue;
             }
             if t.len() < 6 { return stop(6, format!("Line {} of {path} has fewer tokens than expected.", k + 1)); }
+            if t[1] == b"0" { return stop(6, format!("Invalid IID '0' on line {} of {path}.", k + 1)); }
             if !seen.insert((t[0], t[1])) { return stop(6, format!("Duplicate sample ID \"{} {}\".", String::from_utf8_lossy(t[0]), String::from_utf8_lossy(t[1]))); }
             if t[2] == b"0" && t[3] == b"0" { founders.push(n_file); }
             n_file += 1;
@@ -99,6 +105,7 @@ impl Fileset {
         if bim.len() >= u32::MAX as usize { return refuse(format!("{path} is larger than 4 GB.")); }
         let mut vars: Vec<Var> = Vec::new();
         let mut blocks: Vec<Block> = Vec::new();
+        let mut multiallelic = false;
         let mut contigs: HashMap<Vec<u8>, u32> = HashMap::new();
         let mut done: HashSet<u32> = HashSet::new();
         let end = bim.iter().rposition(|&b| b > b' ').map_or(0, |k| k + 1);
@@ -115,31 +122,46 @@ impl Fileset {
                 if c.starts_with(b"#CHROM") { return refuse(format!("{path} has a #CHROM header line: the .pvar layout is not read here.")); }
                 continue;
             }
-            let (id, _cm, pos) = (t.next(), t.next(), t.next());
-            let n_tok = 1 + [id, _cm, pos].iter().flatten().count() + t.by_ref().take(2).count();
-            if n_tok < 6 {
-                if vars.is_empty() && n_tok == 5 { return refuse(format!("the first line of {path} has five fields: plink2 then reads the file without the centimorgan column, which is not done here.")); }
+            let (id, cm, pos, a1, a2) = (t.next(), t.next(), t.next(), t.next(), t.next());
+            let (Some(id), Some(cm), Some(pos), Some(a1), Some(a2)) = (id, cm, pos, a1, a2) else {
+                if vars.is_empty() && a1.is_some() { return refuse(format!("the first line of {path} has five fields: plink2 then reads the file without the centimorgan column, which is not done here.")); }
                 return stop(6, format!("Line {line_no} of {path} has fewer tokens than expected."));
-            }
-            let (id, pos) = (id.unwrap(), pos.unwrap());
+            };
             let Some(chr) = chr_key(c, &mut contigs) else { return stop(6, format!("Invalid chromosome code '{}' on line {line_no} of {path}.", String::from_utf8_lossy(c))) };
             let Some(bp) = bim_bp(pos) else { return stop(6, format!("Invalid bp coordinate on line {line_no} of {path}.")) };
             let k = vars.len();
             if blocks.last().is_none_or(|b| b.chr != chr) {
                 if !done.insert(chr) { return stop(6, format!("{path} has a split chromosome. Use --make-pgen + --sort-vars (without other simultaneous commands) to remedy this.")); }
-                blocks.push(Block { chr, lo: k, hi: k, sorted: true, negative: false });
+                blocks.push(Block { chr, lo: k, hi: k, sorted: true, negative: false, field_error: None });
                 last_pos = 0;
             }
             let b = blocks.last_mut().unwrap();
             b.hi = k + 1;
             // variants with a negative coordinate are left out by plink2 before anything else
             if bp < 0 { b.negative = true; } else { if (bp as i32) < last_pos { b.sorted = false; } last_pos = bp as i32; }
+            // Commas in ALT make the whole file multiallelic, even on excluded
+            // chromosomes. Detailed checks precede this file-wide check.
+            let multi = a1.contains(&b',');
+            multiallelic |= multi;
+            if bp >= 0 && b.field_error.is_none() {
+                let error = |status, what| Stop { status, msg: format!("Error: {what} on line {line_no} of {path}.") };
+                // At the overflow boundary plink2's decimal conversion also rejects
+                // the two largest finite magnitudes (both signs). See cm_overflow.
+                if cm != b"0" && !std::str::from_utf8(cm).ok().and_then(|s| s.parse::<f64>().ok())
+                    .is_some_and(|x| x.abs() < f64::MAX.next_down()) {
+                    b.field_error = Some(error(6, "Invalid centimorgan position"));
+                } else if a2.len() > 1 && a2.contains(&b',') {
+                    b.field_error = Some(error(6, "Invalid REF allele"));
+                } else if multi && a1.split(|&c| c == b',').chain([a2]).any(|a| a == b"0" || a == b".") {
+                    b.field_error = Some(error(7, "Missing allele code in multiallelic variant"));
+                }
+            }
             let off = id.as_ptr() as usize - line.as_ptr() as usize + base;
             vars.push(Var { chr, pos: bp as i32, id: (off as u32, id.len() as u32) });
         }
         if vars.is_empty() { return stop(6, format!("Line 1 of {path} has fewer tokens than expected.")); }
         if vars.len() >= u32::MAX as usize { return refuse(format!("{path} has more variants than are taken here.")); }
-        Ok(Fileset { prefix: prefix.to_string(), n_file, founders, bim, vars, blocks })
+        Ok(Fileset { prefix: prefix.to_string(), n_file, founders, bim, vars, blocks, multiallelic })
     }
 
     pub fn n_samples(&self) -> usize { self.n_file }
@@ -196,11 +218,41 @@ pub struct Filter {
     pub maf: Option<f64>,
 }
 
+/// Decode every frame before splitting into IDs. A name can span two frames.
+fn zstd_list(path: &str, mut input: &[u8]) -> Result<Vec<u8>, Stop> {
+    use ruzstd::decoding::{errors::{FrameDecoderError, ReadFrameHeaderError}, StreamingDecoder};
+    let error = |why: String| Stop { status: 14, msg: format!("Error: {path} decompression failure: {why}.") };
+    let mut bytes = Vec::new();
+    while !input.is_empty() {
+        let mut frame = match StreamingDecoder::new(&mut input) {
+            Ok(frame) => frame,
+            Err(FrameDecoderError::ReadFrameHeaderError(ReadFrameHeaderError::SkipFrame { length, .. })) => {
+                input = input.get(length as usize..).ok_or_else(|| error("truncated skippable frame".into()))?;
+                continue;
+            }
+            Err(e) => return Err(error(e.to_string())),
+        };
+        let n = frame.read_to_end(&mut bytes).map_err(|e| error(e.to_string()))?;
+        let size = frame.decoder.content_size();
+        if size != 0 && size != n as u64 { return Err(error("wrong frame size".into())); }
+        if let Some(expected) = frame.decoder.get_checksum_from_data() {
+            if frame.decoder.get_calculated_checksum() != Some(expected) { return Err(error("checksum mismatch".into())); }
+        }
+    }
+    Ok(bytes)
+}
+
 /// The names of `--extract` files as plink2 reads them: every run of bytes above the space.
 pub fn read_extract(files: &[String]) -> Result<HashSet<Vec<u8>>, Stop> {
     let mut set = HashSet::new();
     for f in files {
         let bytes = std::fs::read(f).map_err(|e| Stop { status: 4, msg: format!("Error: {f} read failure: {}.", os_text(&e)) })?;
+        // plink2 detects compression by the first bytes, independently for each list.
+        let bytes = match bytes.as_slice() {
+            [0x28, 0xb5, 0x2f, 0xfd, ..] | [0x50..=0x5f, 0x2a, 0x4d, 0x18, ..] => zstd_list(f, &bytes)?,
+            [0x1f, 0x8b, ..] => return refuse(format!("--extract: {f} is gzip-compressed. Decompress it first.")),
+            _ => bytes,
+        };
         for t in tokens(&bytes) { set.insert(t.to_vec()); }
     }
     Ok(set)
@@ -225,11 +277,13 @@ impl Fileset {
             Some(c) => {
                 let b: Vec<&Block> = self.blocks.iter().filter(|b| c.contains(&b.chr)).collect();
                 let left: usize = b.iter().map(|b| b.hi - b.lo).sum();
-                if left == 0 { return stop(7, format!("All {} variants in {bim} excluded by --chr.", self.vars.len())); }
                 counts.by_chr = Some((self.vars.len() - left, left));
                 b
             }
         };
+        if let Some(e) = blocks.iter().find_map(|b| b.field_error.as_ref()) { return Err(e.clone()); }
+        if self.multiallelic { return stop(6, format!("{bim} contains multiallelic variant(s), despite having no #CHROM header line.")); }
+        if blocks.is_empty() { return stop(7, format!("All {} variants in {bim} excluded by --chr.", self.vars.len())); }
         let sorted = blocks.iter().all(|b| b.sorted);
         let window = f.from_bp.is_some() || f.to_bp.is_some();
         if window && !sorted { return stop(7, "--from-bp and --to-bp require a sorted .pvar/.bim.  Retry this command after using --make-pgen/--make-bed + --sort-vars to sort your data.".into()); }
@@ -245,6 +299,12 @@ impl Fileset {
                     if p < 0 { counts.negative += 1; } else if !window || (p >= from && p <= to) { cand.push(k); }
                 }
             }
+        }
+        // If no nonnegative position survives --chr, plink2 stops before
+        // opening the .bed. A later empty bp window instead gives status 13.
+        if counts.negative == counts.by_chr.map_or(self.vars.len(), |(_, left)| left) {
+            let why = if f.chrs.is_some() { "--chr and/or negative bp coordinates" } else { "negative bp coordinates" };
+            return stop(7, format!("All {} variants in {bim} excluded by {why}.", self.vars.len()));
         }
         counts.window = cand.len();
         let mut bed = self.check_bed()?;
@@ -270,7 +330,7 @@ impl Fileset {
         let raw = self.read_rows(&mut bed, &cand)?;
         let geno = if self.founders.len() == self.n_file { Genotypes::new(raw.clone(), cand.len(), self.n_file) } else { Genotypes::founders(&raw, cand.len(), self.n_file, &self.founders) };
         let keep: Vec<usize> = match f.maf {
-            Some(m) => (0..cand.len()).filter(|&i| geno.passes_maf(i, m)).collect(),
+            Some(m) => (0..cand.len()).filter(|&i| geno.passes_maf_v2(i, m)).collect(),
             None => (0..cand.len()).collect(),
         };
         if f.maf.is_some() { counts.maf_removed = Some(cand.len() - keep.len()); }

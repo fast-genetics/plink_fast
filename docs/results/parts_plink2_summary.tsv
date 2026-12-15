@@ -97,10 +97,11 @@ region_single	threads4	300	233.90	205.22	957
 ld_many	plain	1	54.47	54.52	1214
 ld_many	threads1	1	19.23	19.29	1003
 ld_many	threads4	1	39.28	12.05	1138
-all	orig1	369	365.86	244.97	1386
-all	orig4	369	366.40	203.84	1380
-all	plain	370	380.56	382.25	4275
-all	threads1	370	283.51	284.87	3299
-all	threads4	370	351.31	277.01	3299
+all_single	orig1	369	365.85	244.96	1386
+all_single	orig4	369	366.39	203.84	1380
+all_single	plain	369	326.09	327.72	4275
+all_single	threads1	369	264.28	265.58	3299
+all_single	threads4	369	312.04	264.95	3299
+# all_single sums the saved per-run times in parts_plink2_runs.tsv, excluding ld_many.
 # cases: 369; the original stops on 9; output files of plink_fast compared: 2160, logs: 0; runs of the original on four threads that differ from one: 0; differences: 0
 # regions: 300, 0 to 7181 variants in the window; plink2 stops on 9; `plink_fast ld` three ways: 1746 region files compared with plink2's single runs, 0 differences

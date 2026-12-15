@@ -2,3 +2,6 @@
 crates/*/tests/** -text
 # The key of the program is compared byte for byte as well.
 tests/** -text
+
+# Preserve the hashed review inputs and scripts.
+validation/heldout/2026-12-15/** -text

@@ -15,3 +15,4 @@ path = "src/main.rs"
 fast_plink_ld = { path = "../ld" }
 fast_plink2 = { path = "../plink2" }
 rayon = "1"
+ruzstd = "0.8"
