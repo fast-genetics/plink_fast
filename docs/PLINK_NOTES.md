@@ -32,8 +32,8 @@ read by title, and the candidates opened; none names them.
 
 | Error | Mark |
 |---|---|
-| `--indep-pairphase` with more than 256 variants in a window ("Pruning") | report |
-| A pruning step above the window ("Pruning") | report |
+| `--indep-pairphase` with more than 256 variants in a window ("Pruning") | reported: [chrchang/plink-ng#864](https://github.com/chrchang/plink-ng/issues/864) (15 December 2026) |
+| A pruning step above the window ("Pruning") | reported: [chrchang/plink-ng#865](https://github.com/chrchang/plink-ng/issues/865) (15 December 2026) |
 | `em_phase_hethet` keeps the wrong likelihood ("Pruning") | fixed upstream in 1.9.0 |
 | The kb window in 32 bits ("Pruning") | not reported: only a window of more than 4.29 billion bases, longer than any chromosome |
 | A window of 0 centimorgans ("The LD reports") | not reported: PLINK stops or finishes, and no run showed a wrong number written; a window of 0 centimorgans is an edge setting (decided by the maintainer, 15 December 2026) |
@@ -45,7 +45,9 @@ plink2 2.0.0-b.1.4: no error was found in the part ported here.
 
 The rule is in the port-tool skill (`references/UPSTREAM_REPORT.md`). A maintainer of
 fast-genetics approves each report, and all the reports of this tool are filed at the same time;
-a filed report changes its mark to `reported: <link>`.
+a filed report changes its mark to `reported: <link>`. Both reports were filed on 15 December 2026,
+on the issues page of plink-ng: PLINK 1.9 still receives fixes there (v1.9.2, 8 December 2026),
+and the page takes reports that come with the cause in the source and a fix, as these do.
 
 ## p-values stored as 0
 
@@ -401,7 +403,7 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   ended PLINK with a segmentation fault (three runs of three); with step 25 on a window of 20
   it wrote lists that follow from what lay behind the buffers. Not reproduced: refused. Where
   no chromosome has more variants than the window, the run is PLINK's
-  [`prune_step_over_window_all`, `prune_a_w100_s150`]. **Upstream:** report.
+  [`prune_step_over_window_all`, `prune_a_w100_s150`]. **Upstream:** reported: https://github.com/chrchang/plink-ng/issues/865 (15 December 2026).
 * **`--indep-pairphase` with more than 256 variants in a window prunes by counts that are
   not counts.** After each step PLINK clears the flags of the window slots that became free
   with `clear_bits(ulii, window_max, zmiss)` (plink_ld.c 10725). The second argument of
@@ -430,7 +432,7 @@ The cases are the `prune_*` cases; the filesets are in `tests/key/prune`.
   have the array. For `--indep-pairphase` keep the window at 256 variants or fewer (with a
   kb window: no 256 variants within the window anywhere in the fileset), in PLINK and here
   [the `prune_big_pp_*` cases, on a fileset with chromosomes of 640, 300 and 1,150
-  variants: nine of them give another list without the overwrite]. **Upstream:** report.
+  variants: nine of them give another list without the overwrite]. **Upstream:** reported: https://github.com/chrchang/plink-ng/issues/864 (15 December 2026).
 * **A window of one variant is never loaded**: the only variant of a chromosome is kept even
   when it has no variance or no call at all [`prune_var1_50_5_02`].
 * **Chromosome 0.** Its variants are in neither list, and the log says "Ignoring N
