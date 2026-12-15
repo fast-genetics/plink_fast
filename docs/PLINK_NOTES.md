@@ -36,16 +36,16 @@ read by title, and the candidates opened; none names them.
 | A pruning step above the window ("Pruning") | report |
 | `em_phase_hethet` keeps the wrong likelihood ("Pruning") | fixed upstream in 1.9.0 |
 | The kb window in 32 bits ("Pruning") | not reported: only a window of more than 4.29 billion bases, longer than any chromosome |
-| A window of 0 centimorgans ("The LD reports") | not reported for now: see the pull request that added this table |
+| A window of 0 centimorgans ("The LD reports") | not reported: PLINK stops or finishes, and no run showed a wrong number written; a window of 0 centimorgans is an edge setting (decided by the maintainer, 15 December 2026) |
 | The duplicate check of a `--ld-snps` range ("The LD reports") | not reported: an error message where none is due, or a stop; nothing wrong is written |
 | The byte PLINK prints for an absent annotation column ("The options of `--clump`") | not reported: one byte of padding, and no run showed it otherwise than as a blank |
 | p-values stored as 0 taken in panel order ("p-values stored as 0") | not reported: the order the file no longer holds |
 
 plink2 2.0.0-b.1.4: no error was found in the part ported here.
 
-The rule is in the port-tool skill (`references/UPSTREAM_REPORT.md`). Reports are filed by a
-maintainer of fast-genetics, one at a time; a filed report changes its mark to
-`reported: <link>`.
+The rule is in the port-tool skill (`references/UPSTREAM_REPORT.md`). A maintainer of
+fast-genetics approves each report, and all the reports of this tool are filed at the same time;
+a filed report changes its mark to `reported: <link>`.
 
 ## p-values stored as 0
 
