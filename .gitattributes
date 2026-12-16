@@ -5,3 +5,7 @@ tests/** -text
 
 # Preserve the hashed review inputs and scripts.
 validation/heldout/2026-12-15/** -text
+
+# Exclude PLINK linkage disequilibrium data from GitHub language statistics.
+tests/key/expected/*.ld linguist-detectable=false
+examples/expected/*.ld linguist-detectable=false
